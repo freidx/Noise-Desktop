@@ -1,9 +1,13 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { applyCustomCss } from '../util/applyCustomCss.dom.ts';
+
 async function applyTheme() {
   const themeSetting =
     await window.SignalContext.Settings.themeSetting.getValue();
+  const customCss =
+    (await window.SignalContext.Settings.customCss.getValue()) ?? '';
 
   // oxlint-disable-next-line signal-desktop/enforce-class-name-has-styles
   document.body.classList.remove('light-theme');
@@ -22,6 +26,8 @@ async function applyTheme() {
   } else if (theme === 'dark') {
     document.body.classList.add('dark-theme');
   }
+
+  applyCustomCss(customCss);
 }
 
 async function applyThemeLoop() {
@@ -41,5 +47,3 @@ void applyThemeLoop();
 window.SignalContext.nativeThemeListener.subscribe(() => {
   void applyTheme();
 });
-
-export {};

@@ -3011,6 +3011,7 @@ function removeDarkOverlay() {
 
 ipc.on('get-config', async event => {
   const theme = await getResolvedThemeSetting();
+  const customCss = ephemeralConfig.get('custom-css');
 
   const parsed = safeParseLoose(rendererConfigSchema, {
     name: packageJson.productName,
@@ -3059,6 +3060,7 @@ ipc.on('get-config', async event => {
     genericServerPublicParams: config.get<string>('genericServerPublicParams'),
     backupServerPublicParams: config.get<string>('backupServerPublicParams'),
     theme,
+    customCss: typeof customCss === 'string' ? customCss : undefined,
     appStartInitialSpellcheckSetting,
 
     // paths
