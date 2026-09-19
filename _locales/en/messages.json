@@ -103,6 +103,18 @@
     "messageformat": "{max, number}+",
     "description": "Axo Design System > Badge Component > When numeric value is greater than max (Ex: 99 -> '99', 100 -> '99+')"
   },
+  "icu:Preferences__customCss": {
+    "messageformat": "Custom CSS",
+    "description": "Title of the custom CSS editor page and its entry in Appearance settings"
+  },
+  "icu:CustomCssPage__description": {
+    "messageformat": "CSS entered here is applied to every window and saved automatically.",
+    "description": "Description at the top of the custom CSS editor page in settings"
+  },
+  "icu:CustomCssPage__placeholder": {
+    "messageformat": "Write your CSS here",
+    "description": "Placeholder text for the custom CSS editor"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Add to a group",
     "description": "Shown as the title of the dialog that allows you to add a contact to an group"

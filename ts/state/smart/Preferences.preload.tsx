@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { v4 as generateGuid } from 'uuid';
+import lodash from 'lodash';
 
 import type { AudioDeviceList } from '@signalapp/ringrtc';
 import type { MutableRefObject, JSX } from 'react';
@@ -49,6 +50,7 @@ import {
 } from '../selectors/user.std.ts';
 import { renderClearingDataView } from '../../shims/renderClearingDataView.preload.tsx';
 import OS from '../../util/os/osPreload.preload.ts';
+import { applyCustomCss } from '../../util/applyCustomCss.dom.ts';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
 import * as universalExpireTimerUtil from '../../util/universalExpireTimer.preload.ts';
@@ -147,6 +149,8 @@ import {
 import type { SmartPreferencesChatFoldersPageProps } from './PreferencesChatFoldersPage.preload.tsx';
 import type { SmartPreferencesEditChatFolderPageProps } from './PreferencesEditChatFolderPage.preload.tsx';
 import type { ExternalProps as SmartNotificationProfilesProps } from './PreferencesNotificationProfiles.preload.tsx';
+
+const { debounce } = lodash;
 
 const RESETTABLE_GLOBAL_NOTIFICATION_ITEMS = [
   ...Object.values(NOTIFY_WHILE_MUTED_FIELDS),
@@ -448,6 +452,7 @@ export function SmartPreferences(): JSX.Element | null {
   const [hasContentProtection, setContentProtection] = useState<boolean>();
   const [hasSpellCheck, setSpellCheck] = useState<boolean>();
   const [themeSetting, setThemeSetting] = useState<ThemeType>();
+  const [customCss, setCustomCss] = useState<string>('');
 
   useEffect(() => {
     let canceled = false;
@@ -494,6 +499,15 @@ export function SmartPreferences(): JSX.Element | null {
     };
     drop(loadThemeSetting());
 
+    const loadCustomCss = async () => {
+      const value = await window.Events.getCustomCss();
+      if (canceled) {
+        return;
+      }
+      setCustomCss(value);
+    };
+    drop(loadCustomCss());
+
     return () => {
       canceled = true;
     };
@@ -533,6 +547,17 @@ export function SmartPreferences(): JSX.Element | null {
     setThemeSetting(value);
     drop(window.Events.setThemeSetting(value));
     drop(themeChanged());
+  };
+  const saveCustomCss = useMemo(
+    () =>
+      debounce((value: string) => drop(window.Events.setCustomCss(value)), 500),
+    []
+  );
+  useEffect(() => () => saveCustomCss.flush(), [saveCustomCss]);
+  const onCustomCssChange = (value: string) => {
+    setCustomCss(value);
+    applyCustomCss(value);
+    saveCustomCss(value);
   };
 
   // Async IPC for electron configuration, all can be modified
@@ -1181,6 +1206,7 @@ export function SmartPreferences(): JSX.Element | null {
         onSpellCheckChange={onSpellCheckChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
+        onCustomCssChange={onCustomCssChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
         onUniversalExpireTimerChange={onUniversalExpireTimerChange}
@@ -1235,6 +1261,7 @@ export function SmartPreferences(): JSX.Element | null {
         startPlaintextExport={startPlaintextExport}
         theme={theme}
         themeSetting={themeSetting}
+        customCss={customCss}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}
         validateBackup={validateBackup}
