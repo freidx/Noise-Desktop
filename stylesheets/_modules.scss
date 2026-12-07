@@ -2250,6 +2250,32 @@ button.module-image__border-overlay:focus-visible {
   }
 }
 
+.module-attachments__item {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+
+.module-attachments__metadata-button {
+  @include mixins.button-reset;
+  @include mixins.button-focus-outline;
+
+  & {
+    align-items: center;
+    background: variables.$color-black-alpha-60;
+    border-radius: 100%;
+    bottom: 6px;
+    color: variables.$color-white;
+    display: flex;
+    height: 24px;
+    inset-inline-start: 6px;
+    justify-content: center;
+    position: absolute;
+    width: 24px;
+    z-index: variables.$z-index-above-base;
+  }
+}
+
 .module-attachments__close-button {
   $icon: '../images/icons/v3/x/x.svg';
 

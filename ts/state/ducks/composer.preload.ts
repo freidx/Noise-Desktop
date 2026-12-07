@@ -1436,6 +1436,7 @@ function processAttachments({
               generateScreenshot: true,
               flags,
               clientUuid: pendingAttachment.clientUuid,
+              inspectMetadata: true,
             });
             if (!attachment) {
               void dispatch(

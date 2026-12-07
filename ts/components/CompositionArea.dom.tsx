@@ -37,6 +37,7 @@ import type { PropsType as GroupV2PendingApprovalActionsPropsType } from './conv
 import { GroupV2PendingApprovalActions } from './conversation/GroupV2PendingApprovalActions.dom.tsx';
 import { AnnouncementsOnlyGroupBanner } from './AnnouncementsOnlyGroupBanner.dom.tsx';
 import { AttachmentList } from './conversation/AttachmentList.dom.tsx';
+import { AttachmentMetadataDialog } from './conversation/AttachmentMetadataDialog.dom.tsx';
 import type {
   AttachmentDraftType,
   InMemoryAttachmentDraftType,
@@ -385,6 +386,9 @@ export const CompositionArea = memo(function CompositionArea({
   const [attachmentToEdit, setAttachmentToEdit] = useState<
     AttachmentDraftType | undefined
   >();
+  const [metadataClientUuid, setMetadataClientUuid] = useState<
+    string | undefined
+  >();
   const [isPollModalOpen, setIsPollModalOpen] = useState(false);
   const [isShareContactDialogOpen, setIsShareContactDialogOpen] =
     useState(false);
@@ -524,6 +528,11 @@ export const CompositionArea = memo(function CompositionArea({
   const handleCloseShareContactDialog = useCallback(() => {
     setIsShareContactDialogOpen(false);
   }, []);
+
+  const metadataAttachment = draftAttachments.find(
+    (attachment): attachment is AttachmentDraftType & { pending: false } =>
+      !attachment.pending && attachment.clientUuid === metadataClientUuid
+  );
 
   function maybeEditAttachment(attachment: AttachmentDraftType) {
     if (!isImageTypeSupported(attachment.contentType)) {
@@ -1369,8 +1378,28 @@ export const CompositionArea = memo(function CompositionArea({
               onCloseAttachment={attachment => {
                 removeAttachment(conversationId, attachment);
               }}
+              onShowMetadata={attachment => {
+                setMetadataClientUuid(attachment.clientUuid);
+              }}
             />
           </div>
+        ) : null}
+        {metadataAttachment?.metadataReport ? (
+          <AttachmentMetadataDialog
+            i18n={i18n}
+            open
+            onOpenChange={open => {
+              if (!open) {
+                setMetadataClientUuid(undefined);
+              }
+            }}
+            report={metadataAttachment.metadataReport}
+            fileName={metadataAttachment.fileName}
+            onRemoveAttachment={() => {
+              setMetadataClientUuid(undefined);
+              removeAttachment(conversationId, metadataAttachment);
+            }}
+          />
         ) : null}
       </div>
       <div

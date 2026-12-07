@@ -19,6 +19,7 @@ import {
   stringToMIMEType,
 } from '../../types/MIME.std.ts';
 import { fakeDraftAttachment } from '../../test-helpers/fakeAttachment.std.ts';
+import type { AttachmentMetadataReport } from '../../util/attachmentMetadata.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -35,6 +36,7 @@ const createProps = (
   onClickAttachment: action('onClickAttachment'),
   onClose: action('onClose'),
   onCloseAttachment: action('onCloseAttachment'),
+  onShowMetadata: action('onShowMetadata'),
 });
 
 export function OneFile(): JSX.Element {
@@ -141,5 +143,50 @@ export function MultipleWithNonVisualTypes(): JSX.Element {
 export function EmptyList(): JSX.Element {
   const props = createProps();
 
+  return <AttachmentList {...props} />;
+}
+
+function fakeMetadataReport(
+  outcome: AttachmentMetadataReport['outcome']
+): AttachmentMetadataReport {
+  return {
+    outcome,
+    otherTagCount: 0,
+    fields: [
+      { category: 'people', source: 'PDF', name: 'Author', value: 'Jane Doe' },
+    ],
+  };
+}
+
+export function WithMetadata(): JSX.Element {
+  const props = createProps({
+    attachments: [
+      fakeDraftAttachment({
+        contentType: IMAGE_JPEG,
+        fileName: 'tina-rolf-269345-unsplash.jpg',
+        url: '/fixtures/tina-rolf-269345-unsplash.jpg',
+        metadataReport: fakeMetadataReport('removed'),
+      }),
+      fakeDraftAttachment({
+        contentType: IMAGE_GIF,
+        fileName: 'giphy-GVNv0UpeYm17e',
+        url: '/fixtures/giphy-GVNvOUpeYmI7e.gif',
+        metadataReport: fakeMetadataReport('kept'),
+      }),
+    ],
+  });
+  return <AttachmentList {...props} />;
+}
+
+export function WithMetadataOnFile(): JSX.Element {
+  const props = createProps({
+    attachments: [
+      fakeDraftAttachment({
+        contentType: stringToMIMEType('application/pdf'),
+        fileName: 'plan.pdf',
+        metadataReport: fakeMetadataReport('kept'),
+      }),
+    ],
+  });
   return <AttachmentList {...props} />;
 }

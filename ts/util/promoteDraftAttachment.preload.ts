@@ -72,19 +72,21 @@ export async function promoteDraftAttachment(
     return;
   }
 
-  const newFields = await reuseOrCopy(attachment);
+  // The metadata report is only for the composer and must not be sent
+  const draft = { ...attachment, metadataReport: undefined };
+  const newFields = await reuseOrCopy(draft);
 
   let newScreenshot: ScreenshotType | undefined;
-  if (attachment.screenshot != null) {
-    const newScreenshotFields = await reuseOrCopy(attachment.screenshot);
+  if (draft.screenshot != null) {
+    const newScreenshotFields = await reuseOrCopy(draft.screenshot);
     newScreenshot = {
-      ...attachment.screenshot,
+      ...draft.screenshot,
       ...newScreenshotFields,
     };
   }
 
   return {
-    ...attachment,
+    ...draft,
     ...newFields,
     screenshot: newScreenshot,
   };

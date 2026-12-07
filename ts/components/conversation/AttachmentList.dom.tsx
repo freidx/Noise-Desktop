@@ -17,6 +17,9 @@ import {
   isImageAttachment,
   isVideoAttachment,
 } from '../../util/Attachment.std.ts';
+import { hasAttachmentMetadata } from '../../util/attachmentMetadata.std.ts';
+import type { AttachmentMetadataReport } from '../../util/attachmentMetadata.std.ts';
+import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
 
 export type Props<T extends AttachmentForUIType | AttachmentDraftType> =
   Readonly<{
@@ -27,6 +30,7 @@ export type Props<T extends AttachmentForUIType | AttachmentDraftType> =
     onClickAttachment?: (attachment: T) => void;
     onClose?: () => void;
     onCloseAttachment: (attachment: T) => void;
+    onShowMetadata?: (attachment: T) => void;
   }>;
 
 const IMAGE_WIDTH = 120;
@@ -50,6 +54,44 @@ function getUrl(
   return attachment.url;
 }
 
+function getMetadataReport(
+  attachment: AttachmentForUIType | AttachmentDraftType
+): AttachmentMetadataReport | undefined {
+  if (attachment.pending || !('metadataReport' in attachment)) {
+    return undefined;
+  }
+  return attachment.metadataReport;
+}
+
+function MetadataBadge({
+  i18n,
+  report,
+  onClick,
+}: {
+  i18n: LocalizerType;
+  report: AttachmentMetadataReport;
+  onClick: () => void;
+}): JSX.Element {
+  return (
+    <button
+      type="button"
+      className="module-attachments__metadata-button"
+      aria-label={i18n('icu:AttachmentMetadata__button')}
+      title={i18n('icu:AttachmentMetadata__button')}
+      onClick={event => {
+        event.stopPropagation();
+        onClick();
+      }}
+    >
+      <AxoSymbol.Icon
+        size={16}
+        symbol={report.outcome === 'removed' ? 'shield-check' : 'shield-error'}
+        label={null}
+      />
+    </button>
+  );
+}
+
 export function AttachmentList<
   T extends AttachmentForUIType | AttachmentDraftType,
 >({
@@ -60,6 +102,7 @@ export function AttachmentList<
   onClickAttachment,
   onCloseAttachment,
   onClose,
+  onShowMetadata,
 }: Props<T>): JSX.Element | null {
   const attachmentsForUI = useMemo(() => {
     return attachments.map((attachment: T): AttachmentForUIType => {
@@ -114,6 +157,16 @@ export function AttachmentList<
           const isVideo = isVideoAttachment(forUI, 'transcodable');
           const closeAttachment = () => onCloseAttachment(attachment);
 
+          const report = getMetadataReport(attachment);
+          const metadataBadge =
+            onShowMetadata && hasAttachmentMetadata(report) ? (
+              <MetadataBadge
+                i18n={i18n}
+                report={report}
+                onClick={() => onShowMetadata(attachment)}
+              />
+            ) : null;
+
           if (
             (isImage && areDimensionsDisplayable(forUI)) ||
             isVideo ||
@@ -155,6 +208,16 @@ export function AttachmentList<
                 <div className="module-attachments--editable" key={key}>
                   {imgElement}
                   <div className="module-attachments__edit-icon" />
+                  {metadataBadge}
+                </div>
+              );
+            }
+
+            if (metadataBadge) {
+              return (
+                <div className="module-attachments__item" key={key}>
+                  {imgElement}
+                  {metadataBadge}
                 </div>
               );
             }
@@ -162,7 +225,7 @@ export function AttachmentList<
             return imgElement;
           }
 
-          return (
+          const genericElement = (
             <StagedGenericAttachment
               key={key}
               attachment={forUI}
@@ -170,6 +233,17 @@ export function AttachmentList<
               onClose={closeAttachment}
             />
           );
+
+          if (metadataBadge) {
+            return (
+              <div className="module-attachments__item" key={key}>
+                {genericElement}
+                {metadataBadge}
+              </div>
+            );
+          }
+
+          return genericElement;
         })}
         {allVisualAttachments && onAddAttachment ? (
           <StagedPlaceholderAttachment onClick={onAddAttachment} i18n={i18n} />

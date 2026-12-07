@@ -1332,6 +1332,62 @@
     "messageformat": "Draft image attachment: {path}",
     "description": "Alt text for staged attachments"
   },
+  "icu:AttachmentMetadata__button": {
+    "messageformat": "Show attachment metadata",
+    "description": "Accessible label for the badge on a draft attachment that opens the list of metadata found in it"
+  },
+  "icu:AttachmentMetadata__title": {
+    "messageformat": "Attachment metadata",
+    "description": "Title of the dialog listing the metadata found in a draft attachment"
+  },
+  "icu:AttachmentMetadata__outcome--removed": {
+    "messageformat": "Noise re-encodes this image before sending it, which removes everything listed below.",
+    "description": "Shown in the attachment metadata dialog for images, whose metadata is removed when they are sent"
+  },
+  "icu:AttachmentMetadata__outcome--removedIfConverted": {
+    "messageformat": "Noise converts this video before sending it, which removes everything listed below. If conversion fails, the original file is sent with this metadata.",
+    "description": "Shown in the attachment metadata dialog for videos, whose metadata is removed only if converting them succeeds"
+  },
+  "icu:AttachmentMetadata__outcome--kept": {
+    "messageformat": "This file is sent exactly as it is. Anyone who receives it can read everything listed below.",
+    "description": "Shown in the attachment metadata dialog for files that are sent unchanged, metadata included"
+  },
+  "icu:AttachmentMetadata__category--location": {
+    "messageformat": "Location",
+    "description": "Heading for location metadata, such as GPS coordinates, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__category--people": {
+    "messageformat": "People",
+    "description": "Heading for metadata naming people, such as authors or owners, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__category--device": {
+    "messageformat": "Device",
+    "description": "Heading for metadata about the camera or device, such as its model or serial number, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__category--time": {
+    "messageformat": "Dates and times",
+    "description": "Heading for date and time metadata in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__category--software": {
+    "messageformat": "Software",
+    "description": "Heading for metadata about the app that created or edited the file, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__category--other": {
+    "messageformat": "Other",
+    "description": "Heading for metadata that doesn't fit another category, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__file-name": {
+    "messageformat": "File name",
+    "description": "Label for the attachment's file name, which is sent along with the file, in the attachment metadata dialog"
+  },
+  "icu:AttachmentMetadata__other-tags": {
+    "messageformat": "{count, plural, one {Plus # technical tag, such as exposure or color settings} other {Plus # technical tags, such as exposure or color settings}}",
+    "description": "Shown at the end of the attachment metadata dialog for tags that aren't listed individually"
+  },
+  "icu:AttachmentMetadata__remove": {
+    "messageformat": "Remove attachment",
+    "description": "Button in the attachment metadata dialog that removes the attachment from the draft"
+  },
   "icu:decryptionErrorToast": {
     "messageformat": "Desktop ran into a decryption error from {name}, device {deviceId}",
     "description": "An error popup when we haven't added an in-timeline error for decryption error, only for beta/internal users."
