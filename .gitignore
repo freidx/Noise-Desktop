@@ -60,3 +60,7 @@ __traces__/
 
 # Transpiled by `danger` from danger/dangerfile.mts
 /danger/._dangerfile.mjs
+
+# Python bytecode
+__pycache__/
+*.pyc

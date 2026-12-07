@@ -32,6 +32,7 @@ import { collect } from './iterables.std.ts';
 import { upgradeMessageSchema } from './migrations.preload.ts';
 import { DurationInSeconds } from './durations/index.std.ts';
 import { transferLinkPreviewDraftToDisk } from '../services/LinkPreview.preload.ts';
+import { cleanOutgoingLinks } from './prepareOutgoingText.preload.ts';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import { MessageModel } from '../models/messages.dom.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
@@ -138,9 +139,18 @@ export async function sendStoryMessage(
       sendStateByListId.set(distributionList.id, sendStateByConversationId);
     });
 
-  const preview = linkPreviewDraft
+  const draftPreview = linkPreviewDraft
     ? await transferLinkPreviewDraftToDisk(linkPreviewDraft)
     : undefined;
+
+  // Noise: text stories lose tracking parameters like messages do
+  const cleaned = cleanOutgoingLinks(
+    attachment.textAttachment?.text ?? '',
+    bodyRanges,
+    draftPreview == null ? [] : [draftPreview]
+  );
+  const preview = cleaned.preview[0];
+  const storyBodyRanges = cleaned.bodyRanges;
 
   // If a text attachment has a link preview we remove it from the
   // textAttachment data structure and instead process the preview and add
@@ -154,6 +164,7 @@ export async function sendStoryMessage(
         ...attachment,
         textAttachment: {
           ...textAttachment,
+          text: textAttachment.text == null ? undefined : cleaned.text,
           preview:
             preview == null
               ? undefined
@@ -196,7 +207,7 @@ export async function sendStoryMessage(
         //   on the receiver side.
         return upgradeMessageSchema({
           attachments,
-          bodyRanges,
+          bodyRanges: storyBodyRanges,
           conversationId: ourConversation.id,
           expireTimer: DurationInSeconds.DAY,
           expirationStartTimestamp: Date.now(),
@@ -311,7 +322,7 @@ export async function sendStoryMessage(
       const messageAttributes = await upgradeMessageSchema({
         attachments,
         preview: preview == null ? undefined : [preview],
-        bodyRanges,
+        bodyRanges: storyBodyRanges,
         canReplyToStory: true,
         conversationId: group.id,
         expireTimer: DurationInSeconds.DAY,

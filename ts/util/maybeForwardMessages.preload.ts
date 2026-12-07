@@ -28,6 +28,7 @@ import {
   type ForwardMessageData,
 } from '../types/ForwardDraft.std.ts';
 import { canForward } from '../state/selectors/message.preload.ts';
+import { cleanOutgoingLinks } from './prepareOutgoingText.preload.ts';
 
 const log = createLogger('maybeForwardMessages');
 
@@ -183,11 +184,10 @@ export async function maybeForwardMessages(
             )
         );
 
-        enqueuedMessage = {
-          body: messageBody || undefined,
+        const cleaned = cleanOutgoingLinks(
+          messageBody ?? '',
           bodyRanges,
-          attachments: attachmentsToSend,
-          preview: await Promise.all(
+          await Promise.all(
             previews?.map(async item => {
               if (item.type === 'draft') {
                 return transferLinkPreviewDraftToDisk(item.preview);
@@ -196,8 +196,14 @@ export async function maybeForwardMessages(
                 return item.preview;
               }
               throw missingCaseError(item);
-            })
-          ),
+            }) ?? []
+          )
+        );
+        enqueuedMessage = {
+          body: cleaned.text || undefined,
+          bodyRanges: cleaned.bodyRanges,
+          attachments: attachmentsToSend,
+          preview: cleaned.preview,
         };
       }
 

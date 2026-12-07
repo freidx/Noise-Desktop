@@ -99,6 +99,8 @@ export enum SettingsPage {
   LocalBackupsKeyReference = 'LocalBackupsKeyReference',
   SignalPinAdvanced = 'SignalPINAdvanced',
   CustomCSS = 'CustomCSS',
+  AppLock = 'AppLock',
+  Plugins = 'Plugins',
 }
 
 export enum ProfileEditorPage {

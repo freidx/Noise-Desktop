@@ -117,10 +117,6 @@ export function DebugLogWindow({
       setToast({ toastType: ToastType.LinkCopied });
     };
 
-    const supportURL = `${PROJECT_ISSUES_URL}?${new URLSearchParams({
-      body: `Debug log: ${publicLogURL}`,
-    })}`;
-
     return (
       <div className="DebugLogWindow">
         <div>
@@ -129,6 +125,9 @@ export function DebugLogWindow({
           </div>
           <p className="DebugLogWindow__subtitle">
             {i18n('icu:debugLogSuccessNextSteps')}
+          </p>
+          <p className="DebugLogWindow__subtitle">
+            {i18n('icu:DebugLogWindow__public-warning')}
           </p>
         </div>
         <div className="DebugLogWindow__container">
@@ -142,7 +141,9 @@ export function DebugLogWindow({
         </div>
         <div className="DebugLogWindow__footer">
           <Button
-            onClick={() => openLinkInWebBrowser(supportURL)}
+            // Not pre-filled with the log URL: issues are public, so pasting
+            // the link there should be a deliberate choice
+            onClick={() => openLinkInWebBrowser(PROJECT_ISSUES_URL)}
             variant={ButtonVariant.Secondary}
           >
             {i18n('icu:reportIssue')}

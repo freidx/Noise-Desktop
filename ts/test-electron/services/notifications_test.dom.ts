@@ -197,7 +197,7 @@ describe('NotificationService', () => {
           queueMessage('message', { iconUrl, iconTempPath });
           clock.tick(DEBOUNCE_INTERVAL);
           assertShowNotificationCalledWith({
-            title: 'Signal',
+            title: 'Noise',
             body: window.SignalContext.i18n('icu:newMessage'),
             iconUrl: undefined,
             iconTempPath: undefined,
@@ -422,7 +422,7 @@ describe('NotificationService', () => {
           clock.tick(DEBOUNCE_INTERVAL);
 
           sinon.assert.calledOnceWithMatch(shown, {
-            title: 'Signal',
+            title: 'Noise',
             body: window.SignalContext.i18n(
               'icu:UnreadReminders__notification--counts--messages',
               { messageCount: 7 }
