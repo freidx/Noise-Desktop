@@ -165,7 +165,7 @@
     "messageformat": "சிக்னலைத் திறக்க முடியவில்லை"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "சிக்கலை சரிசெய்ய உதவ, ஆதரவு பக்கத்தில் மீட்பு வழிகாட்டியைப் பின்பற்றவும் அல்லது சிக்கலை சரிசெய்ய உதவும் சிக்னல் ஆதரவைத் தொடர்பு கொள்ளவும்.\n\nநீங்கள் இப்போதே சிக்னலைப் பயன்படுத்த வேண்டும் எனில், உங்கள் தரவை நீக்கி இந்த டெஸ்க்டாப்பை மீண்டும் இணைக்கலாம். உங்கள் ஃபோனிலிருந்து மெசேஜ் வரலாற்றை இடமாற்ற உங்களுக்கு விருப்பம் இருக்கும்."
+    "messageformat": "சிக்கலை சரிசெய்ய உதவ, ஆதரவு பக்கத்தில் மீட்பு வழிகாட்டியைப் பின்பற்றவும் அல்லது சிக்கலை சரிசெய்ய உதவும் Noise ஆதரவைத் தொடர்பு கொள்ளவும்.\n\nநீங்கள் இப்போதே சிக்னலைப் பயன்படுத்த வேண்டும் எனில், உங்கள் தரவை நீக்கி இந்த டெஸ்க்டாப்பை மீண்டும் இணைக்கலாம். உங்கள் ஃபோனிலிருந்து மெசேஜ் வரலாற்றை இடமாற்ற உங்களுக்கு விருப்பம் இருக்கும்."
   },
   "icu:databaseError": {
     "messageformat": "தரவுத் தளம் பிழை"
@@ -180,7 +180,7 @@
     "messageformat": "உங்கள் மெசேஜ் வரலாறு மற்றும் ஊடகம் அனைத்தும் இந்த சாதனத்தில் இருந்து நிரந்தரமாக நீக்கப்படும். இது உங்கள் ஃபோனில் இருந்து எந்தத் தரவையும் நீக்காது.\n\nஇந்தச் சாதனத்தை மீண்டும் இணைத்த பிறகு நீங்கள் சிக்னலைப் பயன்படுத்த முடியும். உங்கள் ஃபோனிலிருந்து மெசேஜ் வரலாற்றை இடமாற்ற உங்களுக்கு விருப்பம் இருக்கும்."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "உங்கள் தரவுத்தளத்தின் பதிப்பு Signal இன் இந்தப் பதிப்போடு பொருந்தவில்லை. உங்கள் கணினியில் Signal இன் புதிய பதிப்பைத் திறக்கிறீர்கள் என்பதை உறுதிப்படுத்தவும்."
+    "messageformat": "உங்கள் தரவுத்தளத்தின் பதிப்பு Noise இன் இந்தப் பதிப்போடு பொருந்தவில்லை. உங்கள் கணினியில் Noise இன் புதிய பதிப்பைத் திறக்கிறீர்கள் என்பதை உறுதிப்படுத்தவும்."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "OS குறியாக்க கீரிங் பின்தளம் {previousBackend} -இலிருந்து {currentBackend} -க்கு மாறியதால் தரவுத்தளக் குறியாக்க விசையை அணுக முடியவில்லை. உதாரணமாக GNOME மற்றும் KDE க்கு இடையில் டெஸ்க்டாப் சூழல் மாறினால் இது நிகழலாம்.\n\nமுந்தைய டெஸ்க்டாப் சூழலுக்கு மாறவும்."
@@ -231,7 +231,7 @@
     "messageformat": "அனைத்தையும் காட்டு"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal லை விட்டு வெளியேறு"
+    "messageformat": "Noise லை விட்டு வெளியேறு"
   },
   "icu:editMenuUndo": {
     "messageformat": "செயல்தவிர்"
@@ -888,7 +888,7 @@
     "messageformat": "ஸ்டிக்கர் பேக் கிரியேட்டர்"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal Desktop பற்றி"
+    "messageformat": "Noise Desktop பற்றி"
   },
   "icu:screenShareWindow": {
     "messageformat": "திரையைப் பகிர்தல்"
@@ -906,7 +906,7 @@
     "messageformat": "விட்டுவிடு"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "தேடல்"
@@ -960,7 +960,7 @@
     "messageformat": "தொலைபேசி எண் மூலம் கண்டுபிடிக்கவும்"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Signal லுக்கு வருக"
+    "messageformat": "Noise லுக்கு வருக"
   },
   "icu:whatsNew": {
     "messageformat": "இந்த புதுப்பிப்பில் {whatsNew} -ஐப் பார்க்கவும்"
@@ -1032,13 +1032,13 @@
     "messageformat": "நீங்கள்"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "குரல் செய்திகளை அனுப்ப, Signal டெஸ்க்டாப் உங்கள் மைக்ரோஃபோனை அணுக அனுமதிக்கவும்."
+    "messageformat": "குரல் செய்திகளை அனுப்ப, Noise டெஸ்க்டாப் உங்கள் மைக்ரோஃபோனை அணுக அனுமதிக்கவும்."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "அழைப்பதற்கு, உங்கள் ஒலிபெருக்கியை பயன்படுத்த சிக்னல் டெஸ்க்டாப்பை Signal desktop அனுமதிக்க வேண்டும்."
+    "messageformat": "அழைப்பதற்கு, உங்கள் ஒலிபெருக்கியை பயன்படுத்த Noise டெஸ்க்டாப்பை Noise desktop அனுமதிக்க வேண்டும்."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "காணொளி அழைப்புக்கு, உங்கள் புகைப்பட கருவியை பயன்படுத்த சிக்னல்  டெஸ்க்டாப்பை Signal desktop அனுமதிக்க வேண்டும்."
+    "messageformat": "காணொளி அழைப்புக்கு, உங்கள் புகைப்பட கருவியை பயன்படுத்த Noise  டெஸ்க்டாப்பை Noise desktop அனுமதிக்க வேண்டும்."
   },
   "icu:allowAccess": {
     "messageformat": "அணுகலை அனுமதிக்கவும்"
@@ -1071,7 +1071,7 @@
     "messageformat": "சிக்னலைப் புதுப்பிக்க இயலவில்லை. கைமுறையாக நிறுவ, {url} என்ற இணைப்பைப் பார்வையிடவும். பின்னர், இந்தச் சிக்கலுக்காக <contactSupportLink>ஆதரவைத் தொடர்பு கொள்ளவும்</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop டெஸ்க்டாப் ஒரு macOS தனிமைப்படுத்தலில் இருக்கலாம், அதனால் தானாக புதுப்பிக்க முடியாது.  {app} பயன்பாட்டை {folder} கோப்புறையில் Finder மூலம் நகர்த்த முயற்சிக்கவும்."
+    "messageformat": "Noise Desktop டெஸ்க்டாப் ஒரு macOS தனிமைப்படுத்தலில் இருக்கலாம், அதனால் தானாக புதுப்பிக்க முடியாது.  {app} பயன்பாட்டை {folder} கோப்புறையில் Finder மூலம் நகர்த்த முயற்சிக்கவும்."
   },
   "icu:ok": {
     "messageformat": "சரி"
@@ -1662,7 +1662,7 @@
     "messageformat": "எல்லா தரவையும் நீக்கவா?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "இந்த டெஸ்க்டாப்பில் வேறொரு சிக்னல் கணக்கை இணைக்க முயல்கிறீர்கள். நீங்கள் தொடர்ந்தால், சிக்னல் டெஸ்க்டாப்பில் தற்போதுள்ள தரவுகள் அனைத்தும் நீக்கப்படும்."
+    "messageformat": "இந்த டெஸ்க்டாப்பில் வேறொரு சிக்னல் கணக்கை இணைக்க முயல்கிறீர்கள். நீங்கள் தொடர்ந்தால், Noise டெஸ்க்டாப்பில் தற்போதுள்ள தரவுகள் அனைத்தும் நீக்கப்படும்."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "தொடர்க"
@@ -1872,7 +1872,7 @@
     "messageformat": "தானியங்கி குறியீடு சரிபார்ப்பு"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "இது செயல்படுத்தப்படும்போது, 1:1 அரட்டைகளின் மறைகுறியாக்கத்தைத் தானாகச் சரிபார்க்க சிக்னல் முயற்சிக்கும்."
+    "messageformat": "இது செயல்படுத்தப்படும்போது, 1:1 அரட்டைகளின் மறைகுறியாக்கத்தைத் தானாகச் சரிபார்க்க Noise முயற்சிக்கும்."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "மேலும் அறிக"
@@ -1890,7 +1890,7 @@
     "messageformat": "மன்னிக்கவும், உங்களிடம் ஏற்கனவே பல சாதனங்கள் இணைக்கப்பட்டுள்ளன. சிலவற்றை நீக்க முயற்சிக்கவும்."
   },
   "icu:installTooOld": {
-    "messageformat": "உங்கள் தொலைபேசியை இணைக்க இந்த சாதனத்தில் Signal update சிக்னலைப் புதுப்பிக்கவும்."
+    "messageformat": "உங்கள் தொலைபேசியை இணைக்க இந்த சாதனத்தில் Noise update சிக்னலைப் புதுப்பிக்கவும்."
   },
   "icu:installErrorHeader": {
     "messageformat": "ஏதோ தவறு நடைபெற்றிருக்கிறது!"
@@ -2178,13 +2178,13 @@
     "messageformat": "மீண்டும் இணைக்கிறது…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "உங்கள் இணைப்பு துண்டிக்கப்பட்டது. சிக்னல் மீண்டும் இணைக்கப்படுகிறது."
+    "messageformat": "உங்கள் இணைப்பு துண்டிக்கப்பட்டது. Noise மீண்டும் இணைக்கப்படுகிறது."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal பகிர்கிறது {window}."
+    "messageformat": "Noise பகிர்கிறது {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "சிக்னல் திரைப் பகிர்வு செயலில் உள்ளது"
+    "messageformat": "Noise திரைப் பகிர்வு செயலில் உள்ளது"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "மீண்டும் இணைக்கிறது…"
@@ -2205,7 +2205,7 @@
     "messageformat": "அனுமதி தேவை"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal தேவைகள் அனுமதி உங்கள் அணுக கணினிதிரை பதிவு."
+    "messageformat": "Noise தேவைகள் அனுமதி உங்கள் அணுக கணினிதிரை பதிவு."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "கணினி விருப்பங்களுக்குச் செல்லவும்."
@@ -2214,7 +2214,7 @@
     "messageformat": "கீழே இடதுபுறத்தில் உள்ள பூட்டு ஐகானைக் கிளிக் செய்க உள்ளிடவும் உங்கள் கணினிகடவுச்சொல்."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "வலதுபுறத்தில், அடுத்த பெட்டியை சரிபார்க்கவும் Signal. நீங்கள் பார்க்கவில்லை என்றால் Signal பட்டியலில், + to என்பதைக் கிளிக் செய்க கூட்டு அது."
+    "messageformat": "வலதுபுறத்தில், அடுத்த பெட்டியை சரிபார்க்கவும் Noise. நீங்கள் பார்க்கவில்லை என்றால் Noise பட்டியலில், + to என்பதைக் கிளிக் செய்க கூட்டு அது."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "திற கணினி விருப்பத்தேர்வுகள்"
@@ -2244,10 +2244,10 @@
     "messageformat": "உரை தேர்ந்தெடுக்கப்படும் போது உரை வடிவமைப்பு பாப்ஓவரைக் காட்டும்"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "அடுத்த முறை Signal சிக்னல் தொடங்கும் போது எழுத்துப்பிழை சோதனை செயல்படுத்தப்படும்."
+    "messageformat": "அடுத்த முறை Noise Noise தொடங்கும் போது எழுத்துப்பிழை சோதனை செயல்படுத்தப்படும்."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "அடுத்த முறை Signal சிக்னல் தொடங்கும் போது எழுத்துப்பிழை சோதனை முடக்கப்படும்."
+    "messageformat": "அடுத்த முறை Noise Noise தொடங்கும் போது எழுத்துப்பிழை சோதனை முடக்கப்படும்."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "குறைத்தல் கணினி தட்டில்"
@@ -2271,7 +2271,7 @@
     "messageformat": "எல்லா தரவையும் நீக்கவா?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal டெஸ்க்டாப்பின் இந்தப் பதிப்பிலிருந்து எல்லா தரவையும் மெசேஜ்களையும் நீக்க வேண்டுமா? உங்கள் Signal கணக்கு மற்றும் உங்கள் ஃபோன் அல்லது இணைக்கப்பட்ட பிற டிவைஸ்களில் உள்ள தரவு நீக்கப்படாது."
+    "messageformat": "Noise டெஸ்க்டாப்பின் இந்தப் பதிப்பிலிருந்து எல்லா தரவையும் மெசேஜ்களையும் நீக்க வேண்டுமா? உங்கள் Signal கணக்கு மற்றும் உங்கள் ஃபோன் அல்லது இணைக்கப்பட்ட பிற டிவைஸ்களில் உள்ள தரவு நீக்கப்படாது."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "எல்லாத தரவையும் துண்டித்து நீக்குகிறது…"
@@ -2310,7 +2310,7 @@
     "messageformat": "நீக்கு"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "சிக்னல் டெஸ்க்டாப்பின் முந்தைய நிறுவலிலிருந்து பயன்படுத்த முடியாத தரவு உங்கள் டெஸ்க்டாப்பில் உள்ளது. தொடர நீங்கள் தேர்வுசெய்தால் Signal desktop update, அது நீக்கப்படும், நீங்கள் புதிதாகத் தொடங்குவீர்கள்."
+    "messageformat": "Noise டெஸ்க்டாப்பின் முந்தைய நிறுவலிலிருந்து பயன்படுத்த முடியாத தரவு உங்கள் டெஸ்க்டாப்பில் உள்ளது. தொடர நீங்கள் தேர்வுசெய்தால் Noise desktop update, அது நீக்கப்படும், நீங்கள் புதிதாகத் தொடங்குவீர்கள்."
   },
   "icu:deleteOldData": {
     "messageformat": "பழைய தரவை நீக்கு"
@@ -2367,7 +2367,7 @@
     "messageformat": "பகுதியளவு நீக்கப்பட்டது, விவரங்களுக்குக் கிளிக் செய்யவும்"
   },
   "icu:expiredWarning": {
-    "messageformat": "Signal Desktop ப்பின் இந்த பதிப்பு காலாவதியானது. செய்தியைத் தொடர சமீபத்திய பதிப்பிற்கு மேம்படுத்தவும்."
+    "messageformat": "Noise Desktop ப்பின் இந்த பதிப்பு காலாவதியானது. செய்தியைத் தொடர சமீபத்திய பதிப்பிற்கு மேம்படுத்தவும்."
   },
   "icu:upgrade": {
     "messageformat": "signal.org/download -க்குச் செல்வதற்கு கிளிக் செய்யவும்"
@@ -2412,7 +2412,7 @@
     "messageformat": "நேற்று {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "சிக்னல் உள்வரும் மெசேஜைச் செயலாக்கத் தவறியிருக்கலாம்."
+    "messageformat": "Noise உள்வரும் மெசேஜைச் செயலாக்கத் தவறியிருக்கலாம்."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "செய்தி உடல் மிக நீளமானது."
@@ -2637,13 +2637,13 @@
     "messageformat": "குழுவினை புதுப்பிக்க முடியவில்லை. உங்கள் இணைப்பை சோதித்து விட்டு மறுபடி முயற்சிக்கவும்"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "செய்தி அனுப்புவதைத் தொடர, உங்கள் மொபைல் சாதனத்துடன் சிக்னல் டெஸ்க்டாப்பை மீண்டும் இணைக்க கிளிக் செய்யவும்."
+    "messageformat": "செய்தி அனுப்புவதைத் தொடர, உங்கள் மொபைல் சாதனத்துடன் Noise டெஸ்க்டாப்பை மீண்டும் இணைக்க கிளிக் செய்யவும்."
   },
   "icu:unlinked": {
     "messageformat": "துண்டிக்கவில்லை"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "மீண்டும் பதிவு செய்க என்பதைக் கிளிக் செய்து, மெசேஜிங்கைத் தொடருங்கள். வேறு சாதனத்தில் உங்கள் தொலைபேசி எண்ணை உபயோகித்துச் சிக்னலில் பதிவு செய்ததால், சிக்னல் டெஸ்க்டாப் பதிவு செய்யப்படாமல் இருக்கலாம்."
+    "messageformat": "மீண்டும் பதிவு செய்க என்பதைக் கிளிக் செய்து, மெசேஜிங்கைத் தொடருங்கள். வேறு சாதனத்தில் உங்கள் தொலைபேசி எண்ணை உபயோகித்துச் சிக்னலில் பதிவு செய்ததால், Noise டெஸ்க்டாப் பதிவு செய்யப்படாமல் இருக்கலாம்."
   },
   "icu:unregistered": {
     "messageformat": "இனி பதிவு செய்யப்பட்டிருக்கவில்லை"
@@ -3267,16 +3267,16 @@
     "messageformat": "{contact} உங்களுக்கு ஒரு செய்தியை அனுப்பியது, இது புதிய Signal அம்சத்தைப் பயன்படுத்துவதால் செயலாக்கவோ அல்லது காட்டவோ முடியாது."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "நீங்கள் Signal லின் புதுப்பித்த பதிப்பைப் பயன்படுத்துகிறீர்கள் என்று இந்த செய்தியை இப்போது மீண்டும் அனுப்ப {contact} ஐக் கேட்கலாம்."
+    "messageformat": "நீங்கள் Noise லின் புதுப்பித்த பதிப்பைப் பயன்படுத்துகிறீர்கள் என்று இந்த செய்தியை இப்போது மீண்டும் அனுப்ப {contact} ஐக் கேட்கலாம்."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "உங்கள் சாதனங்களில் ஒன்று புதிய Signal அம்சத்தைப் பயன்படுத்துவதால் செயலாக்கவோ அல்லது காட்டவோ முடியாத செய்தியை அனுப்பியது."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "இது போன்ற எதிர்கால செய்திகள் இப்போது நீங்கள் Signal லின் புதுப்பித்த பதிப்பைப் பயன்படுத்துகிறீர்கள் என்று ஒத்திசைக்கப்படும்."
+    "messageformat": "இது போன்ற எதிர்கால செய்திகள் இப்போது நீங்கள் Noise லின் புதுப்பித்த பதிப்பைப் பயன்படுத்துகிறீர்கள் என்று ஒத்திசைக்கப்படும்."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal லைப் புதுப்பிக்கவும்"
+    "messageformat": "Noise லைப் புதுப்பிக்கவும்"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "பார்க்கப்பட்டவை"
@@ -3852,10 +3852,10 @@
     "messageformat": "பதிலளிக்கப்படாத காணொளி அழைப்பு"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "சிக்னல் இன்னும் இயங்கிக் கொண்டிருக்கிறது"
+    "messageformat": "Noise இன்னும் இயங்கிக் கொண்டிருக்கிறது"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "அறிவிப்புகள் பகுதியில் சிக்னல் தொடர்ந்து இயங்கும். சிக்னல் அமைப்புகளில் நீங்கள் இதை மாற்றலாம்."
+    "messageformat": "அறிவிப்புகள் பகுதியில் Noise தொடர்ந்து இயங்கும். Noise அமைப்புகளில் நீங்கள் இதை மாற்றலாம்."
   },
   "icu:incomingAudioCall": {
     "messageformat": "உள்வரும் குரல் அழைப்பு"
@@ -4215,7 +4215,7 @@
     "messageformat": "தெரியவில்லை இணைப்பு பதிப்பு"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "இது இணைப்பு இன் இந்த பதிப்பால் ஆதரிக்கப்படவில்லை Signal Desktop."
+    "messageformat": "இது இணைப்பு இன் இந்த பதிப்பால் ஆதரிக்கப்படவில்லை Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "முடியாது சேர குழு"
@@ -5031,7 +5031,7 @@
     "messageformat": "இந்த நபர் பயன்படுத்தவில்லை Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop இல்லை ஆதரவு செய்தி அனுப்புதல் Signal தொடர்புகள். இந்த நபரை நிறுவச் சொல்லுங்கள் Signal மிகவும் பாதுகாப்பான செய்தியிடல் அனுபவத்திற்காக."
+    "messageformat": "Noise Desktop இல்லை ஆதரவு செய்தி அனுப்புதல் Signal தொடர்புகள். இந்த நபரை நிறுவச் சொல்லுங்கள் Signal மிகவும் பாதுகாப்பான செய்தியிடல் அனுபவத்திற்காக."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "தொடர்புகளின் பதிவு நிலையை சரிபார்க்கிறது"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} நிறைவடைந்துள்ளது"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signalஐ மூட வேண்டாம்"
+    "messageformat": "Noiseஐ மூட வேண்டாம்"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "இணைக்கும் சாதனம்"
@@ -7376,7 +7376,7 @@
     "messageformat": "அமைக்கவும்"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "பயன்படுத்த Signalஐ ரீஸ்டார்ட் செய்யவும்"
+    "messageformat": "பயன்படுத்த Noiseஐ ரீஸ்டார்ட் செய்யவும்"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "மொழியை மாற்ற, செயலியை ரீஸ்டார்ட் செய்ய வேண்டும்."
@@ -7439,13 +7439,13 @@
     "messageformat": "புதுப்பிப்புகள் உள்ளதா எனப் பார்க்கிறது"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal புதுப்பிக்கப்படுகிறது"
+    "messageformat": "Noise புதுப்பிக்கப்படுகிறது"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{totalBytes} இல் {currentBytes} ஐப் பதிவிறக்குகிறது({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "தொடர, Signal Desktop-ஐப் புதுப்பிக்கவும்."
+    "messageformat": "தொடர, Noise Desktop-ஐப் புதுப்பிக்கவும்."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "புதுப்பிக்கப்பட்டது"
@@ -7457,19 +7457,19 @@
     "messageformat": "புதுப்பித்தல் தேவை"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signalஐத் தொடர்ந்து பயன்படுத்த, சமீபத்திய பதிப்பிற்குப் புதுப்பிக்க வேண்டும்."
+    "messageformat": "Noiseஐத் தொடர்ந்து பயன்படுத்த, சமீபத்திய பதிப்பிற்குப் புதுப்பிக்க வேண்டும்."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "{downloadSize} ஐ பதிவிறக்கு"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "புதுப்பிப்பை நிறுவ Signalஐ மறுதொடக்கம் செய்யவும்."
+    "messageformat": "புதுப்பிப்பை நிறுவ Noiseஐ மறுதொடக்கம் செய்யவும்."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal டெஸ்க்டாப்பை புதுப்பிக்க முடியவில்லை, ஆனால் புதிய பதிப்பு உள்ளது. {downloadUrl} க்குச் சென்று புதிய பதிப்பை கைமுறையாக நிறுவவும், பின்னர் ஆதரவைத் தொடர்புகொள்ளவும் அல்லது இந்தச் பிரச்சனைப் பற்றிய பிழையைப் பதிவு செய்யவும்."
+    "messageformat": "Noise டெஸ்க்டாப்பை புதுப்பிக்க முடியவில்லை, ஆனால் புதிய பதிப்பு உள்ளது. {downloadUrl} க்குச் சென்று புதிய பதிப்பை கைமுறையாக நிறுவவும், பின்னர் ஆதரவைத் தொடர்புகொள்ளவும் அல்லது இந்தச் பிரச்சனைப் பற்றிய பிழையைப் பதிவு செய்யவும்."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal லோகோ"
+    "messageformat": "Noise லோகோ"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "தனியுரிமையை உங்களுடனே எடுத்துச் செல்லுங்கள்."
@@ -7499,7 +7499,7 @@
     "messageformat": "உங்கள் தொலைபேசி எண்ணைப் பயன்படுத்திப் புதிய Signal கணக்கை உருவாக்கவும்."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal லோகோ"
+    "messageformat": "Noise லோகோ"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "மீண்டும்"
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal இன் புதிய பதிப்பு ஏற்கனவே நிறுவப்பட்டுள்ளது. நீங்கள் நிச்சயமாக தொடர விரும்புகிறீர்களா?",
+    "messageformat": "Noise இன் புதிய பதிப்பு ஏற்கனவே நிறுவப்பட்டுள்ளது. நீங்கள் நிச்சயமாக தொடர விரும்புகிறீர்களா?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "கீழே உள்ள “{buttonName}”ஐக் கிளிக் செய்யுங்கள்"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "\"சிக்னல்\"ஐ ஆன் செய்யவும்"
+    "messageformat": "\"Noise\"ஐ ஆன் செய்யவும்"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Signal-க்கான மைக்ரோஃபோன் அணுகலைச் செயல்படுத்தவும்"
+    "messageformat": "Noise-க்கான மைக்ரோஃபோன் அணுகலைச் செயல்படுத்தவும்"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Signal-க்கான கேமரா அணுகலைச் செயல்படுத்தவும்"
+    "messageformat": "Noise-க்கான கேமரா அணுகலைச் செயல்படுத்தவும்"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "அமைப்புகளுக்குச் செல்"
@@ -8784,13 +8784,13 @@
     "messageformat": "புதிய PIN உருவாக்கப்பட்டது."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal டெஸ்க்டாப் விரைவில் உங்கள் கணினியின் {OS} பதிப்பை ஆதரிக்காது. சிக்னலைத் தொடர்ந்து பயன்படுத்த, உங்கள் கணினியின் இயங்குதளத்தை {expirationDate} க்குள் புதுப்பிக்கவும். <learnMoreLink>மேலும் அறிக</learnMoreLink>"
+    "messageformat": "Noise டெஸ்க்டாப் விரைவில் உங்கள் கணினியின் {OS} பதிப்பை ஆதரிக்காது. சிக்னலைத் தொடர்ந்து பயன்படுத்த, உங்கள் கணினியின் இயங்குதளத்தை {expirationDate} க்குள் புதுப்பிக்கவும். <learnMoreLink>மேலும் அறிக</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "இந்த கணினியில் இனிமேலும் Signal டெஸ்க்டாப் வேலை செய்யாது. Signal டெஸ்க்டாப்பை மீண்டும் பயன்படுத்த, உங்கள் கணினியின் {OS} பதிப்பைப் புதுப்பிக்கவும். <learnMoreLink>மேலும் அறிக</learnMoreLink>"
+    "messageformat": "இந்த கணினியில் இனிமேலும் Noise டெஸ்க்டாப் வேலை செய்யாது. Noise டெஸ்க்டாப்பை மீண்டும் பயன்படுத்த, உங்கள் கணினியின் {OS} பதிப்பைப் புதுப்பிக்கவும். <learnMoreLink>மேலும் அறிக</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "இந்த கணினியில் இனிமேலும் Signal டெஸ்க்டாப் வேலை செய்யாது. Signal டெஸ்க்டாப்பை மீண்டும் பயன்படுத்த, உங்கள் கணினியின் {OS} பதிப்பைப் புதுப்பிக்கவும்."
+    "messageformat": "இந்த கணினியில் இனிமேலும் Noise டெஸ்க்டாப் வேலை செய்யாது. Noise டெஸ்க்டாப்பை மீண்டும் பயன்படுத்த, உங்கள் கணினியின் {OS} பதிப்பைப் புதுப்பிக்கவும்."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "திருத்தப்பட்டது"
@@ -9528,7 +9528,7 @@
     "messageformat": "எல்லா தரவையும் நீக்கவா?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "சிக்னல் டெஸ்க்டாப்பில் உள்ள தற்போதைய தரவுகள் அனைத்தும் நீக்கப்படும். அதன்பிறகு, நீங்கள் ஒரு QR குறியீட்டை ஸ்கேன் செய்து, உங்கள் பேசியில் இருந்து செய்தி வரலாற்றை இடமாற்றிக்கொள்ளலாம்."
+    "messageformat": "Noise டெஸ்க்டாப்பில் உள்ள தற்போதைய தரவுகள் அனைத்தும் நீக்கப்படும். அதன்பிறகு, நீங்கள் ஒரு QR குறியீட்டை ஸ்கேன் செய்து, உங்கள் பேசியில் இருந்து செய்தி வரலாற்றை இடமாற்றிக்கொள்ளலாம்."
   },
   "icu:WhatsNew__bugfixes": {
     "messageformat": "இந்த பதிப்பில் சிக்னலை சீராக இயங்க வைக்க பல சிறிய மாற்றங்கள் மற்றும் பிழை திருத்தங்கள் உள்ளன.",

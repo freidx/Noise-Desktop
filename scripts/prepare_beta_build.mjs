@@ -23,31 +23,31 @@ console.log('prepare_beta_build: updating package.json');
 // -------
 
 const NAME_PATH = 'name';
-const PRODUCTION_NAME = 'signal-desktop';
-const BETA_NAME = 'signal-desktop-beta';
+const PRODUCTION_NAME = 'noise-desktop';
+const BETA_NAME = 'noise-desktop-beta';
 
 const PRODUCT_NAME_PATH = 'productName';
-const PRODUCTION_PRODUCT_NAME = 'Signal';
-const BETA_PRODUCT_NAME = 'Signal Beta';
+const PRODUCTION_PRODUCT_NAME = 'Noise';
+const BETA_PRODUCT_NAME = 'Noise Beta';
 
 const APP_ID_PATH = 'build.appId';
-const PRODUCTION_APP_ID = 'org.whispersystems.signal-desktop';
-const BETA_APP_ID = 'org.whispersystems.signal-desktop-beta';
+const PRODUCTION_APP_ID = 'io.github.freidx.noise';
+const BETA_APP_ID = 'io.github.freidx.noise-beta';
 
 const STARTUP_WM_CLASS_PATH = 'build.linux.desktop.entry.StartupWMClass';
-const PRODUCTION_WM_CLASS = 'signal';
-const BETA_WM_CLASS = 'signal beta';
+const PRODUCTION_WM_CLASS = 'noise';
+const BETA_WM_CLASS = 'noise beta';
 
 const DESKTOP_NAME_PATH = 'desktopName';
 
 // Note: we're avoiding dashes in our .desktop name due to xdg-settings behavior
 //   https://github.com/signalapp/Signal-Desktop/issues/3602
-const PRODUCTION_DESKTOP_NAME = 'signal.desktop';
-const BETA_DESKTOP_NAME = 'signal beta.desktop';
+const PRODUCTION_DESKTOP_NAME = 'noise.desktop';
+const BETA_DESKTOP_NAME = 'noise beta.desktop';
 
 const EXECUTABLE_NAME_PATH = 'build.linux.executableName';
-const PRODUCTION_EXECUTABLE_NAME = 'signal-desktop';
-const BETA_EXECUTABLE_NAME = 'signal-desktop-beta';
+const PRODUCTION_EXECUTABLE_NAME = 'noise-desktop';
+const BETA_EXECUTABLE_NAME = 'noise-desktop-beta';
 
 // -------
 

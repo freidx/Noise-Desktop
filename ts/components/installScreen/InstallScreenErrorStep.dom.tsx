@@ -9,7 +9,10 @@ import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 import { Button, ButtonVariant } from '../Button.dom.tsx';
 import { TitlebarDragArea } from '../TitlebarDragArea.dom.tsx';
 import { InstallScreenSignalLogo } from './InstallScreenSignalLogo.dom.tsx';
-import { LINK_SIGNAL_DESKTOP } from '../../types/support.std.ts';
+import {
+  LINK_SIGNAL_DESKTOP,
+  PRODUCTION_DOWNLOAD_URL,
+} from '../../types/support.std.ts';
 import { InstallScreenError } from '../../types/InstallScreen.std.ts';
 
 export type Props = Readonly<{
@@ -38,7 +41,7 @@ export function InstallScreenErrorStep({
       errorMessage = i18n('icu:installTooOld');
       buttonText = i18n('icu:upgrade');
       onClickButton = () => {
-        openLinkInWebBrowser('https://signal.org/download');
+        openLinkInWebBrowser(PRODUCTION_DOWNLOAD_URL);
       };
       shouldShowQuitButton = true;
       break;

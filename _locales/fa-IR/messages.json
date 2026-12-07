@@ -162,10 +162,10 @@
     "messageformat": "گروه ناشناخته"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "سیگنال باز نمی‌شود"
+    "messageformat": "Noise باز نمی‌شود"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "برای کمک به رفع مشکل، راهنمای بازیابی را در صفحه پشتیبانی دنبال کنید یا با پشتیبانی سیگنال تماس بگیرید تا در رفع مشکل کمکتان کنند.\n\nاگر می‌خواهید فوراً از سیگنال استفاده کنید، می‌توانید داده‌های خود را حذف و این دسک‌تاپ را مجدداً پیوند دهید. شما می‌توانید تاریخچه پیام را از تلفن خود منتقل کنید."
+    "messageformat": "برای کمک به رفع مشکل، راهنمای بازیابی را در صفحه پشتیبانی دنبال کنید یا با پشتیبانی Noise تماس بگیرید تا در رفع مشکل کمکتان کنند.\n\nاگر می‌خواهید فوراً از Noise استفاده کنید، می‌توانید داده‌های خود را حذف و این دسک‌تاپ را مجدداً پیوند دهید. شما می‌توانید تاریخچه پیام را از تلفن خود منتقل کنید."
   },
   "icu:databaseError": {
     "messageformat": "خطای پایگاه داده"
@@ -177,10 +177,10 @@
     "messageformat": "حذف دائمی تمام داده‌ها"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "کل تاریخچه پیام و رسانه شما به‌طور دائم از این دستگاه حذف خواهد شد. این کار موجب حذف داده‌ها از تلفن شما نمی‌شود.\n\nپس از پیوند دادن مجدد سیگنال، قادر به استفاده از آن در این دستگاه خواهید بود. شما می‌توانید تاریخچه پیام را از تلفن خود منتقل کنید."
+    "messageformat": "کل تاریخچه پیام و رسانه شما به‌طور دائم از این دستگاه حذف خواهد شد. این کار موجب حذف داده‌ها از تلفن شما نمی‌شود.\n\nپس از پیوند دادن مجدد Noise، قادر به استفاده از آن در این دستگاه خواهید بود. شما می‌توانید تاریخچه پیام را از تلفن خود منتقل کنید."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "نسخه پایگاه داده شما با این نسخه سیگنال مطابقت ندارد. مطمئن شوید که جدیدترین نسخه سیگنال را در رایانه‌تان باز می‌کنید."
+    "messageformat": "نسخه پایگاه داده شما با این نسخه Noise مطابقت ندارد. مطمئن شوید که جدیدترین نسخه Noise را در رایانه‌تان باز می‌کنید."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "دسترسی به کلید رمزگذاری پایگاه داده امکان‌پذیر نیست زیرا پشتیبان کلید رمزگذاری سیستم عامل از {previousBackend} به {currentBackend} تغییر کرده است. اگر محیط دسک‌تاپ مثلاً از GNOME به KDE تغییر کند، ممکن است این اتفاق بیفتد.\n\nلطفاً به محیط دسک‌تاپ قبلی بروید."
@@ -231,7 +231,7 @@
     "messageformat": "نمایش همه"
   },
   "icu:appMenuQuit": {
-    "messageformat": "خروج از سیگنال"
+    "messageformat": "خروج از Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "لغو"
@@ -888,7 +888,7 @@
     "messageformat": "سازنده بسته استیکر"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "درباره سیگنال Desktop"
+    "messageformat": "درباره Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "اشتراک صفحه"
@@ -906,7 +906,7 @@
     "messageformat": "خروج"
   },
   "icu:signalDesktop": {
-    "messageformat": "سیگنال Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "جستجو"
@@ -960,7 +960,7 @@
     "messageformat": "جستجو با شماره تلفن"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "به سیگنال خوش‌آمدید"
+    "messageformat": "به Noise خوش‌آمدید"
   },
   "icu:whatsNew": {
     "messageformat": "{whatsNew} را در این به‌روزرسانی ببینید"
@@ -1032,13 +1032,13 @@
     "messageformat": "شما"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "برای فرستادن پیام‌های صوتی، به سیگنال دسکتاپ اجازه دسترسی به میکروفون خود را بدهید."
+    "messageformat": "برای فرستادن پیام‌های صوتی، به Noise دسکتاپ اجازه دسترسی به میکروفون خود را بدهید."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "برای تماس، شما باید به سیگنال دسکتاپ، اجازه دسترسی به میکروفون خود را بدهید."
+    "messageformat": "برای تماس، شما باید به Noise دسکتاپ، اجازه دسترسی به میکروفون خود را بدهید."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "برای فعال کردن تماس تصویری، سیگنال دسکتاپ نیازمند اجازه دسترسی به دوربین سیستم را دارد."
+    "messageformat": "برای فعال کردن تماس تصویری، Noise دسکتاپ نیازمند اجازه دسترسی به دوربین سیستم را دارد."
   },
   "icu:allowAccess": {
     "messageformat": "اجازه دسترسی بدهید"
@@ -1065,13 +1065,13 @@
     "messageformat": "بی‌صدا شد"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "سیگنال به‌روزرسانی نشد. برای نصب دستی، <retryUpdateButton>به‌روزرسانی را دوباره امتحان کنید</retryUpdateButton> یا به {url} مراجعه کنید. سپس برای رفع این مشکل، با <contactSupportLink>پشتیبانی تماس بگیرید</contactSupportLink>"
+    "messageformat": "Noise به‌روزرسانی نشد. برای نصب دستی، <retryUpdateButton>به‌روزرسانی را دوباره امتحان کنید</retryUpdateButton> یا به {url} مراجعه کنید. سپس برای رفع این مشکل، با <contactSupportLink>پشتیبانی تماس بگیرید</contactSupportLink>"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "سیگنال به‌روزرسانی نشد. برای نصب دستی به {url} مراجعه کنید. سپس برای رفع این مشکل، با <contactSupportLink>پشتیبانی تماس بگیرید</contactSupportLink>"
+    "messageformat": "Noise به‌روزرسانی نشد. برای نصب دستی به {url} مراجعه کنید. سپس برای رفع این مشکل، با <contactSupportLink>پشتیبانی تماس بگیرید</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "سیگنال دسکتاپ  احتمالا در قرنطینه macOS می باشد، و قادر به به‌روزرسانی خودکار نیست. لطفاً محل {app} را با استفاده از Finder به {folder} تغییر دهید."
+    "messageformat": "Noise دسکتاپ  احتمالا در قرنطینه macOS می باشد، و قادر به به‌روزرسانی خودکار نیست. لطفاً محل {app} را با استفاده از Finder به {folder} تغییر دهید."
   },
   "icu:ok": {
     "messageformat": "باشه"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>خطای غیرمنتظره‌ای رخ داد.</paragraph><paragraph>لطفاً دوباره تلاش کنید.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "سیگنال با شبکه فعلی شما نمی‌تواند این دستگاه را متصل کند."
+    "messageformat": "Noise با شبکه فعلی شما نمی‌تواند این دستگاه را متصل کند."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "تلاش مجدد"
@@ -1662,7 +1662,7 @@
     "messageformat": "پاک کردن همه اطلاعات؟"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "در حال تلاش برای پیوند دادن یک حساب متفاوت سیگنال به این دسکتاپ هستید. اگر ادامه دهید، همه داده‌های فعلی در سیگنال دسک‌تاپ حذف خواهند شد."
+    "messageformat": "در حال تلاش برای پیوند دادن یک حساب متفاوت سیگنال به این دسکتاپ هستید. اگر ادامه دهید، همه داده‌های فعلی در Noise دسک‌تاپ حذف خواهند شد."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "ادامه"
@@ -1872,7 +1872,7 @@
     "messageformat": "تأیید رمز خودکار"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "در صورت فعال بودن، سیگنال تلاش می‌کند رمزگذاری گفتگوهای فرد به فرد را به‌صورت خودکار تأیید کند."
+    "messageformat": "در صورت فعال بودن، Noise تلاش می‌کند رمزگذاری گفتگوهای فرد به فرد را به‌صورت خودکار تأیید کند."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "بیشتر بدانید"
@@ -1890,7 +1890,7 @@
     "messageformat": "متاسفانه دستگاه‌های زیادی را به حسابتان متصل کرده‌اید. تعدادی را حذف کنید."
   },
   "icu:installTooOld": {
-    "messageformat": "برای اتصال به تلفن همراه سیگنال را در این دستگاه به‌روزرسانی کنید"
+    "messageformat": "برای اتصال به تلفن همراه Noise را در این دستگاه به‌روزرسانی کنید"
   },
   "icu:installErrorHeader": {
     "messageformat": "خطایی رخ‌ داد!"
@@ -2178,13 +2178,13 @@
     "messageformat": "در حال اتصال دوباره..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "اتصال شما قطع شد. سیگنال در حال اتصال مجدد است."
+    "messageformat": "اتصال شما قطع شد. Noise در حال اتصال مجدد است."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "سیگنال در حال اشتراک {window} است."
+    "messageformat": "Noise در حال اشتراک {window} است."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "اشتراک‌گذاری صفحه در سیگنال فعال است"
+    "messageformat": "اشتراک‌گذاری صفحه در Noise فعال است"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "در حال اتصال دوباره..."
@@ -2205,7 +2205,7 @@
     "messageformat": "مجوز نیاز است"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "سیگنال به مجوز برای دسترسی به ضبط صفحهٔ کامپیوتر شما نیاز دارد."
+    "messageformat": "Noise به مجوز برای دسترسی به ضبط صفحهٔ کامپیوتر شما نیاز دارد."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "به تنظیمات سیستم بروید."
@@ -2214,7 +2214,7 @@
     "messageformat": "روی آیکون قفل در پایین سمت چپ کلیک کنید و گذرواژهٔ کامپیوتر خود را وارد کنید."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "در سمت راست، جعبهٔ کنار سیگنال را علامت بزنید. اگر سیگنال را در فهرست نمی‌بینید، روی + برای افزودن آن کلیک کنید."
+    "messageformat": "در سمت راست، جعبهٔ کنار Noise را علامت بزنید. اگر Noise را در فهرست نمی‌بینید، روی + برای افزودن آن کلیک کنید."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "تنظیمات سیستم را باز کنید"
@@ -2244,10 +2244,10 @@
     "messageformat": "با انتخاب متن، کادر ظاهرشونده قالب‌بندی متن نشان داده شود"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "در اجرای بعدی سیگنال بررسی املائی فعال خواهد شد"
+    "messageformat": "در اجرای بعدی Noise بررسی املائی فعال خواهد شد"
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "در اجرای بعدی سیگنال بررسی املائی غیرفعال خواهد شد"
+    "messageformat": "در اجرای بعدی Noise بررسی املائی غیرفعال خواهد شد"
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "کمینه کردن به نوار سیستم"
@@ -2271,7 +2271,7 @@
     "messageformat": "پاک کردن همه اطلاعات؟"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "همۀ داده‌ها و پیام‌ها از این نسخه سیگنال دسکتاپ پاک شود؟ داده‌ها و حساب سیگنال شما در تلفن‌تان و سایر دستگاههای متصل‌شده پاک نخواهد شد."
+    "messageformat": "همۀ داده‌ها و پیام‌ها از این نسخه Noise دسکتاپ پاک شود؟ داده‌ها و حساب سیگنال شما در تلفن‌تان و سایر دستگاههای متصل‌شده پاک نخواهد شد."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "در حال قطع اتصال و حذف تمام داده‌ها…"
@@ -2310,7 +2310,7 @@
     "messageformat": "پاک کردن"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "از نصب گذشته سیگنال دسکتاپ اطلاعات منسوخی برجا مانده است. اگر ادامه دهید این اطلاعات پاک خواهد شد و از نو آغاز خواهید کرد."
+    "messageformat": "از نصب گذشته Noise دسکتاپ اطلاعات منسوخی برجا مانده است. اگر ادامه دهید این اطلاعات پاک خواهد شد و از نو آغاز خواهید کرد."
   },
   "icu:deleteOldData": {
     "messageformat": "پاک کردن اطلاعات قدیمی"
@@ -2367,7 +2367,7 @@
     "messageformat": "تا حدودی حذف شد، برای جزئیات، کلیک کنید"
   },
   "icu:expiredWarning": {
-    "messageformat": "این نسخه‌ی سیگنال قدیمی است. برای ارسال پیام لطفا آن را به آخرین نسخه ارتقاء دهید."
+    "messageformat": "این نسخه‌ی Noise قدیمی است. برای ارسال پیام لطفا آن را به آخرین نسخه ارتقاء دهید."
   },
   "icu:upgrade": {
     "messageformat": "برای رفتن به signal.org/download کلیک کنید"
@@ -2412,7 +2412,7 @@
     "messageformat": "دیروز {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "سیگنال ممکن است پیام دریافتی را پردازش نکند."
+    "messageformat": "Noise ممکن است پیام دریافتی را پردازش نکند."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "متن پیام بیش از حد طولانی می باشد."
@@ -2637,13 +2637,13 @@
     "messageformat": "به‌روزرسانی گروه ناموفق بود. اتصال خود را بررسی و دوباره امتحان کنید."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "برای ادامهٔ پیام‌رسانی کلیک کنید تا سیگنال دسکتاپ را به دستگاه تلفن همراه خود پیوند دهید."
+    "messageformat": "برای ادامهٔ پیام‌رسانی کلیک کنید تا Noise دسکتاپ را به دستگاه تلفن همراه خود پیوند دهید."
   },
   "icu:unlinked": {
     "messageformat": "جدا شد"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "برای ثبت‌نام دوباره یا ادامه ارسال پیام، کلیک کنید. سیگنال دسک‌تاپ ثبت‌نام نشده است، احتمالاً چون شماره تلفن خود را با سیگنال در دستگاه دیگری ثبت کرده‌اید."
+    "messageformat": "برای ثبت‌نام دوباره یا ادامه ارسال پیام، کلیک کنید. Noise دسک‌تاپ ثبت‌نام نشده است، احتمالاً چون شماره تلفن خود را با سیگنال در دستگاه دیگری ثبت کرده‌اید."
   },
   "icu:unregistered": {
     "messageformat": "دیگر ثبت‌نام‌شده نیست"
@@ -2655,16 +2655,16 @@
     "messageformat": "دوباره به‌روزرسانی کنید"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "برای راه‌اندازی دوبارهٔ سیگنال کلیک کنید"
+    "messageformat": "برای راه‌اندازی دوبارهٔ Noise کلیک کنید"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "برای بارگیری به‌روزرسانی کلیک کنید"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "سیگنال به‌روزرسانی نشد. برای امتحان مجدد کلیک کنید."
+    "messageformat": "Noise به‌روزرسانی نشد. برای امتحان مجدد کلیک کنید."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "راه اندازی مجدد سیگنال"
+    "messageformat": "راه اندازی مجدد Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "رد بروزرسانی"
@@ -3267,16 +3267,16 @@
     "messageformat": "پیامی را برای شما ارسال کرد که پردازش یا نمایش داده نمی شود زیرا از ویژگی جدید سیگنال استفاده می کند.{contact}"
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "اکنون که از نسخه به روز شده سیگنال استفاده می کنید ، می توانید برای تماس مجدد با این پیام از {contact} بخواهید."
+    "messageformat": "اکنون که از نسخه به روز شده Noise استفاده می کنید ، می توانید برای تماس مجدد با این پیام از {contact} بخواهید."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "پیامی که دریافت کرده‌اید قابل نمایش یا قابل پردازش نیست چون که به یک ویژگی جدید سیگنال نیاز دارد."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "حالا که از یک نسخه‌ی به‌روز سیگنال استفاده می‌کنید می‌توانید از بخواهید که این پیام را دوباره برایتان بفرستد."
+    "messageformat": "حالا که از یک نسخه‌ی به‌روز Noise استفاده می‌کنید می‌توانید از بخواهید که این پیام را دوباره برایتان بفرستد."
   },
   "icu:Message--update-signal": {
-    "messageformat": "به‌روزرسانی سیگنال"
+    "messageformat": "به‌روزرسانی Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "مشاهده شده"
@@ -3852,10 +3852,10 @@
     "messageformat": "تماس تصویری بی‌پاسخ"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "سیگنال هنوز در حال اجراست"
+    "messageformat": "Noise هنوز در حال اجراست"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "سیگنال در ناحیه اعلان به کار خود ادامه خواهد داد. می‌توانید این حالت را در تنظیمات سیگنال تغییر دهید."
+    "messageformat": "Noise در ناحیه اعلان به کار خود ادامه خواهد داد. می‌توانید این حالت را در تنظیمات Noise تغییر دهید."
   },
   "icu:incomingAudioCall": {
     "messageformat": "تماس صوتی دریافتی"
@@ -4215,7 +4215,7 @@
     "messageformat": "نسخه پیوند ناشناخته"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "این پیوند را این نسخه از سیگنال دسکتاپ پشتیبانی نمی‌کند."
+    "messageformat": "این پیوند را این نسخه از Noise دسکتاپ پشتیبانی نمی‌کند."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "امکان پیوستن به گروه وجود ندارد"
@@ -5031,7 +5031,7 @@
     "messageformat": "این فرد از سیگنال استفاده نمی‌کند"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "سیگنال دسکتاپ از پیام‌رسانی با مخاطبین غیر-سیگنال پشتیبانی نمی‌کند. از این فرد بخواهید تا برای یک تجربهٔ پیام‌رسانی امن‌تر سیگنال را نصب کند."
+    "messageformat": "Noise دسکتاپ از پیام‌رسانی با مخاطبین غیر-سیگنال پشتیبانی نمی‌کند. از این فرد بخواهید تا برای یک تجربهٔ پیام‌رسانی امن‌تر سیگنال را نصب کند."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "در حال بررسی وضعیت ثبت‌نام مخاطب"
@@ -6190,7 +6190,7 @@
     "messageformat": "آیا می‌خواهید این تغییرات را دور بیاندازید؟"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "سیگنال بسته شود و تماس پایان یابد؟"
+    "messageformat": "Noise بسته شود و تماس پایان یابد؟"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "حالا نه"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} کامل شده"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "سیگنال را نبندید"
+    "messageformat": "Noise را نبندید"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "در حال پیوند دادن دستگاه"
@@ -6788,7 +6788,7 @@
     "messageformat": "امکان صدور تاریخچه گفتگو وجود ندارد"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "امکان صدور تاریخچه گفتگوی شما وجود ندارد زیرا سیگنال اجازه نوشتن فایل‌ها روی دیسک را ندارد. مجوزهای دیسک خود را تغییر دهید یا تنظیمات سیستم خود را به‌روزرسانی کنید و سپس دوباره صادر کنید."
+    "messageformat": "امکان صدور تاریخچه گفتگوی شما وجود ندارد زیرا Noise اجازه نوشتن فایل‌ها روی دیسک را ندارد. مجوزهای دیسک خود را تغییر دهید یا تنظیمات سیستم خود را به‌روزرسانی کنید و سپس دوباره صادر کنید."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "در حال خروجی گرفتن از نسخه پشتیبان"
@@ -7376,7 +7376,7 @@
     "messageformat": "تنظیم"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "برای اعمال کردن، سیگنال را بازراه‌اندازی کنید"
+    "messageformat": "برای اعمال کردن، Noise را بازراه‌اندازی کنید"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "برای تغییر زبان، برنامه باید بازراه‌اندازی شود."
@@ -7391,13 +7391,13 @@
     "messageformat": "امنیت صفحه‌نمایش"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "برای افزایش حریم خصوصی، از گرفتن اسکرین‌شات از سیگنال در این رایانه جلوگیری می‌کند."
+    "messageformat": "برای افزایش حریم خصوصی، از گرفتن اسکرین‌شات از Noise در این رایانه جلوگیری می‌کند."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "امنیت صفحه‌نمایش غیرفعال شود؟"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "اگر غیرفعال شود، ممکن است «مایکروسافت ویندوز» بتواند از سیگنال اسکرین‌شات بگیرد و از آن برای قابلیت‌هایی استفاده کند که ممکن است خصوصی نباشند."
+    "messageformat": "اگر غیرفعال شود، ممکن است «مایکروسافت ویندوز» بتواند از Noise اسکرین‌شات بگیرد و از آن برای قابلیت‌هایی استفاده کند که ممکن است خصوصی نباشند."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "غیرفعال کردن"
@@ -7439,13 +7439,13 @@
     "messageformat": "در حال بررسی نسخه‌های جدید"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "در حال به‌روزرسانی سیگنال"
+    "messageformat": "در حال به‌روزرسانی Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "در حال دانلود {currentBytes} از {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "برای ادامه، سیگنال دسک‌تاپ را به‌روزرسانی کنید."
+    "messageformat": "برای ادامه، Noise دسک‌تاپ را به‌روزرسانی کنید."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "به‌روزرسانی"
@@ -7457,19 +7457,19 @@
     "messageformat": "به‌روزرسانی لازم است"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "برای ادامه استفاده از سیگنال، باید به جدیدترین نسخه به‌روزرسانی کنید."
+    "messageformat": "برای ادامه استفاده از Noise، باید به جدیدترین نسخه به‌روزرسانی کنید."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "دانلود {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "برای نصب نسخه به‌روزرسانی، سیگنال را بازراه‌اندازی کنید."
+    "messageformat": "برای نصب نسخه به‌روزرسانی، Noise را بازراه‌اندازی کنید."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "سیگنال دسکتاپ به‌روزرسانی نشد، اما نسخه جدیدی در دسترس است. به {downloadUrl} بروید و نسخه جدید را به‌طور دستی نصب کنید، سپس یا با پشتیبانی تماس بگیرید یا درباره این مشکل، اشکالی را گزارش کنید."
+    "messageformat": "Noise دسکتاپ به‌روزرسانی نشد، اما نسخه جدیدی در دسترس است. به {downloadUrl} بروید و نسخه جدید را به‌طور دستی نصب کنید، سپس یا با پشتیبانی تماس بگیرید یا درباره این مشکل، اشکالی را گزارش کنید."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "لوگوی سیگنال"
+    "messageformat": "لوگوی Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "حریم خصوصی‌تان را در همه‌جا حفظ کنید."
@@ -7499,7 +7499,7 @@
     "messageformat": "با استفاده از شماره تلفن خود، یک حساب جدید در سیگنال ایجاد کنید."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "لوگوی سیگنال"
+    "messageformat": "لوگوی Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "بازگشت"
@@ -7892,7 +7892,7 @@
     "messageformat": "به‌روزرسانی لازم است"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "برای ادامه ثبت‌نام، لطفاً به جدیدترین نسخه سیگنال به‌روزرسانی کنید."
+    "messageformat": "برای ادامه ثبت‌نام، لطفاً به جدیدترین نسخه Noise به‌روزرسانی کنید."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "به‌روزرسانی"
@@ -7922,7 +7922,7 @@
     "messageformat": "ارتباط با پشتیبانی"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "سیگنال بسته نمی شود",
+    "messageformat": "Noise بسته نمی شود",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "نسخه جدیدتری از سیگنال نصب شده است. مطمئن هستید که می‌خواهید ادامه دهید؟",
+    "messageformat": "نسخه جدیدتری از Noise نصب شده است. مطمئن هستید که می‌خواهید ادامه دهید؟",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "روی « {buttonName} » در زیر کلیک کنید"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "«سیگنال» را روشن کنید"
+    "messageformat": "«Noise» را روشن کنید"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "دسترسی میکروفون را برای سیگنال فعال کنید"
+    "messageformat": "دسترسی میکروفون را برای Noise فعال کنید"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "دسترسی دوربین را برای سیگنال فعال کنید"
+    "messageformat": "دسترسی دوربین را برای Noise فعال کنید"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "رفتن به تنظیمات"
@@ -8784,13 +8784,13 @@
     "messageformat": "پین جدید ایجاد شد."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "سیگنال دسکتاپ به‌زودی دیگر از نسخه {OS} رایانه شما پشتیبانی نخواهد کرد. برای ادامه استفاده از سیگنال، سیستم‌عامل رایانه خود را تا تاریخ {expirationDate} به‌روزرسانی کنید. <learnMoreLink>اطلاعات بیشتر</learnMoreLink>"
+    "messageformat": "Noise دسکتاپ به‌زودی دیگر از نسخه {OS} رایانه شما پشتیبانی نخواهد کرد. برای ادامه استفاده از Noise، سیستم‌عامل رایانه خود را تا تاریخ {expirationDate} به‌روزرسانی کنید. <learnMoreLink>اطلاعات بیشتر</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "سیگنال دسکتاپ دیگر روی این رایانه کار نمی‌کند. برای استفاده دوباره از سیگنال دسکتاپ، نسخه {OS} رایانه خود را به‌روزرسانی کنید. <learnMoreLink>اطلاعات بیشتر</learnMoreLink>"
+    "messageformat": "Noise دسکتاپ دیگر روی این رایانه کار نمی‌کند. برای استفاده دوباره از Noise دسکتاپ، نسخه {OS} رایانه خود را به‌روزرسانی کنید. <learnMoreLink>اطلاعات بیشتر</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "سیگنال دسکتاپ دیگر روی این رایانه کار نمی‌کند. برای استفاده دوباره از سیگنال دسکتاپ، نسخه {OS} رایانه خود را به‌روزرسانی کنید."
+    "messageformat": "Noise دسکتاپ دیگر روی این رایانه کار نمی‌کند. برای استفاده دوباره از Noise دسکتاپ، نسخه {OS} رایانه خود را به‌روزرسانی کنید."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "ویرایش‌شده"
@@ -9528,14 +9528,14 @@
     "messageformat": "پاک کردن همه اطلاعات؟"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "همه داده‌های فعلی در سیگنال دسک‌تاپ حذف خواهند شد. سپس می‌توانید یک کد QR را اسکن کرده و تاریخچه پیام‌های خود را از تلفنتان منتقل کنید."
+    "messageformat": "همه داده‌های فعلی در Noise دسک‌تاپ حذف خواهند شد. سپس می‌توانید یک کد QR را اسکن کرده و تاریخچه پیام‌های خود را از تلفنتان منتقل کنید."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "این نسخه شامل شماری از بهینه سازی های کوچک و رفع عیب برای تداوم اجرای راحت سیگنال می باشد",
+    "messageformat": "این نسخه شامل شماری از بهینه سازی های کوچک و رفع عیب برای تداوم اجرای راحت Noise می باشد",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "تغییرات کوچک، رفع اشکالات و بهبود بیشتر عملکرد. از شما بابت استفاده از سیگنال سپاسگزاریم!",
+    "messageformat": "تغییرات کوچک، رفع اشکالات و بهبود بیشتر عملکرد. از شما بابت استفاده از Noise سپاسگزاریم!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,7 +9555,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "تغییرات کوچک، رفع اشکالات و بهبود عملکرد. بابت استفاده از سیگنال سپاسگزاریم!",
+    "messageformat": "تغییرات کوچک، رفع اشکالات و بهبود عملکرد. بابت استفاده از Noise سپاسگزاریم!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {

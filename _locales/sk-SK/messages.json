@@ -162,10 +162,10 @@
     "messageformat": "Neznáma skupina"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal sa nepodarilo otvoriť"
+    "messageformat": "Noise sa nepodarilo otvoriť"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Ak chcete problém vyriešiť, postupujte podľa sprievodcu obnovou na stránke podpory alebo kontaktujte podporu Signal.\n\nAk potrebujete Signal použiť hneď teraz, môžete vymazať svoje údaje a znova prepojiť tento počítač. Budete mať možnosť preniesť si históriu správ z telefónu."
+    "messageformat": "Ak chcete problém vyriešiť, postupujte podľa sprievodcu obnovou na stránke podpory alebo kontaktujte podporu Noise.\n\nAk potrebujete Noise použiť hneď teraz, môžete vymazať svoje údaje a znova prepojiť tento počítač. Budete mať možnosť preniesť si históriu správ z telefónu."
   },
   "icu:databaseError": {
     "messageformat": "Chyba databázy"
@@ -177,10 +177,10 @@
     "messageformat": "Natrvalo vymazať všetky údaje"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Celá história správ a všetky médiá budú natrvalo vymazané z tohto zariadenia. Týmto sa nevymažú žiadne údaje z vášho telefónu.\n\nPo opätovnom prepojení budete môcť Signal znovu používať na tomto zariadení. Budete mať možnosť preniesť si históriu správ z telefónu."
+    "messageformat": "Celá história správ a všetky médiá budú natrvalo vymazané z tohto zariadenia. Týmto sa nevymažú žiadne údaje z vášho telefónu.\n\nPo opätovnom prepojení budete môcť Noise znovu používať na tomto zariadení. Budete mať možnosť preniesť si históriu správ z telefónu."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Verzia vašej databázy sa nezhoduje s touto verziou Signalu. Uistite sa, že na počítači otvárate najnovšiu verziu aplikácie Signal."
+    "messageformat": "Verzia vašej databázy sa nezhoduje s touto verziou Noiseu. Uistite sa, že na počítači otvárate najnovšiu verziu aplikácie Noise."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Nie je možné získať prístup k šifrovaciemu kľúču databázy, pretože koncová časť šifrovacieho zväzku operačného systému sa zmenila z {previousBackend} na {currentBackend}. Môže k tomu dôjsť, ak sa zmení prostredie pracovnej plochy, napríklad medzi GNOME a KDE.\n\nPrepnite na predchádzajúce prostredie pracovnej plochy."
@@ -231,7 +231,7 @@
     "messageformat": "Ukázať všteky"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Ukončiť Signal"
+    "messageformat": "Ukončiť Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Späť"
@@ -888,7 +888,7 @@
     "messageformat": "Nástroj na vytváranie nálepiek"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "O aplikácii Signal Desktop"
+    "messageformat": "O aplikácii Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Zdieľaná obrazovka"
@@ -906,7 +906,7 @@
     "messageformat": "Ukončiť"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Hľadať"
@@ -960,7 +960,7 @@
     "messageformat": "Nájsť podľa telefónneho čísla"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Vitajte v aplikácii Signal"
+    "messageformat": "Vitajte v aplikácii Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Pozrite sa na {whatsNew} v tejto aktualizácii"
@@ -1032,13 +1032,13 @@
     "messageformat": "Vy"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Pre odosielanie hlasových správ povoľte aplikácii Signal Desktop prístup k mikrofónu."
+    "messageformat": "Pre odosielanie hlasových správ povoľte aplikácii Noise Desktop prístup k mikrofónu."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Pre volania musíte programu Signal Desktop povoliť prístup k mikrofónu."
+    "messageformat": "Pre volania musíte programu Noise Desktop povoliť prístup k mikrofónu."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Pre videohovory musíte programu Signal Desktop povoliť prístup ku kamere."
+    "messageformat": "Pre videohovory musíte programu Noise Desktop povoliť prístup ku kamere."
   },
   "icu:allowAccess": {
     "messageformat": "Povoliť prístup"
@@ -1065,13 +1065,13 @@
     "messageformat": "Stlmené"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal sa nepodarilo aktualizovať. <retryUpdateButton>Skúste aktualizáciu vykonať znova</retryUpdateButton> alebo navštívte stránku {url} a nainštalujte ho manuálne. Potom o tomto probléme <contactSupportLink>kontaktujte podporu</contactSupportLink>"
+    "messageformat": "Noise sa nepodarilo aktualizovať. <retryUpdateButton>Skúste aktualizáciu vykonať znova</retryUpdateButton> alebo navštívte stránku {url} a nainštalujte ho manuálne. Potom o tomto probléme <contactSupportLink>kontaktujte podporu</contactSupportLink>"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal sa nepodarilo aktualizovať. Navštívte stránku {url} a nainštalujte ho manuálne. Potom o tomto probléme <contactSupportLink>kontaktujte podporu</contactSupportLink>"
+    "messageformat": "Noise sa nepodarilo aktualizovať. Navštívte stránku {url} a nainštalujte ho manuálne. Potom o tomto probléme <contactSupportLink>kontaktujte podporu</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop je pravdepodobne v karanténe macOS a preto sa nedokáže automaticky aktualizovať. Prosím skúste premiestniť {app} do {folder} pomocou programu Finder."
+    "messageformat": "Noise Desktop je pravdepodobne v karanténe macOS a preto sa nedokáže automaticky aktualizovať. Prosím skúste premiestniť {app} do {folder} pomocou programu Finder."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1662,7 +1662,7 @@
     "messageformat": "Vymazať všetky dáta?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Pokúšate sa s týmto počítačom prepojiť iný Signal účet. Ak budete pokračovať, všetky údaje, ktoré sa aktuálne nachádzajú v aplikácii Signal Desktop, budú vymazané."
+    "messageformat": "Pokúšate sa s týmto počítačom prepojiť iný Signal účet. Ak budete pokračovať, všetky údaje, ktoré sa aktuálne nachádzajú v aplikácii Noise Desktop, budú vymazané."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Pokračovať"
@@ -1872,7 +1872,7 @@
     "messageformat": "Automatické overenie kľúča"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Keď je táto funkcia povolená, Signal sa pokúsi automaticky overiť šifrovanie 1:1 četov."
+    "messageformat": "Keď je táto funkcia povolená, Noise sa pokúsi automaticky overiť šifrovanie 1:1 četov."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Zistiť viac"
@@ -1890,7 +1890,7 @@
     "messageformat": "Máte prepojených príliš veľa zariadení. Skúste odstrániť niektoré z nich."
   },
   "icu:installTooOld": {
-    "messageformat": "Na prepojenie s telefónom si aktualizujte Signal na tomto zariadení."
+    "messageformat": "Na prepojenie s telefónom si aktualizujte Noise na tomto zariadení."
   },
   "icu:installErrorHeader": {
     "messageformat": "Niekde sa stala chyba!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Pripája sa…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Spojenie sa prerušilo. Signal sa znova pripája."
+    "messageformat": "Spojenie sa prerušilo. Noise sa znova pripája."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal zdieľa {window}."
+    "messageformat": "Noise zdieľa {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Zdieľanie obrazovky Signal je aktívne"
+    "messageformat": "Zdieľanie obrazovky Noise je aktívne"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Pripája sa…"
@@ -2205,7 +2205,7 @@
     "messageformat": "Je potrebné povolenie"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal vyžaduje povolenie na prístup k záznamu obrazovky vášho počítača."
+    "messageformat": "Noise vyžaduje povolenie na prístup k záznamu obrazovky vášho počítača."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Prejdite na Predvoľby systému."
@@ -2214,7 +2214,7 @@
     "messageformat": "Kliknite na ikonu zámku v ľavom dolnom rohu a zadajte heslo svojho počítača."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Vpravo začiarknite políčko vedľa položky Signal. Ak Signal v zozname nevidíte, pridajte ho kliknutím na +."
+    "messageformat": "Vpravo začiarknite políčko vedľa položky Noise. Ak Noise v zozname nevidíte, pridajte ho kliknutím na +."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Otvorte Predvoľby systému"
@@ -2244,10 +2244,10 @@
     "messageformat": "Po výbere textu zobraziť vyskakovacie okno s formátovaním"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Kontrola pravopisu bude zapnutá po nasledujúcom štarte Signal-u."
+    "messageformat": "Kontrola pravopisu bude zapnutá po nasledujúcom štarte Noise-u."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Kontrola pravopisu bude vypnutá po nasledujúcom štarte Signalu."
+    "messageformat": "Kontrola pravopisu bude vypnutá po nasledujúcom štarte Noiseu."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimalizovať do systémovej lišty"
@@ -2271,7 +2271,7 @@
     "messageformat": "Vymazať všetky dáta?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Chcete vymazať všetky údaje a správy z tejto verzie aplikácie Signal Desktop? Váš účet Signal a údaje vo vašom telefóne alebo iných prepojených zariadeniach nebudú vymazané."
+    "messageformat": "Chcete vymazať všetky údaje a správy z tejto verzie aplikácie Noise Desktop? Váš účet Signal a údaje vo vašom telefóne alebo iných prepojených zariadeniach nebudú vymazané."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Prebieha odpojenie a odstraňovanie všetkých údajov…"
@@ -2310,7 +2310,7 @@
     "messageformat": "Vymazať"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Toto zariadenie obsahuje staré dáta z predošlej inštalácie Signalu. Ak budete pokračovať, zmažú sa a začnete s čistým štítom."
+    "messageformat": "Toto zariadenie obsahuje staré dáta z predošlej inštalácie Noiseu. Ak budete pokračovať, zmažú sa a začnete s čistým štítom."
   },
   "icu:deleteOldData": {
     "messageformat": "Zmazať staré dáta"
@@ -2367,7 +2367,7 @@
     "messageformat": "Čiastočne vymazané, kliknite pre podrobnosti"
   },
   "icu:expiredWarning": {
-    "messageformat": "Táto verzia aplikácie Signal Desktop je zastaralá. Pre pokračovanie ju prosím aktualizujte na najnovšiu verziu."
+    "messageformat": "Táto verzia aplikácie Noise Desktop je zastaralá. Pre pokračovanie ju prosím aktualizujte na najnovšiu verziu."
   },
   "icu:upgrade": {
     "messageformat": "Kliknutím prejdete na stránku signal.org/download"
@@ -2412,7 +2412,7 @@
     "messageformat": "Včera {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal môže zlyhať pri spracovaní prichádzajúcej správy."
+    "messageformat": "Noise môže zlyhať pri spracovaní prichádzajúcej správy."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Rozsah správy je príliš dlhý."
@@ -2637,13 +2637,13 @@
     "messageformat": "Aktualizácia skupiny zlyhala. Skontrolujte svoje pripojenie na internet a skúste znova."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Kliknutím znova prepojíte aplikáciu Signal Desktop s mobilným zariadením a budete môcť pokračovať v odosielaní správ."
+    "messageformat": "Kliknutím znova prepojíte aplikáciu Noise Desktop s mobilným zariadením a budete môcť pokračovať v odosielaní správ."
   },
   "icu:unlinked": {
     "messageformat": "Odpojené"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Kliknutím sa znova registrujete, aby ste mohli posielať správy. Signal Desktop je nezaregistrovaný zrejme preto, lebo ste si svoje telefónne číslo registrovali so Signalom na inom zariadení."
+    "messageformat": "Kliknutím sa znova registrujete, aby ste mohli posielať správy. Noise Desktop je nezaregistrovaný zrejme preto, lebo ste si svoje telefónne číslo registrovali so Signalom na inom zariadení."
   },
   "icu:unregistered": {
     "messageformat": "Zariadenie už nie je registrované"
@@ -2655,16 +2655,16 @@
     "messageformat": "Skúste aktualizáciu znova"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Kliknutím reštartujete Signal"
+    "messageformat": "Kliknutím reštartujete Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Kliknutím stiahnete aktualizáciu"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal sa nepodarilo aktualizovať. Kliknutím to skúste znova."
+    "messageformat": "Noise sa nepodarilo aktualizovať. Kliknutím to skúste znova."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Reštartovať Signal"
+    "messageformat": "Reštartovať Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Ignorovať aktualizáciu"
@@ -3267,16 +3267,16 @@
     "messageformat": "{contact} vám poslal/a správu, ktorú nemožno spracovať alebo zobraziť, pretože používa novú funkciu Signalu."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Teraz, keď používate najnovšiu verziu Signalu, môžete požiadať používateľa {contact}, aby znova odoslal/a túto správu."
+    "messageformat": "Teraz, keď používate najnovšiu verziu Noiseu, môžete požiadať používateľa {contact}, aby znova odoslal/a túto správu."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Jedno z vašich zariadení odoslalo správu, ktorú nemožno spracovať alebo zobraziť, pretože používa novú funkciu Signalu."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Teraz, keď používate najnovšiu verziu Signalu, správy ako je táto, budú synchronizované."
+    "messageformat": "Teraz, keď používate najnovšiu verziu Noiseu, správy ako je táto, budú synchronizované."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Aktualizovať Signal"
+    "messageformat": "Aktualizovať Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Zobrazené"
@@ -3852,10 +3852,10 @@
     "messageformat": "Neprijatý videohovor"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal stále beží"
+    "messageformat": "Noise stále beží"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal bude naďalej aktívne bežať v sekcii s oznámeniami. Môžete to zmeniť v nastaveniach."
+    "messageformat": "Noise bude naďalej aktívne bežať v sekcii s oznámeniami. Môžete to zmeniť v nastaveniach."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Prichádzajúci hlasový hovor"
@@ -4215,7 +4215,7 @@
     "messageformat": "Neznáma verzia odkazu"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Táto verzia servera Signal Desktop nepodporuje tento odkaz."
+    "messageformat": "Táto verzia servera Noise Desktop nepodporuje tento odkaz."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Nie je možné pridať sa do skupiny"
@@ -5031,7 +5031,7 @@
     "messageformat": "Táto osoba nepoužíva Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Aplikácia Signal Desktop nepodporuje zasielanie správ kontaktom bez Signal. Požiadajte túto osobu, aby si nainštalovala program Signal, aby ste zabezpečili bezpečnejšie zasielanie správ."
+    "messageformat": "Aplikácia Noise Desktop nepodporuje zasielanie správ kontaktom bez Signal. Požiadajte túto osobu, aby si nainštalovala program Signal, aby ste zabezpečili bezpečnejšie zasielanie správ."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Kontroluje sa stav registrácie kontaktu"
@@ -6190,7 +6190,7 @@
     "messageformat": "Chcete zahodiť tieto zmeny?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Zatvoriť Signal a ukončiť hovor?"
+    "messageformat": "Zatvoriť Noise a ukončiť hovor?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Teraz nie"
@@ -6464,7 +6464,7 @@
     "messageformat": "Dokončené na {percentage,number,percent}"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Nezatvárajte Signal"
+    "messageformat": "Nezatvárajte Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Prepája sa zariadenie"
@@ -6788,7 +6788,7 @@
     "messageformat": "Históriu četov sa nepodarilo exportovať"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Históriu četov sa nepodarilo exportovať, pretože Signal nemá povolenie na zapisovanie súborov na disk. Skúste zmeniť povolenia disku alebo aktualizovať systémové nastavenia a potom exportujte znova."
+    "messageformat": "Históriu četov sa nepodarilo exportovať, pretože Noise nemá povolenie na zapisovanie súborov na disk. Skúste zmeniť povolenia disku alebo aktualizovať systémové nastavenia a potom exportujte znova."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Exportuje sa záloha"
@@ -7376,7 +7376,7 @@
     "messageformat": "Nastaviť"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Reštartujte Signal na potvrdenie zmien"
+    "messageformat": "Reštartujte Noise na potvrdenie zmien"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Ak chcete zmeniť jazyk, musíte reštartovať aplikáciu."
@@ -7391,13 +7391,13 @@
     "messageformat": "Zabezpečenie obrazovky"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Pre zvýšenie súkromia zabráni snímaniu obrazovky Signalu na tomto počítači."
+    "messageformat": "Pre zvýšenie súkromia zabráni snímaniu obrazovky Noiseu na tomto počítači."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Vypnúť zabezpečenie obrazovky?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Ak je táto možnosť vypnutá, systém Microsoft Windows môže zachytiť snímky obrazovky zo Signalu a použiť ich pre funkcie, ktoré nemusia byť súkromné."
+    "messageformat": "Ak je táto možnosť vypnutá, systém Microsoft Windows môže zachytiť snímky obrazovky zo Noiseu a použiť ich pre funkcie, ktoré nemusia byť súkromné."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Vypnúť"
@@ -7439,13 +7439,13 @@
     "messageformat": "Overuje sa dostupnosť aktualizácie"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal sa aktualizuje"
+    "messageformat": "Noise sa aktualizuje"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Sťahuje sa {currentBytes} z {totalBytes} ({percentage,number,percent})…"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Ak chcete pokračovať, aktualizujte Signal Desktop."
+    "messageformat": "Ak chcete pokračovať, aktualizujte Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Aktualizovať"
@@ -7457,19 +7457,19 @@
     "messageformat": "Vyžaduje sa aktualizácia"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Aby ste mohli pokračovať v používaní aplikácie Signal, aktualizujte na najnovšiu verziu."
+    "messageformat": "Aby ste mohli pokračovať v používaní aplikácie Noise, aktualizujte na najnovšiu verziu."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Stiahnuť {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Pre nainštalovanie aktualizácie reštartujte Signal."
+    "messageformat": "Pre nainštalovanie aktualizácie reštartujte Noise."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop sa nepodarilo aktualizovať, k dispozícii je však nová verzia. Nainštalujte novú verziu manuálne z {downloadUrl} a následne kontaktujte podporu alebo nahláste tento problém."
+    "messageformat": "Noise Desktop sa nepodarilo aktualizovať, k dispozícii je však nová verzia. Nainštalujte novú verziu manuálne z {downloadUrl} a následne kontaktujte podporu alebo nahláste tento problém."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Majte svoje súkromie stále so sebou."
@@ -7499,7 +7499,7 @@
     "messageformat": "Vytvorte si nový účet Signal pomocou svojho telefónneho čísla."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Späť"
@@ -7892,7 +7892,7 @@
     "messageformat": "Vyžaduje sa aktualizácia"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Ak chcete pokračovať v registrácii, aktualizujte Signal na najnovšiu verziu."
+    "messageformat": "Ak chcete pokračovať v registrácii, aktualizujte Noise na najnovšiu verziu."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Aktualizovať"
@@ -7922,7 +7922,7 @@
     "messageformat": "Kontaktovať podporu"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal nie je možné zatvoriť.",
+    "messageformat": "Noise nie je možné zatvoriť.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Už je nainštalovaná novšia verzia Signalu. Naozaj chcete pokračovať?",
+    "messageformat": "Už je nainštalovaná novšia verzia Noiseu. Naozaj chcete pokračovať?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "Kliknite na „{buttonName}“ nižšie"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Zapnite „Signal“"
+    "messageformat": "Zapnite „Noise“"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Povoľte Signalu prístup k mikrofónu"
+    "messageformat": "Povoľte Noiseu prístup k mikrofónu"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Povoľte Signalu prístup ku kamere"
+    "messageformat": "Povoľte Noiseu prístup ku kamere"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Prejsť na nastavenia"
@@ -8784,13 +8784,13 @@
     "messageformat": "Bol vytvorený nový PIN."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktop už čoskoro nebude podporovať verziu {OS} na vašom počítači. Ak chcete naďalej používať Signal, aktualizujte operačný systém svojho počítača do {expirationDate}. <learnMoreLink>Zistiť viac</learnMoreLink>"
+    "messageformat": "Noise desktop už čoskoro nebude podporovať verziu {OS} na vašom počítači. Ak chcete naďalej používať Noise, aktualizujte operačný systém svojho počítača do {expirationDate}. <learnMoreLink>Zistiť viac</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal desktop už na tomto počítači nefunguje. Ak chcete znova používať Signal desktop, aktualizujte verziu {OS} na svojom počítači. <learnMoreLink>Zistiť viac</learnMoreLink>"
+    "messageformat": "Noise desktop už na tomto počítači nefunguje. Ak chcete znova používať Noise desktop, aktualizujte verziu {OS} na svojom počítači. <learnMoreLink>Zistiť viac</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal desktop už na tomto počítači nefunguje. Ak chcete znova používať Signal desktop, aktualizujte verziu {OS} na svojom počítači."
+    "messageformat": "Noise desktop už na tomto počítači nefunguje. Ak chcete znova používať Noise desktop, aktualizujte verziu {OS} na svojom počítači."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Upravené"
@@ -9528,14 +9528,14 @@
     "messageformat": "Vymazať všetky dáta?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Všetky aktuálne údaje v aplikácii Signal Desktop budú vymazané. Následne môžete naskenovať QR kód a preniesť históriu správ z telefónu."
+    "messageformat": "Všetky aktuálne údaje v aplikácii Noise Desktop budú vymazané. Následne môžete naskenovať QR kód a preniesť históriu správ z telefónu."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Táto verzia obsahuje množstvo drobných vylepšení a opráv chýb, ktoré zaisťujú bezproblémový chod systému Signal.",
+    "messageformat": "Táto verzia obsahuje množstvo drobných vylepšení a opráv chýb, ktoré zaisťujú bezproblémový chod systému Noise.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Ďalšie malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Signal!",
+    "messageformat": "Ďalšie malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,7 +9555,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Signal!",
+    "messageformat": "Malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {

@@ -162,10 +162,10 @@
     "messageformat": "Άγνωστη ομάδα"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Δεν είναι δυνατό το άνοιγμα του Signal"
+    "messageformat": "Δεν είναι δυνατό το άνοιγμα του Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Για να επιλύσεις το πρόβλημα, ακολούθησε τον οδηγό ανάκτησης στη σελίδα υποστήριξης ή επικοινώνησε με την υποστήριξη Signal για να σε βοηθήσει να διορθώσεις το πρόβλημα.\n\nΕάν πρέπει να χρησιμοποιήσεις το Signal αμέσως, μπορείς να διαγράψεις τα δεδομένα σου και να συνδέσεις ξανά αυτόν τον υπολογιστή. Θα έχεις την επιλογή να μεταφέρεις το ιστορικό μηνυμάτων από το τηλέφωνό σου."
+    "messageformat": "Για να επιλύσεις το πρόβλημα, ακολούθησε τον οδηγό ανάκτησης στη σελίδα υποστήριξης ή επικοινώνησε με την υποστήριξη Noise για να σε βοηθήσει να διορθώσεις το πρόβλημα.\n\nΕάν πρέπει να χρησιμοποιήσεις το Noise αμέσως, μπορείς να διαγράψεις τα δεδομένα σου και να συνδέσεις ξανά αυτόν τον υπολογιστή. Θα έχεις την επιλογή να μεταφέρεις το ιστορικό μηνυμάτων από το τηλέφωνό σου."
   },
   "icu:databaseError": {
     "messageformat": "Σφάλμα στη βάση δεδομένων"
@@ -177,10 +177,10 @@
     "messageformat": "Οριστική διαγραφή όλων των δεδομένων"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Όλο το ιστορικό μηνυμάτων και τα πολυμέσα σου θα διαγραφούν οριστικά από αυτή τη συσκευή. Δεν θα διαγραφούν δεδομένα από το τηλέφωνό σου.\n\nΘα μπορείς να χρησιμοποιήσεις το Signal σε αυτή τη συσκευή αφού τη συνδέσεις ξανά. Θα έχεις την επιλογή να μεταφέρεις το ιστορικό μηνυμάτων από το τηλέφωνό σου."
+    "messageformat": "Όλο το ιστορικό μηνυμάτων και τα πολυμέσα σου θα διαγραφούν οριστικά από αυτή τη συσκευή. Δεν θα διαγραφούν δεδομένα από το τηλέφωνό σου.\n\nΘα μπορείς να χρησιμοποιήσεις το Noise σε αυτή τη συσκευή αφού τη συνδέσεις ξανά. Θα έχεις την επιλογή να μεταφέρεις το ιστορικό μηνυμάτων από το τηλέφωνό σου."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Η έκδοση της βάσης δεδομένων σου δεν ταιριάζει με αυτή την έκδοση του Signal. Βεβαιώσου ότι ανοίγεις την πιο πρόσφατη έκδοση του Signal στον υπολογιστή σου."
+    "messageformat": "Η έκδοση της βάσης δεδομένων σου δεν ταιριάζει με αυτή την έκδοση του Noise. Βεβαιώσου ότι ανοίγεις την πιο πρόσφατη έκδοση του Noise στον υπολογιστή σου."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Δεν είναι δυνατή η πρόσβαση στο κλειδί κρυπτογράφησης της βάσης δεδομένων επειδή το κλειδί κρυπτογράφησης του λειτουργικού συστήματος έχει αλλάξει από {previousBackend} σε {currentBackend}. Αυτό μπορεί να συμβεί αν το περιβάλλον επιφάνειας εργασίας αλλάξει, για παράδειγμα από GNOME σε KDE.\n\nΠήγαινε πίσω στο προηγούμενο περιβάλλον εργασίας."
@@ -231,7 +231,7 @@
     "messageformat": "Εμφάνιση όλων"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Έξοδος από το Signal"
+    "messageformat": "Έξοδος από το Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Αναίρεση"
@@ -888,7 +888,7 @@
     "messageformat": "Δημιουργός πακέτου αυτοκολλήτων"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Σχετικά με το Signal Desktop"
+    "messageformat": "Σχετικά με το Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Διαμοιρασμός οθόνης"
@@ -906,7 +906,7 @@
     "messageformat": "Έξοδος"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Αναζήτηση"
@@ -960,7 +960,7 @@
     "messageformat": "Αναζήτηση ως αριθμό τηλεφώνου"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Καλωσήλθες στο Signal"
+    "messageformat": "Καλωσήλθες στο Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Δες {whatsNew} σε αυτή την αναβάθμιση"
@@ -1032,13 +1032,13 @@
     "messageformat": "Εσύ"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Για να στείλεις ηχητικά μηνύματα, δώσε στη Signal Desktop πρόσβαση στο μικρόφωνό σου."
+    "messageformat": "Για να στείλεις ηχητικά μηνύματα, δώσε στη Noise Desktop πρόσβαση στο μικρόφωνό σου."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Για κλήσεις, θα πρέπει να δώσεις στο Signal Desktop πρόσβαση στο μικρόφωνο."
+    "messageformat": "Για κλήσεις, θα πρέπει να δώσεις στο Noise Desktop πρόσβαση στο μικρόφωνο."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Για βιντεοκλήσεις, θα πρέπει να δώσεις στο Signal Desktop πρόσβαση στην κάμερα."
+    "messageformat": "Για βιντεοκλήσεις, θα πρέπει να δώσεις στο Noise Desktop πρόσβαση στην κάμερα."
   },
   "icu:allowAccess": {
     "messageformat": "Να δοθεί πρόσβαση"
@@ -1065,13 +1065,13 @@
     "messageformat": "Σε σίγαση"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Το Signal δεν μπόρεσε να ενημερωθεί. <retryUpdateButton>Επανάλαβε την ενημέρωση</retryUpdateButton> ή επισκέψου το {url} για χειροκίνητη εγκατάσταση. Έπειτα, <contactSupportLink>επικοινώνησε με την υποστήριξη</contactSupportLink> γι' αυτό το πρόβλημα"
+    "messageformat": "Το Noise δεν μπόρεσε να ενημερωθεί. <retryUpdateButton>Επανάλαβε την ενημέρωση</retryUpdateButton> ή επισκέψου το {url} για χειροκίνητη εγκατάσταση. Έπειτα, <contactSupportLink>επικοινώνησε με την υποστήριξη</contactSupportLink> γι' αυτό το πρόβλημα"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Το Signal δεν μπόρεσε να ενημερωθεί. Επισκέψου το {url} για να το εγκαταστήσεις χειροκίνητα. Έπειτα, <contactSupportLink>επικοινώνησε με την υποστήριξη</contactSupportLink> γι' αυτό το πρόβλημα"
+    "messageformat": "Το Noise δεν μπόρεσε να ενημερωθεί. Επισκέψου το {url} για να το εγκαταστήσεις χειροκίνητα. Έπειτα, <contactSupportLink>επικοινώνησε με την υποστήριξη</contactSupportLink> γι' αυτό το πρόβλημα"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Το Signal Desktop μάλλον βρίσκεται σε καραντίνα του macOS, και δεν θα μπορέσει να αναβαθμιστεί αυτόματα. Παρακαλώ προσπάθησε να μετακινήσεις το {app} στο {folder} με το Finder."
+    "messageformat": "Το Noise Desktop μάλλον βρίσκεται σε καραντίνα του macOS, και δεν θα μπορέσει να αναβαθμιστεί αυτόματα. Παρακαλώ προσπάθησε να μετακινήσεις το {app} στο {folder} με το Finder."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>Προέκυψε κάποιο αναπάντεχο σφάλμα.</paragraph><paragraph>Προσπάθησε ξανά.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Το Signal δεν μπορεί να συνδέσει αυτήν τη συσκευή χρησιμοποιώντας το τρέχον δίκτυο."
+    "messageformat": "Το Noise δεν μπορεί να συνδέσει αυτήν τη συσκευή χρησιμοποιώντας το τρέχον δίκτυο."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Επανάληψη"
@@ -1662,7 +1662,7 @@
     "messageformat": "Διαγραφή όλων των δεδομένων;"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Προσπαθείς να συνδέσεις έναν άλλο λογαριασμό Signal σε αυτόν τον υπολογιστή. Αν συνεχίσεις, όλα τα δεδομένα που υπάρχουν αυτή τη στιγμή στο Signal Desktop θα διαγραφούν."
+    "messageformat": "Προσπαθείς να συνδέσεις έναν άλλο λογαριασμό Signal σε αυτόν τον υπολογιστή. Αν συνεχίσεις, όλα τα δεδομένα που υπάρχουν αυτή τη στιγμή στο Noise Desktop θα διαγραφούν."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Συνέχεια"
@@ -1872,7 +1872,7 @@
     "messageformat": "Αυτόματη επαλήθευση κλειδιού"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Όταν είναι ενεργοποιημένο, το Signal θα επιχειρήσει να επαληθεύσει αυτόματα την κρυπτογράφηση των προσωπικών συνομιλιών."
+    "messageformat": "Όταν είναι ενεργοποιημένο, το Noise θα επιχειρήσει να επαληθεύσει αυτόματα την κρυπτογράφηση των προσωπικών συνομιλιών."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Μάθε περισσότερα"
@@ -1890,7 +1890,7 @@
     "messageformat": "Δυστυχώς, έχεις ήδη πολλές συσκευές συνδεμένες. Προσπάθησε να αφαιρέσεις μερικές."
   },
   "icu:installTooOld": {
-    "messageformat": "Αναβάθμισε το Signal σε αυτή τη συσκευή για να συνδέσεις το τηλέφωνό σου."
+    "messageformat": "Αναβάθμισε το Noise σε αυτή τη συσκευή για να συνδέσεις το τηλέφωνό σου."
   },
   "icu:installErrorHeader": {
     "messageformat": "Κάτι πήγε στραβά!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Επανασύνδεση…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Η σύνδεσή σου χάθηκε. Το Signal επανασυνδέεται."
+    "messageformat": "Η σύνδεσή σου χάθηκε. Το Noise επανασυνδέεται."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Το Signal διαμοιράζεται το {window}."
+    "messageformat": "Το Noise διαμοιράζεται το {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Η κοινή χρήση οθόνης Signal είναι ενεργή"
+    "messageformat": "Η κοινή χρήση οθόνης Noise είναι ενεργή"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Επανασύνδεση…"
@@ -2205,7 +2205,7 @@
     "messageformat": "Απαιτείται άδεια"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Το Signal χρειάζεται άδεια για να αποκτήσει πρόσβαση στην καταγραφή οθόνης του υπολογιστή σου."
+    "messageformat": "Το Noise χρειάζεται άδεια για να αποκτήσει πρόσβαση στην καταγραφή οθόνης του υπολογιστή σου."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Πήγαινε στις Ρυθμίσεις συστήματος."
@@ -2214,7 +2214,7 @@
     "messageformat": "Πάτα στο εικονίδιο κλειδώματος κάτω αριστερά και γράψε τον κωδικό του υπολογιστή σου."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Στα δεξιά, επέλεξε το κουτί του Signal. Αν δεν βλέπεις το Signal στη λίστα, πάτα + για να το προσθέσεις."
+    "messageformat": "Στα δεξιά, επέλεξε το κουτί του Noise. Αν δεν βλέπεις το Noise στη λίστα, πάτα + για να το προσθέσεις."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Άνοιξε τις Ρυθμίσεις συστήματος."
@@ -2244,10 +2244,10 @@
     "messageformat": "Εμφάνιση αναδυόμενου παραθύρου μορφοποίησης κειμένου όταν επιλέγεται κείμενο"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Ο ορθογραφικός έλεγχος θα ενεργοποιηθεί κατά την επόμενη εκκίνηση του Signal."
+    "messageformat": "Ο ορθογραφικός έλεγχος θα ενεργοποιηθεί κατά την επόμενη εκκίνηση του Noise."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Ο ορθογραφικός έλεγχος θα απενεργοποιηθεί κατά την επόμενη εκκίνηση του Signal."
+    "messageformat": "Ο ορθογραφικός έλεγχος θα απενεργοποιηθεί κατά την επόμενη εκκίνηση του Noise."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Ελαχιστοποίηση στη μπάρα συστήματος"
@@ -2271,7 +2271,7 @@
     "messageformat": "Διαγραφή όλων των δεδομένων;"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Να διαγραφούν όλα τα δεδομένα και τα μηνύματα από αυτή την έκδοση Signal για υπολογιστή; Ο λογαριασμός σου στο Signal, τα δεδομένα στο τηλέφωνό σου ή σε άλλες συνδεδεμένες συσκευές δεν θα διαγραφούν."
+    "messageformat": "Να διαγραφούν όλα τα δεδομένα και τα μηνύματα από αυτή την έκδοση Noise για υπολογιστή; Ο λογαριασμός σου στο Signal, τα δεδομένα στο τηλέφωνό σου ή σε άλλες συνδεδεμένες συσκευές δεν θα διαγραφούν."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Αποσύνδεση και διαγραφή όλων των δεδομένων..."
@@ -2310,7 +2310,7 @@
     "messageformat": "Διαγραφή"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Υπάρχουν παρωχημένα δεδομένα από μια προηγούμενη εγκατάσταση του Signal Desktop. Αν επιλέξεις να συνεχίσεις, αυτά θα διαγραφούν και θα ξεκινήσεις από την αρχή."
+    "messageformat": "Υπάρχουν παρωχημένα δεδομένα από μια προηγούμενη εγκατάσταση του Noise Desktop. Αν επιλέξεις να συνεχίσεις, αυτά θα διαγραφούν και θα ξεκινήσεις από την αρχή."
   },
   "icu:deleteOldData": {
     "messageformat": "Διαγραφή παλαιών δεδομένων"
@@ -2367,7 +2367,7 @@
     "messageformat": "Διαγράφηκε μερικώς, πάτα για λεπτομέρειες"
   },
   "icu:expiredWarning": {
-    "messageformat": "Αυτή η έκδοση του Signal Desktop έχει λήξει. Αναβάθμισε στην πιο πρόσφατη έκδοση για να συνεχίσεις τις συνομιλίες σου."
+    "messageformat": "Αυτή η έκδοση του Noise Desktop έχει λήξει. Αναβάθμισε στην πιο πρόσφατη έκδοση για να συνεχίσεις τις συνομιλίες σου."
   },
   "icu:upgrade": {
     "messageformat": "Κλικ για μετάβαση στο signal.org/download"
@@ -2412,7 +2412,7 @@
     "messageformat": "Χθες {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Το Signal ενδέχεται να αποτυγχάνει να επεξεργαστεί ένα εισερχόμενο μήνυμα."
+    "messageformat": "Το Noise ενδέχεται να αποτυγχάνει να επεξεργαστεί ένα εισερχόμενο μήνυμα."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Το περιεχόμενο του μηνύματος είναι πολύ μεγάλο."
@@ -2637,13 +2637,13 @@
     "messageformat": "Αδυναμία ενημέρωσης της ομάδας. Έλεγξε τη σύνδεσή σου και ξαναπροσπάθησε."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Κάνε κλικ για επανασύνδεση του Signal Desktop με το κινητό σου για να συνεχίσεις να συνομιλείς."
+    "messageformat": "Κάνε κλικ για επανασύνδεση του Noise Desktop με το κινητό σου για να συνεχίσεις να συνομιλείς."
   },
   "icu:unlinked": {
     "messageformat": "Αποσυνδεμένο"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Πάτα για να κάνεις εκ νέου εγγραφή και να συνεχίσεις να στέλνεις μηνύματα. Το Signal Desktop δεν έχει καταχωρηθεί, πιθανώς επειδή καταχώρησες τον αριθμό τηλεφώνου σου στο Signal από άλλη συσκευή."
+    "messageformat": "Πάτα για να κάνεις εκ νέου εγγραφή και να συνεχίσεις να στέλνεις μηνύματα. Το Noise Desktop δεν έχει καταχωρηθεί, πιθανώς επειδή καταχώρησες τον αριθμό τηλεφώνου σου στο Signal από άλλη συσκευή."
   },
   "icu:unregistered": {
     "messageformat": "Δεν υπάρχει πλέον εγγραφή"
@@ -2655,16 +2655,16 @@
     "messageformat": "Επανάληψη αναβάθμισης"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Κάνε κλικ για επανεκκίνηση του Signal"
+    "messageformat": "Κάνε κλικ για επανεκκίνηση του Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Κάνε κλικ για λήψη της αναβάθμισης"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Το Signal δεν μπόρεσε να αναβαθμιστεί. Πάτα για να προσπαθήσεις ξανά."
+    "messageformat": "Το Noise δεν μπόρεσε να αναβαθμιστεί. Πάτα για να προσπαθήσεις ξανά."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Επανεκκίνηση του Signal"
+    "messageformat": "Επανεκκίνηση του Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Παράλειψη αναβάθμισης"
@@ -3267,16 +3267,16 @@
     "messageformat": "Ο/Η {contact} σάς έστειλε ένα μήνυμα που δεν μπορεί να επεξεργαστεί ή να εμφανιστεί γιατί χρησιμοποιεί κάποια νέα δυνατότητα του Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Μπορείς να ζητήσεις από τον/την {contact} να σου ξαναστείλει το μήνυμα, τώρα που πλέον χρησιμοποιείς την επικαιροποιημένη έκδοση του Signal."
+    "messageformat": "Μπορείς να ζητήσεις από τον/την {contact} να σου ξαναστείλει το μήνυμα, τώρα που πλέον χρησιμοποιείς την επικαιροποιημένη έκδοση του Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Κάποια από τις συσκευές σου έστειλε ένα μήνυμα που δεν μπόρεσε να επεξεργαστεί ή να εμφανιστεί, γιατί χρησιμοποιεί κάποια νέα δυνατότητα του Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Μελλοντικά μηνύματα όπως αυτό θα συγχρονίζονται τώρα που πλέον χρησιμοποιείτε την επικαιροποιημένη έκδοση του Signal."
+    "messageformat": "Μελλοντικά μηνύματα όπως αυτό θα συγχρονίζονται τώρα που πλέον χρησιμοποιείτε την επικαιροποιημένη έκδοση του Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Αναβάθμιση του Signal"
+    "messageformat": "Αναβάθμιση του Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Αναγνωσμένο"
@@ -3852,10 +3852,10 @@
     "messageformat": "Αναπάντητη βιντεοκλήση"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Το Signal εξακολουθεί να λειτουργεί"
+    "messageformat": "Το Noise εξακολουθεί να λειτουργεί"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Το Signal θα συνεχίσει να λειτουργεί στην περιοχή ειδοποιήσεων. Μπορείς να το αλλάξεις στις Ρυθμίσεις του Signal."
+    "messageformat": "Το Noise θα συνεχίσει να λειτουργεί στην περιοχή ειδοποιήσεων. Μπορείς να το αλλάξεις στις Ρυθμίσεις του Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Εισερχόμενη κλήση"
@@ -4215,7 +4215,7 @@
     "messageformat": "Άγνωστη έκδοση συνδέσμου"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Αυτός ο σύνδεσμος δεν υποστηρίζεται από αυτή την έκδοση του Signal Desktop"
+    "messageformat": "Αυτός ο σύνδεσμος δεν υποστηρίζεται από αυτή την έκδοση του Noise Desktop"
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Αδυναμία εισόδου στην ομάδα"
@@ -5031,7 +5031,7 @@
     "messageformat": "Αυτό το άτομο δεν χρησιμοποιεί Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Το Signal Desktop δεν υποστηρίζει την αποστολή μηνυμάτων σε επαφές εκτός Signal. Ζήτα από αυτό το άτομο να εγκαταστήσει το Signal για μια πιο ασφαλή εμπειρία επικοινωνίας."
+    "messageformat": "Το Noise Desktop δεν υποστηρίζει την αποστολή μηνυμάτων σε επαφές εκτός Signal. Ζήτα από αυτό το άτομο να εγκαταστήσει το Signal για μια πιο ασφαλή εμπειρία επικοινωνίας."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Έλεγχος της κατάστασης εγγραφής της επαφής"
@@ -6190,7 +6190,7 @@
     "messageformat": "Θες να απορρίψεις αυτές τις αλλαγές;"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Να κλείσει το Signal και να γίνει τερματισμός της κλήσης;"
+    "messageformat": "Να κλείσει το Noise και να γίνει τερματισμός της κλήσης;"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Όχι τώρα"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} ολοκληρωμένο"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Μην κλείσεις το Signal"
+    "messageformat": "Μην κλείσεις το Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Σύνδεση συσκευής"
@@ -6788,7 +6788,7 @@
     "messageformat": "Δεν είναι δυνατή η εξαγωγή του ιστορικού συνομιλιών"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Δεν είναι δυνατή η εξαγωγή του ιστορικού συνομιλιών σου επειδή το Signal δεν έχει άδεια εγγραφής αρχείων στον δίσκο. Δοκίμασε να αλλάξεις τα δικαιώματα του δίσκου σου ή να ενημερώσεις τις ρυθμίσεις του συστήματός σου και, στη συνέχεια, επανάλαβε την εξαγωγή."
+    "messageformat": "Δεν είναι δυνατή η εξαγωγή του ιστορικού συνομιλιών σου επειδή το Noise δεν έχει άδεια εγγραφής αρχείων στον δίσκο. Δοκίμασε να αλλάξεις τα δικαιώματα του δίσκου σου ή να ενημερώσεις τις ρυθμίσεις του συστήματός σου και, στη συνέχεια, επανάλαβε την εξαγωγή."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Εξαγωγή αντιγράφου ασφαλείας"
@@ -7376,7 +7376,7 @@
     "messageformat": "Ορισμός"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Κάνε επανεκκίνηση το Signal για να γίνει εφαρμογή"
+    "messageformat": "Κάνε επανεκκίνηση το Noise για να γίνει εφαρμογή"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Για να αλλάξει η γλώσσα, πρέπει να γίνει επανεκκίνηση της εφαρμογής."
@@ -7391,13 +7391,13 @@
     "messageformat": "Ασφάλεια οθόνης"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Απότρεψε τα στιγμιότυπα οθόνης του Signal σε αυτόν τον υπολογιστή για επιπλέον ιδιωτικότητα."
+    "messageformat": "Απότρεψε τα στιγμιότυπα οθόνης του Noise σε αυτόν τον υπολογιστή για επιπλέον ιδιωτικότητα."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Απενεργοποίηση ασφάλειας οθόνης;"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Εάν απενεργοποιηθεί, αυτό μπορεί να επιτρέψει στα Microsoft Windows να καταγράφουν στιγμιότυπα οθόνης του Signal και να τα χρησιμοποιούν για λειτουργίες που ενδέχεται να μην είναι ιδιωτικές."
+    "messageformat": "Εάν απενεργοποιηθεί, αυτό μπορεί να επιτρέψει στα Microsoft Windows να καταγράφουν στιγμιότυπα οθόνης του Noise και να τα χρησιμοποιούν για λειτουργίες που ενδέχεται να μην είναι ιδιωτικές."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Απενεργοποίηση"
@@ -7439,13 +7439,13 @@
     "messageformat": "Έλεγχος για ενημερώσεις"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Ενημέρωση του Signal"
+    "messageformat": "Ενημέρωση του Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Λήψη {currentBytes} από {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Για να συνεχίσεις, ενημέρωσε το Signal Desktop."
+    "messageformat": "Για να συνεχίσεις, ενημέρωσε το Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Ενημέρωση"
@@ -7457,7 +7457,7 @@
     "messageformat": "Απαιτείται αναβάθμιση"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Για να συνεχίσεις να χρησιμοποιείς το Signal, πρέπει να ενημερώσεις στην πιο πρόσφατη έκδοση."
+    "messageformat": "Για να συνεχίσεις να χρησιμοποιείς το Noise, πρέπει να ενημερώσεις στην πιο πρόσφατη έκδοση."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Λήψη {downloadSize}"
@@ -7466,10 +7466,10 @@
     "messageformat": "Κάνε επανεκκίνηση για να εγκατασταθεί η ενημέρωση."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Η ενημέρωση του Signal Desktop απέτυχε, αλλά υπάρχει διαθέσιμη νέα έκδοση. Πήγαινε στο {downloadUrl} και κάνε εγκατάσταση της νέας έκδοσης με μη αυτόματο τρόπο και, στη συνέχεια, επικοινώνησε με την υποστήριξη ή γράψε το σφάλμα σχετικά με αυτό το πρόβλημα."
+    "messageformat": "Η ενημέρωση του Noise Desktop απέτυχε, αλλά υπάρχει διαθέσιμη νέα έκδοση. Πήγαινε στο {downloadUrl} και κάνε εγκατάσταση της νέας έκδοσης με μη αυτόματο τρόπο και, στη συνέχεια, επικοινώνησε με την υποστήριξη ή γράψε το σφάλμα σχετικά με αυτό το πρόβλημα."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Λογότυπο Signal"
+    "messageformat": "Λογότυπο Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Πάρε την ιδιωτικότητα μαζί σου."
@@ -7499,7 +7499,7 @@
     "messageformat": "Δημιούργησε έναν νέο λογαριασμό στο Signal χρησιμοποιώντας τον αριθμό τηλεφώνου σου."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Λογότυπο Signal"
+    "messageformat": "Λογότυπο Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Πίσω"
@@ -7892,7 +7892,7 @@
     "messageformat": "Απαιτείται αναβάθμιση"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Για να συνεχίσεις με την εγγραφή, κάνε ενημέρωση στην τελευταία έκδοση του Signal."
+    "messageformat": "Για να συνεχίσεις με την εγγραφή, κάνε ενημέρωση στην τελευταία έκδοση του Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Ενημέρωση"
@@ -7922,7 +7922,7 @@
     "messageformat": "Επικοινωνία με την υποστήριξη"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Το Signal δεν μπορεί να κλείσει.",
+    "messageformat": "Το Noise δεν μπορεί να κλείσει.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Μια νεότερη έκδοση του Signal έχει ήδη εγκατασταθεί. Θέλεις σίγουρα να συνεχίσεις;",
+    "messageformat": "Μια νεότερη έκδοση του Noise έχει ήδη εγκατασταθεί. Θέλεις σίγουρα να συνεχίσεις;",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "Κάνε κλικ στο \"{buttonName}\" παρακάτω"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Ενεργοποίησε το \"Signal\""
+    "messageformat": "Ενεργοποίησε το \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Ενεργοποίηση πρόσβασης στο μικρόφωνο για το Signal"
+    "messageformat": "Ενεργοποίηση πρόσβασης στο μικρόφωνο για το Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Ενεργοποίηση πρόσβασης στην κάμερα για το Signal"
+    "messageformat": "Ενεργοποίηση πρόσβασης στην κάμερα για το Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Πήγαινε στις ρυθμίσεις"
@@ -8784,13 +8784,13 @@
     "messageformat": "Δημιουργήθηκε νέο PIN."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Το Signal desktop δεν θα υποστηρίζει πλέον την έκδοση του υπολογιστή σου {OS} σύντομα. Για να συνεχίσεις να χρησιμοποιείς το Signal, ενημέρωσε το λειτουργικό σύστημα του υπολογιστή σου έως τις {expirationDate}. <learnMoreLink>Μάθε περισσότερα</learnMoreLink>"
+    "messageformat": "Το Noise desktop δεν θα υποστηρίζει πλέον την έκδοση του υπολογιστή σου {OS} σύντομα. Για να συνεχίσεις να χρησιμοποιείς το Noise, ενημέρωσε το λειτουργικό σύστημα του υπολογιστή σου έως τις {expirationDate}. <learnMoreLink>Μάθε περισσότερα</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Το Signal desktop δεν λειτουργεί πλέον σε αυτόν τον υπολογιστή. Για να χρησιμοποιήσεις ξανά το Signal desktop, ενημέρωσε την έκδοση του υπολογιστή σου {OS}. <learnMoreLink>Μάθε περισσότερα</learnMoreLink>"
+    "messageformat": "Το Noise desktop δεν λειτουργεί πλέον σε αυτόν τον υπολογιστή. Για να χρησιμοποιήσεις ξανά το Noise desktop, ενημέρωσε την έκδοση του υπολογιστή σου {OS}. <learnMoreLink>Μάθε περισσότερα</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Το Signal desktop δεν λειτουργεί πλέον σε αυτόν τον υπολογιστή. Για να χρησιμοποιήσεις ξανά το Signal desktop, ενημέρωσε την έκδοση του υπολογιστή σου {OS}."
+    "messageformat": "Το Noise desktop δεν λειτουργεί πλέον σε αυτόν τον υπολογιστή. Για να χρησιμοποιήσεις ξανά το Noise desktop, ενημέρωσε την έκδοση του υπολογιστή σου {OS}."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Έγινε επεξεργασία"
@@ -9528,14 +9528,14 @@
     "messageformat": "Διαγραφή όλων των δεδομένων;"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Όλα τα τρέχοντα δεδομένα στο Signal Desktop θα διαγραφούν. Στη συνέχεια, μπορείς να σαρώσεις έναν κωδικό QR και να μεταφέρεις το ιστορικό των μηνυμάτων σου από το κινητό σου."
+    "messageformat": "Όλα τα τρέχοντα δεδομένα στο Noise Desktop θα διαγραφούν. Στη συνέχεια, μπορείς να σαρώσεις έναν κωδικό QR και να μεταφέρεις το ιστορικό των μηνυμάτων σου από το κινητό σου."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Αυτή η έκδοση περιλαμβάνει διάφορες μικρές βελτιώσεις και αποσφαλματώσεις για να συνεχίσει το Signal να λειτουργεί ομαλά.",
+    "messageformat": "Αυτή η έκδοση περιλαμβάνει διάφορες μικρές βελτιώσεις και αποσφαλματώσεις για να συνεχίσει το Noise να λειτουργεί ομαλά.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Πρόσθετες μικρές τροποποιήσεις, διορθώσεις σφαλμάτων και βελτιώσεις απόδοσης. Ευχαριστούμε που χρησιμοποιείς το Signal!",
+    "messageformat": "Πρόσθετες μικρές τροποποιήσεις, διορθώσεις σφαλμάτων και βελτιώσεις απόδοσης. Ευχαριστούμε που χρησιμοποιείς το Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,7 +9555,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Μικρές τροποποιήσεις, επιδιορθώσεις σφαλμάτων και βελτιώσεις απόδοσης. Ευχαριστούμε που χρησιμοποιείς το Signal!",
+    "messageformat": "Μικρές τροποποιήσεις, επιδιορθώσεις σφαλμάτων και βελτιώσεις απόδοσης. Ευχαριστούμε που χρησιμοποιείς το Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {

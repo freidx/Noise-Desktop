@@ -162,10 +162,10 @@
     "messageformat": "Ismeretlen csoport"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "A Signal nem nyitható meg"
+    "messageformat": "A Noise nem nyitható meg"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "A probléma megoldásához kövesd a támogatási oldalon található helyreállítási útmutatót, vagy lépj kapcsolatba a Signal ügyfélszolgálatával.\n\nHa azonnal használnod kell a Signalt, törölheted az adataidat, és újra összekapcsolhatod ezt az asztali számítógépet. Lehetőséged lesz az üzenetek előzményeinek átvitelére a telefonodról."
+    "messageformat": "A probléma megoldásához kövesd a támogatási oldalon található helyreállítási útmutatót, vagy lépj kapcsolatba a Noise ügyfélszolgálatával.\n\nHa azonnal használnod kell a Noiset, törölheted az adataidat, és újra összekapcsolhatod ezt az asztali számítógépet. Lehetőséged lesz az üzenetek előzményeinek átvitelére a telefonodról."
   },
   "icu:databaseError": {
     "messageformat": "Adatbázishiba"
@@ -177,10 +177,10 @@
     "messageformat": "Az összes adat végleges törlése"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Az összes üzenetelőzmény és médiafájl véglegesen törlésre kerül erről az eszközről. Ez nem törli az adatokat a telefonodról.\n\nAz újbóli összekapcsolás után használhatod a Signalt ezen az eszközön. Lehetőséged lesz az üzenetek előzményeinek átvitelére a telefonodról."
+    "messageformat": "Az összes üzenetelőzmény és médiafájl véglegesen törlésre kerül erről az eszközről. Ez nem törli az adatokat a telefonodról.\n\nAz újbóli összekapcsolás után használhatod a Noiset ezen az eszközön. Lehetőséged lesz az üzenetek előzményeinek átvitelére a telefonodról."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Az adatbázisod verziója nem egyezik a Signal ezen verziójával. Győződj meg róla, hogy a Signal legújabb verzióját nyitod meg a számítógépeden."
+    "messageformat": "Az adatbázisod verziója nem egyezik a Noise ezen verziójával. Győződj meg róla, hogy a Noise legújabb verzióját nyitod meg a számítógépeden."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Nem lehet hozzáférni az adatbázis titkosítási kulcsához, mert az operációs rendszer titkosítási kulcstartó háttérrendszere {previousBackend} értékről {currentBackend} értékre változott. Ez akkor fordulhat elő, ha az asztali környezet megváltozik, például a GNOME és a KDE között.\n\nKérjük, válts az előző asztali környezetre."
@@ -231,7 +231,7 @@
     "messageformat": "Összes megjelenítése"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Kilépés a Signalból"
+    "messageformat": "Kilépés a Noiseból"
   },
   "icu:editMenuUndo": {
     "messageformat": "Visszavonás"
@@ -888,7 +888,7 @@
     "messageformat": "Matricacsomag-készítő"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "A Signal Desktopról"
+    "messageformat": "A Noise Desktopról"
   },
   "icu:screenShareWindow": {
     "messageformat": "Képernyő megosztása"
@@ -906,7 +906,7 @@
     "messageformat": "Kilépés"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Keresés"
@@ -960,7 +960,7 @@
     "messageformat": "Keresés telefonszám alapján"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Üdvözöl a Signal!"
+    "messageformat": "Üdvözöl a Noise!"
   },
   "icu:whatsNew": {
     "messageformat": "{whatsNew} ebben a frissítésben"
@@ -1032,13 +1032,13 @@
     "messageformat": "Te"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Hangüzenetek küldéséhez engedélyezd, hogy a Signal Desktop hozzáférjen a mikrofonodhoz!"
+    "messageformat": "Hangüzenetek küldéséhez engedélyezd, hogy a Noise Desktop hozzáférjen a mikrofonodhoz!"
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Hívás indításához engedélyezd, hogy a Signal Desktop hozzáférjen mikrofonodhoz!"
+    "messageformat": "Hívás indításához engedélyezd, hogy a Noise Desktop hozzáférjen mikrofonodhoz!"
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Videóhívás indításához engedélyezd, hogy a Signal Desktop hozzáférjen kamerádhoz!"
+    "messageformat": "Videóhívás indításához engedélyezd, hogy a Noise Desktop hozzáférjen kamerádhoz!"
   },
   "icu:allowAccess": {
     "messageformat": "Hozzáférés engedélyezése"
@@ -1065,13 +1065,13 @@
     "messageformat": "Némítva"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "A Signal frissítése nem sikerült. <retryUpdateButton>Próbáld újra a frissítést</retryUpdateButton> vagy látogass el a(z) {url} webhelyre a manuális telepítéshez. Ezután <contactSupportLink>vedd fel a kapcsolatot az ügyfélszolgálattal</contactSupportLink> a problémával kapcsolatban."
+    "messageformat": "A Noise frissítése nem sikerült. <retryUpdateButton>Próbáld újra a frissítést</retryUpdateButton> vagy látogass el a(z) {url} webhelyre a manuális telepítéshez. Ezután <contactSupportLink>vedd fel a kapcsolatot az ügyfélszolgálattal</contactSupportLink> a problémával kapcsolatban."
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "A Signal frissítése nem sikerült. Telepítsd az új verziót manuálisan a {url} weboldalról. Ezután <contactSupportLink>vedd fel a kapcsolatot az ügyfélszolgálattal</contactSupportLink> a problémával kapcsolatban."
+    "messageformat": "A Noise frissítése nem sikerült. Telepítsd az új verziót manuálisan a {url} weboldalról. Ezután <contactSupportLink>vedd fel a kapcsolatot az ügyfélszolgálattal</contactSupportLink> a problémával kapcsolatban."
   },
   "icu:readOnlyVolume": {
-    "messageformat": "A Signal Desktop valószínűleg macOS karanténban fut, és emiatt nem fog tudni automatikusan frissíteni. Próbáld meg áthelyezni a  {app} fájlt a {folder} mappába a Finder segítségével!"
+    "messageformat": "A Noise Desktop valószínűleg macOS karanténban fut, és emiatt nem fog tudni automatikusan frissíteni. Próbáld meg áthelyezni a  {app} fájlt a {folder} mappába a Finder segítségével!"
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>Váratlan hiba történt.</paragraph><paragraph>Kérjük, próbáld újra.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "A Signal nem tudja összekapcsolni ezt az eszközt a jelenlegi hálózaton keresztül."
+    "messageformat": "A Noise nem tudja összekapcsolni ezt az eszközt a jelenlegi hálózaton keresztül."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Újra"
@@ -1662,7 +1662,7 @@
     "messageformat": "Törlöd az összes adatot?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Egy másik Signal-fiókot próbálsz összekapcsolni ezzel az asztali számítógéppel. Ha folytatod, a Signal Desktopban jelenleg megtalálható összes adat törlődik."
+    "messageformat": "Egy másik Signal-fiókot próbálsz összekapcsolni ezzel az asztali számítógéppel. Ha folytatod, a Noise Desktopban jelenleg megtalálható összes adat törlődik."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Folytatás"
@@ -1872,7 +1872,7 @@
     "messageformat": "Automatikus kulcsellenőrzés"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Ha engedélyezve van, a Signal megpróbálja automatikusan ellenőrizni az egyéni csevegések titkosítását."
+    "messageformat": "Ha engedélyezve van, a Noise megpróbálja automatikusan ellenőrizni az egyéni csevegések titkosítását."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Tudj meg többet"
@@ -1890,7 +1890,7 @@
     "messageformat": "Sajnáljuk, de már túl sok párosított eszközöd van. Próbálj kitörölni néhányat!"
   },
   "icu:installTooOld": {
-    "messageformat": "A telefonod párosításához frissítsd a Signalt ezen az eszközön!"
+    "messageformat": "A telefonod párosításához frissítsd a Noiset ezen az eszközön!"
   },
   "icu:installErrorHeader": {
     "messageformat": "Probléma merült fel!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Újracsatlakozás…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "A kapcsolat megszakadt. A Signal újracsatlakozik."
+    "messageformat": "A kapcsolat megszakadt. A Noise újracsatlakozik."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "A Signal a következő ablakot osztja meg: {window}."
+    "messageformat": "A Noise a következő ablakot osztja meg: {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "A Signal-képernyő megosztása aktív"
+    "messageformat": "A Noise-képernyő megosztása aktív"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Újracsatlakozás…"
@@ -2205,7 +2205,7 @@
     "messageformat": "Engedély szükséges"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "A Signalnak engedélyre van szüksége a képernyő rögzítéséhez."
+    "messageformat": "A Noisenak engedélyre van szüksége a képernyő rögzítéséhez."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Nyisd meg a Rendszerbeállításokat!"
@@ -2214,7 +2214,7 @@
     "messageformat": "Kattints a lakat ikonra bal-alul, és gépeld be számítógéped jelszavát!"
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Jobboldalt pipáld ki a Signalt. Ha nem találod a listában, használd a + gombot a hozzáadáshoz!"
+    "messageformat": "Jobboldalt pipáld ki a Noiset. Ha nem találod a listában, használd a + gombot a hozzáadáshoz!"
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Nyisd meg a Rendszerbeállításokat!"
@@ -2244,10 +2244,10 @@
     "messageformat": "Szövegformázási előugró ablak megjelenítése, ha ki van jelölve szöveg"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "A helyesírás-ellenőrzés a Signal újraindítását követően lesz engedélyezve."
+    "messageformat": "A helyesírás-ellenőrzés a Noise újraindítását követően lesz engedélyezve."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "A helyesírás-ellenőrzés a Signal újraindítását követően lesz kikapcsolva."
+    "messageformat": "A helyesírás-ellenőrzés a Noise újraindítását követően lesz kikapcsolva."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Lezárás tálcára"
@@ -2271,7 +2271,7 @@
     "messageformat": "Törlöd az összes adatot?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Törlöd az összes adatot és üzenetet a Signal Desktop ezen verziójából? A Signal-fiókod és a telefonodon vagy más társított eszközökön lévő adatok nem törlődnek."
+    "messageformat": "Törlöd az összes adatot és üzenetet a Noise Desktop ezen verziójából? A Signal-fiókod és a telefonodon vagy más társított eszközökön lévő adatok nem törlődnek."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Lecsatlakozás és az összes adat törlése…"
@@ -2310,7 +2310,7 @@
     "messageformat": "Törlés"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Egy korábbi Signal Desktop telepítés elavult adatokat hagyott hátra. Ha úgy döntesz, hogy folytatod, akkor ezek az adatok törölve lesznek, és elölről kell kezdened."
+    "messageformat": "Egy korábbi Noise Desktop telepítés elavult adatokat hagyott hátra. Ha úgy döntesz, hogy folytatod, akkor ezek az adatok törölve lesznek, és elölről kell kezdened."
   },
   "icu:deleteOldData": {
     "messageformat": "Régi adatok törlése"
@@ -2367,7 +2367,7 @@
     "messageformat": "Részben törölve. Kattints a részletekért!"
   },
   "icu:expiredWarning": {
-    "messageformat": "A Signal Desktop ezen verziója elavult. Kérlek frissíts a legújabb verzióra, hogy folytatni tudd a beszélgetést!"
+    "messageformat": "A Noise Desktop ezen verziója elavult. Kérlek frissíts a legújabb verzióra, hogy folytatni tudd a beszélgetést!"
   },
   "icu:upgrade": {
     "messageformat": "Kattints a signal.org/download oldalra ugráshoz!"
@@ -2412,7 +2412,7 @@
     "messageformat": "Tegnap {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Lehet, hogy a Signal nem tudja feldolgozni a bejövő üzenetet."
+    "messageformat": "Lehet, hogy a Noise nem tudja feldolgozni a bejövő üzenetet."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Az üzenet szövege túl hosszú."
@@ -2637,13 +2637,13 @@
     "messageformat": "A csoport frissítése nem sikerült. Ellenőrizd a hálózatodat, majd próbáld újra!"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Párosítsd újra a Signal Desktopot mobilkészülékeiddel a beszélgetés folytatásához!"
+    "messageformat": "Párosítsd újra a Noise Desktopot mobilkészülékeiddel a beszélgetés folytatásához!"
   },
   "icu:unlinked": {
     "messageformat": "Nincs párosítva"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Kattints ide az újbóli regisztrációhoz és az üzenetváltás folytatásához. A Signal Desktop valószínűleg azért nincs regisztrálva, mert egy másik eszközön regisztráltad a telefonszámodat a Signalnál."
+    "messageformat": "Kattints ide az újbóli regisztrációhoz és az üzenetváltás folytatásához. A Noise Desktop valószínűleg azért nincs regisztrálva, mert egy másik eszközön regisztráltad a telefonszámodat a Signalnál."
   },
   "icu:unregistered": {
     "messageformat": "Már nincs regisztrálva"
@@ -2655,7 +2655,7 @@
     "messageformat": "Frissítés újra"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Kattints a Signal újraindításához!"
+    "messageformat": "Kattints a Noise újraindításához!"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Kattints a frissítés letöltéséhez!"
@@ -2664,7 +2664,7 @@
     "messageformat": "Sikertelen frissítés. Kattints és próbáld újra."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal újraindítása"
+    "messageformat": "Noise újraindítása"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Frissítés kihagyása"
@@ -3267,16 +3267,16 @@
     "messageformat": "{contact} olyan Signal újdonságot tartalmazó üzenetet küldött, melyet a Signal jelenlegi verziójával nem lehet feldolgozni vagy megjeleníteni."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Most már megkérheted {contact} nevű partnered, hogy küldje újra ezt az üzenetet, mivel már a Signal legfrissebb verzióját használod."
+    "messageformat": "Most már megkérheted {contact} nevű partnered, hogy küldje újra ezt az üzenetet, mivel már a Noise legfrissebb verzióját használod."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Az egyik eszközödről olyan üzenetet küldtél, melyet nem lehet feldolgozni vagy megjeleníteni ezen az eszközön, mivel olyan funkciót tartalmaz, mely csak a Signal egy újabb verziójában érhető el."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "A jövőben az ehhez hasonló üzenetek szinkronizálva lesznek, ugyanis a Signal legfrissebb verzióját használod."
+    "messageformat": "A jövőben az ehhez hasonló üzenetek szinkronizálva lesznek, ugyanis a Noise legfrissebb verzióját használod."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal frissítése"
+    "messageformat": "Noise frissítése"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Megtekintve"
@@ -3852,10 +3852,10 @@
     "messageformat": "Nem fogadott videóhívás"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "A Signal továbbra is fut"
+    "messageformat": "A Noise továbbra is fut"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "A Signal továbbra is futni fog az értesítési területen. Ezt a Signal beállításaiban módosíthatod."
+    "messageformat": "A Noise továbbra is futni fog az értesítési területen. Ezt a Noise beállításaiban módosíthatod."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Bejövő hanghívás"
@@ -4215,7 +4215,7 @@
     "messageformat": "Ismeretlen verziójú hivatkozás"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "A Signal Desktop ezen verziója nem támogatja ezt a hivatkozást."
+    "messageformat": "A Noise Desktop ezen verziója nem támogatja ezt a hivatkozást."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Nem sikerült belépni a csoportba"
@@ -5031,7 +5031,7 @@
     "messageformat": "Ez a személy nem használ Signalt"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "A Signal Desktop nem támogatja nem-Signal kontaktokkal való üzenetváltást. Biztonságosabb üzenetváltás érdekében kérd meg ezt a személyt, hogy telepítse a Signalt!"
+    "messageformat": "A Noise Desktop nem támogatja nem-Signal kontaktokkal való üzenetváltást. Biztonságosabb üzenetváltás érdekében kérd meg ezt a személyt, hogy telepítse a Signalt!"
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Ellenőrizzük a kontakt regisztrációjának státuszát"
@@ -6190,7 +6190,7 @@
     "messageformat": "Elveted a módosításokat?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Bezárod a Signalt és befejezed a hívást?"
+    "messageformat": "Bezárod a Noiset és befejezed a hívást?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Később"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} teljes"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Ne zárd be a Signalt"
+    "messageformat": "Ne zárd be a Noiset"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Eszköz társítása"
@@ -6788,7 +6788,7 @@
     "messageformat": "Nem sikerült exportálni a csevegési előzményeket"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "A csevegési előzményeid nem exportálhatók, mert a Signal nem rendelkezik engedéllyel fájlok lemezre írásához. Próbáld meg módosítani a lemezed engedélyeit vagy frissíteni a rendszerbeállításaidat, majd exportáld újra."
+    "messageformat": "A csevegési előzményeid nem exportálhatók, mert a Noise nem rendelkezik engedéllyel fájlok lemezre írásához. Próbáld meg módosítani a lemezed engedélyeit vagy frissíteni a rendszerbeállításaidat, majd exportáld újra."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Biztonsági mentés exportálása"
@@ -7376,7 +7376,7 @@
     "messageformat": "Beállítás"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Az alkalmazáshoz indítsa újra a Signalt"
+    "messageformat": "Az alkalmazáshoz indítsa újra a Noiset"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "A nyelv módosításához az alkalmazást újra kell indítani."
@@ -7391,13 +7391,13 @@
     "messageformat": "Képernyőbiztonság"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "A fokozott adatvédelem érdekében tiltsd le a Signal képernyőképeit ezen a számítógépen."
+    "messageformat": "A fokozott adatvédelem érdekében tiltsd le a Noise képernyőképeit ezen a számítógépen."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Kikapcsolod a képernyőbiztonságot?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Ha le van tiltva, ez lehetővé teheti a Microsoft Windows számára, hogy képernyőképeket készítsen a Signalról, és azokat olyan funkciókhoz használja, amelyek nem feltétlenül privátak."
+    "messageformat": "Ha le van tiltva, ez lehetővé teheti a Microsoft Windows számára, hogy képernyőképeket készítsen a Noiseról, és azokat olyan funkciókhoz használja, amelyek nem feltétlenül privátak."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Letiltás"
@@ -7439,13 +7439,13 @@
     "messageformat": "Frissítések keresése"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "A Signal frissítése"
+    "messageformat": "A Noise frissítése"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{totalBytes}/{currentBytes} ({percentage,number,percent}) letöltése..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "A folytatáshoz frissítsd a Signal Desktopot!"
+    "messageformat": "A folytatáshoz frissítsd a Noise Desktopot!"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Frissítés"
@@ -7457,19 +7457,19 @@
     "messageformat": "Frissítés szükséges"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "A Signal használatának folytatásához frissítsd a legújabb verzióra."
+    "messageformat": "A Noise használatának folytatásához frissítsd a legújabb verzióra."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Letöltés {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "A frissítés telepítéséhez indítsd újra a Signalt."
+    "messageformat": "A frissítés telepítéséhez indítsd újra a Noiset."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "A Signal Desktop frissítése nem sikerült, de elérhető egy új verzió. Nyisd meg a {downloadUrl} weboldalt, és telepítsd manuálisan az új verziót, majd lépj kapcsolatba az ügyfélszolgálattal, vagy jelentsd a hibát a problémával kapcsolatban."
+    "messageformat": "A Noise Desktop frissítése nem sikerült, de elérhető egy új verzió. Nyisd meg a {downloadUrl} weboldalt, és telepítsd manuálisan az új verziót, majd lépj kapcsolatba az ügyfélszolgálattal, vagy jelentsd a hibát a problémával kapcsolatban."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal-logó"
+    "messageformat": "Noise-logó"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Tegyél az adataid védelméért!"
@@ -7499,7 +7499,7 @@
     "messageformat": "Hozz létre egy új Signal-fiókot a telefonszámoddal."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal-logó"
+    "messageformat": "Noise-logó"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Vissza"
@@ -7892,7 +7892,7 @@
     "messageformat": "Frissítés szükséges"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "A regisztráció folytatásához frissíts a Signal legújabb verziójára."
+    "messageformat": "A regisztráció folytatásához frissíts a Noise legújabb verziójára."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Frissítés"
@@ -7922,7 +7922,7 @@
     "messageformat": "Segítségkérés"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Nem sikerült bezárni a Signalt.",
+    "messageformat": "Nem sikerült bezárni a Noiset.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "A Signal újabb verziója már telepítve van. Biztosan folytatni szeretnéd?",
+    "messageformat": "A Noise újabb verziója már telepítve van. Biztosan folytatni szeretnéd?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "Kattints az alábbi „{buttonName}” gombra"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Kapcsold be a „Signal” opciót"
+    "messageformat": "Kapcsold be a „Noise” opciót"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Engedélyezd a mikrofon használatát a Signal számára"
+    "messageformat": "Engedélyezd a mikrofon használatát a Noise számára"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Engedélyezd a kamera használatát a Signal számára"
+    "messageformat": "Engedélyezd a kamera használatát a Noise számára"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Ugrás a Beállításokhoz"
@@ -8784,13 +8784,13 @@
     "messageformat": "Új PIN-kód létrehozva!"
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "A Signal asztali számítógépen elérhető változata hamarosan nem fogja támogatni a számítógépeden megtalálható {OS} verziót. A Signal asztali számítógépen elérhető változatának folytatásához frissítsd a számítógéped operációs rendszerét eddig: {expirationDate}. <learnMoreLink>Tudj meg többet</learnMoreLink>"
+    "messageformat": "A Noise asztali számítógépen elérhető változata hamarosan nem fogja támogatni a számítógépeden megtalálható {OS} verziót. A Noise asztali számítógépen elérhető változatának folytatásához frissítsd a számítógéped operációs rendszerét eddig: {expirationDate}. <learnMoreLink>Tudj meg többet</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "A Signal már nem működik ezen a készüléken. A Signal asztali számítógépről elérhető változatának ismételt használatához frissítsd a számítógépeden a(z) {OS} verzióját. <learnMoreLink>Tudj meg többet</learnMoreLink>"
+    "messageformat": "A Noise már nem működik ezen a készüléken. A Noise asztali számítógépről elérhető változatának ismételt használatához frissítsd a számítógépeden a(z) {OS} verzióját. <learnMoreLink>Tudj meg többet</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "A Signal asztali számítógépről elérhető változata már nem működik ezen a számítógépen. A Signal asztali számítógépről elérhető változatának ismételt használatához frissítsd a számítógépeden a(z) {OS} verzióját."
+    "messageformat": "A Noise asztali számítógépről elérhető változata már nem működik ezen a számítógépen. A Noise asztali számítógépről elérhető változatának ismételt használatához frissítsd a számítógépeden a(z) {OS} verzióját."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Szerkesztve"
@@ -9528,14 +9528,14 @@
     "messageformat": "Törlöd az összes adatot?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "A Signal Desktopban jelenleg megtalálható összes adat törlődik. Ezután beolvashatsz egy QR-kódot, és áthelyezheted az üzenetelőzményeidet a telefonodról."
+    "messageformat": "A Noise Desktopban jelenleg megtalálható összes adat törlődik. Ezután beolvashatsz egy QR-kódot, és áthelyezheted az üzenetelőzményeidet a telefonodról."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Ebbe a verzióba néhány kisebb újítás és hibajavítás került annak érdekében, hogy a Signal továbbra is gond nélkül fusson.",
+    "messageformat": "Ebbe a verzióba néhány kisebb újítás és hibajavítás került annak érdekében, hogy a Noise továbbra is gond nélkül fusson.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "További apró módosítások, hibajavítások és teljesítménynövelések. Köszönjük, hogy a Signalt használod!",
+    "messageformat": "További apró módosítások, hibajavítások és teljesítménynövelések. Köszönjük, hogy a Noiset használod!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,7 +9555,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Apró finomítások, hibajavítások és teljesítménynövelések. Köszönjük, hogy a Signalt használod!",
+    "messageformat": "Apró finomítások, hibajavítások és teljesítménynövelések. Köszönjük, hogy a Noiset használod!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {

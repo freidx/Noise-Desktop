@@ -162,10 +162,10 @@
     "messageformat": "უცნობი ჯგუფი"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal-ის გახსნა შეუძლებელია"
+    "messageformat": "Noise-ის გახსნა შეუძლებელია"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "პრობლემის გადასაჭრელად, მიჰყევი აღდგენის გზამკვლევს მხარდაჭერის გვერდზე ან დაუკავშირდი Signal-ის მხარდაჭერის გუნდს, რათა პრობლემის მოგვარებაში დაგეხმაროთ.\n\nთუ Signal-ის გამოყენება დაუყოვნებლივ გჭირდება, შეგიძლია, შენი მონაცემები წაშალო და ეს დესკტოპი თავიდან დააკავშირო. შესაძლებლობა გექნება, შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
+    "messageformat": "პრობლემის გადასაჭრელად, მიჰყევი აღდგენის გზამკვლევს მხარდაჭერის გვერდზე ან დაუკავშირდი Noise-ის მხარდაჭერის გუნდს, რათა პრობლემის მოგვარებაში დაგეხმაროთ.\n\nთუ Noise-ის გამოყენება დაუყოვნებლივ გჭირდება, შეგიძლია, შენი მონაცემები წაშალო და ეს დესკტოპი თავიდან დააკავშირო. შესაძლებლობა გექნება, შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
   },
   "icu:databaseError": {
     "messageformat": "მონაცემთა ბაზის ხარვეზი"
@@ -177,10 +177,10 @@
     "messageformat": "ყველა მონაცემის სამუდამოდ წაშლა"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "შენი მიმოწერის მთელი ისტორია და მედია ფაილები ამ მოწყობილობიდან სამუდამოდ წაიშლება. ეს შენი ტელეფონიდან არცერთ მონაცემს არ წაშლის.\n\nSignal-ის გამოყენებას ამ მოწყობილობაზე ხელახლა დაკავშირების შემდეგ შეძლებ. შესაძლებლობა გექნება, შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
+    "messageformat": "შენი მიმოწერის მთელი ისტორია და მედია ფაილები ამ მოწყობილობიდან სამუდამოდ წაიშლება. ეს შენი ტელეფონიდან არცერთ მონაცემს არ წაშლის.\n\nNoise-ის გამოყენებას ამ მოწყობილობაზე ხელახლა დაკავშირების შემდეგ შეძლებ. შესაძლებლობა გექნება, შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "შენი მონაცემთა ბაზის ვერსია Signal-ის ამ ვერსიას არ ემთხვევა. დარწმუნდი, რომ შენს კომპიუტერში Signal-ის უახლეს ვერსიას ხსნი."
+    "messageformat": "შენი მონაცემთა ბაზის ვერსია Noise-ის ამ ვერსიას არ ემთხვევა. დარწმუნდი, რომ შენს კომპიუტერში Noise-ის უახლეს ვერსიას ხსნი."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "მონაცემთა ბაზის დაშიფვრის გასაღებზე წვდომა შეუძლებელია, რადგან OS-ის დაშიფვრის გასაღების მონაცემები {previousBackend} {currentBackend}-ით შეიცვალა. ეს შეიძლება მოხდეს, თუ დესკტოპის გარემო იცვლება, მაგალითად GNOME-სა და KDE-ს შორის.\n\nგთხოვთ, დესკტოპის წინა გარემოზე გადახვიდე."
@@ -231,7 +231,7 @@
     "messageformat": "ყველას ჩვენება"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal-ის დახურვა"
+    "messageformat": "Noise-ის დახურვა"
   },
   "icu:editMenuUndo": {
     "messageformat": "გაუქმება"
@@ -888,7 +888,7 @@
     "messageformat": "სტიკერების ნაკრების შემქმნელი"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal Desktop-ის შესახებ"
+    "messageformat": "Noise Desktop-ის შესახებ"
   },
   "icu:screenShareWindow": {
     "messageformat": "ეკრანის გაზიარება"
@@ -906,7 +906,7 @@
     "messageformat": "გასვლა"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop-ი"
+    "messageformat": "Noise Desktop-ი"
   },
   "icu:search": {
     "messageformat": "ძიება"
@@ -960,7 +960,7 @@
     "messageformat": "ძებნა მობილურის ნომრით"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Welcome to Signal"
+    "messageformat": "Welcome to Noise"
   },
   "icu:whatsNew": {
     "messageformat": "ნახე {whatsNew} ამ განახლებაში"
@@ -1032,13 +1032,13 @@
     "messageformat": "შენ"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "აუდიო შეტყობინებების გასაგზავნად, მიეცი Signal Desktop-ს წვდომა შენს მიკროფონზე."
+    "messageformat": "აუდიო შეტყობინებების გასაგზავნად, მიეცი Noise Desktop-ს წვდომა შენს მიკროფონზე."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "დასარეკად Signal Desktop-ს შენს მიკროფონზე წვდომა უნდა მისცე."
+    "messageformat": "დასარეკად Noise Desktop-ს შენს მიკროფონზე წვდომა უნდა მისცე."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "ვიდეო ზარების განსახორციელებლად, Signal Desktop-ს შენს კამერაზე წვდომა უნდა მისცე."
+    "messageformat": "ვიდეო ზარების განსახორციელებლად, Noise Desktop-ს შენს კამერაზე წვდომა უნდა მისცე."
   },
   "icu:allowAccess": {
     "messageformat": "წვდომის მიცემა"
@@ -1065,13 +1065,13 @@
     "messageformat": "დადუმებული"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal-ი ვერ განახლდა. <retryUpdateButton>თავიდან სცადე განახლება</retryUpdateButton> ან ხელით გადმოსაწერად {url}-ს ეწვიე. შემდეგ, <contactSupportLink>მხარდაჭერის გუნდს დაუკავშირდი</contactSupportLink> ამ პრობლემის თაობაზე"
+    "messageformat": "Noise-ი ვერ განახლდა. <retryUpdateButton>თავიდან სცადე განახლება</retryUpdateButton> ან ხელით გადმოსაწერად {url}-ს ეწვიე. შემდეგ, <contactSupportLink>მხარდაჭერის გუნდს დაუკავშირდი</contactSupportLink> ამ პრობლემის თაობაზე"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal-ი ვერ განახლდა. ხელით გადმოსაწერად ეწვიე {url}-ს. შემდეგ, <contactSupportLink>მხარდაჭერის გუნდს დაუკავშირდი</contactSupportLink> ამ პრობლემის თაობაზე"
+    "messageformat": "Noise-ი ვერ განახლდა. ხელით გადმოსაწერად ეწვიე {url}-ს. შემდეგ, <contactSupportLink>მხარდაჭერის გუნდს დაუკავშირდი</contactSupportLink> ამ პრობლემის თაობაზე"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "როგორც ჩანს, Signal Desktop-ი macOS კარანტინშია და ავტომატურ განახლებას ვერ შეძლებს. გთხოვთ, {app} Finder-ით {folder}-ში გადატანა სცადო."
+    "messageformat": "როგორც ჩანს, Noise Desktop-ი macOS კარანტინშია და ავტომატურ განახლებას ვერ შეძლებს. გთხოვთ, {app} Finder-ით {folder}-ში გადატანა სცადო."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>დაფიქსირდა მოულოდნელი ხარვეზი.</paragraph><paragraph>გთხოვთ, თავიდან სცადე.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "მიმდინარე ქსელის გამოყენებით Signal-ი ამ მოწყობილობას ვერ დააკავშირებს."
+    "messageformat": "მიმდინარე ქსელის გამოყენებით Noise-ი ამ მოწყობილობას ვერ დააკავშირებს."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "თავიდან ცდა"
@@ -1662,7 +1662,7 @@
     "messageformat": "წავშალოთ ყველა მონაცემი?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "ამ დესკტოპზე Signal-ის სხვა ანგარიშის მიბმას ცდილობ. თუ განაგრძობ, Signal Desktop-ზე ამჟამად არსებული ყველა მონაცემი წაიშლება."
+    "messageformat": "ამ დესკტოპზე Signal-ის სხვა ანგარიშის მიბმას ცდილობ. თუ განაგრძობ, Noise Desktop-ზე ამჟამად არსებული ყველა მონაცემი წაიშლება."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "გაგრძელება"
@@ -1872,7 +1872,7 @@
     "messageformat": "ავტომატური ვერიფიკაცია გასაღებით"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "თუ ეს ჩართული იქნება, Signal-ი ერთი ერთზე ჩატების დაშიფვრის ავტომატურ ვერიფიკაციას ცდის."
+    "messageformat": "თუ ეს ჩართული იქნება, Noise-ი ერთი ერთზე ჩატების დაშიფვრის ავტომატურ ვერიფიკაციას ცდის."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "გაიგე მეტი"
@@ -1890,7 +1890,7 @@
     "messageformat": "Sorry, you have too many devices linked already. Try removing some."
   },
   "icu:installTooOld": {
-    "messageformat": "განაახლე Signal-ი ამ მოწყობილობაზე, რომ შენს ტელეფონს დაუკავშირო."
+    "messageformat": "განაახლე Noise-ი ამ მოწყობილობაზე, რომ შენს ტელეფონს დაუკავშირო."
   },
   "icu:installErrorHeader": {
     "messageformat": "Something went wrong!"
@@ -2178,13 +2178,13 @@
     "messageformat": "მიმდინარეობს ხელახლა დაკავშირება…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "შენი კავშირი გაწყდა. Signal-ი თავიდან უკავშირდება."
+    "messageformat": "შენი კავშირი გაწყდა. Noise-ი თავიდან უკავშირდება."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal-ი აზიარებს {window}-ს."
+    "messageformat": "Noise-ი აზიარებს {window}-ს."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "მიმდინარეობს Signal-ზე ეკრანის გაზიარება"
+    "messageformat": "მიმდინარეობს Noise-ზე ეკრანის გაზიარება"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "მიმდინარეობს ხელახლა დაკავშირება…"
@@ -2205,7 +2205,7 @@
     "messageformat": "საჭიროა ნებართვა"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal-ს შენი კომპიუტერის ეკრანის ჩანაწერისთვის  ნებართვა სჭირდება."
+    "messageformat": "Noise-ს შენი კომპიუტერის ეკრანის ჩანაწერისთვის  ნებართვა სჭირდება."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "სისტემის პარამეტრებში გადასვლა."
@@ -2214,7 +2214,7 @@
     "messageformat": "დააწკაპუნე დაბლოკვის ხატულაზე ქვედა მარცხენა მხარეს და შეიყვანე შენი კომპიუტერის პაროლი."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "მარჯვნივ, Signal-ის გვერდით ფანჯარა მონიშნე. თუ სიაში ვერ ხედავ Signal-ს, დააჭირე + -ზე მის დასამატებლად."
+    "messageformat": "მარჯვნივ, Noise-ის გვერდით ფანჯარა მონიშნე. თუ სიაში ვერ ხედავ Noise-ს, დააჭირე + -ზე მის დასამატებლად."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "სისტემის პარამეტრების გახსნა"
@@ -2244,10 +2244,10 @@
     "messageformat": "ტექსტის არჩევისას ფორმატირების ოფციის ჩვენება"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "მართლწერის შემოწმება ჩაირთვება Signal-ის შემდეგი გაშვებისას."
+    "messageformat": "მართლწერის შემოწმება ჩაირთვება Noise-ის შემდეგი გაშვებისას."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "მართლწერის შემოწმება გამოირთვება Signal-ის შემდეგი გაშვებისას."
+    "messageformat": "მართლწერის შემოწმება გამოირთვება Noise-ის შემდეგი გაშვებისას."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "სისტემურ უჯრამდე დაპატარავება"
@@ -2271,7 +2271,7 @@
     "messageformat": "წავშალოთ ყველა მონაცემი?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "გსურს, Signal Desktop-ის ამ ვერსიიდან ყველა მონაცემი და მიმოწერა წაშალო? შენი Signal-ის პროფილი და მონაცემები შენს ტელეფონზე ან სხვა დაკავშირებულ მოწყობილობებზე არ წაიშლება."
+    "messageformat": "გსურს, Noise Desktop-ის ამ ვერსიიდან ყველა მონაცემი და მიმოწერა წაშალო? შენი Signal-ის პროფილი და მონაცემები შენს ტელეფონზე ან სხვა დაკავშირებულ მოწყობილობებზე არ წაიშლება."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "მიმდინარეობს გათიშვა და ყველა მონაცემის წაშლა…"
@@ -2310,7 +2310,7 @@
     "messageformat": "წაშლა"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "შენ გაქვს მოძველებული მონაცემები Signal Desktop-ის წინა ინსტალაციისდან. თუ გაგრძელებას აირჩევ, ის წაიშლება და ნულიდან დაიწყებ."
+    "messageformat": "შენ გაქვს მოძველებული მონაცემები Noise Desktop-ის წინა ინსტალაციისდან. თუ გაგრძელებას აირჩევ, ის წაიშლება და ნულიდან დაიწყებ."
   },
   "icu:deleteOldData": {
     "messageformat": "ძველი მონაცემების წაშლა"
@@ -2367,7 +2367,7 @@
     "messageformat": "ნაწილობრივ წაიშალა, დეტალებისთვის დააჭირე"
   },
   "icu:expiredWarning": {
-    "messageformat": "This version of Signal Desktop has expired. Please upgrade to the latest version to continue messaging."
+    "messageformat": "This version of Noise Desktop has expired. Please upgrade to the latest version to continue messaging."
   },
   "icu:upgrade": {
     "messageformat": "დააჭირე signal.org/download-ზე გადასასვლელად"
@@ -2412,7 +2412,7 @@
     "messageformat": "გუშინ {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "შესაძლოა, Signal-მა შემომავალი შეტყობინება ვერ დაამუშავა."
+    "messageformat": "შესაძლოა, Noise-მა შემომავალი შეტყობინება ვერ დაამუშავა."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "შეტყობინების ზომა ზედმეტად დიდია."
@@ -2637,13 +2637,13 @@
     "messageformat": "ჯგუფი ვერ განახლდა. შეამოწმე შენი ინტერნეტ კავშირი და თავიდან სცადე."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "დააწკაპუნე, რომ Signal Desktop-ი ხელახლა დააკავშირო შენს მობილურ მოწყობილობასთან და მიმოწერა განაგრძო."
+    "messageformat": "დააწკაპუნე, რომ Noise Desktop-ი ხელახლა დააკავშირო შენს მობილურ მოწყობილობასთან და მიმოწერა განაგრძო."
   },
   "icu:unlinked": {
     "messageformat": "Unlinked"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "დააკლიკე ხელახლა რეგისტრაციისთვის და მიმოწერის გასაგრძელებლად. Signal Desktop რეგისტრაციიდან მოხსნილია, სავარაუდოდ იმიტომ, რომ შენი ტელეფონის ნომერი Signal-ში სხვა მოწყობილობაზე დაარეგისტრირე."
+    "messageformat": "დააკლიკე ხელახლა რეგისტრაციისთვის და მიმოწერის გასაგრძელებლად. Noise Desktop რეგისტრაციიდან მოხსნილია, სავარაუდოდ იმიტომ, რომ შენი ტელეფონის ნომერი Signal-ში სხვა მოწყობილობაზე დაარეგისტრირე."
   },
   "icu:unregistered": {
     "messageformat": "აღარაა რეგისტრირებული"
@@ -2655,16 +2655,16 @@
     "messageformat": "განახლების ხელახლა ცდა"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "დააჭირე Signal-ის გადასატვირტად"
+    "messageformat": "დააჭირე Noise-ის გადასატვირტად"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "დააჭირე განახლების გადმოსაწერად"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal-ი ვერ განახლდა. დააწკაპუნე თავიდან საცდელად."
+    "messageformat": "Noise-ი ვერ განახლდა. დააწკაპუნე თავიდან საცდელად."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Restart Signal"
+    "messageformat": "Restart Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "განახლების იგნორირება"
@@ -3267,16 +3267,16 @@
     "messageformat": "{contact} -მა გამოგიგზავნა შეტყობინება, რომლის დამუშავება ან ჩვენება შეუძლებელია, რადგან ის Signal-ის ახალ ფუნქციას იყენებს."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "შეგიძლია {contact} -ს სთხოვო თავიდან გამოგიგზავნოს ეს შეტყობინება ახლა, როცა უკვე Signal-ის განახლებულ ვერსიას იყენებ."
+    "messageformat": "შეგიძლია {contact} -ს სთხოვო თავიდან გამოგიგზავნოს ეს შეტყობინება ახლა, როცა უკვე Noise-ის განახლებულ ვერსიას იყენებ."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "შენი ერთ-ერთი მოწყობილობიდან გაგზავნილი შეტყობინების დამუშავება ან ჩვენება შეუძლებელია, რადგან იქ გამოყენებულია Signal-ის ახალ ფუნქცია."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "ახლა, როცა უკვე Signal-ის განახლებულ ვერსიას იყენებ, მსგავსი შეტყობინებები დასინქრონიზირდება."
+    "messageformat": "ახლა, როცა უკვე Noise-ის განახლებულ ვერსიას იყენებ, მსგავსი შეტყობინებები დასინქრონიზირდება."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal-ის განახლება"
+    "messageformat": "Noise-ის განახლება"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "ნანახია"
@@ -3852,10 +3852,10 @@
     "messageformat": "უპასუხო ვიდეო ზარი"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal-ი ისევ მუშაობს"
+    "messageformat": "Noise-ი ისევ მუშაობს"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal-ი იმუშავებს შეტყობინებების ჭრილში. შეგიძლია ეს Signal-ის პარამეტრებიდან შეცვალო."
+    "messageformat": "Noise-ი იმუშავებს შეტყობინებების ჭრილში. შეგიძლია ეს Noise-ის პარამეტრებიდან შეცვალო."
   },
   "icu:incomingAudioCall": {
     "messageformat": "შემომავალი ხმოვანი ზარი"
@@ -4215,7 +4215,7 @@
     "messageformat": "ბმულის უცნობი ვერსია"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "ეს ბმული არ არის მხარდაჭერილი Signal Desktop-ის ამ ვერსიაზე."
+    "messageformat": "ეს ბმული არ არის მხარდაჭერილი Noise Desktop-ის ამ ვერსიაზე."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "ჯგუფში გაწევრიანება ვერ მოხერხდა"
@@ -5031,7 +5031,7 @@
     "messageformat": "ეს ადამიანი Signal-ს არ იყენებს"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop-ს არ აქვს Signal-ის გარე კონტაქტებთან მიმოწერის მხარდაჭერა. შესათავაზე ამ ადამიანს გადმოწეროს Signal-ი უფრო უსაფრთხო მიმოწერის გამოცდილების მისაღებად."
+    "messageformat": "Noise Desktop-ს არ აქვს Signal-ის გარე კონტაქტებთან მიმოწერის მხარდაჭერა. შესათავაზე ამ ადამიანს გადმოწეროს Signal-ი უფრო უსაფრთხო მიმოწერის გამოცდილების მისაღებად."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "კონტაქტის რეგისტრაციის სტატუსის შემოწმება"
@@ -6190,7 +6190,7 @@
     "messageformat": "გსურს ამ ცვლილებების გაუქმება?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "გსურს Signal-ი დახურო და ზარი დაასრულო?"
+    "messageformat": "გსურს Noise-ი დახურო და ზარი დაასრულო?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "ახლა არა"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} შესრულდა"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "არ ჩახურო Signal-ი"
+    "messageformat": "არ ჩახურო Noise-ი"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "ვაბამთ მოწყობილობას"
@@ -6788,7 +6788,7 @@
     "messageformat": "ჩატის ისტორიის გადმოტანა ვერ მოხერხდა"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "შენი ჩატის ისტორიის გადატანა შეუძლებელია, რადგან Signal-ს დისკზე ფაილების ჩაწერის ნებართვა არ აქვს. შენი დისკის ნებართვების შეცვლა ან სისტემის პარამეტრების განახლება სცადე და თავიდან გადაიტანე."
+    "messageformat": "შენი ჩატის ისტორიის გადატანა შეუძლებელია, რადგან Noise-ს დისკზე ფაილების ჩაწერის ნებართვა არ აქვს. შენი დისკის ნებართვების შეცვლა ან სისტემის პარამეტრების განახლება სცადე და თავიდან გადაიტანე."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "მიმდინარეობს სათადარიგო ასლების ექსპორტირება"
@@ -7376,7 +7376,7 @@
     "messageformat": "დაყენება"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "გამოსაყენებლად გადატვირთე Signal-ი"
+    "messageformat": "გამოსაყენებლად გადატვირთე Noise-ი"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "ენის შესაცვლელად აპი უნდა გადაიტვირთოს."
@@ -7391,13 +7391,13 @@
     "messageformat": "ეკრანის უსაფრთხოება"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "დამატებითი კონფიდენციალურობისთვის, ამ კომპიუტერზე Signal-ის სქრინშოთების პრევენცია."
+    "messageformat": "დამატებითი კონფიდენციალურობისთვის, ამ კომპიუტერზე Noise-ის სქრინშოთების პრევენცია."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "გსურს ეკრანის უსაფრთხოების გათიშვა?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "გამორთვის შემთხვევაში, Microsoft Windows-ს საშუალება ექნება Signal-ის სქრინშოთები გადაიღოს და ისინი არაკონფიდენციალური ფუნქციებისთვის გამოიყენოს."
+    "messageformat": "გამორთვის შემთხვევაში, Microsoft Windows-ს საშუალება ექნება Noise-ის სქრინშოთები გადაიღოს და ისინი არაკონფიდენციალური ფუნქციებისთვის გამოიყენოს."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "გამორთვა"
@@ -7439,13 +7439,13 @@
     "messageformat": "შეამოწმე განახლებების სანახავად"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "მიმდინარეობს Signal-ის განახლება"
+    "messageformat": "მიმდინარეობს Noise-ის განახლება"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "იწერება {currentBytes} {totalBytes}-დან ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "გასაგრძელებლად განაახლე Signal Desktop."
+    "messageformat": "გასაგრძელებლად განაახლე Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "განახლება"
@@ -7457,19 +7457,19 @@
     "messageformat": "საჭიროა განახლება"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal-ის გამოყენების გასაგრძელებლად უახლესი ვერსია უნდა გადმოწერო."
+    "messageformat": "Noise-ის გამოყენების გასაგრძელებლად უახლესი ვერსია უნდა გადმოწერო."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "გადმოიწერე {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "გადატვირთე Signal-ი, რომ განახლება გადმოწერო."
+    "messageformat": "გადატვირთე Noise-ი, რომ განახლება გადმოწერო."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop-ის განახლება ვერ მოხერხდა, მაგრამ ახალი ვერსია ხელმისაწვდომია. გადადი {downloadUrl}-ზე და ახალი ვერსია ხელით გადმოწერე, შემდეგ ან მხარდაჭერის გუნდს დაუკავშირდი, ან ამ პრობლემის შესახებ განაცხადე."
+    "messageformat": "Noise Desktop-ის განახლება ვერ მოხერხდა, მაგრამ ახალი ვერსია ხელმისაწვდომია. გადადი {downloadUrl}-ზე და ახალი ვერსია ხელით გადმოწერე, შემდეგ ან მხარდაჭერის გუნდს დაუკავშირდი, ან ამ პრობლემის შესახებ განაცხადე."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal-ის ლოგო"
+    "messageformat": "Noise-ის ლოგო"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "მუდამ თან ატარე კონფიდენციალურობა."
@@ -7499,7 +7499,7 @@
     "messageformat": "შექმენი Signal-ის ახალი ანგარიში შენი მობილურის ნომრით."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal-ის ლოგო"
+    "messageformat": "Noise-ის ლოგო"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "უკან"
@@ -7892,7 +7892,7 @@
     "messageformat": "საჭიროა განახლება"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "გთხოვთ, რეგისტრაციის გასაგრძელებლად Signal-ი უახლეს ვერსიამდე განაახლო."
+    "messageformat": "გთხოვთ, რეგისტრაციის გასაგრძელებლად Noise-ი უახლეს ვერსიამდე განაახლო."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "განახლება"
@@ -7922,7 +7922,7 @@
     "messageformat": "მხარდაჭერის გუნდთან დაკავშირება"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal-ის დახურვა შეუძლებელია.",
+    "messageformat": "Noise-ის დახურვა შეუძლებელია.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal-ის უახლესი ვერსია უკვე გადმოწერილია. დარწმუნებული ხარ, რომ გსურს გააგრძელო?",
+    "messageformat": "Noise-ის უახლესი ვერსია უკვე გადმოწერილია. დარწმუნებული ხარ, რომ გსურს გააგრძელო?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "ქვემოთ მოცემულ \"{buttonName}-ზე\" დააწკაპუნე"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "ჩართე \"Signal\""
+    "messageformat": "ჩართე \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "მიეცი Signal-ს მიკროფონზე წვდომა"
+    "messageformat": "მიეცი Noise-ს მიკროფონზე წვდომა"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "მიეცი Signal-ს კამერაზე წვდომა"
+    "messageformat": "მიეცი Noise-ს კამერაზე წვდომა"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "შედი პარამეტრებში"
@@ -8784,13 +8784,13 @@
     "messageformat": "ახალი პინ-კოდი შეიქმნა."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktop-ს მალე აღარ ექნება შენი კომპიუტერის {OS} ვერსიის მხარდაჭერა. Signal-ის გამოყენების გასაგრძელებლად, განაახლე შენი კომპიუტერის ოპერაციული სისტემა {expirationDate}-მდე. <learnMoreLink>გაიგე მეტი</learnMoreLink>"
+    "messageformat": "Noise desktop-ს მალე აღარ ექნება შენი კომპიუტერის {OS} ვერსიის მხარდაჭერა. Noise-ის გამოყენების გასაგრძელებლად, განაახლე შენი კომპიუტერის ოპერაციული სისტემა {expirationDate}-მდე. <learnMoreLink>გაიგე მეტი</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop-ი ამ კომპიუტერზე აღარ მუშაობს. იმისათვის, რომ Signal Desktop-ის გამოყენება ისევ შეძლო, შენი კომპიუტერის {OS}-ის ვერსია განაახლე. <learnMoreLink>გაიგე მეტი</learnMoreLink>"
+    "messageformat": "Noise Desktop-ი ამ კომპიუტერზე აღარ მუშაობს. იმისათვის, რომ Noise Desktop-ის გამოყენება ისევ შეძლო, შენი კომპიუტერის {OS}-ის ვერსია განაახლე. <learnMoreLink>გაიგე მეტი</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop-ი ამ კომპიუტერზე აღარ მუშაობს. იმისათვის, რომ Signal Desktop-ის გამოყენება ისევ შეძლო, შენი კომპიუტერის {OS}-ის ვერსია განაახლე."
+    "messageformat": "Noise Desktop-ი ამ კომპიუტერზე აღარ მუშაობს. იმისათვის, რომ Noise Desktop-ის გამოყენება ისევ შეძლო, შენი კომპიუტერის {OS}-ის ვერსია განაახლე."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "დარედაქტებული"
@@ -9528,14 +9528,14 @@
     "messageformat": "წავშალოთ ყველა მონაცემი?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Signal Desktop-ზე ამჟამად არსებული ყველა მონაცემი წაიშლება. ამის შემდეგ შეძლებ QR კოდი დაასკანირო და შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
+    "messageformat": "Noise Desktop-ზე ამჟამად არსებული ყველა მონაცემი წაიშლება. ამის შემდეგ შეძლებ QR კოდი დაასკანირო და შენი მობილურიდან მიმოწერის ისტორია გადმოიტანო."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "ეს ვერსია შეიცავს უამრავ მცირე შესწორებას და ბაგების გამოსწორებებს Signal-ის შეუფერხებლად მუშაობის შესანარჩუნებლად.",
+    "messageformat": "ეს ვერსია შეიცავს უამრავ მცირე შესწორებას და ბაგების გამოსწორებებს Noise-ის შეუფერხებლად მუშაობის შესანარჩუნებლად.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "დამატებითი პატარა შესწორებები, ბაგების გამართვები და წარმადობის გაუმჯობესებები. მადლობა, რომ Signal-ს იყენებ!",
+    "messageformat": "დამატებითი პატარა შესწორებები, ბაგების გამართვები და წარმადობის გაუმჯობესებები. მადლობა, რომ Noise-ს იყენებ!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9559,7 +9559,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop-ზე უკვე კონტაქტების გაზიარებაც შესაძლებელია."
+    "messageformat": "Noise Desktop-ზე უკვე კონტაქტების გაზიარებაც შესაძლებელია."
   },
   "icu:WhatsNew__8.34--1": {
     "messageformat": "დაკავშირებული აუდიო მოწყობილობების მართვისა და პერფორმანსის გაუმჯობესება."

@@ -162,10 +162,10 @@
     "messageformat": "Tundmatu grupp"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signalit ei saa avada"
+    "messageformat": "Noiseit ei saa avada"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Selle probleemi lahendamiseks järgi kasutajatoe lehel toodud juhiseid või võta Signaliga ühendust abi saamiseks.\n\nKui sul on vaja Signalit kohe kasutada, saad oma andmed kustutada ja selle arvuti uuesti siduda. Sul on võimalik oma telefonist sõnumiajalugu üle kopeerida."
+    "messageformat": "Selle probleemi lahendamiseks järgi kasutajatoe lehel toodud juhiseid või võta Noiseiga ühendust abi saamiseks.\n\nKui sul on vaja Noiseit kohe kasutada, saad oma andmed kustutada ja selle arvuti uuesti siduda. Sul on võimalik oma telefonist sõnumiajalugu üle kopeerida."
   },
   "icu:databaseError": {
     "messageformat": "Andmebaasi tõrge"
@@ -177,10 +177,10 @@
     "messageformat": "Kustuta jäädavalt kõik andmed"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Kogu sinu sõnumiajalugu ja meedia kustutatakse sellest seadmest jäädavalt. Selle käigus ei kustutata andmeid sinu telefonist.\n\nSaad Signalit selles seadmes kasutada, kui selle taasühendad. Sul on võimalik oma telefonist sõnumiajalugu üle kopeerida."
+    "messageformat": "Kogu sinu sõnumiajalugu ja meedia kustutatakse sellest seadmest jäädavalt. Selle käigus ei kustutata andmeid sinu telefonist.\n\nSaad Noiseit selles seadmes kasutada, kui selle taasühendad. Sul on võimalik oma telefonist sõnumiajalugu üle kopeerida."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Sinu andmebaasi versioon ei klapi selle Signali versiooniga. Veendu, et avasid oma arvutis uusima Signali versiooni."
+    "messageformat": "Sinu andmebaasi versioon ei klapi selle Noisei versiooniga. Veendu, et avasid oma arvutis uusima Noisei versiooni."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Andmebaasi krüptimisvõtmele ei pääsenud ligi, sest operatsioonisüsteemi krüptimise võtmerõngas {previousBackend} asendus uuega {currentBackend}. See võib juhtuda, kui töölauakeskkond muutub, näiteks GNOME'i ja KDE vahel.\n\nPalun pöördu tagasi endise töölauakeskkonna juurde."
@@ -231,7 +231,7 @@
     "messageformat": "Näita kõiki"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Välju Signalist"
+    "messageformat": "Välju Noiseist"
   },
   "icu:editMenuUndo": {
     "messageformat": "Võta tagasi"
@@ -888,7 +888,7 @@
     "messageformat": "Kleebisepaki looja"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Teave Signal Desktopi kohta"
+    "messageformat": "Teave Noise Desktopi kohta"
   },
   "icu:screenShareWindow": {
     "messageformat": "Ekraani jagamine"
@@ -906,7 +906,7 @@
     "messageformat": "Välju"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Otsi"
@@ -960,7 +960,7 @@
     "messageformat": "Otsi telefoninumbri järgi"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Tere tulemast Signalisse"
+    "messageformat": "Tere tulemast Noiseisse"
   },
   "icu:whatsNew": {
     "messageformat": "Vaata {whatsNew} selles versioonis"
@@ -1032,13 +1032,13 @@
     "messageformat": "Sina"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Häälsõnumite saatmiseks luba Signal Desktopil oma mikrofoni kasutada."
+    "messageformat": "Häälsõnumite saatmiseks luba Noise Desktopil oma mikrofoni kasutada."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Häälkõnede tegemiseks pead andma Signal Desktop-ile mikrofonile ligipääsu."
+    "messageformat": "Häälkõnede tegemiseks pead andma Noise Desktop-ile mikrofonile ligipääsu."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Videokõnede tegemiseks pead andma Signal Desktop-ile kaamerale ligipääsu."
+    "messageformat": "Videokõnede tegemiseks pead andma Noise Desktop-ile kaamerale ligipääsu."
   },
   "icu:allowAccess": {
     "messageformat": "Luba ligipääs"
@@ -1065,13 +1065,13 @@
     "messageformat": "Vaigistatud"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signalit ei saanud uuendada. <retryUpdateButton>Proovi uuesti uuendada</retryUpdateButton> või külasta lehte {url}, et see käsitsi paigaldada. Seejärel <contactSupportLink>palun võta ühendust kasutajatoega</contactSupportLink> ning kirjelda probleemi"
+    "messageformat": "Noiseit ei saanud uuendada. <retryUpdateButton>Proovi uuesti uuendada</retryUpdateButton> või külasta lehte {url}, et see käsitsi paigaldada. Seejärel <contactSupportLink>palun võta ühendust kasutajatoega</contactSupportLink> ning kirjelda probleemi"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signalit ei saanud uuendada. Külasta lehte {url}, et see käsitsi paigaldada. Seejärel <contactSupportLink>palun võta ühendust kasutajatoega</contactSupportLink> ning kirjelda probleemi"
+    "messageformat": "Noiseit ei saanud uuendada. Külasta lehte {url}, et see käsitsi paigaldada. Seejärel <contactSupportLink>palun võta ühendust kasutajatoega</contactSupportLink> ning kirjelda probleemi"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop on tõenäoliselt macOS-i karantiinis ja seda pole võimalik automaatselt uuendada. Palun teisalda {app} kausta {folder} Finderi abil."
+    "messageformat": "Noise Desktop on tõenäoliselt macOS-i karantiinis ja seda pole võimalik automaatselt uuendada. Palun teisalda {app} kausta {folder} Finderi abil."
   },
   "icu:ok": {
     "messageformat": "Sobib"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>Tekkis ootamatu tõrge.</paragraph><paragraph>Palun proovi uuesti.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal ei saa seda seadet sinu praeguse võrgu kaudu linkida."
+    "messageformat": "Noise ei saa seda seadet sinu praeguse võrgu kaudu linkida."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Proovi uuesti"
@@ -1662,7 +1662,7 @@
     "messageformat": "Kas kustutada kõik andmed?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Sa üritad selle arvutiga siduda teist Signali kontot. Kui jätkad, kustutatakse kõik praegu Signal Desktopis olevad andmed."
+    "messageformat": "Sa üritad selle arvutiga siduda teist Signali kontot. Kui jätkad, kustutatakse kõik praegu Noise Desktopis olevad andmed."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Jätka"
@@ -1872,7 +1872,7 @@
     "messageformat": "Võtme automaatne kontroll"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Kui see on lubatud, proovib Signal automaatselt kontrollida üks-ühele vestluste krüptimist."
+    "messageformat": "Kui see on lubatud, proovib Noise automaatselt kontrollida üks-ühele vestluste krüptimist."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Uuri lähemalt"
@@ -1890,7 +1890,7 @@
     "messageformat": "Kahjuks on sul juba liiga palju ühendatud seadmeid. Proovi mõni eemaldada."
   },
   "icu:installTooOld": {
-    "messageformat": "Telefoni ühendamiseks pead selles seadmes Signalit uuendama."
+    "messageformat": "Telefoni ühendamiseks pead selles seadmes Noiseit uuendama."
   },
   "icu:installErrorHeader": {
     "messageformat": "Midagi läks valesti!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Ühenduse taastamine…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Sinu ühendus katkes. Signal proovib ühendust taastada."
+    "messageformat": "Sinu ühendus katkes. Noise proovib ühendust taastada."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal jagab {window}."
+    "messageformat": "Noise jagab {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signali ekraanijagamine on aktiivne"
+    "messageformat": "Noisei ekraanijagamine on aktiivne"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Ühenduse taastamine…"
@@ -2205,7 +2205,7 @@
     "messageformat": "Juurdepääs on vajalik"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal vajab juurdepääsu sinu arvuti ekraanisalvestusele."
+    "messageformat": "Noise vajab juurdepääsu sinu arvuti ekraanisalvestusele."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Mine süsteemi sätetesse (System Preferences)."
@@ -2214,7 +2214,7 @@
     "messageformat": "Klõpsa vasakul all asuval lukuikoonil ja sisesta enda parool selles arvutis."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Paremal pool märgista Signali kõrval olev kasti. Kui sa ei näe Signalit nimekirjas, siis klõpsa \"+\" ja lisa see."
+    "messageformat": "Paremal pool märgista Noisei kõrval olev kasti. Kui sa ei näe Noiseit nimekirjas, siis klõpsa \"+\" ja lisa see."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Ava süsteemi sätted (System Preferences)"
@@ -2244,10 +2244,10 @@
     "messageformat": "Võimalda teksti vormindamise hüpikaken, kui tekst on valitud"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Õigekirja kontroll lubatakse järgmisel Signali käivitamisel."
+    "messageformat": "Õigekirja kontroll lubatakse järgmisel Noisei käivitamisel."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Õigekirja kontroll keelatakse järgmisel Signali käivitamisel."
+    "messageformat": "Õigekirja kontroll keelatakse järgmisel Noisei käivitamisel."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimeeri süsteemisalve"
@@ -2271,7 +2271,7 @@
     "messageformat": "Kas kustutada kõik andmed?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Kas kustutada sellest Signal Desktopi versioonist kõik andmed ja sõnumid? Sinu Signali kontot ja telefonis või muudes lingitud seadmetes olevaid andmeid ei kustutata."
+    "messageformat": "Kas kustutada sellest Noise Desktopi versioonist kõik andmed ja sõnumid? Sinu Signali kontot ja telefonis või muudes lingitud seadmetes olevaid andmeid ei kustutata."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Ühenduse lõpetamine ja kõigi andmete kustutamine …"
@@ -2310,7 +2310,7 @@
     "messageformat": "Kustuta"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Sul on Signal Desktop-i varasematest paigaldustest jäänud üleliigseid andmeid. Kui valid jätkamise, siis need andmed kustutatakse ja sa alustad algusest peale."
+    "messageformat": "Sul on Noise Desktop-i varasematest paigaldustest jäänud üleliigseid andmeid. Kui valid jätkamise, siis need andmed kustutatakse ja sa alustad algusest peale."
   },
   "icu:deleteOldData": {
     "messageformat": "Kustuta vanad andmed"
@@ -2367,7 +2367,7 @@
     "messageformat": "Osaliselt kustutatud, üksikasjade nägemiseks klõpsa"
   },
   "icu:expiredWarning": {
-    "messageformat": "See Signal Desktopi versioon on aegunud. Palun uuenda uusimale versioonile sõnumite saatmiseks jätkamiseks."
+    "messageformat": "See Noise Desktopi versioon on aegunud. Palun uuenda uusimale versioonile sõnumite saatmiseks jätkamiseks."
   },
   "icu:upgrade": {
     "messageformat": "Klõpsa aadressile signal.org/download minemiseks"
@@ -2412,7 +2412,7 @@
     "messageformat": "Eile {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signalil võib olla probleeme sissetuleva sõnumi töötlemisega."
+    "messageformat": "Noiseil võib olla probleeme sissetuleva sõnumi töötlemisega."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Sõnumi sisu on liiga pikk."
@@ -2637,13 +2637,13 @@
     "messageformat": "Grupi uuendamine ei õnnestunud. Kontrolli internetiühendust ja proovi uuesti."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Klõpsa Signal Desktopi nutiseadmega ühendamiseks, et jätkata sõnumite saatmisega."
+    "messageformat": "Klõpsa Noise Desktopi nutiseadmega ühendamiseks, et jätkata sõnumite saatmisega."
   },
   "icu:unlinked": {
     "messageformat": "Ühendus eemaldatud"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Klõpsa, et uuesti registreerida ja jätkata sõnumite saatmist. Tõenäoliselt ei ole Signal Desktop enam registreeritud seepärast, et sa registreerisid oma telefoninumbri Signalis teises seadmes."
+    "messageformat": "Klõpsa, et uuesti registreerida ja jätkata sõnumite saatmist. Tõenäoliselt ei ole Noise Desktop enam registreeritud seepärast, et sa registreerisid oma telefoninumbri Signalis teises seadmes."
   },
   "icu:unregistered": {
     "messageformat": "Ei ole enam registreeritud"
@@ -2655,16 +2655,16 @@
     "messageformat": "Proovi uuesti uuendada"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Klõpsa Signali taaskäivitamiseks"
+    "messageformat": "Klõpsa Noisei taaskäivitamiseks"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Klõpsa uuenduse allalaadimiseks"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signalit ei saanud uuendada. Klõpsa, et uuesti proovida."
+    "messageformat": "Noiseit ei saanud uuendada. Klõpsa, et uuesti proovida."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Taaskäivita Signal"
+    "messageformat": "Taaskäivita Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Ignoreeri uuendust"
@@ -3267,16 +3267,16 @@
     "messageformat": "{contact} saatis sulle sõnumi, mida ei saa töödelda või kuvada, sest see kasutab Signali uut funktsionaalsust."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Nüüd, kui kasutad Signali uuendatud versiooni, siis palu kontaktil {contact} sõnum uuesti saata."
+    "messageformat": "Nüüd, kui kasutad Noisei uuendatud versiooni, siis palu kontaktil {contact} sõnum uuesti saata."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Üks sinu seadmetest saatis sõnumi, mida ei saa töödelda või kuvada, sest see kasutab Signali uut funktsionaalsust."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Tulevikusõnumid nagu see sünkroniseeritakse nüüd, kui kasutad värskendatud Signali versiooni."
+    "messageformat": "Tulevikusõnumid nagu see sünkroniseeritakse nüüd, kui kasutad värskendatud Noisei versiooni."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Uuenda Signalit"
+    "messageformat": "Uuenda Noiseit"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Vaadatud"
@@ -3852,10 +3852,10 @@
     "messageformat": "Vastamata videokõne"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal töötab endiselt"
+    "messageformat": "Noise töötab endiselt"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal jääb teavituste alal tööle. Saad seda Signali sätete alt muuta."
+    "messageformat": "Noise jääb teavituste alal tööle. Saad seda Noisei sätete alt muuta."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Sissetulev häälkõne"
@@ -4215,7 +4215,7 @@
     "messageformat": "Tundmatu lingi versioon"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "See Signal Desktop ei toeta seda linki."
+    "messageformat": "See Noise Desktop ei toeta seda linki."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Grupiga ei saa liituda"
@@ -5031,7 +5031,7 @@
     "messageformat": "See isik ei kasuta Signalit"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop ei toeta sõnumite vahetamist kontaktidega, kes ei kasuta Signalit. Palu sellel isikul turvalisema sõnumivahetuskogemuse saamiseks Signal paigaldada."
+    "messageformat": "Noise Desktop ei toeta sõnumite vahetamist kontaktidega, kes ei kasuta Signalit. Palu sellel isikul turvalisema sõnumivahetuskogemuse saamiseks Signal paigaldada."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Kontakti registreerumisoleku kontrollimine"
@@ -6190,7 +6190,7 @@
     "messageformat": "Kas sa soovid neid muudatusi tühistada?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Kas sulgeda Signal ja lõpetada kõne?"
+    "messageformat": "Kas sulgeda Noise ja lõpetada kõne?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Mitte praegu"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} valmis"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Ära sulge Signalit"
+    "messageformat": "Ära sulge Noiseit"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Seadme linkimine"
@@ -6788,7 +6788,7 @@
     "messageformat": "Vestlusajalugu ei saa eksportida"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Sinu vestlusajalugu ei saa eksportida, kuna Signalil pole luba kettale faile kirjutada. Proovi muuta oma ketta õigusi või värskendada süsteemi sätteid ja seejärel ekspordi uuesti."
+    "messageformat": "Sinu vestlusajalugu ei saa eksportida, kuna Noiseil pole luba kettale faile kirjutada. Proovi muuta oma ketta õigusi või värskendada süsteemi sätteid ja seejärel ekspordi uuesti."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Varukoopia eksportimine"
@@ -7376,7 +7376,7 @@
     "messageformat": "Määra"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Taaskäivita Signal, et muudatused rakenduksid"
+    "messageformat": "Taaskäivita Noise, et muudatused rakenduksid"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Keele vahetamiseks tuleb äpp taaskäivitada."
@@ -7391,13 +7391,13 @@
     "messageformat": "Ekraani turvalisus"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Täiendava privaatsuse huvides keela selles arvutis Signali kuvatõmmised."
+    "messageformat": "Täiendava privaatsuse huvides keela selles arvutis Noisei kuvatõmmised."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Kas lülitada ekraani turvalisus välja?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Kui see on välja lülitatud, võib see tähendada, et Microsoft Windows võib jäädvustada Signalist ekraanipilte ja kasutada neid funktsioonide puhul, mis ei pruugi olla privaatsed."
+    "messageformat": "Kui see on välja lülitatud, võib see tähendada, et Microsoft Windows võib jäädvustada Noiseist ekraanipilte ja kasutada neid funktsioonide puhul, mis ei pruugi olla privaatsed."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Keela"
@@ -7439,13 +7439,13 @@
     "messageformat": "Uuenduste kontrollimine"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signali uuendamine"
+    "messageformat": "Noisei uuendamine"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Allalaadimine: {currentBytes} kogumahust {totalBytes} ({percentage,number,percent}) …"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Jätkamiseks uuenda Signal Desktoppi."
+    "messageformat": "Jätkamiseks uuenda Noise Desktoppi."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Uuenda"
@@ -7457,19 +7457,19 @@
     "messageformat": "Vajalik uuendus"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Selleks, et Signalit edasi kasutada, pead uuendama uusimale versioonile."
+    "messageformat": "Selleks, et Noiseit edasi kasutada, pead uuendama uusimale versioonile."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Laadi alla {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Uuenduse paigaldamiseks taaskäivita Signal."
+    "messageformat": "Uuenduse paigaldamiseks taaskäivita Noise."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktopi uuendamine nurjus, kuid uus versioon on saadaval. Ava {downloadUrl} ja paigalda uus versioon käsitsi ning teavita probleemist kasutajatuge või saada veateade."
+    "messageformat": "Noise Desktopi uuendamine nurjus, kuid uus versioon on saadaval. Ava {downloadUrl} ja paigalda uus versioon käsitsi ning teavita probleemist kasutajatuge või saada veateade."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signali logo"
+    "messageformat": "Noisei logo"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Võta privaatsus endaga kaasa."
@@ -7499,7 +7499,7 @@
     "messageformat": "Loo oma telefoninumbri abil uus Signali konto."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signali logo"
+    "messageformat": "Noisei logo"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Tagasi"
@@ -7892,7 +7892,7 @@
     "messageformat": "Vajalik uuendus"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Registreerimisega jätkamiseks uuenda Signali uusimale versioonile."
+    "messageformat": "Registreerimisega jätkamiseks uuenda Noisei uusimale versioonile."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Uuenda"
@@ -7922,7 +7922,7 @@
     "messageformat": "Võta ühendust kasutajatoega"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signalit ei saa sulgeda.",
+    "messageformat": "Noiseit ei saa sulgeda.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signali uuem versioon on juba paigaldatud. Kas oled kindel, et soovid jätkata?",
+    "messageformat": "Noisei uuem versioon on juba paigaldatud. Kas oled kindel, et soovid jätkata?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "Klõpsa allpool „{buttonName}“"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Lülita Signal sisse"
+    "messageformat": "Lülita Noise sisse"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Anna Signalile ligipääs mikrofonile"
+    "messageformat": "Anna Noiseile ligipääs mikrofonile"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Anna Signalile juurdepääs kaamerale"
+    "messageformat": "Anna Noiseile juurdepääs kaamerale"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Mine sätetesse"
@@ -8784,13 +8784,13 @@
     "messageformat": "Uus PIN-kood on loodud."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signali veebiversioon lõpetab varsti sinu arvuti {OS} versiooni toetamise. Kui soovid jätkata Signali kasutamist, uuenda oma arvuti operatsioonisüsteemi hiljemalt {expirationDate}. <learnMoreLink>Rohkem teavet</learnMoreLink>"
+    "messageformat": "Noisei veebiversioon lõpetab varsti sinu arvuti {OS} versiooni toetamise. Kui soovid jätkata Noisei kasutamist, uuenda oma arvuti operatsioonisüsteemi hiljemalt {expirationDate}. <learnMoreLink>Rohkem teavet</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signali veebiversioon ei tööta enam selles arvutis. Kui soovid jätkata Signali kasutamist, uuenda oma arvuti {OS} versiooni. <learnMoreLink>Rohkem teavet</learnMoreLink>"
+    "messageformat": "Noisei veebiversioon ei tööta enam selles arvutis. Kui soovid jätkata Noisei kasutamist, uuenda oma arvuti {OS} versiooni. <learnMoreLink>Rohkem teavet</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signali veebiversioon ei tööta enam selles arvutis. Kui soovid jätkata Signali kasutamist, uuenda oma arvuti {OS} versiooni."
+    "messageformat": "Noisei veebiversioon ei tööta enam selles arvutis. Kui soovid jätkata Noisei kasutamist, uuenda oma arvuti {OS} versiooni."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Muudetud"
@@ -9528,14 +9528,14 @@
     "messageformat": "Kas kustutada kõik andmed?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Kõik Signal Desktopis olevad jooksvad andmed kustutatakse. Seejärel saad QR-koodi skannides edastada telefonist oma sõnumiajaloo."
+    "messageformat": "Kõik Noise Desktopis olevad jooksvad andmed kustutatakse. Seejärel saad QR-koodi skannides edastada telefonist oma sõnumiajaloo."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "See versioon sisaldab paljusid väikseid parendusi, mis Signali sujuvalt käimas.",
+    "messageformat": "See versioon sisaldab paljusid väikseid parendusi, mis Noisei sujuvalt käimas.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Täiendavad väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Signalit!",
+    "messageformat": "Täiendavad väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Noiseit!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,7 +9555,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Signalit!",
+    "messageformat": "Väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Noiseit!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {

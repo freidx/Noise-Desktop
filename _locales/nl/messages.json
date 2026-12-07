@@ -162,10 +162,10 @@
     "messageformat": "Onbekende groep"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Kan Signal niet openen"
+    "messageformat": "Kan Noise niet openen"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Volg de herstelhandleiding op de ondersteuningspagina of neem contact op met Signal Support om het probleem op te lossen.\n\nHeb je Signal direct nodig? Dan kun je je gegevens wissen en deze desktop opnieuw koppelen. Je hebt de mogelijkheid om je chatgeschiedenis over te zetten van je telefoon."
+    "messageformat": "Volg de herstelhandleiding op de ondersteuningspagina of neem contact op met Noise Support om het probleem op te lossen.\n\nHeb je Noise direct nodig? Dan kun je je gegevens wissen en deze desktop opnieuw koppelen. Je hebt de mogelijkheid om je chatgeschiedenis over te zetten van je telefoon."
   },
   "icu:databaseError": {
     "messageformat": "Databasefout"
@@ -177,10 +177,10 @@
     "messageformat": "Alle gegevens permanent wissen"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Je chatgeschiedenis en media worden permanent van dit apparaat verwijderd. Er worden geen gegevens van je telefoon verwijderd.\n\nJe kunt Signal op dit apparaat gebruiken nadat je het opnieuw hebt gekoppeld. Je hebt de mogelijkheid om je chatgeschiedenis over te zetten van je telefoon."
+    "messageformat": "Je chatgeschiedenis en media worden permanent van dit apparaat verwijderd. Er worden geen gegevens van je telefoon verwijderd.\n\nJe kunt Noise op dit apparaat gebruiken nadat je het opnieuw hebt gekoppeld. Je hebt de mogelijkheid om je chatgeschiedenis over te zetten van je telefoon."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "De versie van je database komt niet overeen met deze versie van Signal. Zorg ervoor dat je de nieuwste versie van Signal op je computer opent."
+    "messageformat": "De versie van je database komt niet overeen met deze versie van Noise. Zorg ervoor dat je de nieuwste versie van Noise op je computer opent."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Kan geen toegang krijgen tot de database-encryptiesleutel omdat de back-end voor de keyring van het besturingssysteem is gewijzigd van {previousBackend} in {currentBackend}. Dit kan gebeuren als de desktopomgeving verandert, bijvoorbeeld van GNOME naar KDE.\n\nSchakel over naar de vorige desktopomgeving."
@@ -231,7 +231,7 @@
     "messageformat": "Alles weergeven"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal afsluiten"
+    "messageformat": "Noise afsluiten"
   },
   "icu:editMenuUndo": {
     "messageformat": "Ongedaan maken"
@@ -888,7 +888,7 @@
     "messageformat": "Stickerpakketmaker"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Over Signal Desktop"
+    "messageformat": "Over Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Scherm delen"
@@ -906,7 +906,7 @@
     "messageformat": "Afsluiten"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Zoeken"
@@ -960,7 +960,7 @@
     "messageformat": "Zoeken op telefoonnummer"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Welkom bij Signal"
+    "messageformat": "Welkom bij Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Lees hier {whatsNew} in deze versie"
@@ -1032,13 +1032,13 @@
     "messageformat": "Jij"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Om een spraakbericht te versturen moet je Signal Desktop toegang tot de microfoon geven."
+    "messageformat": "Om een spraakbericht te versturen moet je Noise Desktop toegang tot de microfoon geven."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Signal heeft toegang tot je microfoon nodig om te bellen."
+    "messageformat": "Noise heeft toegang tot je microfoon nodig om te bellen."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Signal heeft toegang tot je camera nodig om te videobellen."
+    "messageformat": "Noise heeft toegang tot je camera nodig om te videobellen."
   },
   "icu:allowAccess": {
     "messageformat": "Toegang geven"
@@ -1065,13 +1065,13 @@
     "messageformat": "Gedempt"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal kon niet worden bijgewerkt. <retryUpdateButton>Probeer opnieuw</retryUpdateButton> of bezoek {url} om Signal handmatig te installeren. Neem vervolgens <contactSupportLink>contact op met Support </contactSupportLink>over dit probleem"
+    "messageformat": "Noise kon niet worden bijgewerkt. <retryUpdateButton>Probeer opnieuw</retryUpdateButton> of bezoek {url} om Noise handmatig te installeren. Neem vervolgens <contactSupportLink>contact op met Support </contactSupportLink>over dit probleem"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal kon niet worden bijgewerkt. Bezoek {url} om handmatig een nieuwere versie te installeren. Neem vervolgens <contactSupportLink>contact op met Support </contactSupportLink>over dit probleem"
+    "messageformat": "Noise kon niet worden bijgewerkt. Bezoek {url} om handmatig een nieuwere versie te installeren. Neem vervolgens <contactSupportLink>contact op met Support </contactSupportLink>over dit probleem"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop bevindt zich waarschijnlijk in een MacOS quarantaine, waardoor het niet automatisch kan bijwerken. Probeer de directory {app} met Finder naar {folder} te verplaatsen."
+    "messageformat": "Noise Desktop bevindt zich waarschijnlijk in een MacOS quarantaine, waardoor het niet automatisch kan bijwerken. Probeer de directory {app} met Finder naar {folder} te verplaatsen."
   },
   "icu:ok": {
     "messageformat": "Begrepen"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>Er is een onverwachte fout opgetreden. </paragraph><paragraph>Probeer het opnieuw.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal kan dit apparaat niet koppelen via je huidige netwerk."
+    "messageformat": "Noise kan dit apparaat niet koppelen via je huidige netwerk."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Opnieuw proberen"
@@ -1662,7 +1662,7 @@
     "messageformat": "Alle gegevens wissen?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Je probeert een ander Signal-account aan deze desktop te koppelen. Als je doorgaat, worden alle gegevens die nu in Signal Desktop staan gewist."
+    "messageformat": "Je probeert een ander Signal-account aan deze desktop te koppelen. Als je doorgaat, worden alle gegevens die nu in Noise Desktop staan gewist."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Doorgaan"
@@ -1872,7 +1872,7 @@
     "messageformat": "Automatische sleutelverificatie"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Indien ingeschakeld, zal Signal proberen automatisch de versleuteling van 1-op-1-chats te verifiëren."
+    "messageformat": "Indien ingeschakeld, zal Noise proberen automatisch de versleuteling van 1-op-1-chats te verifiëren."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Meer informatie"
@@ -1890,7 +1890,7 @@
     "messageformat": "Sorry, je hebt het maximale aantal apparaten dat je aan je account kunt koppelen al bereikt. Verwijder een apparaat en probeer het opnieuw."
   },
   "icu:installTooOld": {
-    "messageformat": "Werk Signal bij op dit apparaat om het aan je telefoon te kunnen koppelen."
+    "messageformat": "Werk Noise bij op dit apparaat om het aan je telefoon te kunnen koppelen."
   },
   "icu:installErrorHeader": {
     "messageformat": "Er ging iets mis!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Opnieuw aan het verbinden…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Je verbinding is verbroken. Signal probeert opnieuw verbinding te maken."
+    "messageformat": "Je verbinding is verbroken. Noise probeert opnieuw verbinding te maken."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal deelt je scherm: {window}"
+    "messageformat": "Noise deelt je scherm: {window}"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Je deelt je scherm op Signal"
+    "messageformat": "Je deelt je scherm op Noise"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Opnieuw aan het verbinden…"
@@ -2205,7 +2205,7 @@
     "messageformat": "Machtiging vereist"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal heeft toestemming nodig om het scherm van je computer op te mogen nemen."
+    "messageformat": "Noise heeft toestemming nodig om het scherm van je computer op te mogen nemen."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Open de systeemvoorkeuren."
@@ -2214,7 +2214,7 @@
     "messageformat": "Klik op het hangslot-icoon linksonder en voer vervolgens het wachtwoord van je computer in."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Vink het selectievakje naast Signal aan aan de rechterkant van het scherm. Als je Signal niet in de lijst ziet, klik dan op het ‘+’-symbool om Signal aan de lijst toe te voegen."
+    "messageformat": "Vink het selectievakje naast Noise aan aan de rechterkant van het scherm. Als je Noise niet in de lijst ziet, klik dan op het ‘+’-symbool om Noise aan de lijst toe te voegen."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Open de systeemvoorkeuren"
@@ -2244,10 +2244,10 @@
     "messageformat": "Popover voor tekstopmaak weergeven wanneer tekst is geselecteerd"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "De volgende keer dat Signal wordt gestart, wordt de spellingscontrole ingeschakeld."
+    "messageformat": "De volgende keer dat Noise wordt gestart, wordt de spellingscontrole ingeschakeld."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "De volgende keer dat Signal wordt gestart, wordt de spellingscontrole uitgeschakeld."
+    "messageformat": "De volgende keer dat Noise wordt gestart, wordt de spellingscontrole uitgeschakeld."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimaliseer naar het systeemvak in plaats van de taakbalk"
@@ -2271,7 +2271,7 @@
     "messageformat": "Alle gegevens wissen?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Alle gegevens en berichten wissen uit deze versie van Signal Desktop? Je Signal-account en gegevens op je telefoon of andere gekoppelde apparaten worden niet gewist."
+    "messageformat": "Alle gegevens en berichten wissen uit deze versie van Noise Desktop? Je Signal-account en gegevens op je telefoon of andere gekoppelde apparaten worden niet gewist."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Bezig met ontkoppelen en wissen van alle gegevens…"
@@ -2310,7 +2310,7 @@
     "messageformat": "Verwijderen"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Je hebt nog verouderde gegevens op je apparaat van een eerdere installatie van Signal Desktop. Als je ervoor kiest om verder te gaan, dan zullen alle gegevens worden gewist en zal je met een schone installatie van Signal Desktop beginnen."
+    "messageformat": "Je hebt nog verouderde gegevens op je apparaat van een eerdere installatie van Noise Desktop. Als je ervoor kiest om verder te gaan, dan zullen alle gegevens worden gewist en zal je met een schone installatie van Noise Desktop beginnen."
   },
   "icu:deleteOldData": {
     "messageformat": "Oude gegevens wissen"
@@ -2367,7 +2367,7 @@
     "messageformat": "Gedeeltelijk verwijderd, klik voor details"
   },
   "icu:expiredWarning": {
-    "messageformat": "Deze versie van Signal Desktop is verlopen. Werk bij naar de meest recente versie om gesprekken voort te kunnen zetten."
+    "messageformat": "Deze versie van Noise Desktop is verlopen. Werk bij naar de meest recente versie om gesprekken voort te kunnen zetten."
   },
   "icu:upgrade": {
     "messageformat": "Klik hier om signal.org/download te openen"
@@ -2412,7 +2412,7 @@
     "messageformat": "Gisteren {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal kan mogelijk een binnenkomend bericht niet verwerken."
+    "messageformat": "Noise kan mogelijk een binnenkomend bericht niet verwerken."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Berichtinhoud is te lang"
@@ -2637,13 +2637,13 @@
     "messageformat": "Het bijwerken van de groep is mislukt. Controleer je internetverbinding en probeer het opnieuw."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Klik hier om Signal Desktop opnieuw te koppelen aan de Signal-app op je telefoon. Dit is nodig om Signal Desktop te kunnen gebruiken."
+    "messageformat": "Klik hier om Noise Desktop opnieuw te koppelen aan de Noise-app op je telefoon. Dit is nodig om Noise Desktop te kunnen gebruiken."
   },
   "icu:unlinked": {
     "messageformat": "Ontkoppeld"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Tik om opnieuw te registreren en verder te gaan met berichten versturen. Signal Desktop is niet meer geregistreerd, waarschijnlijk omdat je je telefoonnummer bij Signal op een ander apparaat hebt geregistreerd."
+    "messageformat": "Tik om opnieuw te registreren en verder te gaan met berichten versturen. Noise Desktop is niet meer geregistreerd, waarschijnlijk omdat je je telefoonnummer bij Signal op een ander apparaat hebt geregistreerd."
   },
   "icu:unregistered": {
     "messageformat": "Niet meer geregistreerd"
@@ -2655,16 +2655,16 @@
     "messageformat": "Probeer Signal opnieuw bij te werken"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Klik hier om Signal opnieuw te starten"
+    "messageformat": "Klik hier om Noise opnieuw te starten"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Klik hier om de nieuwe versie te downloaden"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal kon niet worden bijgewerkt. Klik hier om het opnieuw te proberen."
+    "messageformat": "Noise kon niet worden bijgewerkt. Klik hier om het opnieuw te proberen."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal herstarten"
+    "messageformat": "Noise herstarten"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Update negeren"
@@ -3267,16 +3267,16 @@
     "messageformat": "Je hebt een bericht ontvangen van {contact} dat niet kan worden verwerkt of niet kan worden weergegeven omdat het gebruikmaakt van een nieuwe functie van Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Je kunt {contact} vragen om dit bericht opnieuw te verzenden nu je een actuele versie van Signal gebruikt."
+    "messageformat": "Je kunt {contact} vragen om dit bericht opnieuw te verzenden nu je een actuele versie van Noise gebruikt."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Een van je apparaten heeft een bericht verstuurd dat niet kan worden verwerkt of niet kan worden weergegeven omdat het gebruikmaakt van een nieuwe functie van Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Nu je een actuele versie van Signal gebruikt zullen toekomstige berichten die vergelijkbaar zijn met deze worden gesynchroniseerd."
+    "messageformat": "Nu je een actuele versie van Noise gebruikt zullen toekomstige berichten die vergelijkbaar zijn met deze worden gesynchroniseerd."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal bijwerken"
+    "messageformat": "Noise bijwerken"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Gezien"
@@ -3852,10 +3852,10 @@
     "messageformat": "Onbeantwoorde video-oproep"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal is nog steeds actief"
+    "messageformat": "Noise is nog steeds actief"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal blijft actief in het meldingencentrum. Je kunt dit wijzigen in de instellingen van Signal."
+    "messageformat": "Noise blijft actief in het meldingencentrum. Je kunt dit wijzigen in de instellingen van Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Inkomende spraakoproep"
@@ -4215,7 +4215,7 @@
     "messageformat": "Onbekend linkformaat"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Deze groepslink wordt niet langer ondersteund in deze versie van Signal Desktop."
+    "messageformat": "Deze groepslink wordt niet langer ondersteund in deze versie van Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Kan niet lid worden van de groep"
@@ -5031,7 +5031,7 @@
     "messageformat": "Deze persoon maakt geen gebruik van Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop biedt geen ondersteuning voor het verzenden van berichten naar personen die niet geregistreerd zijn bij Signal. Vraag deze persoon om Signal te installeren om zo beveiligde gesprekken te kunnen voeren."
+    "messageformat": "Noise Desktop biedt geen ondersteuning voor het verzenden van berichten naar personen die niet geregistreerd zijn bij Signal. Vraag deze persoon om Signal te installeren om zo beveiligde gesprekken te kunnen voeren."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Controleren of deze persoon is geregistreerd bij Signal"
@@ -6190,7 +6190,7 @@
     "messageformat": "Wil je de wijzigingen verwijderen?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signal sluiten en de oproep beëindigen?"
+    "messageformat": "Noise sluiten en de oproep beëindigen?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Niet nu"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} voltooid"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Sluit Signal niet"
+    "messageformat": "Sluit Noise niet"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Apparaat aan het koppelen"
@@ -6788,7 +6788,7 @@
     "messageformat": "Kan chatgeschiedenis niet exporteren"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Je chatgeschiedenis kan niet worden geëxporteerd omdat Signal geen toestemming heeft om bestanden naar de schijf te schrijven. Probeer de rechten van je schijf te wijzigen of je systeeminstellingen bij te werken en exporteer dan opnieuw."
+    "messageformat": "Je chatgeschiedenis kan niet worden geëxporteerd omdat Noise geen toestemming heeft om bestanden naar de schijf te schrijven. Probeer de rechten van je schijf te wijzigen of je systeeminstellingen bij te werken en exporteer dan opnieuw."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Back-up exporteren"
@@ -7376,7 +7376,7 @@
     "messageformat": "Instellen"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Start Signal opnieuw op om toe te passen"
+    "messageformat": "Start Noise opnieuw op om toe te passen"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Om de taal te wijzigen, moet de app opnieuw opgestart worden."
@@ -7391,13 +7391,13 @@
     "messageformat": "Schermbeveiliging"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Voorkom schermafbeeldingen van Signal op deze computer voor extra privacy."
+    "messageformat": "Voorkom schermafbeeldingen van Noise op deze computer voor extra privacy."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Schermbeveiliging uitschakelen?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Als schermbeveiliging is uitgeschakeld, kan Microsoft Windows mogelijk schermafbeeldingen van Signal maken en deze gebruiken voor functies die mogelijk niet privé zijn."
+    "messageformat": "Als schermbeveiliging is uitgeschakeld, kan Microsoft Windows mogelijk schermafbeeldingen van Noise maken en deze gebruiken voor functies die mogelijk niet privé zijn."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Uitschakelen"
@@ -7439,13 +7439,13 @@
     "messageformat": "Controleren op updates"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal bijwerken"
+    "messageformat": "Noise bijwerken"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{currentBytes} van {totalBytes} ({percentage,number,percent}) aan het downloaden…"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Om door te gaan, moet je Signal Desktop bijwerken."
+    "messageformat": "Om door te gaan, moet je Noise Desktop bijwerken."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Bijwerken"
@@ -7457,19 +7457,19 @@
     "messageformat": "Update vereist"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Als je Signal wilt blijven gebruiken, moet je bijwerken naar de nieuwste versie."
+    "messageformat": "Als je Noise wilt blijven gebruiken, moet je bijwerken naar de nieuwste versie."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "{downloadSize} downloaden"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Start Signal opnieuw om de update te installeren."
+    "messageformat": "Start Noise opnieuw om de update te installeren."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop kon niet worden bijgewerkt, maar er is een nieuwe versie beschikbaar. Ga naar {downloadUrl} en installeer de nieuwe versie handmatig. Neem vervolgens contact op met ondersteuning of dien een foutrapport in over dit probleem."
+    "messageformat": "Noise Desktop kon niet worden bijgewerkt, maar er is een nieuwe versie beschikbaar. Ga naar {downloadUrl} en installeer de nieuwe versie handmatig. Neem vervolgens contact op met ondersteuning of dien een foutrapport in over dit probleem."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal-logo"
+    "messageformat": "Noise-logo"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Neem privacy met je mee."
@@ -7499,7 +7499,7 @@
     "messageformat": "Maak een nieuw Signal-account aan met je telefoonnummer."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal-logo"
+    "messageformat": "Noise-logo"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Terug"
@@ -7892,7 +7892,7 @@
     "messageformat": "Update vereist"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Werk bij naar de nieuwste versie van Signal om door te gaan met de registratie."
+    "messageformat": "Werk bij naar de nieuwste versie van Noise om door te gaan met de registratie."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Bijwerken"
@@ -7922,7 +7922,7 @@
     "messageformat": "Neem contact op met ondersteuning"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal kan niet automatisch worden afgesloten.",
+    "messageformat": "Noise kan niet automatisch worden afgesloten.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Er is al een nieuwere versie van Signal geïnstalleerd. Weet je zeker dat je door wilt gaan?",
+    "messageformat": "Er is al een nieuwere versie van Noise geïnstalleerd. Weet je zeker dat je door wilt gaan?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "Klik hieronder op ‘{buttonName}’"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Schakel ‘Signal’ in"
+    "messageformat": "Schakel ‘Noise’ in"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Schakel microfoontoegang in voor Signal"
+    "messageformat": "Schakel microfoontoegang in voor Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Schakel cameratoegang in voor Signal"
+    "messageformat": "Schakel cameratoegang in voor Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Ga naar instellingen"
@@ -8784,13 +8784,13 @@
     "messageformat": "Nieuwe pincode aangemaakt."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal Desktop ondersteunt binnenkort jouw computers versie van {OS} niet meer. Als je Signal wilt blijven gebruiken, moet je het besturingssysteem van je computer vóór {expirationDate} bijwerken. <learnMoreLink>Meer informatie</learnMoreLink>"
+    "messageformat": "Noise Desktop ondersteunt binnenkort jouw computers versie van {OS} niet meer. Als je Noise wilt blijven gebruiken, moet je het besturingssysteem van je computer vóór {expirationDate} bijwerken. <learnMoreLink>Meer informatie</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop werkt niet meer op deze computer. Werk de versie van {OS} op je computer bij om Signal Desktop weer te gebruiken. <learnMoreLink>Meer informatie</learnMoreLink>"
+    "messageformat": "Noise Desktop werkt niet meer op deze computer. Werk de versie van {OS} op je computer bij om Noise Desktop weer te gebruiken. <learnMoreLink>Meer informatie</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop werkt niet meer op deze computer. Werk de versie van {OS} op je computer bij om Signal Desktop weer te gebruiken."
+    "messageformat": "Noise Desktop werkt niet meer op deze computer. Werk de versie van {OS} op je computer bij om Noise Desktop weer te gebruiken."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Bewerkt"
@@ -9528,14 +9528,14 @@
     "messageformat": "Alle gegevens wissen?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Alle huidige gegevens in Signal Desktop worden gewist. Vervolgens kun je een QR-code scannen en je chatgeschiedenis vanaf je telefoon overzetten."
+    "messageformat": "Alle huidige gegevens in Noise Desktop worden gewist. Vervolgens kun je een QR-code scannen en je chatgeschiedenis vanaf je telefoon overzetten."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Deze versie bevat een aantal kleine foutoplossingen waardoor Signal voor nog meer mensen goed werkt.",
+    "messageformat": "Deze versie bevat een aantal kleine foutoplossingen waardoor Noise voor nog meer mensen goed werkt.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Wat kleine aanpassingen, bugfixes en prestatieverbeteringen. Bedankt dat je Signal gebruikt.",
+    "messageformat": "Wat kleine aanpassingen, bugfixes en prestatieverbeteringen. Bedankt dat je Noise gebruikt.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,11 +9555,11 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Kleine aanpassingen, bugfixes en prestatieverbeteringen. Bedankt dat je Signal gebruikt!",
+    "messageformat": "Kleine aanpassingen, bugfixes en prestatieverbeteringen. Bedankt dat je Noise gebruikt!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop ondersteunt nu ook het delen van contacten. Zo kun je oogcontact houden met je computerscherm zonder fysiek contact te hoeven maken met je smartphone."
+    "messageformat": "Noise Desktop ondersteunt nu ook het delen van contacten. Zo kun je oogcontact houden met je computerscherm zonder fysiek contact te hoeven maken met je smartphone."
   },
   "icu:WhatsNew__8.34--1": {
     "messageformat": "Verbeterde ondersteuning en prestaties voor verbonden audioapparaten."

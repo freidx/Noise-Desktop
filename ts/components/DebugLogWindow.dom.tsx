@@ -11,7 +11,7 @@ import { createLogger } from '../logging/log.std.ts';
 import { Button, ButtonVariant } from './Button.dom.tsx';
 import { Spinner } from './Spinner.dom.tsx';
 import { ToastManager } from './ToastManager.dom.tsx';
-import { createSupportUrl } from '../util/createSupportUrl.std.ts';
+import { PROJECT_ISSUES_URL } from '../types/support.std.ts';
 import { shouldNeverBeCalled } from '../util/shouldNeverBeCalled.std.ts';
 import { openLinkInWebBrowser } from '../util/openLinkInWebBrowser.dom.ts';
 import { useEscapeHandling } from '../hooks/useEscapeHandling.dom.ts';
@@ -117,12 +117,9 @@ export function DebugLogWindow({
       setToast({ toastType: ToastType.LinkCopied });
     };
 
-    const supportURL = createSupportUrl({
-      locale: window.SignalContext.getI18nLocale(),
-      query: {
-        debugLog: publicLogURL,
-      },
-    });
+    const supportURL = `${PROJECT_ISSUES_URL}?${new URLSearchParams({
+      body: `Debug log: ${publicLogURL}`,
+    })}`;
 
     return (
       <div className="DebugLogWindow">

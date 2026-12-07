@@ -162,10 +162,10 @@
     "messageformat": "Unknown group"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Hindi Mabuksan ang Signal"
+    "messageformat": "Hindi Mabuksan ang Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Para maayos ang isyu, sundin ang recovery guide sa support page o kontakin ang Signal support para matulungan ka.\n\nKung kailangan mong gamitin agad ang Signal, maaari mong burahin ang data mo at i-relink ang desktop na ito. May option kang ilipat ang message history mula sa phone mo."
+    "messageformat": "Para maayos ang isyu, sundin ang recovery guide sa support page o kontakin ang Noise support para matulungan ka.\n\nKung kailangan mong gamitin agad ang Noise, maaari mong burahin ang data mo at i-relink ang desktop na ito. May option kang ilipat ang message history mula sa phone mo."
   },
   "icu:databaseError": {
     "messageformat": "Database Error"
@@ -177,10 +177,10 @@
     "messageformat": "Permanenteng Burahin ang Lahat ng Data"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Ang lahat ng message history at media mo ay permanenteng buburahin sa device na ito. Hindi nito buburahin ang anumang data sa phone mo.\n\nPwede mong gamitin ang Signal sa device na ito pagkatapos mo itong i-relink. May option kang ilipat ang message history mula sa phone mo."
+    "messageformat": "Ang lahat ng message history at media mo ay permanenteng buburahin sa device na ito. Hindi nito buburahin ang anumang data sa phone mo.\n\nPwede mong gamitin ang Noise sa device na ito pagkatapos mo itong i-relink. May option kang ilipat ang message history mula sa phone mo."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Hindi magka-match ang version ng database mo at ang version na ito ng Signal. Siguraduhing buksan ang pinakabagong version ng Signal sa computer mo."
+    "messageformat": "Hindi magka-match ang version ng database mo at ang version na ito ng Noise. Siguraduhing buksan ang pinakabagong version ng Noise sa computer mo."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Hindi ma-access ang database encryption key dahil nagbago ang OS encryption keyring backend mula {previousBackend} sa {currentBackend}. Nangyayari ito kapag nagbago ang desktop environment, halimbawa gaya ng GNOME at KDE.\n\nMag-switch pabalik sa dating desktop environment."
@@ -231,7 +231,7 @@
     "messageformat": "Ipakita Lahat"
   },
   "icu:appMenuQuit": {
-    "messageformat": "I-close ang Signal App"
+    "messageformat": "I-close ang Noise App"
   },
   "icu:editMenuUndo": {
     "messageformat": "Undo"
@@ -888,7 +888,7 @@
     "messageformat": "Sticker pack creator"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "About Signal Desktop"
+    "messageformat": "About Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Sharing screen"
@@ -906,7 +906,7 @@
     "messageformat": "Quit"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Maghanap"
@@ -960,7 +960,7 @@
     "messageformat": "Hanapin gamit ang phone number"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Welcome sa Signal"
+    "messageformat": "Welcome sa Noise"
   },
   "icu:whatsNew": {
     "messageformat": "See {whatsNew} in this update"
@@ -1032,13 +1032,13 @@
     "messageformat": "Ikaw"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Para mag-send ng audio message, bigyan ang Signal Desktop ng access sa iyong microphone."
+    "messageformat": "Para mag-send ng audio message, bigyan ang Noise Desktop ng access sa iyong microphone."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Para makapag-call, i-allow ang Signal Desktop na magkaroon ng access sa iyong microphone."
+    "messageformat": "Para makapag-call, i-allow ang Noise Desktop na magkaroon ng access sa iyong microphone."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Para makapag-video call, i-allow ang Signal Desktop na magkaroon ng access sa iyong camera."
+    "messageformat": "Para makapag-video call, i-allow ang Noise Desktop na magkaroon ng access sa iyong camera."
   },
   "icu:allowAccess": {
     "messageformat": "Allow Access"
@@ -1065,13 +1065,13 @@
     "messageformat": "Naka-mute"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Hindi ma-update ang Signal. <retryUpdateButton>Subukan ulit ang pag-update</retryUpdateButton> o pumunta ang {url} para i-install ito manually. Pagkatapos, <contactSupportLink>kontakin ang support</contactSupportLink> tungkol sa problemang ito"
+    "messageformat": "Hindi ma-update ang Noise. <retryUpdateButton>Subukan ulit ang pag-update</retryUpdateButton> o pumunta ang {url} para i-install ito manually. Pagkatapos, <contactSupportLink>kontakin ang support</contactSupportLink> tungkol sa problemang ito"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Hindi ma-update ang Signal. Puntahan ang {url} para i-install ito manually. Pagkatapos, <contactSupportLink>kontakin ang support</contactSupportLink> tungkol sa problemang ito"
+    "messageformat": "Hindi ma-update ang Noise. Puntahan ang {url} para i-install ito manually. Pagkatapos, <contactSupportLink>kontakin ang support</contactSupportLink> tungkol sa problemang ito"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Ang Signal Desktop ay maaaring nasa macOS quarantine, at hindi pwedeng mag-auto update. Subukang i-move ang {app} sa {folder} with Finder."
+    "messageformat": "Ang Noise Desktop ay maaaring nasa macOS quarantine, at hindi pwedeng mag-auto update. Subukang i-move ang {app} sa {folder} with Finder."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1644,7 +1644,7 @@
     "messageformat": "<paragraph>Nagkaroon ng hindi inaasahang error.</paragraph><paragraph>Subukan ulit.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Hindi ma-link ng Signal ang device na ito gamit ang iyong current network."
+    "messageformat": "Hindi ma-link ng Noise ang device na ito gamit ang iyong current network."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Subukang muli"
@@ -1662,7 +1662,7 @@
     "messageformat": "Gusto mo bang i-burahin ang lahat ng data?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Sinusubukan mong mag-link ng ibang Signal account sa desktop na ito. Kung magpapatuloy ka, mabubura ang lahat ng data na kasalukuyang nasa Signal Desktop."
+    "messageformat": "Sinusubukan mong mag-link ng ibang Signal account sa desktop na ito. Kung magpapatuloy ka, mabubura ang lahat ng data na kasalukuyang nasa Noise Desktop."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Magpatuloy"
@@ -1872,7 +1872,7 @@
     "messageformat": "Automatic Key Verification"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Kapag naka-enable ito, susubukan ng Signal na i-verify automatically ang encryption ng 1:1 chats."
+    "messageformat": "Kapag naka-enable ito, susubukan ng Noise na i-verify automatically ang encryption ng 1:1 chats."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Matuto pa"
@@ -1890,7 +1890,7 @@
     "messageformat": "Paumanhin, masyado ka nang maraming devices na naka-link. Subukang magtanggal ng ilan."
   },
   "icu:installTooOld": {
-    "messageformat": "I-update ang Signal sa device na ito para ma-link ang iyong phone."
+    "messageformat": "I-update ang Noise sa device na ito para ma-link ang iyong phone."
   },
   "icu:installErrorHeader": {
     "messageformat": "Nagkaroon ng problema!"
@@ -2178,13 +2178,13 @@
     "messageformat": "Nagre-reconnect…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Nawala ang connection mo. Nagre-reconnect ang Signal."
+    "messageformat": "Nawala ang connection mo. Nagre-reconnect ang Noise."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal is sharing {window}."
+    "messageformat": "Noise is sharing {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Active ang Signal screen sharing"
+    "messageformat": "Active ang Noise screen sharing"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Nagre-reconnect…"
@@ -2214,7 +2214,7 @@
     "messageformat": "I-click ang lock icon sa bottom left at i-enter ang computer's password."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Sa kanan, i-check ang box sa tabi ng Signal. Kung hindi mo makita ang Signal sa list, i-click ang + para ma-add ito."
+    "messageformat": "Sa kanan, i-check ang box sa tabi ng Noise. Kung hindi mo makita ang Noise sa list, i-click ang + para ma-add ito."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Open System Preferences"
@@ -2244,10 +2244,10 @@
     "messageformat": "Ipakita ang text formatting popover kapag may piniling text"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Spell check will be enabled pagkatapos i-restart ang Signal."
+    "messageformat": "Spell check will be enabled pagkatapos i-restart ang Noise."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Spell check will be disabled pagkatapos i-restart ang Signal."
+    "messageformat": "Spell check will be disabled pagkatapos i-restart ang Noise."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimize to system tray"
@@ -2271,7 +2271,7 @@
     "messageformat": "Gusto mo bang i-burahin ang lahat ng data?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Gusto mo bang burahin ang lahat ng data at messages mula sa version na ito ng Signal Desktop? Hindi mabubura ang iyong Signal account at data nito sa phone mo o ibang linked devices."
+    "messageformat": "Gusto mo bang burahin ang lahat ng data at messages mula sa version na ito ng Noise Desktop? Hindi mabubura ang iyong Signal account at data nito sa phone mo o ibang linked devices."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Dini-disconnect at binubura ang lahat ng data…"
@@ -2310,7 +2310,7 @@
     "messageformat": "Burahin"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Mayroon kang lumang data mula sa lumang installation ng Signal Desktop. Mabubura ito kapag nagpatuloy ka at magsisimula ka ulit sa simula."
+    "messageformat": "Mayroon kang lumang data mula sa lumang installation ng Noise Desktop. Mabubura ito kapag nagpatuloy ka at magsisimula ka ulit sa simula."
   },
   "icu:deleteOldData": {
     "messageformat": "Burahin ang Lumang Data"
@@ -2367,7 +2367,7 @@
     "messageformat": "Hindi lahat nabura, i-click para sa detalye"
   },
   "icu:expiredWarning": {
-    "messageformat": "Expired na ang version na ito ng Signal Desktop. Mangyaring mag-upgrade sa pinakabagong version upang magpatuloy na makapagpadala ng mensahe."
+    "messageformat": "Expired na ang version na ito ng Noise Desktop. Mangyaring mag-upgrade sa pinakabagong version upang magpatuloy na makapagpadala ng mensahe."
   },
   "icu:upgrade": {
     "messageformat": "I-click para pumunta sa signal.org/download"
@@ -2412,7 +2412,7 @@
     "messageformat": "Kahapon {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Maaaring may paparating na message na hindi ma-process ng Signal."
+    "messageformat": "Maaaring may paparating na message na hindi ma-process ng Noise."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Masyadong mahaba ang message body."
@@ -2637,7 +2637,7 @@
     "messageformat": "Failed to update the group. I-check ang iyong internet connection at subukan ulit."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "I-click para ma-relink ang Signal Desktop sa iyong mobile device to continue messaging."
+    "messageformat": "I-click para ma-relink ang Noise Desktop sa iyong mobile device to continue messaging."
   },
   "icu:unlinked": {
     "messageformat": "Unlinked"
@@ -2655,16 +2655,16 @@
     "messageformat": "Retry update"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Click to restart Signal"
+    "messageformat": "Click to restart Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Click to download update"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Hindi ma-update ang Signal. Subukan ulit."
+    "messageformat": "Hindi ma-update ang Noise. Subukan ulit."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Restart Signal"
+    "messageformat": "Restart Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Ignore update"
@@ -3267,16 +3267,16 @@
     "messageformat": "Nag-send ng message si {contact} that can't be processed or displayed dahil gumagamit siya ng bagong Signal feature."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Pwede mong sabihan si {contact} na i-resend ang message na ito now that you are using an updated version of Signal."
+    "messageformat": "Pwede mong sabihan si {contact} na i-resend ang message na ito now that you are using an updated version of Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Ang isa sa devices mo ay nag-send ng message na hindi ma-process o ma-display dahil gumagamit siya ng bagong Signal feature."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Future messages like this will be synchronized now dahil gumagamit ka na ng updated version of Signal."
+    "messageformat": "Future messages like this will be synchronized now dahil gumagamit ka na ng updated version of Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "I-update ang Signal"
+    "messageformat": "I-update ang Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Nakita na"
@@ -3852,10 +3852,10 @@
     "messageformat": "Unanswered video call"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Tumatakbo pa ang Signal"
+    "messageformat": "Tumatakbo pa ang Noise"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Patuloy na tatakbo ang Signal sa notification area. Pwede mo itong baguhin sa Signal settings."
+    "messageformat": "Patuloy na tatakbo ang Noise sa notification area. Pwede mo itong baguhin sa Noise settings."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Incoming voice call"
@@ -4215,7 +4215,7 @@
     "messageformat": "Unknown link version"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Ang link na ito ay hindi supported nitong Signal Desktop version ."
+    "messageformat": "Ang link na ito ay hindi supported nitong Noise Desktop version ."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Hindi Maka-join sa Group"
@@ -5031,7 +5031,7 @@
     "messageformat": "Ang taong ito'y hindi gumagamit ng Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Hindi suportado ng Signal Desktop ang pag-message sa non-Signal contacts. Sabihan ang taong ito na mag-install ng Signal para sa mas secure na messaging experience."
+    "messageformat": "Hindi suportado ng Noise Desktop ang pag-message sa non-Signal contacts. Sabihan ang taong ito na mag-install ng Signal para sa mas secure na messaging experience."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Checking contact's registration status"
@@ -6190,7 +6190,7 @@
     "messageformat": "Nais mo bang balewalain ang mga pagbabagong ito?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Gusto mo bang isara ang Signal at tapusin ang call?"
+    "messageformat": "Gusto mo bang isara ang Noise at tapusin ang call?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Hindi na Muna"
@@ -6464,7 +6464,7 @@
     "messageformat": "{percentage,number,percent} complete"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "'Wag isara ang Signal"
+    "messageformat": "'Wag isara ang Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Nili-link ang device"
@@ -6788,7 +6788,7 @@
     "messageformat": "Hindi ma-export ang chat history"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Hindi ma-export ang chat history mo dahil ang Signal ay walang permiso para magsulat ng files sa disk. Subukang baguhin ang permissions ng iyong disk o i-update ang system settings mo at subukan ulit mag-export."
+    "messageformat": "Hindi ma-export ang chat history mo dahil ang Noise ay walang permiso para magsulat ng files sa disk. Subukang baguhin ang permissions ng iyong disk o i-update ang system settings mo at subukan ulit mag-export."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Ine-export ang backup"
@@ -7376,7 +7376,7 @@
     "messageformat": "I-set"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "I-restart ang Signal para i-apply"
+    "messageformat": "I-restart ang Noise para i-apply"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Para mabago ang wika, kailangang mag-restart ng app na ito."
@@ -7391,13 +7391,13 @@
     "messageformat": "Seguridad ng screen"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Pigilan ang pag-screenshot sa Signal sa computer na ito para sa karagdagang privacy."
+    "messageformat": "Pigilan ang pag-screenshot sa Noise sa computer na ito para sa karagdagang privacy."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "I-disable ang screen security?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Kung naka-disable ito, maaari nitong payagan ang Microsoft Windows na kumuha ng screenshots ng Signal at gamitin ang mga ito para sa mga feature na maaaring hindi pribado."
+    "messageformat": "Kung naka-disable ito, maaari nitong payagan ang Microsoft Windows na kumuha ng screenshots ng Noise at gamitin ang mga ito para sa mga feature na maaaring hindi pribado."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "I-disable"
@@ -7439,13 +7439,13 @@
     "messageformat": "Naghahanap ng updates"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Ina-update ang Signal"
+    "messageformat": "Ina-update ang Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Dina-download ang {currentBytes} ng {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Para magpatuloy, i-update ang Signal Desktop."
+    "messageformat": "Para magpatuloy, i-update ang Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "I-update"
@@ -7457,19 +7457,19 @@
     "messageformat": "May Required na Update"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Para patuloy na magamit ang Signal, mag-update sa latest version nito."
+    "messageformat": "Para patuloy na magamit ang Noise, mag-update sa latest version nito."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "I-download {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "I-restart ang Signal para ma-install ang update."
+    "messageformat": "I-restart ang Noise para ma-install ang update."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Hindi na-update ng Signal Desktop, pero may bagong version na available. Pumunta sa {downloadUrl} at i-install ang bagong version manually, pagkatapos ay kontakin ang support o mag-file ng bug tungkol dito."
+    "messageformat": "Hindi na-update ng Noise Desktop, pero may bagong version na available. Pumunta sa {downloadUrl} at i-install ang bagong version manually, pagkatapos ay kontakin ang support o mag-file ng bug tungkol dito."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal Logo"
+    "messageformat": "Noise Logo"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Dalhin ang privacy kahit saan."
@@ -7499,7 +7499,7 @@
     "messageformat": "Gumawa ng bagong Signal account gamit ang phone number mo."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal Logo"
+    "messageformat": "Noise Logo"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Bumalik"
@@ -7892,7 +7892,7 @@
     "messageformat": "Update required"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Para magpatuloy sa pag-register, mag-update sa latest version ng Signal."
+    "messageformat": "Para magpatuloy sa pag-register, mag-update sa latest version ng Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "I-update"
@@ -7922,7 +7922,7 @@
     "messageformat": "Kontakin ang Support"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Hindi pwedeng i-close ang Signal.",
+    "messageformat": "Hindi pwedeng i-close ang Noise.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -7942,7 +7942,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Installed na ang bagong version ng Signal. Sigurado ka bang gusto mong magpatuloy?",
+    "messageformat": "Installed na ang bagong version ng Noise. Sigurado ka bang gusto mong magpatuloy?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8054,13 +8054,13 @@
     "messageformat": "I-click ang \"{buttonName}\" sa ibaba"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "I-on ang \"Signal\""
+    "messageformat": "I-on ang \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Bigyan ang Signal ng access sa microphone"
+    "messageformat": "Bigyan ang Noise ng access sa microphone"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Bigyan ang Signal ng access sa camera"
+    "messageformat": "Bigyan ang Noise ng access sa camera"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Pumunta sa settings"
@@ -8784,13 +8784,13 @@
     "messageformat": "Nakagawa ng bagong PIN."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Malapit nang hindi masuportahan ng Signal ang version ng {OS} ng iyong computer. Para patuloy na magamit ang Signal, i-update ang operating system ng computer mo bago sumapit ang {expirationDate}. <learnMoreLink>Matuto pa</learnMoreLink>"
+    "messageformat": "Malapit nang hindi masuportahan ng Noise ang version ng {OS} ng iyong computer. Para patuloy na magamit ang Noise, i-update ang operating system ng computer mo bago sumapit ang {expirationDate}. <learnMoreLink>Matuto pa</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Hindi na gumagana ang Signal desktop sa computer na ito. Para magamit muli ang Signal desktop, i-update ang {OS} version ng iyong computer. <learnMoreLink>Matuto pa</learnMoreLink>"
+    "messageformat": "Hindi na gumagana ang Noise desktop sa computer na ito. Para magamit muli ang Noise desktop, i-update ang {OS} version ng iyong computer. <learnMoreLink>Matuto pa</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Hindi na gumagana ang Signal desktop sa computer na ito. Para magamit muli ang Signal desktop, i-update ang {OS} version ng iyong computer."
+    "messageformat": "Hindi na gumagana ang Noise desktop sa computer na ito. Para magamit muli ang Noise desktop, i-update ang {OS} version ng iyong computer."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "In-edit"
@@ -9528,14 +9528,14 @@
     "messageformat": "Gusto mo bang i-burahin ang lahat ng data?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Mabubura ang lahat ng data na kasalukuyang nasa Signal Desktop. Maaari kang mag-scan ng QR code at mag-transfer ng message history mo mula sa phone mo."
+    "messageformat": "Mabubura ang lahat ng data na kasalukuyang nasa Noise Desktop. Maaari kang mag-scan ng QR code at mag-transfer ng message history mo mula sa phone mo."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Ang version na ito'y may small tweaks at bug fixes to keep Signal running smoothly.",
+    "messageformat": "Ang version na ito'y may small tweaks at bug fixes to keep Noise running smoothly.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Dagdag na maliliit na pag-aayos, pag-alis ng bugs, at pagpapaganda ng takbo ng app. Maraming salamat sa paggamit ng Signal!",
+    "messageformat": "Dagdag na maliliit na pag-aayos, pag-alis ng bugs, at pagpapaganda ng takbo ng app. Maraming salamat sa paggamit ng Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9555,11 +9555,11 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Dagdag na maliliit na pag-aayos, pag-alis ng bugs, at pagpapaganda ng takbo ng app. Maraming salamat sa paggamit ng Signal!",
+    "messageformat": "Dagdag na maliliit na pag-aayos, pag-alis ng bugs, at pagpapaganda ng takbo ng app. Maraming salamat sa paggamit ng Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {
-    "messageformat": "Sinusuportahan na rin ngayon ng Signal Desktop ang pag-share ng contacts, kaya pwede ka nang manatiling nakabantay sa computer screen mo nang hindi hawak ang cellphone mo."
+    "messageformat": "Sinusuportahan na rin ngayon ng Noise Desktop ang pag-share ng contacts, kaya pwede ka nang manatiling nakabantay sa computer screen mo nang hindi hawak ang cellphone mo."
   },
   "icu:WhatsNew__8.34--1": {
     "messageformat": "Mas pinabuti ang pag-handle at performance para sa konektadong audio devices."

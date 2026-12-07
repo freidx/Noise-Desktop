@@ -8,6 +8,7 @@ import type { WidthBreakpoint } from './_util.std.ts';
 
 import { LeftPaneDialog } from './LeftPaneDialog.dom.tsx';
 import { openLinkInWebBrowser } from '../util/openLinkInWebBrowser.dom.ts';
+import { PRODUCTION_DOWNLOAD_URL } from '../types/support.std.ts';
 
 export type PropsType = {
   containerWidthBreakpoint: WidthBreakpoint;
@@ -15,7 +16,6 @@ export type PropsType = {
   isMAS: boolean;
 };
 
-const WEBSITE_URL = 'https://signal.org/download/';
 const APP_STORE_URL =
   'https://apps.apple.com/app/signal-private-messenger/id1230208093';
 
@@ -29,7 +29,7 @@ export function DialogExpiredBuild({
       containerWidthBreakpoint={containerWidthBreakpoint}
       type="error"
       onClick={() => {
-        openLinkInWebBrowser(isMAS ? APP_STORE_URL : WEBSITE_URL);
+        openLinkInWebBrowser(isMAS ? APP_STORE_URL : PRODUCTION_DOWNLOAD_URL);
       }}
       clickLabel={
         isMAS
