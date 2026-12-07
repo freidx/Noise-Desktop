@@ -7,12 +7,8 @@ import { MinimalSignalContext } from '../minimalContext.sandbox.ts';
 import { drop } from '../../util/drop.std.ts';
 import type { AppLockResult } from '../../types/AppLock.std.ts';
 
-const params = new URLSearchParams(document.location.search);
-const mode = params.get('mode') === 'pin' ? 'pin' : 'password';
-
 const Signal = {
   UnlockWindowProps: {
-    mode,
     unlock: (secret: string): Promise<AppLockResult> =>
       ipcRenderer.invoke('app-lock:unlock', secret),
     // Closing the unlock window quits the app

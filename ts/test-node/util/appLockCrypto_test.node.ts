@@ -19,7 +19,7 @@ const SQL_KEY = 'a'.repeat(64);
 
 describe('appLockCrypto', () => {
   it('round-trips a key with the right secret', async () => {
-    const wrapped = await wrapKey('correct horse battery', 'password', SQL_KEY);
+    const wrapped = await wrapKey('correct horse battery', SQL_KEY);
     assert.isTrue(wrappedKeySchema.safeParse(wrapped).success);
     assert.notInclude(JSON.stringify(wrapped), SQL_KEY);
     assert.strictEqual(
@@ -29,9 +29,9 @@ describe('appLockCrypto', () => {
   });
 
   it('rejects the wrong secret', async () => {
-    const wrapped = await wrapKey('123456', 'pin', SQL_KEY);
+    const wrapped = await wrapKey('long enough', SQL_KEY);
     try {
-      await unwrapKey('123457', wrapped);
+      await unwrapKey('long enougH', wrapped);
       assert.fail('should have thrown');
     } catch (error) {
       assert.instanceOf(error, WrongSecretError);
@@ -39,25 +39,35 @@ describe('appLockCrypto', () => {
   });
 
   it('rejects weakened KDF parameters', async () => {
-    const wrapped = await wrapKey('123456', 'pin', SQL_KEY);
+    const wrapped = await wrapKey('long enough', SQL_KEY);
     const tampered = {
       ...wrapped,
       kdf: { ...wrapped.kdf, N: 2 ** 14 },
     };
     try {
-      await unwrapKey('123456', tampered);
+      await unwrapKey('long enough', tampered);
       assert.fail('should have thrown');
     } catch (error) {
       assert.instanceOf(error, WrongSecretError);
     }
   });
 
-  it('validates secrets per mode', () => {
-    assert.strictEqual(validateSecret('pin', '12345'), 'too-short');
-    assert.strictEqual(validateSecret('pin', '12345a'), 'not-numeric');
-    assert.strictEqual(validateSecret('pin', '123456'), 'ok');
-    assert.strictEqual(validateSecret('password', 'short'), 'too-short');
-    assert.strictEqual(validateSecret('password', 'long enough'), 'ok');
+  it('rejects a changed mode', async () => {
+    const wrapped = await wrapKey('long enough', SQL_KEY);
+    assert.strictEqual(wrapped.mode, 'password');
+    try {
+      await unwrapKey('long enough', { ...wrapped, mode: 'pin' });
+      assert.fail('should have thrown');
+    } catch (error) {
+      assert.instanceOf(error, WrongSecretError);
+    }
+  });
+
+  it('validates secrets', () => {
+    assert.strictEqual(validateSecret('short'), 'too-short');
+    assert.strictEqual(validateSecret('123456'), 'too-short');
+    assert.strictEqual(validateSecret('long enough'), 'ok');
+    assert.strictEqual(validateSecret('x'.repeat(1025)), 'too-long');
   });
 
   it('checks verifiers', async () => {

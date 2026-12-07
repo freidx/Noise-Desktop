@@ -124,7 +124,7 @@
     "description": "Title of the app lock settings page and its entry in Privacy settings"
   },
   "icu:Preferences__app-lock--description": {
-    "messageformat": "Require a password or PIN to open Noise",
+    "messageformat": "Require a password to open Noise",
     "description": "Description of the app lock entry in Privacy settings"
   },
   "icu:Preferences__proxy": {
@@ -239,10 +239,6 @@
     "messageformat": "Password",
     "description": "Placeholder of the password field on the unlock screen"
   },
-  "icu:UnlockScreen__pin-placeholder": {
-    "messageformat": "PIN",
-    "description": "Placeholder of the PIN field on the unlock screen"
-  },
   "icu:UnlockScreen__unlock": {
     "messageformat": "Unlock",
     "description": "Button on the unlock screen"
@@ -255,10 +251,6 @@
     "messageformat": "Wrong password",
     "description": "Error on the unlock screen"
   },
-  "icu:UnlockScreen__wrong-pin": {
-    "messageformat": "Wrong PIN",
-    "description": "Error on the unlock screen"
-  },
   "icu:UnlockScreen__failed": {
     "messageformat": "Couldn’t unlock. Check the debug log for details.",
     "description": "Error on the unlock screen when something other than a wrong password went wrong"
@@ -268,7 +260,7 @@
     "description": "Shown on the unlock screen after several wrong attempts"
   },
   "icu:AppLockPage__description": {
-    "messageformat": "App lock encrypts the key to your message database with a password or PIN. Noise can’t open your messages without it, and while locked it doesn’t receive messages or show notifications.",
+    "messageformat": "App lock encrypts the key to your message database with a password. Noise can’t open your messages without it, and while locked it doesn’t receive messages or show notifications.",
     "description": "Explanation at the top of the app lock settings page"
   },
   "icu:AppLockPage__setup": {
@@ -276,64 +268,28 @@
     "description": "Button and form title for enabling the app lock"
   },
   "icu:AppLockPage__change": {
-    "messageformat": "Change password or PIN",
+    "messageformat": "Change password",
     "description": "Button and form title for changing the app lock secret"
   },
   "icu:AppLockPage__disable": {
     "messageformat": "Turn off app lock",
     "description": "Button and form title for disabling the app lock"
   },
-  "icu:AppLockPage__type": {
-    "messageformat": "Lock type",
-    "description": "Accessible label for the password/PIN choice"
-  },
-  "icu:AppLockPage__type--password": {
-    "messageformat": "Password",
-    "description": "App lock type option"
-  },
-  "icu:AppLockPage__type--pin": {
-    "messageformat": "PIN",
-    "description": "App lock type option"
-  },
   "icu:AppLockPage__current-password": {
     "messageformat": "Current password",
-    "description": "Field label in the app lock settings"
-  },
-  "icu:AppLockPage__current-pin": {
-    "messageformat": "Current PIN",
     "description": "Field label in the app lock settings"
   },
   "icu:AppLockPage__new-password": {
     "messageformat": "New password",
     "description": "Field label in the app lock settings"
   },
-  "icu:AppLockPage__new-pin": {
-    "messageformat": "New PIN",
-    "description": "Field label in the app lock settings"
-  },
   "icu:AppLockPage__confirm-password": {
     "messageformat": "Confirm password",
     "description": "Field label in the app lock settings"
   },
-  "icu:AppLockPage__confirm-pin": {
-    "messageformat": "Confirm PIN",
-    "description": "Field label in the app lock settings"
-  },
-  "icu:AppLockPage__pin-without-keyring": {
-    "messageformat": "No system keyring is available. Anyone who copies your data folder can try every 6-digit PIN in a few hours on a normal computer, and every 8-digit PIN in weeks. Use a long password unless you only need to stop casual access.",
-    "description": "Warning in app lock setup when choosing a PIN without an OS keyring"
-  },
   "icu:AppLockPage__forget-warning": {
     "messageformat": "If you forget it, your messages on this computer can’t be recovered. You’d have to delete your data and link this device again.",
     "description": "Warning shown when setting up the app lock"
-  },
-  "icu:AppLockPage__error--pin-digits": {
-    "messageformat": "PIN can only contain digits",
-    "description": "Validation error in app lock settings"
-  },
-  "icu:AppLockPage__error--pin-short": {
-    "messageformat": "PIN must be at least {min, number} digits",
-    "description": "Validation error in app lock settings"
   },
   "icu:AppLockPage__error--password-short": {
     "messageformat": "Password must be at least {min, number} characters",
@@ -344,7 +300,7 @@
     "description": "Validation error in app lock settings"
   },
   "icu:AppLockPage__error--wrong": {
-    "messageformat": "That’s not the current password or PIN",
+    "messageformat": "That’s not the current password",
     "description": "Error in app lock settings"
   },
   "icu:AppLockPage__error--failed": {
@@ -384,7 +340,7 @@
     "description": "Footer in app lock settings when the OS keyring is used too"
   },
   "icu:AppLockPage__keyring--not-sealed": {
-    "messageformat": "No system keyring was available when the lock was set up, so the encrypted key is protected by your password or PIN only.",
+    "messageformat": "No system keyring was available when the lock was set up, so the encrypted key is protected by your password only.",
     "description": "Footer in app lock settings when the OS keyring is not used"
   },
   "icu:PluginsPage__builtin": {
@@ -428,7 +384,7 @@
     "description": "Warning on the unlock screen when wipe-after-failed-attempts is on"
   },
   "icu:AppLockPage__restart-note": {
-    "messageformat": "Noise restarts afterwards and re-encrypts your database with a new key. Enter your new password or PIN to finish.",
+    "messageformat": "Noise restarts afterwards and re-encrypts your database with a new key. Enter your new password to finish.",
     "description": "Note in the app lock setup and change forms"
   },
   "icu:AppLockPage__restarting": {
@@ -452,31 +408,31 @@
     "description": "Option in the wipe-after-attempts select"
   },
   "icu:AppLockPage__duress-set": {
-    "messageformat": "Set up duress password or PIN",
+    "messageformat": "Set up duress password",
     "description": "Button and form title for setting a duress secret"
   },
   "icu:AppLockPage__duress-remove": {
-    "messageformat": "Remove duress password or PIN",
+    "messageformat": "Remove duress password",
     "description": "Button and form title for removing the duress secret"
   },
   "icu:AppLockPage__duress-description": {
-    "messageformat": "A second password or PIN that erases your data instead of unlocking",
+    "messageformat": "A second password that erases your data instead of unlocking",
     "description": "Description of the duress setting"
   },
   "icu:AppLockPage__duress-explanation": {
-    "messageformat": "Entering this on the unlock screen silently erases all Noise data on this computer. It must be different from your real password or PIN.",
+    "messageformat": "Entering this on the unlock screen silently erases all Noise data on this computer. It must be different from your real password.",
     "description": "Explanation in the duress setup form"
   },
   "icu:AppLockPage__duress-new": {
-    "messageformat": "Duress password or PIN",
+    "messageformat": "Duress password",
     "description": "Field label in the duress setup form"
   },
   "icu:AppLockPage__error--same-as-duress": {
-    "messageformat": "This is your duress password or PIN. Choose a different one.",
+    "messageformat": "This is your duress password. Choose a different one.",
     "description": "Error when the new app lock secret matches the duress secret"
   },
   "icu:AppLockPage__error--same-as-real": {
-    "messageformat": "The duress password or PIN must be different from your real one",
+    "messageformat": "The duress password must be different from your real one",
     "description": "Error when the duress secret matches the real secret"
   },
   "icu:AppLockPage__error--rate-limited": {

@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
-export type AppLockMode = 'password' | 'pin';
-
 export const MIN_PASSWORD_LENGTH = 8;
-export const MIN_PIN_LENGTH = 6;
 export const MAX_SECRET_LENGTH = 1024;
 
 /** 0 means never */
@@ -20,7 +17,6 @@ export const WIPE_AFTER_ATTEMPTS_OPTIONS: ReadonlyArray<number> = [
 
 export type AppLockStatus = Readonly<{
   enabled: boolean;
-  mode: AppLockMode | undefined;
   autoLockMinutes: number;
   lockOnScreenLock: boolean;
   wipeAfterAttempts: number;

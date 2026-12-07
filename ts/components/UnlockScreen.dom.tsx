@@ -9,20 +9,18 @@ import { tw } from '../axo/tw.dom.tsx';
 import { AxoButton } from '../axo/AxoButton.dom.tsx';
 import { AxoPasswordField } from '../axo/fields/AxoPasswordField.dom.tsx';
 import type { LocalizerType } from '../types/Util.std.ts';
-import type { AppLockMode, AppLockResult } from '../types/AppLock.std.ts';
+import type { AppLockResult } from '../types/AppLock.std.ts';
 import { MAX_SECRET_LENGTH } from '../types/AppLock.std.ts';
 import { drop } from '../util/drop.std.ts';
 
 export type PropsType = {
   i18n: LocalizerType;
-  mode: AppLockMode;
   onUnlock: (secret: string) => Promise<AppLockResult>;
   onQuit: () => void;
 };
 
 export function UnlockScreen({
   i18n,
-  mode,
   onUnlock,
   onQuit,
 }: PropsType): JSX.Element {
@@ -43,11 +41,7 @@ export function UnlockScreen({
     return () => clearInterval(timer);
   }, [retryAt]);
 
-  const placeholder = i18n(
-    mode === 'pin'
-      ? 'icu:UnlockScreen__pin-placeholder'
-      : 'icu:UnlockScreen__password-placeholder'
-  );
+  const placeholder = i18n('icu:UnlockScreen__password-placeholder');
 
   const submit = async () => {
     if (!secret || isBusy || waitSeconds > 0) {
@@ -72,11 +66,7 @@ export function UnlockScreen({
       }
       setError(
         result.error === 'wrong-secret' || result.error === 'rate-limited'
-          ? i18n(
-              mode === 'pin'
-                ? 'icu:UnlockScreen__wrong-pin'
-                : 'icu:UnlockScreen__wrong-password'
-            )
+          ? i18n('icu:UnlockScreen__wrong-password')
           : i18n('icu:UnlockScreen__failed')
       );
     }
@@ -99,9 +89,7 @@ export function UnlockScreen({
       <div className={tw('w-full')}>
         <AxoPasswordField.Root
           value={secret}
-          onValueChange={value =>
-            setSecret(mode === 'pin' ? value.replace(/\D/g, '') : value)
-          }
+          onValueChange={setSecret}
           maxGraphemes={MAX_SECRET_LENGTH}
           maxBytes={MAX_SECRET_LENGTH * 4}
           disabled={isBusy}

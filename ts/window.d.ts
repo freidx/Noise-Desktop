@@ -39,7 +39,7 @@ import type { PDFWindowPropsType } from './windows/pdf/types.std.ts';
 import type * as sqlChannels from './sql/channels.sandbox.ts';
 import type { Unsubscribe } from './services/expiring/createExpiringEntityCleanupService.std.ts';
 import type { MenuOptionsType } from './types/menu.std.ts';
-import type { AppLockMode, AppLockResult } from './types/AppLock.std.ts';
+import type { AppLockResult } from './types/AppLock.std.ts';
 
 export type IPCType = {
   addSetupMenuItems: () => void;
@@ -204,7 +204,6 @@ type PermissionsWindowPropsType = {
 };
 
 type UnlockWindowPropsType = {
-  mode: AppLockMode;
   unlock: (secret: string) => Promise<AppLockResult>;
   quit: () => void;
 };
