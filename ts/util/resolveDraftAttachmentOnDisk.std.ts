@@ -61,6 +61,7 @@ export function resolveDraftAttachmentOnDisk(
     duration,
     screenshot,
     plaintextHash,
+    metadataReport,
   } = attachment;
 
   return {
@@ -83,5 +84,6 @@ export function resolveDraftAttachmentOnDisk(
     duration,
     screenshot,
     plaintextHash,
+    metadataReport,
   };
 }
