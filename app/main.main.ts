@@ -7,6 +7,7 @@ import * as os from 'node:os';
 import fsExtra from 'fs-extra';
 import { randomBytes } from 'node:crypto';
 import { parseArgs } from 'node:util';
+import { readdir, rm } from 'node:fs/promises';
 import { createParser } from 'dashdash';
 
 import { glob } from 'tinyglobby';
@@ -73,6 +74,8 @@ import {
 // Very important to put before the single instance check, since it is based on the
 //   userData directory. (see requestSingleInstanceLock below)
 import * as userConfig from './user_config.main.ts';
+import { AppLock } from './appLock.main.ts';
+import type { AppLockMode } from '../ts/types/AppLock.std.ts';
 
 // We generally want to pull in our own modules after this point, after the user
 //   data directory has been set.
@@ -150,7 +153,7 @@ import { trackHeapSize } from '../ts/util/oomNotifier.node.ts';
 import { sendDummyKeystroke } from './WindowsNotifications.main.ts';
 import { maybeMigrateSafeStorageBackend } from '../ts/util/linuxPasswordStoreMigration.main.ts';
 
-const { chmod, realpath, writeFile } = fsExtra;
+const { chmod, mkdir, realpath, writeFile } = fsExtra;
 const { get, pick, isNumber, isBoolean, some, debounce, noop } = lodash;
 
 const log = createLogger('app/main');
@@ -247,6 +250,9 @@ const CLI_LANG = cliOptions.lang as string | undefined;
 setupCrashReports(log, showDebugLogWindow, FORCE_ENABLE_CRASH_REPORTS);
 
 function showWindow() {
+  if (appLock.focusUnlockWindow()) {
+    return;
+  }
   if (!mainWindow) {
     return;
   }
@@ -276,6 +282,9 @@ if (!gotLock) {
     }
 
     // Someone tried to run a second instance, we should focus our window
+    if (appLock.focusUnlockWindow()) {
+      return true;
+    }
     if (mainWindow) {
       if (mainWindow.isMinimized()) {
         mainWindow.restore();
@@ -436,7 +445,6 @@ const systemTraySettingCache = new SystemTraySettingCache(
 );
 
 const windowFromUserConfig = userConfig.get('window');
-const windowFromEphemeral = ephemeralConfig.get('window');
 export const windowConfigSchema = z.object({
   maximized: z.boolean().optional(),
   autoHideMenuBar: z.boolean().optional(),
@@ -448,14 +456,19 @@ export const windowConfigSchema = z.object({
 });
 type WindowConfigType = z.infer<typeof windowConfigSchema>;
 
-let windowConfig: WindowConfigType | undefined;
-const windowConfigParsed = safeParseUnknown(
-  windowConfigSchema,
-  windowFromEphemeral || windowFromUserConfig
-);
-if (windowConfigParsed.success) {
-  windowConfig = windowConfigParsed.data;
+function readWindowConfig(
+  fromUserConfig?: unknown
+): WindowConfigType | undefined {
+  const parsed = safeParseUnknown(
+    windowConfigSchema,
+    ephemeralConfig.get('window') || fromUserConfig
+  );
+  return parsed.success ? parsed.data : undefined;
 }
+
+// With the app lock enabled, ephemeral settings are encrypted, so this is
+// read again after unlocking.
+let windowConfig = readWindowConfig(windowFromUserConfig);
 
 if (windowFromUserConfig) {
   userConfig.set('window', null);
@@ -503,6 +516,7 @@ type PrepareUrlOptions = {
   forCalling?: boolean;
   forCamera?: boolean;
   sourceName?: string;
+  mode?: string;
 };
 
 function prepareFileUrl(
@@ -516,9 +530,10 @@ function prepareFileUrl(
 
 function prepareUrl(
   url: URL,
-  { forCalling, forCamera, sourceName }: PrepareUrlOptions = {}
+  { forCalling, forCamera, sourceName, mode }: PrepareUrlOptions = {}
 ): string {
-  return setUrlSearchParams(url, { forCalling, forCamera, sourceName }).href;
+  return setUrlSearchParams(url, { forCalling, forCamera, sourceName, mode })
+    .href;
 }
 
 async function handleUrl(rawTarget: string) {
@@ -1795,6 +1810,13 @@ function checkIsEncryptionAvailable(
 }
 
 function getSQLKey(): string {
+  // With the app lock enabled the key only exists wrapped in `noiseAppLock`;
+  // falling through would generate (and save) a brand new key.
+  strictAssert(
+    userConfig.get('noiseAppLock') == null,
+    'getSQLKey: app lock is enabled'
+  );
+
   let update = false;
   const isLinux = OS.isLinux();
   const legacyKeyValue = userConfig.get('key');
@@ -1876,6 +1898,20 @@ function getSQLKey(): string {
     return key;
   }
 
+  storeSQLKey(key);
+  return key;
+}
+
+function storeSQLKey(key: string): void {
+  const isLinux = OS.isLinux();
+  const safeStorageBackend: string | undefined = isLinux
+    ? safeStorage.getSelectedStorageBackend()
+    : undefined;
+  const isEncryptionAvailable = checkIsEncryptionAvailable(
+    isLinux,
+    safeStorageBackend
+  );
+
   if (isEncryptionAvailable) {
     log.info('getSQLKey: updating encrypted key in the config');
     const encrypted = safeStorage.encryptString(key).toString('hex');
@@ -1898,8 +1934,102 @@ function getSQLKey(): string {
     log.info('getSQLKey: updating plaintext key in the config');
     userConfig.set('key', key);
   }
+}
 
-  return key;
+function isKeyringAvailable(): boolean {
+  const isLinux = OS.isLinux();
+  return checkIsEncryptionAvailable(
+    isLinux,
+    isLinux ? safeStorage.getSelectedStorageBackend() : undefined
+  );
+}
+
+const appLock = new AppLock({
+  readStoredSQLKey: getSQLKey,
+  storeSQLKey,
+  clearStoredSQLKey() {
+    userConfig.set('encryptedKey', undefined);
+    userConfig.set('key', undefined);
+  },
+  keyring: {
+    isAvailable: isKeyringAvailable,
+    encrypt: plaintext => safeStorage.encryptString(plaintext).toString('hex'),
+    decrypt: hex => safeStorage.decryptString(Buffer.from(hex, 'hex')),
+  },
+  getDatabasePath: () => join(app.getPath('userData'), 'sql', 'db.sqlite'),
+  createUnlockWindow,
+  getMainWindow,
+  isCallActive: () => preventDisplaySleepService.isEnabled(),
+  relaunch: appRelaunch,
+  wipeAllData,
+});
+
+async function wipeAllData(): Promise<void> {
+  for (const window of BrowserWindow.getAllWindows()) {
+    window.destroy();
+  }
+
+  // Deleting config.json destroys the only copy of the wrapped database key,
+  // so the encrypted database is unrecoverable even if its blocks linger on
+  // disk.
+  const userDataPath = app.getPath('userData');
+  let entries: Array<string> = [];
+  try {
+    entries = await readdir(userDataPath);
+  } catch (error) {
+    log.error('wipeAllData: readdir failed', Errors.toLogFormat(error));
+  }
+  await Promise.all(
+    entries.map(async entry => {
+      try {
+        await rm(join(userDataPath, entry), {
+          recursive: true,
+          force: true,
+          maxRetries: 3,
+        });
+      } catch {
+        // Keep going: delete as much as possible
+      }
+    })
+  );
+
+  appRelaunch();
+  app.exit(0);
+}
+
+async function createUnlockWindow(mode: AppLockMode): Promise<BrowserWindow> {
+  const window = new BrowserWindow({
+    width: 360,
+    height: 420,
+    resizable: false,
+    title: packageJson.productName,
+    titleBarStyle: nonMainTitleBarStyle,
+    autoHideMenuBar: true,
+    backgroundColor: await getBackgroundColor({ ephemeralOnly: true }),
+    show: false,
+    icon: windowIcon,
+    webPreferences: {
+      ...defaultWebPrefs,
+      nodeIntegration: false,
+      nodeIntegrationInWorker: false,
+      sandbox: true,
+      contextIsolation: true,
+      preload: join(rootDir, 'bundles', 'preload', 'unlock.js'),
+    },
+  });
+
+  // Not using handleCommonWindowEvents: it reads the zoom factor from the
+  // database, which isn't open yet.
+  window.webContents.on('will-navigate', event => event.preventDefault());
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  window.once('ready-to-show', () => window.show());
+
+  await safeLoadURL(window, prepareFileUrl([rootDir, 'unlock.html'], { mode }));
+  // ready-to-show isn't reliable on Wayland
+  if (!window.isDestroyed() && !window.isVisible()) {
+    window.show();
+  }
+  return window;
 }
 
 // In Flatpak, safeStorage encryption may appear to work on the first run but on
@@ -1938,13 +2068,14 @@ function handleSafeStorageDecryptionError(): 'continue' | 'quit' {
 }
 
 async function initializeSQL(
-  userDataPath: string
+  userDataPath: string,
+  unlockedKey?: string
 ): Promise<{ ok: true; error: undefined } | { ok: false; error: Error }> {
   sqlInitTimeStart = Date.now();
 
   let key: string;
   try {
-    key = getSQLKey();
+    key = unlockedKey ?? getSQLKey();
   } catch (error) {
     try {
       // Initialize with *some* key to setup paths
@@ -2176,8 +2307,8 @@ function loadPreferredSystemLocales(): Array<string> {
   return app.getPreferredSystemLanguages();
 }
 
-function resolveTranslationsLocale() {
-  if (!resolvedTranslationsLocale) {
+function resolveTranslationsLocale({ force = false } = {}) {
+  if (!resolvedTranslationsLocale || force) {
     preferredSystemLocales = resolveCanonicalLocales(
       loadPreferredSystemLocales()
     );
@@ -2226,6 +2357,18 @@ const featuresToDisable = `HardwareMediaKeyHandling,${app.commandLine.getSwitchV
   'disable-features'
 )}`;
 app.commandLine.appendSwitch('disable-features', featuresToDisable);
+
+// The DB key can only be decrypted with the keyring it was saved under, so
+// reuse that one instead of whatever this desktop would pick by default.
+// KWallet is left to auto-detection so the kwallet5/6 migration still runs.
+if (OS.isLinux() && !app.commandLine.hasSwitch('password-store')) {
+  const savedBackend = userConfig.get('safeStorageBackend');
+  if (savedBackend === 'gnome_libsecret') {
+    app.commandLine.appendSwitch('password-store', 'gnome-libsecret');
+  } else if (savedBackend === 'basic_text') {
+    app.commandLine.appendSwitch('password-store', 'basic');
+  }
+}
 
 resolveTranslationsLocale();
 app.commandLine.appendSwitch('lang', getResolvedMessagesLocale().name);
@@ -2299,7 +2442,27 @@ app.on('ready', async () => {
 
   resolveTranslationsLocale();
 
-  sqlInitPromise = initializeSQL(userDataPath);
+  appLock.install();
+
+  // With the app lock enabled, wait for the password or PIN before anything
+  // else starts. Nothing can touch the database until then anyway.
+  let unlockedKey: string | undefined;
+  let appLockError: Error | undefined;
+  try {
+    if (appLock.isEnabled()) {
+      unlockedKey = await appLock.promptForSQLKey();
+      windowConfig = readWindowConfig();
+      // The locale override was encrypted until now
+      resolveTranslationsLocale({ force: true });
+      GlobalErrors.updateLocale(getResolvedMessagesLocale());
+    }
+  } catch (error) {
+    appLockError = error instanceof Error ? error : new Error(String(error));
+  }
+
+  sqlInitPromise = appLockError
+    ? Promise.resolve({ ok: false, error: appLockError })
+    : initializeSQL(userDataPath, unlockedKey);
 
   // First run: configure Signal to minimize to tray. Additionally, on Windows
   // enable auto-start with start-in-tray so that starting from a Desktop icon
@@ -3358,6 +3521,15 @@ ipc.handle('set-auto-launch', async (_event, value) => {
 
 ipc.on('show-message-box', (_event, { type, message }) => {
   drop(dialog.showMessageBox({ type, message }));
+});
+
+ipc.on('open-plugins-folder', async () => {
+  const dir = join(app.getPath('userData'), 'plugins');
+  await mkdir(dir, { recursive: true });
+  const error = await shell.openPath(dir);
+  if (error) {
+    log.warn(`open-plugins-folder: ${error}`);
+  }
 });
 
 ipc.on('show-item-in-folder', (_event, folder) => {

@@ -322,6 +322,7 @@ import { onConfigurationRequest } from './util/syncRequests/onConfigurationReque
 import { onKeysRequest } from './util/syncRequests/onKeysRequest.preload.ts';
 import { onBlockSyncRequest } from './util/syncRequests/onBlockSyncRequest.preload.ts';
 import { applyCustomCss } from './util/applyCustomCss.dom.ts';
+import { loadPlugins } from './plugins/loader.preload.ts';
 
 const { isNumber, throttle } = lodash;
 
@@ -1650,6 +1651,7 @@ async function startApp(): Promise<void> {
     const appContainer = document.getElementById('app-container');
     strictAssert(appContainer != null, 'No #app-container');
     createRoot(appContainer).render(createAppRoot(window.reduxStore));
+    drop(loadPlugins());
     const hideMenuBar = itemStorage.get('hide-menu-bar', false);
     window.IPC.setAutoHideMenuBar(hideMenuBar);
     window.IPC.setMenuBarVisibility(!hideMenuBar);

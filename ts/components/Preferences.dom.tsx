@@ -170,6 +170,7 @@ export type PropsDataType = {
   hasPreferContactAvatars: boolean;
   hasReactionNotifications: boolean;
   hasReadReceipts: boolean;
+  hasStripTrackingParams: boolean;
   hasRegistrationLock: boolean | undefined;
   hasRelayCalls?: boolean;
   hasSpellCheck: boolean | undefined;
@@ -265,6 +266,8 @@ type PropsFunctionType = {
   renderPreferencesBlockedPage: (
     props: SmartPreferencesBlockedProps
   ) => JSX.Element;
+  renderAppLockPage: () => JSX.Element;
+  renderPluginsPage: () => JSX.Element;
   renderPreferencesChatFoldersPage: (
     props: SmartPreferencesChatFoldersPageProps
   ) => JSX.Element;
@@ -350,6 +353,7 @@ type PropsFunctionType = {
   onKeepMutedChatsArchivedChange: CheckboxChangeHandlerType;
   onLastSyncTimeChange: (time: number) => unknown;
   onLinkPreviewsChange: CheckboxChangeHandlerType;
+  onStripTrackingParamsChange: CheckboxChangeHandlerType;
   onLocaleChange: (locale: string | null | undefined) => void;
   onMediaCameraPermissionsChange: CheckboxChangeHandlerType;
   onMediaPermissionsChange: CheckboxChangeHandlerType;
@@ -504,6 +508,7 @@ export function Preferences({
   hasPreferContactAvatars,
   hasReactionNotifications,
   hasReadReceipts,
+  hasStripTrackingParams,
   hasRegistrationLock,
   hasRelayCalls,
   hasSealedSenderIndicators,
@@ -554,6 +559,7 @@ export function Preferences({
   onKeepMutedChatsArchivedChange,
   onLastSyncTimeChange,
   onLinkPreviewsChange,
+  onStripTrackingParamsChange,
   onLocaleChange,
   onMediaCameraPermissionsChange,
   onMediaPermissionsChange,
@@ -604,6 +610,8 @@ export function Preferences({
   renderToastManager,
   renderUpdateDialog,
   renderPreferencesBlockedPage,
+  renderAppLockPage,
+  renderPluginsPage,
   renderPreferencesChatFoldersPage,
   renderPreferencesEditChatFolderPage,
   renderPreferencesLinkedDevicesPage,
@@ -1724,6 +1732,15 @@ export function Preferences({
       <AxoList.Group>
         <PreferencesList>
           <AxoClickableItem.Root
+            symbol="lock"
+            label={i18n('icu:Preferences__app-lock')}
+            description={i18n('icu:Preferences__app-lock--description')}
+            arrow="next"
+            onClick={() => setSettingsLocation({ page: SettingsPage.AppLock })}
+          />
+        </PreferencesList>
+        <PreferencesList>
+          <AxoClickableItem.Root
             label={i18n('icu:Preferences__pnp__row--title')}
             description={i18n('icu:Preferences__pnp__row--body')}
             arrow="next"
@@ -1751,6 +1768,14 @@ export function Preferences({
             label={i18n('icu:Preferences--typing-indicators')}
             checked={hasTypingIndicators}
             onCheckedChange={onTypingIndicatorsChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__strip-tracking-params')}
+            description={i18n(
+              'icu:Preferences__strip-tracking-params--description'
+            )}
+            checked={hasStripTrackingParams}
+            onCheckedChange={onStripTrackingParamsChange}
           />
         </PreferencesList>
         {showDisappearingTimerDialog && (
@@ -2100,6 +2125,31 @@ export function Preferences({
         contents={pageContents}
         contentsRef={settingsPaneRef}
         title={i18n('icu:Preferences__customCss')}
+      />
+    );
+  } else if (settingsLocation.page === SettingsPage.AppLock) {
+    const backButton = (
+      <button
+        aria-label={i18n('icu:goBack')}
+        className="Preferences__back-icon"
+        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
+        type="button"
+      />
+    );
+    content = (
+      <PreferencesContent
+        backButton={backButton}
+        contents={renderAppLockPage()}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:Preferences__app-lock')}
+      />
+    );
+  } else if (settingsLocation.page === SettingsPage.Plugins) {
+    content = (
+      <PreferencesContent
+        contents={renderPluginsPage()}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:Preferences__button--plugins')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.ChatFolders) {
@@ -2723,7 +2773,8 @@ export function Preferences({
                 current={
                   settingsLocation.page === SettingsPage.Privacy ||
                   settingsLocation.page === SettingsPage.PNP ||
-                  settingsLocation.page === SettingsPage.Blocked
+                  settingsLocation.page === SettingsPage.Blocked ||
+                  settingsLocation.page === SettingsPage.AppLock
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Privacy })
@@ -2743,6 +2794,14 @@ export function Preferences({
                 current={isBackupPage(settingsLocation.page)}
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Backups })
+                }
+              />
+              <PreferencesButton
+                symbol="grid"
+                label={i18n('icu:Preferences__button--plugins')}
+                current={settingsLocation.page === SettingsPage.Plugins}
+                onClick={() =>
+                  setSettingsLocation({ page: SettingsPage.Plugins })
                 }
               />
               {isInternalUser ? (

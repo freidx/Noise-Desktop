@@ -57,3 +57,7 @@ __traces__/
 /.zed
 *.sublime*
 *.map
+
+# Python bytecode
+__pycache__/
+*.pyc

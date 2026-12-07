@@ -91,6 +91,13 @@ export type StorageAccessType = {
   'read-receipt-setting': boolean;
   'sent-media-quality': SentMediaQualitySettingType;
   audioMessage: boolean;
+  'noise-strip-tracking-params': boolean;
+  'noise-enabled-plugins': ReadonlyArray<string>;
+  /** SHA-256 of each enabled user plugin's code when the user enabled it */
+  'noise-trusted-plugin-hashes': Readonly<Record<string, string>>;
+  'noise-plugin-storage': Readonly<
+    Record<string, Readonly<Record<string, unknown>>>
+  >;
   attachmentMigration_isComplete: boolean;
   attachmentMigration_lastProcessedIndex: number;
   blocked: ReadonlyArray<BlockedNumber>;
@@ -384,6 +391,10 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'hide-menu-bar',
   'incoming-call-notification',
   'navTabsCollapsed',
+  'noise-enabled-plugins',
+  'noise-plugin-storage',
+  'noise-strip-tracking-params',
+  'noise-trusted-plugin-hashes',
   'notification-draw-attention',
   'notification-setting',
   'pinnedConversationIds',
@@ -661,6 +672,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'notification-setting': 'message',
   'reaction-notification': true,
   audioMessage: false,
+  'noise-strip-tracking-params': true,
   notifyForCallsIfMuted: undefined,
   notifyForMentionsIfMuted: undefined,
   notifyForRepliesIfMuted: undefined,

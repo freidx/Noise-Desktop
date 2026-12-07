@@ -119,6 +119,278 @@
     "messageformat": "Write your CSS here",
     "description": "Placeholder text for the custom CSS editor"
   },
+  "icu:Preferences__app-lock": {
+    "messageformat": "App lock",
+    "description": "Title of the app lock settings page and its entry in Privacy settings"
+  },
+  "icu:Preferences__app-lock--description": {
+    "messageformat": "Require a password or PIN to open Noise",
+    "description": "Description of the app lock entry in Privacy settings"
+  },
+  "icu:Preferences__strip-tracking-params": {
+    "messageformat": "Remove tracking from links",
+    "description": "Label of the setting that strips tracking parameters from links in sent messages"
+  },
+  "icu:Preferences__strip-tracking-params--description": {
+    "messageformat": "Strip parameters like utm_source and fbclid from links before sending them.",
+    "description": "Description of the setting that strips tracking parameters from links"
+  },
+  "icu:Preferences__button--plugins": {
+    "messageformat": "Plugins",
+    "description": "Settings sidebar entry and page title for plugins"
+  },
+  "icu:UnlockScreen__title": {
+    "messageformat": "Noise is locked",
+    "description": "Title of the window shown at startup when the app lock is enabled"
+  },
+  "icu:UnlockScreen__password-placeholder": {
+    "messageformat": "Password",
+    "description": "Placeholder of the password field on the unlock screen"
+  },
+  "icu:UnlockScreen__pin-placeholder": {
+    "messageformat": "PIN",
+    "description": "Placeholder of the PIN field on the unlock screen"
+  },
+  "icu:UnlockScreen__unlock": {
+    "messageformat": "Unlock",
+    "description": "Button on the unlock screen"
+  },
+  "icu:UnlockScreen__unlocking": {
+    "messageformat": "Unlocking…",
+    "description": "Button label on the unlock screen while the password is being checked"
+  },
+  "icu:UnlockScreen__wrong-password": {
+    "messageformat": "Wrong password",
+    "description": "Error on the unlock screen"
+  },
+  "icu:UnlockScreen__wrong-pin": {
+    "messageformat": "Wrong PIN",
+    "description": "Error on the unlock screen"
+  },
+  "icu:UnlockScreen__failed": {
+    "messageformat": "Couldn’t unlock. Check the debug log for details.",
+    "description": "Error on the unlock screen when something other than a wrong password went wrong"
+  },
+  "icu:UnlockScreen__retry-in": {
+    "messageformat": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
+    "description": "Shown on the unlock screen after several wrong attempts"
+  },
+  "icu:AppLockPage__description": {
+    "messageformat": "App lock encrypts the key to your message database with a password or PIN. Noise can’t open your messages without it, and while locked it doesn’t receive messages or show notifications.",
+    "description": "Explanation at the top of the app lock settings page"
+  },
+  "icu:AppLockPage__setup": {
+    "messageformat": "Set up app lock",
+    "description": "Button and form title for enabling the app lock"
+  },
+  "icu:AppLockPage__change": {
+    "messageformat": "Change password or PIN",
+    "description": "Button and form title for changing the app lock secret"
+  },
+  "icu:AppLockPage__disable": {
+    "messageformat": "Turn off app lock",
+    "description": "Button and form title for disabling the app lock"
+  },
+  "icu:AppLockPage__type": {
+    "messageformat": "Lock type",
+    "description": "Accessible label for the password/PIN choice"
+  },
+  "icu:AppLockPage__type--password": {
+    "messageformat": "Password",
+    "description": "App lock type option"
+  },
+  "icu:AppLockPage__type--pin": {
+    "messageformat": "PIN",
+    "description": "App lock type option"
+  },
+  "icu:AppLockPage__current-password": {
+    "messageformat": "Current password",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__current-pin": {
+    "messageformat": "Current PIN",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__new-password": {
+    "messageformat": "New password",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__new-pin": {
+    "messageformat": "New PIN",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__confirm-password": {
+    "messageformat": "Confirm password",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__confirm-pin": {
+    "messageformat": "Confirm PIN",
+    "description": "Field label in the app lock settings"
+  },
+  "icu:AppLockPage__pin-without-keyring": {
+    "messageformat": "No system keyring is available. Anyone who copies your data folder can try every 6-digit PIN in a few hours on a normal computer, and every 8-digit PIN in weeks. Use a long password unless you only need to stop casual access.",
+    "description": "Warning in app lock setup when choosing a PIN without an OS keyring"
+  },
+  "icu:AppLockPage__forget-warning": {
+    "messageformat": "If you forget it, your messages on this computer can’t be recovered. You’d have to delete your data and link this device again.",
+    "description": "Warning shown when setting up the app lock"
+  },
+  "icu:AppLockPage__error--pin-digits": {
+    "messageformat": "PIN can only contain digits",
+    "description": "Validation error in app lock settings"
+  },
+  "icu:AppLockPage__error--pin-short": {
+    "messageformat": "PIN must be at least {min, number} digits",
+    "description": "Validation error in app lock settings"
+  },
+  "icu:AppLockPage__error--password-short": {
+    "messageformat": "Password must be at least {min, number} characters",
+    "description": "Validation error in app lock settings"
+  },
+  "icu:AppLockPage__error--mismatch": {
+    "messageformat": "The two entries don’t match",
+    "description": "Validation error in app lock settings"
+  },
+  "icu:AppLockPage__error--wrong": {
+    "messageformat": "That’s not the current password or PIN",
+    "description": "Error in app lock settings"
+  },
+  "icu:AppLockPage__error--failed": {
+    "messageformat": "Something went wrong. Check the debug log for details.",
+    "description": "Error in app lock settings"
+  },
+  "icu:AppLockPage__automatic": {
+    "messageformat": "Automatic locking",
+    "description": "Section header in app lock settings"
+  },
+  "icu:AppLockPage__automatic--footer": {
+    "messageformat": "Locking restarts Noise so nothing decrypted stays in memory. It won’t lock during a call.",
+    "description": "Footer of the automatic locking section"
+  },
+  "icu:AppLockPage__auto-lock": {
+    "messageformat": "Lock after inactivity",
+    "description": "Label of the auto-lock timeout select"
+  },
+  "icu:AppLockPage__auto-lock--never": {
+    "messageformat": "Never",
+    "description": "Auto-lock timeout option"
+  },
+  "icu:AppLockPage__auto-lock--minutes": {
+    "messageformat": "{minutes, plural, one {# minute} other {# minutes}}",
+    "description": "Auto-lock timeout option"
+  },
+  "icu:AppLockPage__lock-on-screen-lock": {
+    "messageformat": "Lock when the screen locks or the computer sleeps",
+    "description": "Switch in app lock settings"
+  },
+  "icu:AppLockPage__lock-now": {
+    "messageformat": "Lock now",
+    "description": "Button in app lock settings"
+  },
+  "icu:AppLockPage__keyring--sealed": {
+    "messageformat": "The encrypted key is also protected by your system keyring.",
+    "description": "Footer in app lock settings when the OS keyring is used too"
+  },
+  "icu:AppLockPage__keyring--not-sealed": {
+    "messageformat": "No system keyring was available when the lock was set up, so the encrypted key is protected by your password or PIN only.",
+    "description": "Footer in app lock settings when the OS keyring is not used"
+  },
+  "icu:PluginsPage__builtin": {
+    "messageformat": "Built-in",
+    "description": "Section header for built-in plugins"
+  },
+  "icu:PluginsPage__user": {
+    "messageformat": "Your plugins",
+    "description": "Section header for user-installed plugins"
+  },
+  "icu:PluginsPage__user--warning": {
+    "messageformat": "Plugins are JavaScript files in your plugins folder. They run inside Noise with full access to your messages, so only install plugins you trust.",
+    "description": "Warning under the user plugins section"
+  },
+  "icu:PluginsPage__open-folder": {
+    "messageformat": "Open plugins folder",
+    "description": "Button that opens the plugins folder"
+  },
+  "icu:PluginsPage__empty": {
+    "messageformat": "Add .js files here, then reload the list",
+    "description": "Shown when there are no user plugins"
+  },
+  "icu:PluginsPage__reload": {
+    "messageformat": "Reload list",
+    "description": "Button that rescans the plugins folder"
+  },
+  "icu:PluginsPage__changed": {
+    "messageformat": "This file changed since you turned it on, so it won’t run. Check the new code, then turn it on again to trust it.",
+    "description": "Shown for a user plugin whose file changed after it was enabled"
+  },
+  "icu:PluginsPage__restart": {
+    "messageformat": "Restart to apply changes",
+    "description": "Button shown after enabling or disabling plugins"
+  },
+  "icu:PluginsPage__restart--description": {
+    "messageformat": "Plugins are loaded when Noise starts",
+    "description": "Description of the restart button on the plugins page"
+  },
+  "icu:UnlockScreen__attempts-remaining": {
+    "messageformat": "{count, plural, one {# attempt left before all data on this computer is erased} other {# attempts left before all data on this computer is erased}}",
+    "description": "Warning on the unlock screen when wipe-after-failed-attempts is on"
+  },
+  "icu:AppLockPage__restart-note": {
+    "messageformat": "Noise restarts afterwards and re-encrypts your database with a new key. Enter your new password or PIN to finish.",
+    "description": "Note in the app lock setup and change forms"
+  },
+  "icu:AppLockPage__restarting": {
+    "messageformat": "Restarting Noise to re-encrypt your database…",
+    "description": "Shown after enabling or changing the app lock"
+  },
+  "icu:AppLockPage__emergency": {
+    "messageformat": "Emergency",
+    "description": "Section header for duress and wipe settings"
+  },
+  "icu:AppLockPage__emergency--footer": {
+    "messageformat": "Erasing deletes all Noise data on this computer and restarts it as a fresh install. Your account and other devices aren’t affected. The attempt limit only stops guessing in the unlock window; someone who can copy or edit your data folder can get around it, so a strong password matters more.",
+    "description": "Footer of the emergency section in app lock settings"
+  },
+  "icu:AppLockPage__wipe-after": {
+    "messageformat": "Erase data after failed attempts",
+    "description": "Label of the wipe-after-attempts select"
+  },
+  "icu:AppLockPage__wipe-after--attempts": {
+    "messageformat": "After {attempts, number} attempts",
+    "description": "Option in the wipe-after-attempts select"
+  },
+  "icu:AppLockPage__duress-set": {
+    "messageformat": "Set up duress password or PIN",
+    "description": "Button and form title for setting a duress secret"
+  },
+  "icu:AppLockPage__duress-remove": {
+    "messageformat": "Remove duress password or PIN",
+    "description": "Button and form title for removing the duress secret"
+  },
+  "icu:AppLockPage__duress-description": {
+    "messageformat": "A second password or PIN that erases your data instead of unlocking",
+    "description": "Description of the duress setting"
+  },
+  "icu:AppLockPage__duress-explanation": {
+    "messageformat": "Entering this on the unlock screen silently erases all Noise data on this computer. It must be different from your real password or PIN.",
+    "description": "Explanation in the duress setup form"
+  },
+  "icu:AppLockPage__duress-new": {
+    "messageformat": "Duress password or PIN",
+    "description": "Field label in the duress setup form"
+  },
+  "icu:AppLockPage__error--same-as-duress": {
+    "messageformat": "This is your duress password or PIN. Choose a different one.",
+    "description": "Error when the new app lock secret matches the duress secret"
+  },
+  "icu:AppLockPage__error--same-as-real": {
+    "messageformat": "The duress password or PIN must be different from your real one",
+    "description": "Error when the duress secret matches the real secret"
+  },
+  "icu:AppLockPage__error--rate-limited": {
+    "messageformat": "Too many wrong attempts. Wait a moment and try again.",
+    "description": "Error in app lock settings after several wrong current passwords"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Add to a group",
     "description": "Shown as the title of the dialog that allows you to add a contact to an group"
@@ -862,6 +1134,10 @@
   "icu:debugLogSuccessNextSteps": {
     "messageformat": "Debug log uploaded. When you contact support, copy the URL below and attach it along with a description of the problem you saw and steps to reproduce it.",
     "description": "Explanation of next steps to take when submitting debug log"
+  },
+  "icu:DebugLogWindow__public-warning": {
+    "messageformat": "Anyone with this link can read your debug log, and GitHub issues are public. Only share it with people you trust, and don’t post it in a public issue unless you’re comfortable with that.",
+    "description": "Warning under the uploaded debug log URL"
   },
   "icu:debugLogLogIsIncomplete": {
     "messageformat": "... to see the full log, click Save",
