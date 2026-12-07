@@ -1,0 +1,86 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+/* oxlint-disable signal-desktop/enforce-license-comments */
+
+export type PluginManifest = Readonly<{
+  /** `builtin:<name>` or `user:<file name without .js>` */
+  id: string;
+  name: string;
+  description: string;
+  author?: string;
+  version?: string;
+}>;
+
+export type PluginSource = 'builtin' | 'user';
+
+export type PluginInfo = PluginManifest &
+  Readonly<{
+    source: PluginSource;
+    /** Absolute path for user plugins */
+    path?: string;
+    /** Set when the plugin file couldn't be parsed */
+    error?: string;
+    /** SHA-256 of a user plugin's code */
+    sha256?: string;
+    /** The user plugin's code differs from what the user enabled */
+    changed?: boolean;
+  }>;
+
+export type PluginMessage = Readonly<{
+  id: string;
+  conversationId: string;
+  conversationTitle: string;
+  isConversationMuted: boolean;
+  type: 'incoming' | 'outgoing' | 'other';
+  body: string;
+  sentAt: number | undefined;
+}>;
+
+export type BeforeSendContext = Readonly<{
+  conversationId: string;
+  text: string;
+}>;
+
+/** Return a new string to replace the text, or nothing to leave it as is. */
+export type BeforeSendHook = (
+  context: BeforeSendContext
+) => string | undefined | void | Promise<string | undefined | void>;
+
+export type MessageHook = (message: PluginMessage) => void;
+
+export type Unsubscribe = () => void;
+
+export type PluginAPI = Readonly<{
+  id: string;
+  log: Readonly<{
+    info: (...args: Array<unknown>) => void;
+    warn: (...args: Array<unknown>) => void;
+    error: (...args: Array<unknown>) => void;
+  }>;
+  /** Inject a stylesheet; returns a function that removes it. */
+  addStyle: (css: string) => Unsubscribe;
+  /** Transform outgoing message text. Skipped for messages with mentions or formatting. */
+  onBeforeSend: (hook: BeforeSendHook) => Unsubscribe;
+  /** Called after every new message (incoming or synced outgoing) is saved. */
+  onMessage: (hook: MessageHook) => Unsubscribe;
+  /** Calls `callback` for every current and future element matching `selector`. */
+  observe: (
+    selector: string,
+    callback: (element: Element) => void
+  ) => Unsubscribe;
+  /** Show a desktop notification. */
+  notify: (title: string, body?: string) => void;
+  /** Small per-plugin key/value store (JSON, local to this device). */
+  storage: Readonly<{
+    get: <T = unknown>(key: string) => T | undefined;
+    set: (key: string, value: unknown) => void;
+    remove: (key: string) => void;
+  }>;
+  /** Read-only snapshot of the app's redux state. Shape may change between versions. */
+  getReduxState: () => unknown;
+}>;
+
+export type BuiltinPlugin = PluginManifest &
+  Readonly<{
+    start: (api: PluginAPI) => void | Unsubscribe;
+  }>;

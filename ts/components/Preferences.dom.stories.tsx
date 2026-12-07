@@ -588,6 +588,7 @@ export default {
     whoCanSeeMe: PhoneNumberSharingMode.Everybody,
     zoomFactor: 1,
     customCss: '',
+    hasStripTrackingParams: true,
 
     renderDonationsPane: ({
       contentsRef,
@@ -621,6 +622,8 @@ export default {
     renderToastManager,
     renderUpdateDialog,
     renderPreferencesBlockedPage,
+    renderAppLockPage: () => <div>App lock</div>,
+    renderPluginsPage: () => <div>Plugins</div>,
     renderPreferencesChatFoldersPage,
     renderPreferencesEditChatFolderPage,
     renderPreferencesLinkedDevicesPage,
@@ -692,6 +695,7 @@ export default {
     onTextFormattingChange: action('onTextFormattingChange'),
     onThemeChange: action('onThemeChange'),
     onCustomCssChange: action('onCustomCssChange'),
+    onStripTrackingParamsChange: action('onStripTrackingParamsChange'),
     onToggleNavTabsCollapse: action('onToggleNavTabsCollapse'),
     onTypingIndicatorsChange: action('onTypingIndicatorsChange'),
     onUniversalExpireTimerChange: action('onUniversalExpireTimerChange'),

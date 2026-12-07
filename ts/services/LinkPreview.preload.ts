@@ -54,6 +54,8 @@ import {
   fetchLinkPreviewMetadata,
 } from '../textsecure/WebAPI.preload.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { STORAGE_KEY_DEFAULTS } from '../types/StorageKeys.std.ts';
+import { stripTrackingParamsFromUrl } from '../util/stripTrackingParams.std.ts';
 
 type UnhydratedLinkPreviewDraftType = Pick<
   LinkPreviewDraftType,
@@ -354,7 +356,18 @@ async function getPreview(
     return null;
   }
 
-  const linkPreviewMetadata = await fetchLinkPreviewMetadata(url, abortSignal);
+  // The draft keeps the URL as typed (it's matched against the message text at
+  // send time), but the site only ever sees the cleaned one
+  const fetchUrl = itemStorage.get(
+    'noise-strip-tracking-params',
+    STORAGE_KEY_DEFAULTS['noise-strip-tracking-params']
+  )
+    ? stripTrackingParamsFromUrl(url)
+    : url;
+  const linkPreviewMetadata = await fetchLinkPreviewMetadata(
+    fetchUrl,
+    abortSignal
+  );
   if (!linkPreviewMetadata || abortSignal.aborted) {
     log.warn('aborted');
     return null;

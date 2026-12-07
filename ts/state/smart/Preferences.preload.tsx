@@ -51,6 +51,8 @@ import {
 import { renderClearingDataView } from '../../shims/renderClearingDataView.preload.tsx';
 import OS from '../../util/os/osPreload.preload.ts';
 import { applyCustomCss } from '../../util/applyCustomCss.dom.ts';
+import { SmartAppLockPage } from './AppLockPage.preload.tsx';
+import { SmartPluginsPage } from './PluginsPage.preload.tsx';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
 import * as universalExpireTimerUtil from '../../util/universalExpireTimer.preload.ts';
@@ -167,6 +169,14 @@ function renderPreferencesBlockedPage(
   props: SmartPreferencesBlockedProps
 ): JSX.Element {
   return <SmartPreferencesBlocked {...props} />;
+}
+
+function renderAppLockPage(): JSX.Element {
+  return <SmartAppLockPage />;
+}
+
+function renderPluginsPage(): JSX.Element {
+  return <SmartPluginsPage />;
 }
 
 function renderPreferencesChatFoldersPage(
@@ -797,6 +807,11 @@ export function SmartPreferences(): JSX.Element | null {
       window.IPC.setMenuBarVisibility(!value);
     }
   );
+  const [hasStripTrackingParams, onStripTrackingParamsChange] =
+    createItemsAccess(
+      'noise-strip-tracking-params',
+      STORAGE_KEY_DEFAULTS['noise-strip-tracking-params']
+    );
   const [hasMessageAudio, onMessageAudioChange] = createItemsAccess(
     'audioMessage',
     STORAGE_KEY_DEFAULTS.audioMessage
@@ -1207,6 +1222,7 @@ export function SmartPreferences(): JSX.Element | null {
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}
+        onStripTrackingParamsChange={onStripTrackingParamsChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
         onUniversalExpireTimerChange={onUniversalExpireTimerChange}
@@ -1234,6 +1250,8 @@ export function SmartPreferences(): JSX.Element | null {
         renderToastManager={renderToastManagerWithoutMegaphone}
         renderUpdateDialog={renderUpdateDialog}
         renderPreferencesBlockedPage={renderPreferencesBlockedPage}
+        renderAppLockPage={renderAppLockPage}
+        renderPluginsPage={renderPluginsPage}
         renderPreferencesChatFoldersPage={renderPreferencesChatFoldersPage}
         renderPreferencesEditChatFolderPage={
           renderPreferencesEditChatFolderPage
@@ -1262,6 +1280,7 @@ export function SmartPreferences(): JSX.Element | null {
         theme={theme}
         themeSetting={themeSetting}
         customCss={customCss}
+        hasStripTrackingParams={hasStripTrackingParams}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}
         validateBackup={validateBackup}

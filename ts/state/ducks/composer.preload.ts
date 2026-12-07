@@ -56,7 +56,6 @@ import { blockSendUntilConversationsAreVerified } from '../../util/blockSendUnti
 import { clearConversationDraftAttachments } from '../../util/clearConversationDraftAttachments.preload.ts';
 import { deleteDraftAttachment } from '../../util/deleteDraftAttachment.preload.ts';
 import {
-  getLinkPreviewsForSend,
   hasLinkPreviewLoaded,
   maybeGrabLinkPreview,
   removeLinkPreview,
@@ -103,6 +102,7 @@ import { drop } from '../../util/drop.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { makeQuote } from '../../util/makeQuote.preload.ts';
 import { sendEditedMessage as doSendEditedMessage } from '../../util/sendEditedMessage.preload.ts';
+import { prepareOutgoingText } from '../../util/prepareOutgoingText.preload.ts';
 import { Sound, SoundType } from '../../util/Sound.std.ts';
 import {
   isImageTypeSupported,
@@ -619,10 +619,15 @@ function sendEditedMessage(
 
     await withPreSendChecks(conversationId, options, dispatch, async () => {
       try {
+        const outgoing = await prepareOutgoingText(
+          conversationId,
+          message,
+          bodyRanges
+        );
         await doSendEditedMessage(conversationId, {
-          body: message,
-          bodyRanges,
-          preview: await getLinkPreviewsForSend(message),
+          body: outgoing.message,
+          bodyRanges: outgoing.bodyRanges,
+          preview: outgoing.preview,
           quoteAuthorAci,
           quoteSentAt,
           targetMessageId,
@@ -728,13 +733,18 @@ function sendMultiMediaMessage(
           : state.items['sent-media-quality'] === 'high');
 
       try {
+        const outgoing = await prepareOutgoingText(
+          conversationId,
+          message,
+          bodyRanges
+        );
         await conversation.enqueueMessageForSend(
           {
-            body: message,
+            body: outgoing.message,
             attachments,
             quote,
-            preview: await getLinkPreviewsForSend(message),
-            bodyRanges,
+            preview: outgoing.preview,
+            bodyRanges: outgoing.bodyRanges,
             isViewOnce,
           },
           {

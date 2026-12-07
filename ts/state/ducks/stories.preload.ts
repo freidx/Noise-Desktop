@@ -46,6 +46,7 @@ import { blockSendUntilConversationsAreVerified } from '../../util/blockSendUnti
 import { deleteStoryForEveryone as doDeleteStoryForEveryone } from '../../util/deleteStoryForEveryone.preload.ts';
 import { deleteGroupStoryReplyForEveryone as doDeleteGroupStoryReplyForEveryone } from '../../util/deleteGroupStoryReplyForEveryone.preload.ts';
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
+import { cleanOutgoingLinks } from '../../util/prepareOutgoingText.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.preload.ts';
 import { markOnboardingStoryAsRead } from '../../util/markOnboardingStoryAsRead.preload.ts';
 import { markViewed } from '../../services/MessageUpdater.preload.ts';
@@ -595,11 +596,13 @@ function replyToStory(
       return;
     }
 
+    // Noise: story replies lose tracking parameters like messages do
+    const cleaned = cleanOutgoingLinks(messageBody, bodyRanges, []);
     await conversation.enqueueMessageForSend(
       {
-        body: messageBody,
+        body: cleaned.text,
         attachments: [],
-        bodyRanges,
+        bodyRanges: cleaned.bodyRanges,
       },
       {
         storyId: story.messageId,

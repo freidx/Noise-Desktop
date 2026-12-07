@@ -17,6 +17,7 @@ import { drop } from '../util/drop.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type { MessageModel } from '../models/messages.preload.ts';
 import { maybeNotify } from './maybeNotify.preload.ts';
+import { notifyPluginsOfMessage } from '../plugins/hooks.std.ts';
 
 const log = createLogger('saveAndNotify');
 
@@ -49,6 +50,7 @@ export async function saveAndNotify(
     }
 
     drop(conversation.onNewMessage(message));
+    notifyPluginsOfMessage(message.attributes, conversation);
 
     drop(
       maybeNotify({

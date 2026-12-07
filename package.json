@@ -599,6 +599,7 @@
       "settings.html",
       "pdf.html",
       "permissions_popup.html",
+      "unlock.html",
       "debug_log.html",
       "loading.html",
       "call_diagnostic.html",
