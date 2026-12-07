@@ -89,6 +89,11 @@ export function initializeNetworkObserver(
     if (outageTimer != null) {
       return;
     }
+    // Noise: the check is a DNS lookup outside the proxy, which strict mode
+    // blocks anyway
+    if (window.SignalContext.config.proxyStrict) {
+      return;
+    }
 
     log.warn('initiating outage check');
 

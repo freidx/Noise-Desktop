@@ -80,7 +80,12 @@ if (window.SignalContext.config?.serverUrl) {
       libsignalNet.setProxyFromUrl(config.proxyUrl);
     } catch (error) {
       log.error(`WebAPI: Failed to set proxy: ${error}`);
-      libsignalNet.clearProxy();
+      // A rejected proxy leaves libsignal unable to connect. Only fall back to
+      // a direct connection for HTTPS_PROXY; a proxy from settings fails
+      // closed so nothing leaks around it.
+      if (!config.proxyFromSetting) {
+        libsignalNet.clearProxy();
+      }
     }
   }
 

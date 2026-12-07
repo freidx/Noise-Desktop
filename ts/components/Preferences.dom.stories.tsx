@@ -630,6 +630,7 @@ export default {
     renderUpdateDialog,
     renderPreferencesBlockedPage,
     renderAppLockPage: () => <div>App lock</div>,
+    renderProxyPage: () => <div>Proxy</div>,
     renderPluginsPage: () => <div>Plugins</div>,
     renderPreferencesChatFoldersPage,
     renderPreferencesEditChatFolderPage,

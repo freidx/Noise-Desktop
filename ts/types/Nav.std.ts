@@ -100,6 +100,7 @@ export enum SettingsPage {
   SignalPinAdvanced = 'SignalPINAdvanced',
   CustomCSS = 'CustomCSS',
   AppLock = 'AppLock',
+  Proxy = 'Proxy',
   Plugins = 'Plugins',
 }
 
