@@ -131,7 +131,7 @@ const parseNotificationSetting = makeEnumParser(
   NotificationSetting.NameAndMessage
 );
 
-export const FALLBACK_NOTIFICATION_TITLE = 'Signal';
+export const FALLBACK_NOTIFICATION_TITLE = 'Noise';
 
 export type ShownListener = (data: ProcessedNotificationData) => void;
 export type Unsubscribe = () => void;

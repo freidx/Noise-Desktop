@@ -121,7 +121,7 @@ export function EntryPoint({
       </div>
       <div className={tw('min-h-4 text-center')}>
         <div className={tw('type-body-medium')}>
-          {i18n('icu:EntryPoint--nonprofit')}
+          {i18n('icu:unofficialForkNotice')}
         </div>
         <div className={tw('type-body-medium')}>
           <a className={tw('text-primary')} href="https://signal.org/legal/">

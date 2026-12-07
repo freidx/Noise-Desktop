@@ -73,7 +73,7 @@ export function ChatsTab({
             </p>
             <div className="Inbox__padding" />
             <div className={tw('absolute bottom-0 p-5 text-secondary')}>
-              {i18n('icu:signalNonProfit')}
+              {i18n('icu:unofficialForkNotice')}
             </div>
           </div>
         )}

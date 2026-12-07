@@ -13,7 +13,7 @@ import {
 import { I18n } from './I18n.dom.tsx';
 import { LeftPaneDialog } from './LeftPaneDialog.dom.tsx';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
-import { ContactSupportLink } from '../util/contactSupport.dom.tsx';
+import { ReportIssueLink } from '../util/contactSupport.dom.tsx';
 
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { DismissOptions } from './LeftPaneDialog.dom.tsx';
@@ -86,7 +86,7 @@ export function DialogUpdate({
                   {url}
                 </a>
               ),
-              contactSupportLink: ContactSupportLink,
+              contactSupportLink: ReportIssueLink,
             }}
             i18n={i18n}
             id="icu:cannotUpdateDetail-v2"
@@ -119,7 +119,7 @@ export function DialogUpdate({
                   {url}
                 </a>
               ),
-              contactSupportLink: ContactSupportLink,
+              contactSupportLink: ReportIssueLink,
             }}
             i18n={i18n}
             id="icu:cannotUpdateRequireManualDetail-v2"
