@@ -16,6 +16,7 @@ export enum PanelType {
   MessageDetails = 'MessageDetails',
   NotificationSettings = 'NotificationSettings',
   PinnedMessages = 'PinnedMessages',
+  PrivacySettings = 'PrivacySettings',
   StickerManager = 'StickerManager',
   WhileMuted = 'WhileMuted',
 }

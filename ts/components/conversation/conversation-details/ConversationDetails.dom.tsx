@@ -641,6 +641,17 @@ export function ConversationDetails({
                   : null
               }
             />
+            {!conversation.isMe && (
+              <AxoClickableItem.Root
+                symbol="lock"
+                label={i18n('icu:ConversationDetails--privacy')}
+                onClick={() =>
+                  pushPanelForConversation({
+                    type: PanelType.PrivacySettings,
+                  })
+                }
+              />
+            )}
             {hasMedia && (
               <AxoClickableItem.Root
                 symbol="album"

@@ -34,7 +34,10 @@ import {
 import { drop } from '../util/drop.std.ts';
 import { getMessageById } from '../messages/getMessageById.preload.ts';
 import { MessageModel } from '../models/messages.preload.ts';
-import { areStoryViewReceiptsEnabled } from '../util/Settings.preload.ts';
+import {
+  areStoryViewReceiptsEnabled,
+  getReadReceiptSettingForConversation,
+} from '../util/Settings.preload.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
 
 const { groupBy } = lodash;
@@ -391,6 +394,15 @@ const wasDeliveredWithSealedSender = (
       conversationId
   );
 
+// Receipts are reciprocal: a chat we don't send read receipts to doesn't show
+// theirs either
+const getReadReceiptSettingForMessage = (
+  message: ReadonlyMessageAttributesType
+): boolean =>
+  getReadReceiptSettingForConversation(
+    window.ConversationController.get(message.conversationId)?.attributes
+  );
+
 const shouldDropReceipt = (
   receipt: MessageReceiptAttributesType,
   message: ReadonlyMessageAttributesType
@@ -400,12 +412,12 @@ const shouldDropReceipt = (
     case messageReceiptTypeSchema.enum.Delivery:
       return false;
     case messageReceiptTypeSchema.enum.Read:
-      return !itemStorage.get('read-receipt-setting');
+      return !getReadReceiptSettingForMessage(message);
     case messageReceiptTypeSchema.enum.View:
       if (isStory(message)) {
         return !areStoryViewReceiptsEnabled();
       }
-      return !itemStorage.get('read-receipt-setting');
+      return !getReadReceiptSettingForMessage(message);
     default:
       throw missingCaseError(type);
   }
