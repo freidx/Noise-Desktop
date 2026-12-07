@@ -31,8 +31,8 @@ const PRODUCTION_PRODUCT_NAME = 'Noise';
 const BETA_PRODUCT_NAME = 'Noise Beta';
 
 const APP_ID_PATH = 'build.appId';
-const PRODUCTION_APP_ID = 'io.github.freidx.noise';
-const BETA_APP_ID = 'io.github.freidx.noise-beta';
+const PRODUCTION_APP_ID = 'io.github.freidx.noise-desktop';
+const BETA_APP_ID = 'io.github.freidx.noise-desktop-beta';
 
 const STARTUP_WM_CLASS_PATH = 'build.linux.desktop.entry.StartupWMClass';
 const PRODUCTION_WM_CLASS = 'noise';

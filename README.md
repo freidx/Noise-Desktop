@@ -9,9 +9,22 @@ Noise is a fork of [Signal Desktop](https://github.com/signalapp/Signal-Desktop)
 
 Please report problems with Noise in this repository's [issues](https://github.com/freidx/Signal-Desktop-CCSS/issues), not to Signal support.
 
+## Building and installing on Linux
+
+You need Node.js (the version in `.nvmrc` is the tested one), npm and git. The build script fetches the right pnpm version itself.
+
+```sh
+scripts/linux/build.sh                 # build into release/linux-unpacked
+scripts/linux/install.sh               # install to /opt/Noise (uses sudo)
+scripts/linux/install.sh --user        # or install to ~/.local without sudo
+scripts/linux/install.sh --uninstall   # remove it again (add --user if needed)
+```
+
+`build.sh --target deb` or `--target appimage` builds those packages instead. Your messages and settings are stored in `~/.config/Noise` and are kept when you reinstall or uninstall.
+
 ## Updating
 
-Noise does not auto-update. Download new versions from the [releases page](https://github.com/freidx/Signal-Desktop-CCSS/releases).
+Noise does not auto-update. Pull the latest changes and rerun the build and install scripts, or download a new version from the [releases page](https://github.com/freidx/Signal-Desktop-CCSS/releases).
 
 ## Rebranding after an upstream merge
 

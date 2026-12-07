@@ -23,13 +23,13 @@ const buildCreationTimestamp = getBuildCreationTimestamp();
 
 const NAME_PATH = 'name';
 const VERSION_PATH = 'version';
-const PRODUCTION_NAME = 'signal-desktop';
+const PRODUCTION_NAME = 'noise-desktop';
 
 const PRODUCT_NAME_PATH = 'productName';
-const PRODUCTION_PRODUCT_NAME = 'Signal';
+const PRODUCTION_PRODUCT_NAME = 'Noise';
 
 const APP_ID_PATH = 'build.appId';
-const PRODUCTION_APP_ID = 'org.whispersystems.signal-desktop';
+const PRODUCTION_APP_ID = 'io.github.freidx.noise-desktop';
 
 const BUNDLE_SHORT_VERSION_PATH = 'build.mac.bundleShortVersion';
 const BUNDLE_VERSION_PATH = 'build.mac.bundleVersion';

@@ -186,9 +186,8 @@ async function isPromptOSAuthAvailableLinux(
         'isPromptOsAuthAvailable: action not registered due to AppImage'
       );
     } else {
-      throw new Error(
-        `isPromptOsAuthAvailable: ${reason} action not registered`
-      );
+      // Per-user installs can't register polkit actions
+      log.warn(`isPromptOsAuthAvailable: ${reason} action not registered`);
     }
   }
 

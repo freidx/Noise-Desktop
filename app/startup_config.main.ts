@@ -15,7 +15,8 @@ GlobalErrors.addHandler();
 // set such that only we have read access to our files
 process.umask(0o077);
 
-export const AUMID = packageJson.build.appId;
+// Must match build.appId in package.json, which isn't available at runtime
+export const AUMID = `io.github.freidx.${packageJson.name}`;
 log.info('Set Windows Application User Model ID (AUMID)', {
   AUMID,
 });
