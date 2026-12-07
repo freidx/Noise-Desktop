@@ -5,6 +5,7 @@
 import type { BrowserWindow, Session } from 'electron';
 import { app, ipcMain as ipc } from 'electron';
 import got from 'got';
+import { z } from 'zod';
 
 import { createLogger } from '../ts/logging/log.std.ts';
 import * as Errors from '../ts/types/errors.std.ts';
@@ -35,9 +36,80 @@ export type ProxyState = Readonly<{
   strict: boolean;
 }>;
 
+export type ProxyKeyring = Readonly<{
+  isAvailable: () => boolean;
+  encrypt: (plaintext: string) => string;
+  decrypt: (hex: string) => string;
+}>;
+
+let keyring: ProxyKeyring | undefined;
+
+// While the app lock is off the settings file is plaintext, so the password
+// is sealed with the OS keyring instead, like the database key.
+const storedSettingsSchema = proxySettingsSchema.extend({
+  sealedPassword: z.string().optional(),
+});
+
+export function setProxyKeyring(value: ProxyKeyring): void {
+  keyring = value;
+}
+
 export function readProxySettings(): ProxySettings {
-  const result = proxySettingsSchema.safeParse(ephemeralConfig.get(CONFIG_KEY));
-  return result.success ? result.data : DEFAULT_PROXY_SETTINGS;
+  const result = storedSettingsSchema.safeParse(
+    ephemeralConfig.get(CONFIG_KEY)
+  );
+  if (!result.success) {
+    return DEFAULT_PROXY_SETTINGS;
+  }
+  const { sealedPassword, ...settings } = result.data;
+  if (sealedPassword == null) {
+    return settings;
+  }
+  try {
+    if (!keyring) {
+      throw new Error('No keyring');
+    }
+    return { ...settings, password: keyring.decrypt(sealedPassword) };
+  } catch (error) {
+    log.warn('Could not unseal the password', Errors.toLogFormat(error));
+    return { ...settings, password: '' };
+  }
+}
+
+function writeProxySettings(settings: ProxySettings): void {
+  // With the app lock on, the whole settings file is already encrypted
+  if (
+    settings.password &&
+    !ephemeralConfig.isEncrypted() &&
+    keyring?.isAvailable()
+  ) {
+    ephemeralConfig.set(CONFIG_KEY, {
+      ...settings,
+      password: '',
+      sealedPassword: keyring.encrypt(settings.password),
+    });
+    return;
+  }
+  ephemeralConfig.set(CONFIG_KEY, settings);
+}
+
+/**
+ * Seals a password that's sitting in the plaintext settings file, such as
+ * after the app lock is turned off.
+ */
+export function sealProxyPassword(): void {
+  const result = storedSettingsSchema.safeParse(
+    ephemeralConfig.get(CONFIG_KEY)
+  );
+  if (
+    result.success &&
+    result.data.password &&
+    !ephemeralConfig.isEncrypted() &&
+    keyring?.isAvailable()
+  ) {
+    writeProxySettings(readProxySettings());
+    log.info('Sealed the password with the OS keyring');
+  }
 }
 
 export function getProxyState(): ProxyState {
@@ -139,6 +211,8 @@ type Deps = Readonly<{
 }>;
 
 export function installProxyHandlers(deps: Deps): void {
+  sealProxyPassword();
+
   const handle = (
     channel: string,
     handler: (...args: Array<unknown>) => Promise<ProxyResult | ProxySettings>
@@ -176,7 +250,7 @@ export function installProxyHandlers(deps: Deps): void {
     if (!settings) {
       return { ok: false, error: 'invalid' };
     }
-    ephemeralConfig.set(CONFIG_KEY, settings);
+    writeProxySettings(settings);
     log.info('Settings changed, restarting to apply');
     setTimeout(() => {
       deps.relaunch();

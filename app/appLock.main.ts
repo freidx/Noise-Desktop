@@ -35,6 +35,7 @@ import {
 } from '../ts/types/AppLock.std.ts';
 import * as userConfig from './user_config.main.ts';
 import { watchLinuxScreenLock } from './linuxScreenLock.main.ts';
+import { sealProxyPassword } from './proxy.main.ts';
 import {
   decryptSettings,
   encryptSettings,
@@ -656,6 +657,8 @@ export class AppLock {
       throw new Error('appLock: restored key did not round-trip');
     }
     decryptSettings();
+    // The settings file is plaintext again
+    sealProxyPassword();
     log.info('Disabled');
     return { ok: true };
   }
