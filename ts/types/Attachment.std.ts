@@ -11,6 +11,7 @@ import type {
 import type { SignalService as Proto } from '../protobuf/index.std.ts';
 import type { DurationInSeconds } from '../util/durations/index.std.ts';
 import type { TranscodingTargetQuality } from './transcoding.std.ts';
+import type { AttachmentMetadataReport } from '../util/attachmentMetadata.std.ts';
 
 export type ThumbnailType = EphemeralAttachmentFields & {
   size: number;
@@ -239,6 +240,8 @@ export type AttachmentDraftType =
       transcodingTargetQuality?: TranscodingTargetQuality;
       transcodedHighQualitySize?: number;
       duration?: DurationInSeconds;
+      // Metadata found in the original file, shown before sending. Never sent.
+      metadataReport?: AttachmentMetadataReport;
     } & BaseAttachmentDraftType)
   | {
       clientUuid: string;

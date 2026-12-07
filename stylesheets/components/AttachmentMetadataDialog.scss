@@ -1,0 +1,7 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// AxoDialog.Content doesn't take a class name, so find this dialog by its body
+.axo-dialog-content:has(.AttachmentMetadataDialog__outcome) {
+  border-radius: 0;
+}

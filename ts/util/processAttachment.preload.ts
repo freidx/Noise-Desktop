@@ -21,10 +21,15 @@ import {
 } from './GoogleChrome.std.ts';
 import { ToastType } from '../types/Toast.dom.tsx';
 import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
-import { isVideoAttachment } from './Attachment.std.ts';
+import { canBeTranscoded, isVideoAttachment } from './Attachment.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { writeNewDraftStream, deleteDraftFile } from './migrations.preload.ts';
 import { getMaxVideoDuration } from './getTranscodingOptions.preload.ts';
+import {
+  byteSourceFromBlob,
+  readAttachmentMetadata,
+} from './attachmentMetadata.std.ts';
+import type { AttachmentMetadataOutcome } from './attachmentMetadata.std.ts';
 
 const log = createLogger('processAttachment');
 
@@ -35,9 +40,17 @@ export async function processAttachment(
     flags: number | null;
     clientUuid: string;
     disableTranscoding?: boolean;
+    // Read the original file's metadata so the composer can show it
+    inspectMetadata?: boolean;
   }
 ): Promise<AttachmentDraftType | undefined> {
   let fileType = stringToMIMEType(file.type);
+
+  // Read before transcoding, which is what strips it
+  const metadataPromise = options.inspectMetadata
+    ? readAttachmentMetadata(byteSourceFromBlob(file))
+    : undefined;
+  let metadataOutcome: AttachmentMetadataOutcome = 'kept';
 
   let attachment: AttachmentDraftType | undefined;
   let plaintextSize = file.size;
@@ -46,6 +59,14 @@ export async function processAttachment(
       // Used only in StoryCreator
     } else if (isImageTypeSupported(fileType) || isHeic(fileType, file.name)) {
       attachment = await handleImageAttachment(file, options);
+      // HEIC is converted to JPEG and other images are redrawn on a canvas,
+      // except GIFs, which are sent as they are
+      if (
+        isHeic(fileType, file.name) ||
+        canBeTranscoded({ contentType: fileType })
+      ) {
+        metadataOutcome = 'removed';
+      }
     } else if (isVideoTypeTranscodable(fileType)) {
       ({ attachment, transcodedStandardSize: plaintextSize } =
         await handleVideoAttachment(file, options));
@@ -70,6 +91,7 @@ export async function processAttachment(
       }
 
       fileType = VIDEO_MP4;
+      metadataOutcome = 'removedIfConverted';
     }
   } catch (e) {
     log.error(
@@ -108,6 +130,16 @@ export async function processAttachment(
     strictAssert(!attachment.pending, "processed attachment can't be pending");
     await deleteDraftFile(attachment.path);
     return undefined;
+  }
+
+  if (metadataPromise && !attachment.pending) {
+    attachment = {
+      ...attachment,
+      metadataReport: {
+        ...(await metadataPromise),
+        outcome: metadataOutcome,
+      },
+    };
   }
 
   return attachment;
