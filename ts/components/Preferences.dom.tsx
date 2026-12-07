@@ -267,6 +267,7 @@ type PropsFunctionType = {
     props: SmartPreferencesBlockedProps
   ) => JSX.Element;
   renderAppLockPage: () => JSX.Element;
+  renderProxyPage: () => JSX.Element;
   renderPluginsPage: () => JSX.Element;
   renderPreferencesChatFoldersPage: (
     props: SmartPreferencesChatFoldersPageProps
@@ -611,6 +612,7 @@ export function Preferences({
   renderUpdateDialog,
   renderPreferencesBlockedPage,
   renderAppLockPage,
+  renderProxyPage,
   renderPluginsPage,
   renderPreferencesChatFoldersPage,
   renderPreferencesEditChatFolderPage,
@@ -1738,6 +1740,13 @@ export function Preferences({
             arrow="next"
             onClick={() => setSettingsLocation({ page: SettingsPage.AppLock })}
           />
+          <AxoClickableItem.Root
+            symbol="globe"
+            label={i18n('icu:Preferences__proxy')}
+            description={i18n('icu:Preferences__proxy--description')}
+            arrow="next"
+            onClick={() => setSettingsLocation({ page: SettingsPage.Proxy })}
+          />
         </PreferencesList>
         <PreferencesList>
           <AxoClickableItem.Root
@@ -2142,6 +2151,23 @@ export function Preferences({
         contents={renderAppLockPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:Preferences__app-lock')}
+      />
+    );
+  } else if (settingsLocation.page === SettingsPage.Proxy) {
+    const backButton = (
+      <button
+        aria-label={i18n('icu:goBack')}
+        className="Preferences__back-icon"
+        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
+        type="button"
+      />
+    );
+    content = (
+      <PreferencesContent
+        backButton={backButton}
+        contents={renderProxyPage()}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:Preferences__proxy')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.Plugins) {
@@ -2774,7 +2800,8 @@ export function Preferences({
                   settingsLocation.page === SettingsPage.Privacy ||
                   settingsLocation.page === SettingsPage.PNP ||
                   settingsLocation.page === SettingsPage.Blocked ||
-                  settingsLocation.page === SettingsPage.AppLock
+                  settingsLocation.page === SettingsPage.AppLock ||
+                  settingsLocation.page === SettingsPage.Proxy
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Privacy })

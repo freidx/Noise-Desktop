@@ -76,6 +76,13 @@ import {
 import * as userConfig from './user_config.main.ts';
 import { AppLock } from './appLock.main.ts';
 import {
+  applyProxySetting,
+  applyStrictToWindow,
+  getProxyState,
+  installProxyHandlers,
+} from './proxy.main.ts';
+import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
+import {
   clearKWinCaptureExclusion,
   setKWinCaptureExclusion,
 } from './kwinCaptureExclusion.main.ts';
@@ -808,6 +815,7 @@ async function createWindow() {
 
   // Create the browser window.
   mainWindow = new BrowserWindow(windowOptions);
+  applyStrictToWindow(mainWindow);
 
   mainWindow.webContents.on('preload-error', (_event, _preloadPath, error) => {
     log.error(Errors.toLogFormat(error));
@@ -2419,6 +2427,7 @@ app.on('ready', async () => {
   ]);
 
   updateDefaultSession(session.defaultSession, log);
+  await applyProxySetting(session.defaultSession);
 
   if (getEnvironment() !== Environment.Test) {
     installFileHandler({
@@ -2453,6 +2462,12 @@ app.on('ready', async () => {
   resolveTranslationsLocale();
 
   appLock.install();
+  installProxyHandlers({
+    getMainWindow,
+    getServerUrl: () => config.get<string>('serverUrl'),
+    getCertificateAuthority: () => config.get<string>('certificateAuthority'),
+    relaunch: appRelaunch,
+  });
 
   // With the app lock enabled, wait for the password or PIN before anything
   // else starts. Nothing can touch the database until then anyway.
@@ -2462,6 +2477,8 @@ app.on('ready', async () => {
     if (appLock.isEnabled()) {
       unlockedKey = await appLock.promptForSQLKey();
       windowConfig = readWindowConfig();
+      // The proxy setting was encrypted until now
+      await applyProxySetting(session.defaultSession);
       // The locale override was encrypted until now
       resolveTranslationsLocale({ force: true });
       GlobalErrors.updateLocale(getResolvedMessagesLocale());
@@ -3192,6 +3209,7 @@ function removeDarkOverlay() {
 ipc.on('get-config', async event => {
   const theme = await getResolvedThemeSetting();
   const customCss = ephemeralConfig.get('custom-css');
+  const proxy = getProxyState();
 
   const parsed = safeParseLoose(rendererConfigSchema, {
     name: packageJson.productName,
@@ -3229,7 +3247,9 @@ ipc.on('get-config', async event => {
     osRelease: os.release(),
     osVersion: os.version(),
     appInstance: process.env.NODE_APP_INSTANCE || undefined,
-    proxyUrl: process.env.HTTPS_PROXY || process.env.https_proxy || undefined,
+    proxyUrl: proxy.url,
+    proxyFromSetting: proxy.fromSetting,
+    proxyStrict: proxy.strict,
     contentProxyUrl: config.get<string>('contentProxyUrl'),
     sfuUrl: config.get('sfuUrl'),
     reducedMotionSetting: animationSettings.prefersReducedMotion,
@@ -3747,6 +3767,10 @@ async function zoomReset() {
 ipc.handle(
   'net.resolveHost',
   (_event, hostname: string, queryType?: 'A' | 'AAAA') => {
+    // Noise: this resolver bypasses the proxy, so strict mode refuses it
+    if (isSocketGuardInstalled()) {
+      throw new Error('DNS lookup blocked: strict proxy mode');
+    }
     return net.resolveHost(hostname, {
       queryType,
     });

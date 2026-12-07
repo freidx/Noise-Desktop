@@ -48,6 +48,8 @@ function getToast(toastType: ToastType): AnyToast {
       return { toastType: ToastType.BlockedGroup };
     case ToastType.CallHistoryCleared:
       return { toastType: ToastType.CallHistoryCleared };
+    case ToastType.CallsBlockedByProxy:
+      return { toastType: ToastType.CallsBlockedByProxy };
     case ToastType.CallQualitySurveyFailed:
       return {
         toastType: ToastType.CallQualitySurveyFailed,

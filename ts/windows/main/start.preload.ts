@@ -11,6 +11,8 @@ import '../context.sandbox.ts';
 // oxlint-disable signal-desktop/enforce-file-suffix
 import '../clipboard.sandbox.ts';
 
+// Block connections outside the proxy before anything connects
+import './proxyGuard.preload.ts';
 // Connect websocket early
 import '../../textsecure/preconnect.preload.ts';
 

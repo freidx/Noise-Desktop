@@ -127,6 +127,98 @@
     "messageformat": "Require a password or PIN to open Noise",
     "description": "Description of the app lock entry in Privacy settings"
   },
+  "icu:Preferences__proxy": {
+    "messageformat": "Proxy",
+    "description": "Title of the proxy settings page and its entry in Privacy settings"
+  },
+  "icu:Preferences__proxy--description": {
+    "messageformat": "Connect through Tor or a SOCKS5 proxy",
+    "description": "Description of the proxy entry in Privacy settings"
+  },
+  "icu:ProxyPage__description": {
+    "messageformat": "Send Noise's traffic through Tor or another SOCKS5 proxy to hide your IP address from Signal's servers. Tor must already be running on this computer.",
+    "description": "Explanation at the top of the proxy settings page"
+  },
+  "icu:ProxyPage__enable": {
+    "messageformat": "Use a proxy",
+    "description": "Switch that turns the proxy on"
+  },
+  "icu:ProxyPage__preset": {
+    "messageformat": "Proxy",
+    "description": "Title of the list of proxy choices"
+  },
+  "icu:ProxyPage__preset--tor": {
+    "messageformat": "Tor",
+    "description": "Proxy choice for a Tor service running on this computer"
+  },
+  "icu:ProxyPage__preset--tor-browser": {
+    "messageformat": "Tor Browser",
+    "description": "Proxy choice for the proxy built into a running Tor Browser"
+  },
+  "icu:ProxyPage__preset--custom": {
+    "messageformat": "Custom SOCKS5 proxy",
+    "description": "Proxy choice for entering a proxy address by hand"
+  },
+  "icu:ProxyPage__host": {
+    "messageformat": "Host",
+    "description": "Placeholder for the proxy host field"
+  },
+  "icu:ProxyPage__port": {
+    "messageformat": "Port",
+    "description": "Placeholder for the proxy port field"
+  },
+  "icu:ProxyPage__username": {
+    "messageformat": "Username (optional)",
+    "description": "Placeholder for the proxy username field"
+  },
+  "icu:ProxyPage__password": {
+    "messageformat": "Password (optional)",
+    "description": "Placeholder for the proxy password field"
+  },
+  "icu:ProxyPage__custom--footer": {
+    "messageformat": "Server names are resolved by the proxy, not this computer.",
+    "description": "Footer under the custom proxy fields"
+  },
+  "icu:ProxyPage__strict": {
+    "messageformat": "Block connections outside the proxy",
+    "description": "Switch that makes Noise refuse any connection not going through the proxy"
+  },
+  "icu:ProxyPage__strict--footer": {
+    "messageformat": "Anything that would connect directly fails instead. Voice and video calls can't go through the proxy, so they're turned off. Some built-in components may still connect directly; use a firewall if you need a guarantee.",
+    "description": "Footer explaining the block connections outside the proxy switch"
+  },
+  "icu:ProxyPage__test": {
+    "messageformat": "Test connection",
+    "description": "Button that checks the proxy can reach Signal"
+  },
+  "icu:ProxyPage__test-ok": {
+    "messageformat": "Connected to Signal through the proxy",
+    "description": "Shown when the proxy test succeeds"
+  },
+  "icu:ProxyPage__save": {
+    "messageformat": "Save and restart",
+    "description": "Button that saves proxy settings and restarts Noise"
+  },
+  "icu:ProxyPage__restarting": {
+    "messageformat": "Restarting Noise to apply proxy settings…",
+    "description": "Shown after saving proxy settings"
+  },
+  "icu:ProxyPage__error--invalid": {
+    "messageformat": "Enter a valid host and a port from 1 to 65535",
+    "description": "Error for an invalid proxy address"
+  },
+  "icu:ProxyPage__error--unreachable": {
+    "messageformat": "Couldn't reach Signal through the proxy. Check that Tor or your proxy is running.",
+    "description": "Error when the proxy test fails"
+  },
+  "icu:ProxyPage__error--failed": {
+    "messageformat": "Something went wrong. Try again.",
+    "description": "Generic proxy settings error"
+  },
+  "icu:ToastManager__CallsBlockedByProxy": {
+    "messageformat": "Calls are off while connections outside the proxy are blocked",
+    "description": "Toast shown when trying to start a call with the block connections outside the proxy setting on"
+  },
   "icu:Preferences__strip-tracking-params": {
     "messageformat": "Remove tracking from links",
     "description": "Label of the setting that strips tracking parameters from links in sent messages"
