@@ -22,6 +22,7 @@ import { SmartChatColorPicker } from './ChatColorPicker.preload.tsx';
 import { SmartContactDetail } from './ContactDetail.preload.tsx';
 import { SmartConversationDetails } from './ConversationDetails.preload.tsx';
 import { SmartConversationNotificationsSettings } from './ConversationNotificationsSettings.preload.tsx';
+import { SmartConversationPrivacySettings } from './ConversationPrivacySettings.preload.tsx';
 import { SmartWhileMutedSettings } from './WhileMutedSettings.preload.tsx';
 import { SmartGV1Members } from './GV1Members.preload.tsx';
 import { SmartGroupLinkManagement } from './GroupLinkManagement.preload.tsx';
@@ -449,6 +450,10 @@ function PanelElement({
     return <SmartPinnedMessagesPanel conversationId={conversationId} />;
   }
 
+  if (panel.type === PanelType.PrivacySettings) {
+    return <SmartConversationPrivacySettings conversationId={conversationId} />;
+  }
+
   if (panel.type === PanelType.StickerManager) {
     return (
       <ErrorBoundary name="StickerManager">
@@ -477,6 +482,7 @@ function getPanelKey(panel: PanelArgsType): string {
     case PanelType.GroupMemberLabelEditor:
     case PanelType.NotificationSettings:
     case PanelType.PinnedMessages:
+    case PanelType.PrivacySettings:
     case PanelType.StickerManager:
     case PanelType.WhileMuted:
       return panel.type;

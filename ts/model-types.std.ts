@@ -421,6 +421,10 @@ export type ConversationAttributesType = {
   notifyForMentionsIfMuted?: boolean;
   notifyForRepliesIfMuted?: boolean;
   showUnreadReminders?: boolean;
+  // Noise: local-only per-chat privacy overrides, see conversationPrivacy.std.ts
+  noiseReadReceipts?: boolean;
+  noiseTypingIndicators?: boolean;
+  noiseLinkPreviews?: boolean;
   lastUnreadReminderAt?: number;
   sharingPhoneNumber?: boolean;
   profileAvatar?: ContactAvatarType | null;

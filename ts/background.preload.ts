@@ -304,6 +304,7 @@ import {
 } from './types/Message2.dom.ts';
 import { JobCancelReason } from './jobs/types.std.ts';
 import { itemStorage } from './textsecure/Storage.dom.ts';
+import { getTypingIndicatorSettingForConversation } from './util/Settings.dom.ts';
 import { initMessageCleanup } from './services/messageStateCleanup.dom.ts';
 import { MessageCache } from './services/MessageCache.preload.ts';
 import { saveAndNotify } from './messages/saveAndNotify.preload.ts';
@@ -2507,8 +2508,12 @@ async function startApp(): Promise<void> {
     const { typing, sender, senderAci, senderDevice } = ev;
     const { groupV2Id, started } = typing || {};
 
-    // We don't do anything with incoming typing messages if the setting is disabled
-    if (!itemStorage.get('typingIndicators')) {
+    // We don't do anything with incoming typing messages if the setting is
+    // disabled, either globally or for this chat
+    const chatForSetting = window.ConversationController.get(
+      groupV2Id ?? senderAci ?? sender
+    );
+    if (!getTypingIndicatorSettingForConversation(chatForSetting?.attributes)) {
       return;
     }
 

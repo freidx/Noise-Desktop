@@ -20,7 +20,7 @@ import type { MIMEType } from '../types/MIME.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { sha256 } from '../Crypto.node.ts';
 import * as LinkPreview from '../types/LinkPreview.std.ts';
-import { getLinkPreviewSetting } from '../util/Settings.dom.ts';
+import { getLinkPreviewSettingForConversation } from '../util/Settings.dom.ts';
 import {
   readTempData,
   readStickerData,
@@ -94,9 +94,15 @@ function _maybeGrabLinkPreview(
     mode = 'conversation',
   }: MaybeGrabLinkPreviewOptionsType = {}
 ): void {
-  // Don't generate link previews if user has turned them off. When posting a
-  // story we should return minimal (url-only) link previews.
-  if (!getLinkPreviewSetting() && mode === 'conversation') {
+  // Don't generate link previews if user has turned them off, globally or for
+  // this chat. When posting a story we should return minimal (url-only) link
+  // previews.
+  const isLinkPreviewEnabled = getLinkPreviewSettingForConversation(
+    conversationId
+      ? window.ConversationController.get(conversationId)?.attributes
+      : undefined
+  );
+  if (!isLinkPreviewEnabled && mode === 'conversation') {
     return;
   }
 
@@ -133,7 +139,7 @@ function _maybeGrabLinkPreview(
   drop(
     addLinkPreview(link, source, {
       conversationId,
-      disableFetch: !getLinkPreviewSetting(),
+      disableFetch: !isLinkPreviewEnabled,
     })
   );
 }
@@ -258,10 +264,15 @@ async function addLinkPreview(
 }
 
 export async function getLinkPreviewsForSend(
-  message: string
+  message: string,
+  conversationId: string
 ): Promise<Array<LinkPreviewType>> {
   // Don't generate link previews if user has turned them off
-  if (!itemStorage.get('linkPreviews', false)) {
+  if (
+    !getLinkPreviewSettingForConversation(
+      window.ConversationController.get(conversationId)?.attributes
+    )
+  ) {
     return [];
   }
 

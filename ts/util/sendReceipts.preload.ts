@@ -12,9 +12,9 @@ import type { ConversationModel } from '../models/conversations.preload.ts';
 import { mapEmplace } from './mapEmplace.std.ts';
 import { isReservedConversation } from './isReservedConversation.dom.ts';
 import { messageSender } from '../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { shouldSendToDirectConversation } from '../jobs/helpers/shouldSendToConversation.dom.ts';
 import { strictAssert } from './assert.std.ts';
+import { getReadReceiptSettingForConversation } from './Settings.dom.ts';
 
 const { chunk, map } = lodash;
 
@@ -51,9 +51,24 @@ export async function sendReceipts({
       throw missingCaseError(type);
   }
 
-  if (requiresUserSetting && !itemStorage.get('read-receipt-setting')) {
-    log.info('requires user setting. Not sending these receipts');
-    return;
+  await window.ConversationController.load();
+
+  let receiptsToSend = receipts;
+  if (requiresUserSetting) {
+    // The global setting can be overridden per chat
+    receiptsToSend = receipts.filter(receipt =>
+      getReadReceiptSettingForConversation(
+        window.ConversationController.get(receipt.conversationId)?.attributes
+      )
+    );
+    if (receiptsToSend.length !== receipts.length) {
+      log.info(
+        `requires user setting. Not sending ${receipts.length - receiptsToSend.length} of these receipts`
+      );
+    }
+    if (receiptsToSend.length === 0) {
+      return;
+    }
   }
 
   log.info(`Starting receipt send of type ${type}`);
@@ -70,7 +85,7 @@ export async function sendReceipts({
 
   const allGroups = new Set<ConversationSenderReceiptGroup>();
 
-  for (const receipt of receipts) {
+  for (const receipt of receiptsToSend) {
     const { senderE164, senderAci, conversationId } = receipt;
     if (!senderE164 && !senderAci) {
       log.error('no sender E164 or Service Id. Skipping this receipt');
@@ -99,8 +114,6 @@ export async function sendReceipts({
     allGroups.add(group);
     group.receipts.push(receipt);
   }
-
-  await window.ConversationController.load();
 
   await Promise.all(
     Array.from(allGroups.values(), async group => {

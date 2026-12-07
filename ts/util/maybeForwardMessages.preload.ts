@@ -242,7 +242,14 @@ export async function maybeForwardMessages(
           const timestamp = baseTimestamp + timestampOffset;
           timestampOffset += 1;
 
-          const { enqueuedMessage, originalMessage } = entry;
+          const { originalMessage } = entry;
+          // The forward modal fetches previews before recipients are known, so
+          // drop them here for chats with link previews turned off
+          const enqueuedMessage =
+            conversation.get('noiseLinkPreviews') === false &&
+            'preview' in entry.enqueuedMessage
+              ? { ...entry.enqueuedMessage, preview: [] }
+              : entry.enqueuedMessage;
           try {
             // ...and here to ensure that messgaes are sent in the right order.
             await conversation.enqueueMessageForSend(enqueuedMessage, {
