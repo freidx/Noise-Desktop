@@ -4,7 +4,7 @@
 
 import SQL from '@signalapp/sqlcipher';
 
-const HEX_KEY = /^[0-9a-f]{64}$/i;
+const HEX_KEY = /^[0-9a-f]{64}$/;
 
 function open(filePath: string, key: string): SQL {
   if (!HEX_KEY.test(key)) {

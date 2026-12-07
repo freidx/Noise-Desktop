@@ -23,7 +23,7 @@ const userDataPath = app.getPath('userData');
 const targetPath = join(userDataPath, 'ephemeral.json');
 // Used instead of ephemeral.json while the app lock is enabled, so settings
 // like custom CSS, theme and locale can't be read (or used to fingerprint the
-// user) without the password or PIN.
+// user) without the password.
 const encryptedPath = join(userDataPath, 'ephemeral.enc');
 
 const plainConfig = start({
@@ -38,13 +38,12 @@ type EncryptedState = { key: Buffer<ArrayBuffer>; values: Values };
 
 let encrypted: EncryptedState | undefined;
 // Writes made before unlocking (mostly defaults); dropped on unlock. Locked
-// mode follows the app lock config rather than just whether ephemeral.enc
-// exists, so deleting that file can't make us fall back to a planted
-// ephemeral.json.
+// mode follows the app lock config, not whether ephemeral.enc exists, so
+// deleting that file can't make us fall back to a planted ephemeral.json.
+// With the lock off, a leftover ephemeral.enc is moved back by
+// recoverEncryptedSettings.
 let lockedValues: Values | undefined =
-  userConfig.get('noiseAppLock') != null || existsSync(encryptedPath)
-    ? Object.create(null)
-    : undefined;
+  userConfig.get('noiseAppLock') != null ? Object.create(null) : undefined;
 
 function encrypt(key: Buffer<ArrayBuffer>, values: Values): string {
   const iv = randomBytes(12);
@@ -187,13 +186,24 @@ export function encryptSettings(sqlKey: string): void {
   plainConfig.remove();
 }
 
-/** Re-encrypts the settings after the SQL key changes. */
-export function rekeySettings(sqlKey: string): void {
-  if (!encrypted) {
+export function hasEncryptedSettings(): boolean {
+  return existsSync(encryptedPath);
+}
+
+/**
+ * Moves settings left in ephemeral.enc back into ephemeral.json, such as after
+ * a crash while turning the app lock off. Only for when the lock is off.
+ */
+export function recoverEncryptedSettings(sqlKey: string): void {
+  if (lockedValues || encrypted) {
     return;
   }
-  encrypted = { key: deriveSettingsKey(sqlKey), values: encrypted.values };
-  writeEncrypted(encrypted);
+  const key = deriveSettingsKey(sqlKey);
+  encrypted = {
+    key,
+    values: decrypt(key, readFileSync(encryptedPath, 'utf8')),
+  };
+  decryptSettings();
 }
 
 /** Moves the encrypted settings back into ephemeral.json. */
