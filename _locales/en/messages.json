@@ -136,7 +136,7 @@
     "description": "Description of the proxy entry in Privacy settings"
   },
   "icu:ProxyPage__description": {
-    "messageformat": "Send Noise's traffic through Tor or another SOCKS5 proxy to hide your IP address from Signal's servers. Tor must already be running on this computer.",
+    "messageformat": "Route Noise's traffic through Tor or another SOCKS5 proxy. Tor must already be running on this computer. This doesn't reliably hide your IP address: if the proxy stops responding, Noise's connection to Signal can fall back to a direct one. Use a VPN or firewall if Signal must never see your IP address.",
     "description": "Explanation at the top of the proxy settings page"
   },
   "icu:ProxyPage__enable": {
@@ -184,7 +184,7 @@
     "description": "Switch that makes Noise refuse any connection not going through the proxy"
   },
   "icu:ProxyPage__strict--footer": {
-    "messageformat": "Anything that would connect directly fails instead. Voice and video calls can't go through the proxy, so they're turned off. Some built-in components may still connect directly; use a firewall if you need a guarantee.",
+    "messageformat": "Anything that would connect directly fails instead, except Noise's connection to Signal's servers, which this can't block. Voice and video calls can't go through the proxy, so they're turned off.",
     "description": "Footer explaining the block connections outside the proxy switch"
   },
   "icu:ProxyPage__test": {
@@ -206,6 +206,10 @@
   "icu:ProxyPage__error--invalid": {
     "messageformat": "Enter a valid host and a port from 1 to 65535",
     "description": "Error for an invalid proxy address"
+  },
+  "icu:ProxyPage__error--strict-host": {
+    "messageformat": "To block connections outside the proxy, enter the proxy’s IP address or localhost instead of a name",
+    "description": "Error when a custom proxy is given by name while blocking connections outside the proxy"
   },
   "icu:ProxyPage__error--unreachable": {
     "messageformat": "Couldn't reach Signal through the proxy. Check that Tor or your proxy is running.",
