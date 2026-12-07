@@ -34,6 +34,7 @@ import {
   WIPE_AFTER_ATTEMPTS_OPTIONS,
 } from '../ts/types/AppLock.std.ts';
 import * as userConfig from './user_config.main.ts';
+import { watchLinuxScreenLock } from './linuxScreenLock.main.ts';
 import {
   decryptSettings,
   encryptSettings,
@@ -195,6 +196,10 @@ export class AppLock {
     });
 
     powerMonitor.on('lock-screen', () => this.#onSystemLock('lock-screen'));
+    // Enabling the lock restarts the app, so this is enough
+    if (this.#safeReadConfig()) {
+      watchLinuxScreenLock(() => this.#onSystemLock('lock-screen'));
+    }
     powerMonitor.on('suspend', () => this.#onSystemLock('suspend'));
   }
 
