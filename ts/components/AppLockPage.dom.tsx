@@ -35,6 +35,7 @@ export type PropsType = {
     current: string,
     duress: string | null
   ) => Promise<AppLockResult>;
+  onSetWipeAfter: (current: string, attempts: number) => Promise<AppLockResult>;
   onSetOptions: (options: AppLockOptions) => Promise<AppLockResult>;
   onLockNow: () => void;
 };
@@ -45,7 +46,8 @@ type View =
   | 'change'
   | 'disable'
   | 'duress-set'
-  | 'duress-remove';
+  | 'duress-remove'
+  | 'wipe-after';
 
 function getSecretProblem(
   i18n: LocalizerType,
@@ -61,6 +63,12 @@ function getSecretProblem(
     return i18n('icu:AppLockPage__error--mismatch');
   }
   return undefined;
+}
+
+function getWipeAfterLabel(i18n: LocalizerType, attempts: number): string {
+  return attempts === 0
+    ? i18n('icu:AppLockPage__auto-lock--never')
+    : i18n('icu:AppLockPage__wipe-after--attempts', { attempts });
 }
 
 function resultToError(
@@ -122,11 +130,13 @@ function SecretInput({
 function SecretForm({
   i18n,
   view,
+  detail,
   onCancel,
   onSubmit,
 }: {
   i18n: LocalizerType;
   view: Exclude<View, 'overview'>;
+  detail?: string;
   onCancel: () => void;
   onSubmit: (values: {
     current: string;
@@ -140,7 +150,8 @@ function SecretForm({
   const [isBusy, setIsBusy] = useState(false);
 
   const needsCurrent = view !== 'setup';
-  const needsNew = view !== 'disable' && view !== 'duress-remove';
+  const needsNew =
+    view !== 'disable' && view !== 'duress-remove' && view !== 'wipe-after';
   const willRestart = view === 'setup' || view === 'change';
   const isDuress = view === 'duress-set' || view === 'duress-remove';
   const isDestructive = view === 'disable' || view === 'duress-remove';
@@ -176,6 +187,8 @@ function SecretForm({
     title = i18n('icu:AppLockPage__duress-set');
   } else if (view === 'duress-remove') {
     title = i18n('icu:AppLockPage__duress-remove');
+  } else if (view === 'wipe-after') {
+    title = i18n('icu:AppLockPage__wipe-after');
   } else {
     title = i18n('icu:AppLockPage__disable');
   }
@@ -189,6 +202,9 @@ function SecretForm({
       }}
     >
       <h2 className={tw('type-title-small')}>{title}</h2>
+      {detail && (
+        <p className={tw('type-body-medium text-secondary')}>{detail}</p>
+      )}
       {needsCurrent && (
         <AxoFieldList.Root>
           <SecretInput
@@ -262,10 +278,13 @@ export function AppLockPage({
   onChange,
   onDisable,
   onSetDuress,
+  onSetWipeAfter,
   onSetOptions,
   onLockNow,
 }: PropsType): JSX.Element | null {
   const [view, setView] = useState<View>('overview');
+  // The choice waiting for the password
+  const [wipeAfter, setWipeAfter] = useState(0);
   const [isRestarting, setIsRestarting] = useState(false);
 
   if (!status) {
@@ -285,6 +304,9 @@ export function AppLockPage({
       <SecretForm
         i18n={i18n}
         view={view}
+        detail={
+          view === 'wipe-after' ? getWipeAfterLabel(i18n, wipeAfter) : undefined
+        }
         onCancel={() => setView('overview')}
         onSubmit={async ({ current, secret }) => {
           let result: AppLockResult;
@@ -296,6 +318,8 @@ export function AppLockPage({
             result = await onSetDuress(current, secret);
           } else if (view === 'duress-remove') {
             result = await onSetDuress(current, null);
+          } else if (view === 'wipe-after') {
+            result = await onSetWipeAfter(current, wipeAfter);
           } else {
             result = await onDisable(current);
           }
@@ -360,17 +384,13 @@ export function AppLockPage({
               label={i18n('icu:AppLockPage__wipe-after')}
               placeholder=""
               value={String(status.wipeAfterAttempts)}
-              onValueChange={value =>
-                drop(onSetOptions({ wipeAfterAttempts: Number(value) }))
-              }
+              onValueChange={value => {
+                setWipeAfter(Number(value));
+                setView('wipe-after');
+              }}
               options={WIPE_AFTER_ATTEMPTS_OPTIONS.map(attempts => ({
                 value: String(attempts),
-                label:
-                  attempts === 0
-                    ? i18n('icu:AppLockPage__auto-lock--never')
-                    : i18n('icu:AppLockPage__wipe-after--attempts', {
-                        attempts,
-                      }),
+                label: getWipeAfterLabel(i18n, attempts),
               }))}
             />
             {status.hasDuress ? (
