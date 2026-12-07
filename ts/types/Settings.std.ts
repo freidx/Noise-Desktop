@@ -26,8 +26,9 @@ export const isDrawAttentionSupported = (OS: OSType): boolean => !OS.isMacOS();
 export const isSystemTraySupported = (OS: OSType): boolean =>
   OS.isWindows() || OS.isLinux();
 
+// On KDE Wayland this hides the window from screencasts via a KWin script
 export const isContentProtectionSupported = (OS: OSType): boolean =>
-  OS.isWindows();
+  OS.isWindows() || OS.isLinuxKDEWayland();
 
 export const isContentProtectionNeeded = (OS: OSType): boolean =>
   OS.isWindows();
@@ -72,8 +73,10 @@ export const shouldHideExpiringMessageBody = (
   release: string
 ): boolean => OS.isWindows() || (OS.isMacOS() && semver.lt(release, '21.1.0'));
 
-// Windows 11 and forward
+// Windows 11 and forward, and KDE Wayland
 export const isContentProtectionEnabledByDefault = (
   OS: OSType,
   release: string
-): boolean => OS.isWindows() && semver.gte(release, '10.0.22000');
+): boolean =>
+  (OS.isWindows() && semver.gte(release, '10.0.22000')) ||
+  OS.isLinuxKDEWayland();

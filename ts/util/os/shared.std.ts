@@ -24,6 +24,7 @@ export type OSType = {
   getName: () => string;
   isLinux: (minVersion?: string) => boolean;
   isLinuxAppImage: () => boolean;
+  isLinuxKDEWayland: () => boolean;
   isMacOS: (minVersion?: string) => boolean;
   isMAS: () => boolean;
   isWindows: (minVersion?: string) => boolean;
@@ -36,6 +37,14 @@ export function getOSFunctions(osRelease: string): OSType {
 
   const isLinuxAppImage = (): boolean => {
     return process.platform === 'linux' && process.env.APPIMAGE != null;
+  };
+
+  const isLinuxKDEWayland = (): boolean => {
+    return (
+      process.platform === 'linux' &&
+      Boolean(process.env.WAYLAND_DISPLAY) &&
+      (process.env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE')
+    );
   };
 
   const getName = (): string => {
@@ -65,6 +74,7 @@ export function getOSFunctions(osRelease: string): OSType {
     getName,
     isLinux,
     isLinuxAppImage,
+    isLinuxKDEWayland,
     isMacOS,
     isMAS: () => process.mas,
     isWindows,
