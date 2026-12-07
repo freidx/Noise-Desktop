@@ -2779,6 +2779,13 @@ app.on('quit', e => {
   });
 });
 
+// Electron exits on the spot for SIGTERM. Quit normally instead, so scripts
+// like scripts/linux/install.sh close Noise the same way the tray's Quit does.
+process.on('SIGTERM', () => {
+  log.info('Received SIGTERM, quitting');
+  app.quit();
+});
+
 // Quit when all windows are closed.
 app.on('window-all-closed', () => {
   log.info('main process handling window-all-closed');
