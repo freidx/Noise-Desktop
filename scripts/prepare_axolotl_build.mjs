@@ -23,31 +23,31 @@ console.log('prepare_axolotl_build: updating package.json');
 // -------
 
 const NAME_PATH = 'name';
-const PRODUCTION_NAME = 'signal-desktop';
-const AXOLOTL_NAME = 'signal-desktop-axolotl';
+const PRODUCTION_NAME = 'noise-desktop';
+const AXOLOTL_NAME = 'noise-desktop-axolotl';
 
 const PRODUCT_NAME_PATH = 'productName';
-const PRODUCTION_PRODUCT_NAME = 'Signal';
-const AXOLOTL_PRODUCT_NAME = 'Signal Axolotl';
+const PRODUCTION_PRODUCT_NAME = 'Noise';
+const AXOLOTL_PRODUCT_NAME = 'Noise Axolotl';
 
 const APP_ID_PATH = 'build.appId';
-const PRODUCTION_APP_ID = 'org.whispersystems.signal-desktop';
-const AXOLOTL_APP_ID = 'org.whispersystems.signal-desktop-axolotl';
+const PRODUCTION_APP_ID = 'io.github.freidx.noise-desktop';
+const AXOLOTL_APP_ID = 'io.github.freidx.noise-desktop-axolotl';
 
 const STARTUP_WM_CLASS_PATH = 'build.linux.desktop.entry.StartupWMClass';
-const PRODUCTION_WM_CLASS = 'signal';
-const AXOLOTL_WM_CLASS = 'signal axolotl';
+const PRODUCTION_WM_CLASS = 'noise';
+const AXOLOTL_WM_CLASS = 'noise axolotl';
 
 const DESKTOP_NAME_PATH = 'desktopName';
 
 // Note: we're avoiding dashes in our .desktop name due to xdg-settings behavior
 //   https://github.com/signalapp/Signal-Desktop/issues/3602
-const PRODUCTION_DESKTOP_NAME = 'signal.desktop';
-const AXOLOTL_DESKTOP_NAME = 'signal axolotl.desktop';
+const PRODUCTION_DESKTOP_NAME = 'noise.desktop';
+const AXOLOTL_DESKTOP_NAME = 'noise axolotl.desktop';
 
 const EXECUTABLE_NAME_PATH = 'build.linux.executableName';
-const PRODUCTION_EXECUTABLE_NAME = 'signal-desktop';
-const AXOLOTL_EXECUTABLE_NAME = 'signal-desktop-axolotl';
+const PRODUCTION_EXECUTABLE_NAME = 'noise-desktop';
+const AXOLOTL_EXECUTABLE_NAME = 'noise-desktop-axolotl';
 
 // -------
 

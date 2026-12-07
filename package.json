@@ -382,7 +382,7 @@
     }
   },
   "build": {
-    "appId": "io.github.freidx.noise",
+    "appId": "io.github.freidx.noise-desktop",
     "mac": {
       "artifactName": "${name}-mac-${arch}-${version}.${ext}",
       "category": "public.app-category.social-networking",
