@@ -15,6 +15,7 @@ import {
   MAX_PROXY_FIELD_LENGTH,
   PROXY_PRESETS,
   getProxyEndpoint,
+  isStrictProxyHost,
   isValidProxyHost,
 } from '../types/Proxy.std.ts';
 import { tw } from '../axo/tw.dom.tsx';
@@ -149,6 +150,13 @@ export function ProxyPage({
       });
       return undefined;
     }
+    if (draft.strict && !isStrictProxyHost(draft.host)) {
+      setStatus({
+        kind: 'error',
+        message: i18n('icu:ProxyPage__error--strict-host'),
+      });
+      return undefined;
+    }
     return { ...draft, host: draft.host.trim(), port };
   };
 
@@ -204,7 +212,14 @@ export function ProxyPage({
         <AxoSwitchItem.Root
           label={i18n('icu:ProxyPage__enable')}
           checked={draft.enabled}
-          onCheckedChange={enabled => update({ enabled })}
+          onCheckedChange={enabled =>
+            // Turning the proxy on starts with strict mode on
+            update(
+              enabled && !savedSettings.enabled
+                ? { enabled, strict: true }
+                : { enabled }
+            )
+          }
         />
       </PreferencesList>
       {draft.enabled && (
