@@ -162,10 +162,10 @@
     "messageformat": "Grúpa anaithnid"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Ní féidir Signal a oscailt"
+    "messageformat": "Ní féidir Noise a oscailt"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Chun cabhrú leis an bhfadhb a réiteach, lean an treoir athshlánaithe ar an leathanach tacaíochta, nó déan teagmháil le Tacaíocht Signal chun cabhrú leis an bhfadhb a réiteach.\n\nMás gá duit Signal a úsáid díreach anois, is féidir leat do shonraí a scriosadh agus an deasc seo a athnascadh. Beidh an rogha agat stair teachtaireachtaí a aistriú ó do ghuthán."
+    "messageformat": "Chun cabhrú leis an bhfadhb a réiteach, lean an treoir athshlánaithe ar an leathanach tacaíochta, nó déan teagmháil le Tacaíocht Noise chun cabhrú leis an bhfadhb a réiteach.\n\nMás gá duit Noise a úsáid díreach anois, is féidir leat do shonraí a scriosadh agus an deasc seo a athnascadh. Beidh an rogha agat stair teachtaireachtaí a aistriú ó do ghuthán."
   },
   "icu:databaseError": {
     "messageformat": "Earráid leis an mBunachar Sonraí"
@@ -177,10 +177,10 @@
     "messageformat": "Scrios Na Sonraí Ar Fad Go Buan"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Scriosfar stair do theachtaireachtaí agus do mheán uile go buan ón ngléas seo. Ní scriosfar sonraí ó do ghuthán leis sin.\n\nBeidh tú in ann Signal a úsáid ar an ngléas seo tar éis é a athnascadh. Beidh an rogha agat stair teachtaireachtaí a aistriú ó do ghuthán."
+    "messageformat": "Scriosfar stair do theachtaireachtaí agus do mheán uile go buan ón ngléas seo. Ní scriosfar sonraí ó do ghuthán leis sin.\n\nBeidh tú in ann Noise a úsáid ar an ngléas seo tar éis é a athnascadh. Beidh an rogha agat stair teachtaireachtaí a aistriú ó do ghuthán."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Ní hionann an leagan bunachair shonraí atá agat agus an leagan seo de Signal. Cinntigh go bhfuil an leagan is nuaí de Signal á oscailt agat ar do ríomhaire."
+    "messageformat": "Ní hionann an leagan bunachair shonraí atá agat agus an leagan seo de Noise. Cinntigh go bhfuil an leagan is nuaí de Noise á oscailt agat ar do ríomhaire."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Ní féidir eochair chriptithe an bhunachair sonraí a rochtain toisc gur athraíodh cúl fáinne eochracha criptithe an OS ó {previousBackend} chuig {currentBackend}. Is féidir leis sin tarlú má athraítear timpeallacht an deasc, mar shampla idir GNOME agus KDE.\n\nAthraigh chuig timpeallacht an deasc a bhí ann roimhe."
@@ -231,7 +231,7 @@
     "messageformat": "Taispeáin Gach Ceann"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Scoir Signal"
+    "messageformat": "Scoir Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "CEALAIGH"
@@ -888,7 +888,7 @@
     "messageformat": "Cruthaitheoir an bhirt greamán"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Eolas Faoi Dheasc Signal"
+    "messageformat": "Eolas Faoi Dheasc Noise"
   },
   "icu:screenShareWindow": {
     "messageformat": "Comhroinnt scáileáin"
@@ -906,7 +906,7 @@
     "messageformat": "Scoir"
   },
   "icu:signalDesktop": {
-    "messageformat": "Deasc Signal"
+    "messageformat": "Deasc Noise"
   },
   "icu:search": {
     "messageformat": "Cuardaigh"
@@ -960,7 +960,7 @@
     "messageformat": "Cuardaigh de réir uimhir ghutháin"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Fáilte go Signal"
+    "messageformat": "Fáilte go Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Féach {whatsNew} sa nuashonrú seo"
@@ -1032,16 +1032,16 @@
     "messageformat": "Tusa"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Tabhair cead do Dheasc Signal do mhicreafón a rochtain chun glórphoist a sheoladh."
+    "messageformat": "Tabhair cead do Dheasc Noise do mhicreafón a rochtain chun glórphoist a sheoladh."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Ní mór duit cead rochtana ar do mhicreafón a thabhairt do Dheasc Signal chun glaonna a chur."
+    "messageformat": "Ní mór duit cead rochtana ar do mhicreafón a thabhairt do Dheasc Noise chun glaonna a chur."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Ní mór duit cead rochtana ar do cheamara a thabhairt do Dheasc Signal chun físghlaonna a chur."
+    "messageformat": "Ní mór duit cead rochtana ar do cheamara a thabhairt do Dheasc Noise chun físghlaonna a chur."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Ceadaigh do Signal Desktop do cheamara a rochtain."
+    "messageformat": "Ceadaigh do Noise Desktop do cheamara a rochtain."
   },
   "icu:allowAccess": {
     "messageformat": "Ceadaigh Rochtain"
@@ -1068,13 +1068,13 @@
     "messageformat": "Balbhaithe"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Níorbh fhéidir Signal a nuashonrú. <retryUpdateButton>Atriail an nuashonrú</retryUpdateButton> nó téigh chuig {url} lena shuiteáil de láimh. Ansin <contactSupportLink>déan teagmháil leis an bhfoireann tacaíochta</contactSupportLink> faoin fhadhb sin"
+    "messageformat": "Níorbh fhéidir Noise a nuashonrú. <retryUpdateButton>Atriail an nuashonrú</retryUpdateButton> nó téigh chuig {url} lena shuiteáil de láimh. Ansin <contactSupportLink>déan teagmháil leis an bhfoireann tacaíochta</contactSupportLink> faoin fhadhb sin"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Níorbh fhéidir Signal nuashonrú. Téigh chuig {url} lena shuiteáil de láimh. Ansin <contactSupportLink>déan teagmháil leis an bhfoireann tacaíochta</contactSupportLink> faoin fhadhb sin"
+    "messageformat": "Níorbh fhéidir Noise nuashonrú. Téigh chuig {url} lena shuiteáil de láimh. Ansin <contactSupportLink>déan teagmháil leis an bhfoireann tacaíochta</contactSupportLink> faoin fhadhb sin"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Is cosúil go bhfuil Deasc Signal i gcoraintín macOS, agus ní bheidh sé in ann uath-nuashonrú a dhéanamh. Triail {app} a bhogadh chuig {folder} le hAimsitheoir."
+    "messageformat": "Is cosúil go bhfuil Deasc Noise i gcoraintín macOS, agus ní bheidh sé in ann uath-nuashonrú a dhéanamh. Triail {app} a bhogadh chuig {folder} le hAimsitheoir."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Tharla earráid gan choinne.</paragraph><paragraph>Triail arís é.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Ní féidir le Signal an gléas seo a nascadh ag úsáid do líonra reatha."
+    "messageformat": "Ní féidir le Noise an gléas seo a nascadh ag úsáid do líonra reatha."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Bain triail eile as"
@@ -1665,7 +1665,7 @@
     "messageformat": "Scrios na sonraí go léir?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Tá tú ag iarraidh cuntas difriúil de chuid Signal a nascadh leis an ríomhaire deisce seo. Má leanann tú leis, scriosfar na sonraí go léir atá in Signal Desktop faoi láthair."
+    "messageformat": "Tá tú ag iarraidh cuntas difriúil de chuid Signal a nascadh leis an ríomhaire deisce seo. Má leanann tú leis, scriosfar na sonraí go léir atá in Noise Desktop faoi láthair."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Ar aghaidh"
@@ -1875,7 +1875,7 @@
     "messageformat": "Uathfhíorú eochrach"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Agus é cumasaithe, déanfaidh Signal iarracht criptiú comhráite 1:1 a fhíorú go huathoibríoch."
+    "messageformat": "Agus é cumasaithe, déanfaidh Noise iarracht criptiú comhráite 1:1 a fhíorú go huathoibríoch."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Tuilleadh Faisnéise"
@@ -1893,7 +1893,7 @@
     "messageformat": "Ár leithscéal, tá an iomarca gléasanna nasctha agat cheana féin. Triail cuid acu a bhaint."
   },
   "icu:installTooOld": {
-    "messageformat": "Nuashonraigh Signal ar an ngléas seo chun do ghuthán a nascadh."
+    "messageformat": "Nuashonraigh Noise ar an ngléas seo chun do ghuthán a nascadh."
   },
   "icu:installErrorHeader": {
     "messageformat": "Chuaigh rud éigin mícheart!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Athnascadh…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Cailleadh do nasc. Tá Signal á athnascadh."
+    "messageformat": "Cailleadh do nasc. Tá Noise á athnascadh."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Tá {window} á chomhroinnt ag Signal."
+    "messageformat": "Tá {window} á chomhroinnt ag Noise."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Tá comhroinnt scáileáin Signal gníomhach"
+    "messageformat": "Tá comhroinnt scáileáin Noise gníomhach"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Athnascadh…"
@@ -2208,7 +2208,7 @@
     "messageformat": "Cead de dhíth"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Tá cead de dhíth ar Signal le taifeadadh scáileán do ríomhaire a rochtain."
+    "messageformat": "Tá cead de dhíth ar Noise le taifeadadh scáileán do ríomhaire a rochtain."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Téigh chuig Sainroghanna an Chórais."
@@ -2217,7 +2217,7 @@
     "messageformat": "Cliceáil ar an íocón glasála ag bun ar chlé agus cuir isteach pasfhocal do ríomhaire."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Ar an deis, cuir tic sa bhosca taobh le Signal. Mura bhfeiceann tú Signal sa liosta, cliceáil + lena chur leis."
+    "messageformat": "Ar an deis, cuir tic sa bhosca taobh le Noise. Mura bhfeiceann tú Noise sa liosta, cliceáil + lena chur leis."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Oscail Sainroghanna an Chórais"
@@ -2247,10 +2247,10 @@
     "messageformat": "Taispeáin mír aníos chun téacs a fhormáidiú nuair a roghnaítear é"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Cumasófar seiceáil litrithe an chéad uair eile a thosaítear Signal."
+    "messageformat": "Cumasófar seiceáil litrithe an chéad uair eile a thosaítear Noise."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Díchumasófar seiceáil litrithe an chéad uair eile a thosaítear Signal."
+    "messageformat": "Díchumasófar seiceáil litrithe an chéad uair eile a thosaítear Noise."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Íoslaghdaigh chuig tráidire córais"
@@ -2274,7 +2274,7 @@
     "messageformat": "Scrios na sonraí go léir?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Scrios na sonraí agus na teachtaireachtaí uile ón leagan seo de Dheasc Signal? Ní scriosfar do chuntas Signal ná sonraí ar do ghuthán nó ar aon ghléas eile atá nasctha."
+    "messageformat": "Scrios na sonraí agus na teachtaireachtaí uile ón leagan seo de Dheasc Noise? Ní scriosfar do chuntas Signal ná sonraí ar do ghuthán nó ar aon ghléas eile atá nasctha."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Dínascadh agus na sonraí go léir á scriosadh…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Scrios"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Tá sonraí agat ó sheansuiteáil Dheasc Signal atá imithe i léig. Má roghnaíonn tú leanúint leis, scriosfar iad agus tosóidh tú ón tús."
+    "messageformat": "Tá sonraí agat ó sheansuiteáil Dheasc Noise atá imithe i léig. Má roghnaíonn tú leanúint leis, scriosfar iad agus tosóidh tú ón tús."
   },
   "icu:deleteOldData": {
     "messageformat": "Scrios Seansonraí"
@@ -2370,7 +2370,7 @@
     "messageformat": "Cuid di scriosta, cliceáil le sonraí a fháil"
   },
   "icu:expiredWarning": {
-    "messageformat": "Tá an leagan Dheasc Signal seo imithe as feidhm. Uasghrádaigh chuig an leagan is déanaí le leanúint le cur teachtaireachtaí."
+    "messageformat": "Tá an leagan Dheasc Noise seo imithe as feidhm. Uasghrádaigh chuig an leagan is déanaí le leanúint le cur teachtaireachtaí."
   },
   "icu:upgrade": {
     "messageformat": "Cliceáil le dul chuig signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "Inné {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Is féidir nach mbeidh Signal in ann an teachtaireacht isteach a phróiseas."
+    "messageformat": "Is féidir nach mbeidh Noise in ann an teachtaireacht isteach a phróiseas."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Tá corp na teachtaireachta rófhada."
@@ -2643,13 +2643,13 @@
     "messageformat": "Theip ar nuashonrú an ghrúpa. Seiceáil do nasc agus triail arís."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Cliceáil chun Deasc Signal a athnascadh le do ghléas móibíleach le leanúint le cur teachtaireachtaí."
+    "messageformat": "Cliceáil chun Deasc Noise a athnascadh le do ghléas móibíleach le leanúint le cur teachtaireachtaí."
   },
   "icu:unlinked": {
     "messageformat": "Dínasctha"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Cliceáil le hathchlárú agus le leanúint le seoladh teachtaireachtaí. Is dócha nach bhfuil Signal Desktop cláraithe toisc gur chláraigh tú d’uimhir ghutháin le Signal ar ghléas eile."
+    "messageformat": "Cliceáil le hathchlárú agus le leanúint le seoladh teachtaireachtaí. Is dócha nach bhfuil Noise Desktop cláraithe toisc gur chláraigh tú d’uimhir ghutháin le Signal ar ghléas eile."
   },
   "icu:unregistered": {
     "messageformat": "Ní cláraithe a thuilleadh"
@@ -2661,16 +2661,16 @@
     "messageformat": "Atriail nuashonrú"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Cliceáil chun Signal a atosú"
+    "messageformat": "Cliceáil chun Noise a atosú"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Cliceáil chun nuashonrú a íoslódáil"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Níorbh fhéidir Signal a nuashonrú. Cliceáil lena atriail."
+    "messageformat": "Níorbh fhéidir Noise a nuashonrú. Cliceáil lena atriail."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Atosaigh Signal"
+    "messageformat": "Atosaigh Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Déan neamhaird den nuashonrú"
@@ -3276,16 +3276,16 @@
     "messageformat": "Sheol {contact} teachtaireacht chugat nach féidir próiseáil ná taispeáint anseo toisc go mbaineann sí úsáid as gné nua in Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "D'fhéadfá iarraidh ar {contact} an teachtaireacht seo a sheoladh arís anois ó tá leagan cothrom le dáta de Signal agat."
+    "messageformat": "D'fhéadfá iarraidh ar {contact} an teachtaireacht seo a sheoladh arís anois ó tá leagan cothrom le dáta de Noise agat."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Sheol ceann de do ghléasanna teachtaireacht nach féidir a phróiseáil ná a thaispeáint toisc go bhfuil gné nua de Signal inti."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Déanfar teachtaireachtaí mar seo a shioncronú amach anseo anois toisc go bhfuil leagan suas chun dáta de Signal á úsáid agat."
+    "messageformat": "Déanfar teachtaireachtaí mar seo a shioncronú amach anseo anois toisc go bhfuil leagan suas chun dáta de Noise á úsáid agat."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Nuashonraigh Signal"
+    "messageformat": "Nuashonraigh Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Amharcadh uirthi"
@@ -3867,10 +3867,10 @@
     "messageformat": "Físghlao nár freagraíodh"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Tá Signal ag rith fós"
+    "messageformat": "Tá Noise ag rith fós"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Coinneoidh Signal air ag rith sa limistéar fógraí. Is féidir leat é sin a athrú i socruithe Signal."
+    "messageformat": "Coinneoidh Noise air ag rith sa limistéar fógraí. Is féidir leat é sin a athrú i socruithe Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Guthghlao isteach"
@@ -4227,7 +4227,7 @@
     "messageformat": "Leagan naisc anaithnid"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Ní thacaíonn an leagan seo de Dheasc Signal leis an nasc seo."
+    "messageformat": "Ní thacaíonn an leagan seo de Dheasc Noise leis an nasc seo."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Ní féidir dul isteach sa ghrúpa"
@@ -5046,7 +5046,7 @@
     "messageformat": "Níl Signal á úsáid ag an duine seo"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Ní thacaíonn Deasc Signal le cur teachtaireachtaí chuig teagmhálaithe nach bhfuil Signal acu. Iarr ar an duine seo Signal a shuiteáil le taithí níos sláine a fháil ar chur teachtaireachtaí."
+    "messageformat": "Ní thacaíonn Deasc Noise le cur teachtaireachtaí chuig teagmhálaithe nach bhfuil Signal acu. Iarr ar an duine seo Signal a shuiteáil le taithí níos sláine a fháil ar chur teachtaireachtaí."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Stádas clárúcháin an teagmhálaí á sheiceáil"
@@ -6247,7 +6247,7 @@
     "messageformat": "An bhfuil fonn ort fágáil gan na hathruithe seo a shábháil?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Dún Signal agus cuir deireadh leis an nglao?"
+    "messageformat": "Dún Noise agus cuir deireadh leis an nglao?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Ná bac leis anois"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} críochnaithe"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Ná dún Signal"
+    "messageformat": "Ná dún Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Ag nascadh an ghléis"
@@ -6857,7 +6857,7 @@
     "messageformat": "Ní féidir an stair comhráite a easpórtáil"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Ní féidir do stair comhráite a easpórtáil toisc nach bhfuil cead ag Signal comhaid a scríobh chuig an diosca. Triail ceadanna do dhiosca a athrú nó socruithe do chórais a nuashonrú agus ansin déan an easpórtáil arís."
+    "messageformat": "Ní féidir do stair comhráite a easpórtáil toisc nach bhfuil cead ag Noise comhaid a scríobh chuig an diosca. Triail ceadanna do dhiosca a athrú nó socruithe do chórais a nuashonrú agus ansin déan an easpórtáil arís."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Cúltaca á easpórtáil"
@@ -7445,7 +7445,7 @@
     "messageformat": "Socraigh"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Atosaigh Signal lena cur i bhfeidhm"
+    "messageformat": "Atosaigh Noise lena cur i bhfeidhm"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Chun an teanga a athrú, ní mór an aip a atosú."
@@ -7460,13 +7460,13 @@
     "messageformat": "Slándáil scáileáin"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Coisc seatanna scáileáin de Signal ar an ríomhaire seo ar mhaithe le príobháideacht bhreise."
+    "messageformat": "Coisc seatanna scáileáin de Noise ar an ríomhaire seo ar mhaithe le príobháideacht bhreise."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Díchumasaigh slándáil scáileáin?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Agus í díchumasaithe, is féidir le Microsoft Windows seatanna scáileáin de Signal a ghabháil agus iad a úsáid le haghaidh gnéithe nach mbeadh príobháideach, b'fhéidir."
+    "messageformat": "Agus í díchumasaithe, is féidir le Microsoft Windows seatanna scáileáin de Noise a ghabháil agus iad a úsáid le haghaidh gnéithe nach mbeadh príobháideach, b'fhéidir."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Díchumasaigh"
@@ -7508,13 +7508,13 @@
     "messageformat": "Seiceáil le haghaidh nuashonruithe ar siúl"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal á nuashonrú"
+    "messageformat": "Noise á nuashonrú"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{currentBytes} as {totalBytes} ({percentage,number,percent}) á n-íoslódáil…"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Le leanúint leis, nuashonraigh Signal Desktop."
+    "messageformat": "Le leanúint leis, nuashonraigh Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Nuashonraigh"
@@ -7526,19 +7526,19 @@
     "messageformat": "Nuashonrú De Dhíth"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Le leanúint le Signal a úsáid, ní mór duit uasghrádú chuig an leagan is déanaí."
+    "messageformat": "Le leanúint le Noise a úsáid, ní mór duit uasghrádú chuig an leagan is déanaí."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Íoslódáil {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Atosaigh Signal leis an nuashonrú a shuiteáil."
+    "messageformat": "Atosaigh Noise leis an nuashonrú a shuiteáil."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Theip ar nuashonrú Dheasc Signal, ach tá leagan nua ar fáil. Téigh chuig {downloadUrl} agus suiteáil an leagan nua de láimh, ansin déan teagmháil leis an bhfoireann tacaíochta nó tuairiscigh fabht faoin bhfadhb sin."
+    "messageformat": "Theip ar nuashonrú Dheasc Noise, ach tá leagan nua ar fáil. Téigh chuig {downloadUrl} agus suiteáil an leagan nua de láimh, ansin déan teagmháil leis an bhfoireann tacaíochta nó tuairiscigh fabht faoin bhfadhb sin."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Lógó Signal"
+    "messageformat": "Lógó Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Beir an príobháideachas leat."
@@ -7569,7 +7569,7 @@
     "messageformat": "Cruthaigh cuntas nua Signal le d'uimhir ghutháin."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Lógó Signal"
+    "messageformat": "Lógó Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Siar"
@@ -7962,7 +7962,7 @@
     "messageformat": "Nuashonrú de dhíth"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Le leanúint leis gan chlárú, nuashonraigh chuig an leagan is déanaí de Signal."
+    "messageformat": "Le leanúint leis gan chlárú, nuashonraigh chuig an leagan is déanaí de Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Nuashonraigh"
@@ -7992,7 +7992,7 @@
     "messageformat": "Déan teagmháil leis an bhfoireann tacaíochta"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Ní féidir Signal a dhúnadh.",
+    "messageformat": "Ní féidir Noise a dhúnadh.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Tá leagan níos nuaí de Signal suiteáilte cheana féin. An bhfuil tú cinnte gur mian leat leanúint leis?",
+    "messageformat": "Tá leagan níos nuaí de Noise suiteáilte cheana féin. An bhfuil tú cinnte gur mian leat leanúint leis?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Cliceáil \"{buttonName}\" thíos"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Cas air \"Signal\""
+    "messageformat": "Cas air \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Cumasaigh rochtain ag Signal ar an micreafón"
+    "messageformat": "Cumasaigh rochtain ag Noise ar an micreafón"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Cumasaigh rochtain ag Signal ar an gceamara"
+    "messageformat": "Cumasaigh rochtain ag Noise ar an gceamara"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Socruithe"
@@ -8851,13 +8851,13 @@
     "messageformat": "UAP nua cruthaithe."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Ní bheidh tacú ag Signal Desktop a thuilleadh don leagan de {OS} ar do ríomhaire. Le leanúint le Signal a úsáid, nuashonraigh córas oibriúcháin do ríomhaire faoin {expirationDate}. <learnMoreLink>Tuilleadh faisnéise</learnMoreLink>"
+    "messageformat": "Ní bheidh tacú ag Noise Desktop a thuilleadh don leagan de {OS} ar do ríomhaire. Le leanúint le Noise a úsáid, nuashonraigh córas oibriúcháin do ríomhaire faoin {expirationDate}. <learnMoreLink>Tuilleadh faisnéise</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Ní oibríonn Signal Desktop ar an ríomhaire seo a thuilleadh. Le Signal Desktop a úsáid arís, nuashonraigh an leagan de {OS} ar do ríomhaire. <learnMoreLink>Tuilleadh faisnéise</learnMoreLink>"
+    "messageformat": "Ní oibríonn Noise Desktop ar an ríomhaire seo a thuilleadh. Le Noise Desktop a úsáid arís, nuashonraigh an leagan de {OS} ar do ríomhaire. <learnMoreLink>Tuilleadh faisnéise</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Ní oibríonn Signal Desktop ar an ríomhaire seo a thuilleadh. Le Signal Desktop a úsáid arís, nuashonraigh an leagan de {OS} ar do ríomhaire."
+    "messageformat": "Ní oibríonn Noise Desktop ar an ríomhaire seo a thuilleadh. Le Noise Desktop a úsáid arís, nuashonraigh an leagan de {OS} ar do ríomhaire."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Curtha in eagar"
@@ -9610,14 +9610,14 @@
     "messageformat": "Scrios na sonraí go léir?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Scriosfar na sonraí go léir atá in Signal Desktop faoi láthair. Ansin beidh tú in ann cód QR a scanadh agus do stair teachtaireachtaí a aistriú ó do ghuthán."
+    "messageformat": "Scriosfar na sonraí go léir atá in Noise Desktop faoi láthair. Ansin beidh tú in ann cód QR a scanadh agus do stair teachtaireachtaí a aistriú ó do ghuthán."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Tá roinnt mionathruithe agus paistí ar fhabhtanna sa leagan seo chun Signal a choinneáil ag rith go réidh.",
+    "messageformat": "Tá roinnt mionathruithe agus paistí ar fhabhtanna sa leagan seo chun Noise a choinneáil ag rith go réidh.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Mionathruithe, paistí ar fhabhtanna agus feabhsuithe ar fheidhmíocht. Go raibh maith agat as Signal a úsáid!",
+    "messageformat": "Mionathruithe, paistí ar fhabhtanna agus feabhsuithe ar fheidhmíocht. Go raibh maith agat as Noise a úsáid!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Mionathruithe, paistí fabhtanna agus feabhsuithe ar fheidhmíocht. Go raibh maith agat as Signal a úsáid!",
+    "messageformat": "Mionathruithe, paistí fabhtanna agus feabhsuithe ar fheidhmíocht. Go raibh maith agat as Noise a úsáid!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

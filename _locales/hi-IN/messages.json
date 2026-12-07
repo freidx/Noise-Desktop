@@ -162,10 +162,10 @@
     "messageformat": "अनजान ग्रुप"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal नहीं खुल रहा"
+    "messageformat": "Noise नहीं खुल रहा"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "समस्या ठीक करने के लिए, सपोर्ट पेज पर रिकवरी गाइड में बताए गए चरणों का पालन करें या मदद पाने के लिए, Signal सपोर्ट टीम से संपर्क करें।\n\nअगर आपको Signal तुरंत इस्तेमाल करना है, तो डेटा डिलीट करें और इस डेस्कटॉप को फिर से लिंक करें। आपके पास अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने का विकल्प होगा।"
+    "messageformat": "समस्या ठीक करने के लिए, सपोर्ट पेज पर रिकवरी गाइड में बताए गए चरणों का पालन करें या मदद पाने के लिए, Noise सपोर्ट टीम से संपर्क करें।\n\nअगर आपको Noise तुरंत इस्तेमाल करना है, तो डेटा डिलीट करें और इस डेस्कटॉप को फिर से लिंक करें। आपके पास अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने का विकल्प होगा।"
   },
   "icu:databaseError": {
     "messageformat": "डेटाबेस से जुड़ी गड़बड़ी"
@@ -177,10 +177,10 @@
     "messageformat": "सभी डेटा हमेशा के लिए डिलीट करें"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "आपके सभी पुराने मैसेज और मीडिया, इस डिवाइस से हमेशा के लिए डिलीट हो जाएंगे। हालांकि, आपके फ़ोन का कोई भी डेटा डिलीट नहीं होगा।\n\nदोबारा लिंक करने के बाद, आपके पास इस डिवाइस पर Signal इस्तेमाल करने की सुविधा मौजूद रहेगी। आपके पास अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने का विकल्प रहेगा।"
+    "messageformat": "आपके सभी पुराने मैसेज और मीडिया, इस डिवाइस से हमेशा के लिए डिलीट हो जाएंगे। हालांकि, आपके फ़ोन का कोई भी डेटा डिलीट नहीं होगा।\n\nदोबारा लिंक करने के बाद, आपके पास इस डिवाइस पर Noise इस्तेमाल करने की सुविधा मौजूद रहेगी। आपके पास अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने का विकल्प रहेगा।"
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "आपके डेटाबेस का वर्ज़न Signal के इस वर्ज़न से मेल नहीं खाता। पक्का करें कि आपने अपने कंप्यूटर पर Signal का सबसे नया वर्ज़न खोला है।"
+    "messageformat": "आपके डेटाबेस का वर्ज़न Noise के इस वर्ज़न से मेल नहीं खाता। पक्का करें कि आपने अपने कंप्यूटर पर Noise का सबसे नया वर्ज़न खोला है।"
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "डेटाबेस 'एनक्रिप्शन की' ऐक्सेस नहीं हो पाया। ऐसा इसलिए, क्योंकि OS एनक्रिप्शन कीरिंग बैंकएंड {previousBackend} से बदलकर {currentBackend} हो गया है। ऐसा अमूमन तब होता है, जब डेस्कटॉप का सेटअप बदलता है, जैसे कि GNOME से KDE के बीच।\n\nकृपया पिछले डेस्कटॉप सेटअप पर स्विच करें।"
@@ -231,7 +231,7 @@
     "messageformat": "सब दिखाएं"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal बंद करें"
+    "messageformat": "Noise बंद करें"
   },
   "icu:editMenuUndo": {
     "messageformat": "पहले जैसा करें"
@@ -888,7 +888,7 @@
     "messageformat": "स्टिकर पैक क्रिएटर"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal डेस्कटॉप के बारे में"
+    "messageformat": "Noise डेस्कटॉप के बारे में"
   },
   "icu:screenShareWindow": {
     "messageformat": "स्क्रीन शेयर करना"
@@ -906,7 +906,7 @@
     "messageformat": "बंद करें"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal डेस्कटॉप"
+    "messageformat": "Noise डेस्कटॉप"
   },
   "icu:search": {
     "messageformat": "खोजें"
@@ -960,7 +960,7 @@
     "messageformat": "फ़ोन नंबर से खोजें"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Signal में आपका स्वागत है"
+    "messageformat": "Noise में आपका स्वागत है"
   },
   "icu:whatsNew": {
     "messageformat": "देखें कि इस अपडेट {whatsNew} में क्या है"
@@ -1032,16 +1032,16 @@
     "messageformat": "आप"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "वॉइस मैसेज भेजने के लिए, Signal डेस्कटॉप को अपने माइक्रोफ़ोन का ऐक्सेस दें।"
+    "messageformat": "वॉइस मैसेज भेजने के लिए, Noise डेस्कटॉप को अपने माइक्रोफ़ोन का ऐक्सेस दें।"
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "कॉल करने के लिए, Signal डेस्कटॉप को माइक्रोफ़ोन का ऐक्सेस दें।"
+    "messageformat": "कॉल करने के लिए, Noise डेस्कटॉप को माइक्रोफ़ोन का ऐक्सेस दें।"
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "वीडियो कॉल करने के लिए, Signal डेस्कटॉप को कैमरे का ऐक्सेस दें।"
+    "messageformat": "वीडियो कॉल करने के लिए, Noise डेस्कटॉप को कैमरे का ऐक्सेस दें।"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Signal डेस्कटॉप को अपने कैमरे का ऐक्सेस दें।"
+    "messageformat": "Noise डेस्कटॉप को अपने कैमरे का ऐक्सेस दें।"
   },
   "icu:allowAccess": {
     "messageformat": "ऐक्सेस दें"
@@ -1068,13 +1068,13 @@
     "messageformat": "म्यूट किया हुआ"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal अपेडट नहीं हो सका। <retryUpdateButton>फिर से अपडेट</retryUpdateButton> करने की कोशिश करें या इसे मैन्युअल तरीके से इंस्टॉल करने के लिए {url} पर जाएं। इसके बाद, इस समस्या के बारे में <contactSupportLink>सपोर्ट टीम को बताएं</contactSupportLink>"
+    "messageformat": "Noise अपेडट नहीं हो सका। <retryUpdateButton>फिर से अपडेट</retryUpdateButton> करने की कोशिश करें या इसे मैन्युअल तरीके से इंस्टॉल करने के लिए {url} पर जाएं। इसके बाद, इस समस्या के बारे में <contactSupportLink>सपोर्ट टीम को बताएं</contactSupportLink>"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal अपेडट नहीं हो सका। इसे मैन्युअल तरीके से इंस्टॉल करने के लिए {url} पर जाएं। इसके बाद, इस समस्या के बारे में <contactSupportLink>सपोर्ट टीम को बताएं</contactSupportLink>"
+    "messageformat": "Noise अपेडट नहीं हो सका। इसे मैन्युअल तरीके से इंस्टॉल करने के लिए {url} पर जाएं। इसके बाद, इस समस्या के बारे में <contactSupportLink>सपोर्ट टीम को बताएं</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "लगता है कि Signal डेस्कटॉप macOS के क्वारंटीन में है और यह अपने-आप अपडेट नहीं हो पाएगा। कृपया 'फ़ाइंडर' की मदद से {app} को {folder} में ले जाने की कोशिश करें।"
+    "messageformat": "लगता है कि Noise डेस्कटॉप macOS के क्वारंटीन में है और यह अपने-आप अपडेट नहीं हो पाएगा। कृपया 'फ़ाइंडर' की मदद से {app} को {folder} में ले जाने की कोशिश करें।"
   },
   "icu:ok": {
     "messageformat": "ठीक है"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>कोई अनचाही गड़बड़ी हुई।</paragraph><paragraph>कृपया दोबारा कोशिश करें।</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal आपके मौजूदा इंटरनेट कनेक्शन का इस्तेमाल करके इस डिवाइस को लिंक नहीं कर पा रहा है।"
+    "messageformat": "Noise आपके मौजूदा इंटरनेट कनेक्शन का इस्तेमाल करके इस डिवाइस को लिंक नहीं कर पा रहा है।"
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "दोबारा कोशिश करें"
@@ -1665,7 +1665,7 @@
     "messageformat": "सारा डेटा डिलीट करना है?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "आपने इस डेस्कटॉप से किसी दूसरे Signal अकाउंट को लिंक करने की कोशिश की है। इसे लिंक करने पर, Signal डेस्कटॉप में अभी मौजूद सारा डेटा डिलीट हो जाएगा।"
+    "messageformat": "आपने इस डेस्कटॉप से किसी दूसरे Signal अकाउंट को लिंक करने की कोशिश की है। इसे लिंक करने पर, Noise डेस्कटॉप में अभी मौजूद सारा डेटा डिलीट हो जाएगा।"
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "जारी रखें"
@@ -1875,7 +1875,7 @@
     "messageformat": "ऑटोमैटिक 'की' वेरिफ़िकेशन"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "यह विकल्प चालू रहने पर, Signal वन-टू-वन चैट के एनक्रिप्शन को ऑटोमैटिक तरीके से वेरिफ़ाई करने की कोशिश करेगा।"
+    "messageformat": "यह विकल्प चालू रहने पर, Noise वन-टू-वन चैट के एनक्रिप्शन को ऑटोमैटिक तरीके से वेरिफ़ाई करने की कोशिश करेगा।"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "और जानें"
@@ -1893,7 +1893,7 @@
     "messageformat": "माफ़ करें, आपने पहले ही बहुत से डिवाइस लिंक कर लिए हैं। कृपया कुछ को हटाएं।"
   },
   "icu:installTooOld": {
-    "messageformat": "अपना फ़ोन लिंक करने के लिए इस डिवािस पर Signal अपडेट करें।"
+    "messageformat": "अपना फ़ोन लिंक करने के लिए इस डिवािस पर Noise अपडेट करें।"
   },
   "icu:installErrorHeader": {
     "messageformat": "कोई गड़बड़ी हुई!"
@@ -2181,13 +2181,13 @@
     "messageformat": "फिर से कनेक्ट हो रहा है..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "आपका कनेक्शन टूट गया था। Signal फिर से कनेक्ट हो रहा है।"
+    "messageformat": "आपका कनेक्शन टूट गया था। Noise फिर से कनेक्ट हो रहा है।"
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal {window} पर शेयर कर रहा है।"
+    "messageformat": "Noise {window} पर शेयर कर रहा है।"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal की स्क्रीन शेयरिंग चालू है"
+    "messageformat": "Noise की स्क्रीन शेयरिंग चालू है"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "फिर से कनेक्ट हो रहा है..."
@@ -2208,7 +2208,7 @@
     "messageformat": "अनुमति ज़रूरी है"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal को आपके कंप्यूटर की स्क्रीन रिकॉर्डिंग का ऐक्सेस चाहिए।"
+    "messageformat": "Noise को आपके कंप्यूटर की स्क्रीन रिकॉर्डिंग का ऐक्सेस चाहिए।"
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "'सिस्टम प्राथमिकताएं' पर जाएं।"
@@ -2217,7 +2217,7 @@
     "messageformat": "नीचे बाईं ओर लॉक आइकन पर क्लिक करें और अपने कंप्यूटर का पासवर्ड दर्ज करें।"
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "दाईं ओर, Signal के आगे वाले बॉक्स पर सही का निशान लगाएं। अगर आपको सूची में Signal नहीं दिखाई देता है, तो इसे जोड़ने के लिए + पर क्लिक करें।"
+    "messageformat": "दाईं ओर, Noise के आगे वाले बॉक्स पर सही का निशान लगाएं। अगर आपको सूची में Noise नहीं दिखाई देता है, तो इसे जोड़ने के लिए + पर क्लिक करें।"
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "'सिस्टम प्राथमिकताएं' खोलें"
@@ -2247,10 +2247,10 @@
     "messageformat": "टेक्स्ट चुनने के बाद फ़ॉर्मैटिंग का पॉप-अप दिखाएं"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "अगली बार Signal ऐप चालू करने पर स्पेल चेक की सुविधा चालू हो जाएगी।"
+    "messageformat": "अगली बार Noise ऐप चालू करने पर स्पेल चेक की सुविधा चालू हो जाएगी।"
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "अगली बार Signal ऐप चालू करने पर स्पेल चेक की सुविधा बंद हो जाएगी।"
+    "messageformat": "अगली बार Noise ऐप चालू करने पर स्पेल चेक की सुविधा बंद हो जाएगी।"
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "छोटा करके सिस्टम ट्रे में भेजें"
@@ -2274,7 +2274,7 @@
     "messageformat": "समूचा डेटा डिलीट करें?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal डेस्कटॉप के इस वर्ज़न से सभी डेटा और मैसेज डिलीट करना है? इससे न तो आपका Signal अकाउंट और फ़ोन पर मौजूद डेटा डिलीट होगा और न ही लिंक किए गए डिवाइस का डेटा।"
+    "messageformat": "Noise डेस्कटॉप के इस वर्ज़न से सभी डेटा और मैसेज डिलीट करना है? इससे न तो आपका Signal अकाउंट और फ़ोन पर मौजूद डेटा डिलीट होगा और न ही लिंक किए गए डिवाइस का डेटा।"
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "डिसकनेक्ट किया जा रहा है और सभी डेटा डिलीट किया जा रहा है…"
@@ -2313,7 +2313,7 @@
     "messageformat": "डिलीट करें"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "आपके सिस्टम में Signal डेस्कटॉप के पुराने इंस्टॉलेशन से जुड़ा कुछ पुराना डेटा मौजूद है। जारी रखने पर, यह डेटा डिलीट कर दिया जाएगा और Signal दोबाार नए सिरे से शुरू होगा।"
+    "messageformat": "आपके सिस्टम में Noise डेस्कटॉप के पुराने इंस्टॉलेशन से जुड़ा कुछ पुराना डेटा मौजूद है। जारी रखने पर, यह डेटा डिलीट कर दिया जाएगा और Noise दोबाार नए सिरे से शुरू होगा।"
   },
   "icu:deleteOldData": {
     "messageformat": "पुराना डेटा डिलीट करें"
@@ -2370,7 +2370,7 @@
     "messageformat": "पूरा डिलीट नहीं हो पाया। जानकारी के लिए क्लिक करें"
   },
   "icu:expiredWarning": {
-    "messageformat": "Signal डेस्कटॉप का यह वर्ज़न एक्सपायर हो गया है। मैसेज भेजने और पाने के लिए इसे अभी अपडेट करें।"
+    "messageformat": "Noise डेस्कटॉप का यह वर्ज़न एक्सपायर हो गया है। मैसेज भेजने और पाने के लिए इसे अभी अपडेट करें।"
   },
   "icu:upgrade": {
     "messageformat": "signal.org/download पर जाने के लिए क्लिक करें"
@@ -2415,7 +2415,7 @@
     "messageformat": "कल {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "हो सकता है कि Signal आने वाले मैसेज को प्रोसेस न कर पाए।"
+    "messageformat": "हो सकता है कि Noise आने वाले मैसेज को प्रोसेस न कर पाए।"
   },
   "icu:messageBodyTooLong": {
     "messageformat": "मैसेज काफ़ी लंबा है।"
@@ -2643,13 +2643,13 @@
     "messageformat": "ग्रुप अपडेट नहीं हो सका। अपना इंटरनेट कनेक्शन देखें और दोबारा कोशिश करें।"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "चैटिंग की सुविधा जारी रखने के लिए Signal डेस्कटॉप को अपने मोबाइल डिवाइस से दोबारा लिंक करने के लिए क्लिक करें।"
+    "messageformat": "चैटिंग की सुविधा जारी रखने के लिए Noise डेस्कटॉप को अपने मोबाइल डिवाइस से दोबारा लिंक करने के लिए क्लिक करें।"
   },
   "icu:unlinked": {
     "messageformat": "अनलिंक किया गया"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "फिर से रजिस्टर करने और मैसेज करना जारी रखने के लिए क्लिक करें। 'Signal डेस्कटॉप' अनरजिस्टर हो गया है, शायद इसलिए कि आपने किसी दूसरे डिवाइस पर अपने फ़ोन नंबर से Signal में रजिस्टर किया है।"
+    "messageformat": "फिर से रजिस्टर करने और मैसेज करना जारी रखने के लिए क्लिक करें। 'Noise डेस्कटॉप' अनरजिस्टर हो गया है, शायद इसलिए कि आपने किसी दूसरे डिवाइस पर अपने फ़ोन नंबर से Signal में रजिस्टर किया है।"
   },
   "icu:unregistered": {
     "messageformat": "अब रजिस्टर्ड नहीं है"
@@ -2661,16 +2661,16 @@
     "messageformat": "फिर से अपडेट करने की कोशिश करें"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Signal को फिर से शुरू करने के लिए क्लिक करें"
+    "messageformat": "Noise को फिर से शुरू करने के लिए क्लिक करें"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "अपडेट डाउनलोड करने के लिए क्लिक करें"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal अपडेट नहीं हो सका। फिर से कोशिश करने के लिए क्लिक करें।"
+    "messageformat": "Noise अपडेट नहीं हो सका। फिर से कोशिश करने के लिए क्लिक करें।"
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal फिर से शुरू करें"
+    "messageformat": "Noise फिर से शुरू करें"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "अपडेट को नज़रअंदाज़ करें"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} ने आपको एक मैसेज भेजा है, जिसे दिखाया या प्रोसेस नहीं किया जा सकता क्योंकि इसमें Signal की एक नई सुविधा का इस्तेमाल किया गया है।"
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "{contact} से कहें कि वह दोबारा यह मैसेज भेजें, क्योंकि आपने अब Signal का वर्ज़न अप-टू-डेट कर लिया है।"
+    "messageformat": "{contact} से कहें कि वह दोबारा यह मैसेज भेजें, क्योंकि आपने अब Noise का वर्ज़न अप-टू-डेट कर लिया है।"
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "आपके किसी डिवाइस से ऐसा मैसेज भेजा गया है जिसे दिखाया या प्रोसेस नहीं जा सकता, क्योंकि उसमें Signal की एक नई सुविधा का इस्तेमाल किया गया है।"
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "आपके आगे के मैसेज सिंक्रनाइज़ हो जाएंगे, क्योंकि आपने अब Signal का वर्ज़न अप-टू-डेट कर लिया है।"
+    "messageformat": "आपके आगे के मैसेज सिंक्रनाइज़ हो जाएंगे, क्योंकि आपने अब Noise का वर्ज़न अप-टू-डेट कर लिया है।"
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal अपडेट करें"
+    "messageformat": "Noise अपडेट करें"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "देखा गया"
@@ -3867,10 +3867,10 @@
     "messageformat": "वीडियो कॉल का जवाब नहीं मिला"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal अब भी चल रहा है"
+    "messageformat": "Noise अब भी चल रहा है"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "नोटिफ़िकेशन वाले हिस्से में Signal चलता रहेगा। Signal की सेटिंग में जाकर इसे बदला जा सकता है।"
+    "messageformat": "नोटिफ़िकेशन वाले हिस्से में Noise चलता रहेगा। Noise की सेटिंग में जाकर इसे बदला जा सकता है।"
   },
   "icu:incomingAudioCall": {
     "messageformat": "इनकमिंग वॉइस कॉल"
@@ -4227,7 +4227,7 @@
     "messageformat": "लिंक का वर्ज़न सही नहीं है"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "यह लिंक Signal डेस्कटॉप के इस वर्ज़न पर काम नहीं करता।"
+    "messageformat": "यह लिंक Noise डेस्कटॉप के इस वर्ज़न पर काम नहीं करता।"
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "ग्रुप से नहीं जुड़ा जा सकता"
@@ -5046,7 +5046,7 @@
     "messageformat": "यह व्यक्ति Signal इस्तेमाल नहीं करता"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal डेस्कटॉप पर Signal के बाहर किसी भी कॉन्टैक्ट को मैसेज नहीं भेजा जा सकता। बेहतर सुरक्षा के लिए उस व्यक्ति से कहें कि वह Signal इंस्टॉल करे।"
+    "messageformat": "Noise डेस्कटॉप पर Signal के बाहर किसी भी कॉन्टैक्ट को मैसेज नहीं भेजा जा सकता। बेहतर सुरक्षा के लिए उस व्यक्ति से कहें कि वह Signal इंस्टॉल करे।"
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "जांच की जा रही है कि कॉन्टैक्ट Signal पर रजिस्टर्ड है या नहीं"
@@ -6247,7 +6247,7 @@
     "messageformat": "क्या इन बदलावों को रद्द करना है?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "कॉल खत्म और Signal बंद करना है?"
+    "messageformat": "कॉल खत्म और Noise बंद करना है?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "अभी नहीं"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} पूरा हुआ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signal बंद न करें"
+    "messageformat": "Noise बंद न करें"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "डिवाइस लिंक किया जा रहा है"
@@ -6857,7 +6857,7 @@
     "messageformat": "पुरानी चैट एक्सपोर्ट नहीं की जा सकती"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "आपकी पुरानी चैट एक्सपोर्ट नहीं की जा सकी, क्योंकि Signal के पास फ़ाइलों को डिस्क पर सेव करने की अनुमति नहीं है। अपने डिस्क की अनुमतियां बदलकर या सिस्टम सेटिंग अपडेट करके फिर से एक्सपोर्ट करने की कोशिश करें।"
+    "messageformat": "आपकी पुरानी चैट एक्सपोर्ट नहीं की जा सकी, क्योंकि Noise के पास फ़ाइलों को डिस्क पर सेव करने की अनुमति नहीं है। अपने डिस्क की अनुमतियां बदलकर या सिस्टम सेटिंग अपडेट करके फिर से एक्सपोर्ट करने की कोशिश करें।"
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "बैकअप एक्सपोर्ट किया जा रहा है"
@@ -7445,7 +7445,7 @@
     "messageformat": "सेट करें"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "लागू करने के लिए Signal रीस्टार्ट करें"
+    "messageformat": "लागू करने के लिए Noise रीस्टार्ट करें"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "भाषा बदलने के लिए, ऐप रीस्टार्ट करें।"
@@ -7460,13 +7460,13 @@
     "messageformat": "स्क्रीन सिक्योरिटी"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "ज़्यादा प्राइवेसी के लिए, इस कंप्यूटर पर Signal से स्क्रीनशॉट लेने की सुविधा बंद करें।"
+    "messageformat": "ज़्यादा प्राइवेसी के लिए, इस कंप्यूटर पर Noise से स्क्रीनशॉट लेने की सुविधा बंद करें।"
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "स्क्रीन सिक्योरिटी बंद करनी है?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "इसे बंद करने पर Microsoft Windows, Signal की स्क्रीनशॉट ले सकता है और उन्हें उन फ़ीचर में इस्तेमाल कर सकता है जिनमें आपकी प्राइवेसी सुरक्षित न रहे।"
+    "messageformat": "इसे बंद करने पर Microsoft Windows, Noise की स्क्रीनशॉट ले सकता है और उन्हें उन फ़ीचर में इस्तेमाल कर सकता है जिनमें आपकी प्राइवेसी सुरक्षित न रहे।"
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "बंद करें"
@@ -7508,13 +7508,13 @@
     "messageformat": "नए अपडेट खोजे जा रहे हैं"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal अपडेट हो रहा है"
+    "messageformat": "Noise अपडेट हो रहा है"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{totalBytes} में से {currentBytes} ({percentage,number,percent}) डाउनलोड हो रहा है..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "जारी रखने के लिए, Signal डेस्कटॉप को अपडेट करें।"
+    "messageformat": "जारी रखने के लिए, Noise डेस्कटॉप को अपडेट करें।"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "अपडेट करें"
@@ -7526,19 +7526,19 @@
     "messageformat": "अपडेट ज़रूरी है"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal का इस्तेमाल जारी रखने के लिए, आपको नया वर्ज़न डाउनलोड करना होगा।"
+    "messageformat": "Noise का इस्तेमाल जारी रखने के लिए, आपको नया वर्ज़न डाउनलोड करना होगा।"
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "{downloadSize} डाउनलोड करें"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "अपडेट इंस्टॉल करने के लिए Signal को रीस्टार्ट करें।"
+    "messageformat": "अपडेट इंस्टॉल करने के लिए Noise को रीस्टार्ट करें।"
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal डेस्कटॉप अपडेट नहीं हो सका, लेकिन एक नया अपडेट उपलब्ध है। {downloadUrl} पर जाएं और नया वर्ज़न मैन्युअल तरीके से अपडेट करें। इसके बाद या तो सपोर्ट टीम से संपर्क करें या इस समस्या के बारे में बग फ़ाइल करें।"
+    "messageformat": "Noise डेस्कटॉप अपडेट नहीं हो सका, लेकिन एक नया अपडेट उपलब्ध है। {downloadUrl} पर जाएं और नया वर्ज़न मैन्युअल तरीके से अपडेट करें। इसके बाद या तो सपोर्ट टीम से संपर्क करें या इस समस्या के बारे में बग फ़ाइल करें।"
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal लोगो"
+    "messageformat": "Noise लोगो"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "प्राइवेसी का भरोसा हमेशा आपके साथ।"
@@ -7569,7 +7569,7 @@
     "messageformat": "अपना फ़ोन नंबर की मदद से नया Signal अकाउंट बनाएं।"
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal लोगो"
+    "messageformat": "Noise लोगो"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "पीछे जाएं"
@@ -7962,7 +7962,7 @@
     "messageformat": "अपडेट ज़रूरी है"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "रजिस्ट्रेशन जारी रखने के लिए, Signal का ताज़ा वर्ज़न डाउनलोड करें।"
+    "messageformat": "रजिस्ट्रेशन जारी रखने के लिए, Noise का ताज़ा वर्ज़न डाउनलोड करें।"
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "अपडेट करें"
@@ -7992,7 +7992,7 @@
     "messageformat": "सपोर्ट टीम से संपर्क करें"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal बंद नहीं हो सकता।",
+    "messageformat": "Noise बंद नहीं हो सकता।",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal का ताज़ा वर्ज़न पहले से ही इंस्टॉल है। क्या आपको वाकई इसे जारी रखना है?",
+    "messageformat": "Noise का ताज़ा वर्ज़न पहले से ही इंस्टॉल है। क्या आपको वाकई इसे जारी रखना है?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "नीचे ''{buttonName}' पर क्लिक करें"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "'Signal' चालू करें"
+    "messageformat": "'Noise' चालू करें"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Signal को माइक्रोफ़ोन का ऐक्सेस दें"
+    "messageformat": "Noise को माइक्रोफ़ोन का ऐक्सेस दें"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Signal को कैमरे का ऐक्सेस दें"
+    "messageformat": "Noise को कैमरे का ऐक्सेस दें"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "सेटिंग पर जाएं"
@@ -8851,13 +8851,13 @@
     "messageformat": "नया पिन बनाया गया।"
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal डेस्कटॉप जल्द ही आपके कंप्यूटर के {OS} वर्ज़न पर काम नहीं करेगा। Signal का इस्तेमाल जारी रखने के लिए, अपने कंप्यूटर के ऑपरेटिंग सिस्टम को {expirationDate} तक अपडेट करें। <learnMoreLink>और जानें</learnMoreLink>"
+    "messageformat": "Noise डेस्कटॉप जल्द ही आपके कंप्यूटर के {OS} वर्ज़न पर काम नहीं करेगा। Noise का इस्तेमाल जारी रखने के लिए, अपने कंप्यूटर के ऑपरेटिंग सिस्टम को {expirationDate} तक अपडेट करें। <learnMoreLink>और जानें</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal डेस्कटॉप अब इस कंप्यूटर पर काम नहीं करता। Signal डेस्कटॉप दोबारा इस्तेमाल करने के लिए, अपने कंप्यूटर के {OS} वर्ज़न को अपडेट करें। <learnMoreLink>और जानें</learnMoreLink>"
+    "messageformat": "Noise डेस्कटॉप अब इस कंप्यूटर पर काम नहीं करता। Noise डेस्कटॉप दोबारा इस्तेमाल करने के लिए, अपने कंप्यूटर के {OS} वर्ज़न को अपडेट करें। <learnMoreLink>और जानें</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal डेस्कटॉप अब इस कंप्यूटर पर काम नहीं करता। Signal डेस्कटॉप दोबारा इस्तेमाल करने के लिए, अपने कंप्यूटर के {OS} वर्ज़न को अपडेट करें।"
+    "messageformat": "Noise डेस्कटॉप अब इस कंप्यूटर पर काम नहीं करता। Noise डेस्कटॉप दोबारा इस्तेमाल करने के लिए, अपने कंप्यूटर के {OS} वर्ज़न को अपडेट करें।"
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "एडिट किया गया"
@@ -9610,14 +9610,14 @@
     "messageformat": "सारा डेटा डिलीट करना है?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Signal डेस्कटॉप में अभी मौजूद सारा डेटा डिलीट हो जाएगा। इसके बाद, अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने के लिए आपको एक QR कोड स्कैन करना होगा।"
+    "messageformat": "Noise डेस्कटॉप में अभी मौजूद सारा डेटा डिलीट हो जाएगा। इसके बाद, अपने फ़ोन से पुराने मैसेज ट्रांसफ़र करने के लिए आपको एक QR कोड स्कैन करना होगा।"
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "इस वर्ज़न में बग ठीक करने के साथ-साथ कई छोटे-छोटे बदलाव किए गए हैं, जिससे Signal की परफ़ॉर्मेंस और बेहतर हो सके।",
+    "messageformat": "इस वर्ज़न में बग ठीक करने के साथ-साथ कई छोटे-छोटे बदलाव किए गए हैं, जिससे Noise की परफ़ॉर्मेंस और बेहतर हो सके।",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "कई छोटे सुधार किए गए हैं, बग हटाए गए हैं, और परफ़ॉर्मेंस बेहतर की गई है। Signal के साथ बने रहने के लिए धन्यवाद!",
+    "messageformat": "कई छोटे सुधार किए गए हैं, बग हटाए गए हैं, और परफ़ॉर्मेंस बेहतर की गई है। Noise के साथ बने रहने के लिए धन्यवाद!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "कई छोटे सुधार किए गए हैं, बग हटाए गए हैं, और परफ़ॉर्मेंस बेहतर की गई है। Signal के साथ बने रहने के लिए धन्यवाद!",
+    "messageformat": "कई छोटे सुधार किए गए हैं, बग हटाए गए हैं, और परफ़ॉर्मेंस बेहतर की गई है। Noise के साथ बने रहने के लिए धन्यवाद!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

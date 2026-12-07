@@ -1,8 +1,11 @@
 // Copyright 2023 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-export const PRODUCTION_DOWNLOAD_URL = 'https://signal.org/download/';
-export const BETA_DOWNLOAD_URL = 'https://support.signal.org/beta';
+export const PROJECT_URL = 'https://github.com/freidx/Noise-Desktop';
+export const PROJECT_ISSUES_URL = `${PROJECT_URL}/issues/new`;
+// No prebuilt releases; the README explains how to build
+export const PRODUCTION_DOWNLOAD_URL = PROJECT_URL;
+export const BETA_DOWNLOAD_URL = PRODUCTION_DOWNLOAD_URL;
 export const UNSUPPORTED_OS_URL =
   'https://support.signal.org/hc/articles/5109141421850';
 export const LINK_SIGNAL_DESKTOP =

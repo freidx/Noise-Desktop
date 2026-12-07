@@ -162,10 +162,10 @@
     "messageformat": "Kikundi kisichojulikana"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Imeshindwa kufungua Signal"
+    "messageformat": "Imeshindwa kufungua Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Ili kusaidia kurekebisha tatizo, fuata mwongozo wa usaidizi kwenye ukurasa wa usaidizi au wasiliana na usaidizi wa Signal ili usaidiwe kurekebisha tatizo.\n\nIkiwa unahitaji kutumia Signal papo hapo, unaweza futa data yako na kuunganisha tena kompyuta hii ya mezani. Utakuwa na chaguo la kuhamisha historia ya ujumbe kutoka kwenye simu yako."
+    "messageformat": "Ili kusaidia kurekebisha tatizo, fuata mwongozo wa usaidizi kwenye ukurasa wa usaidizi au wasiliana na usaidizi wa Noise ili usaidiwe kurekebisha tatizo.\n\nIkiwa unahitaji kutumia Noise papo hapo, unaweza futa data yako na kuunganisha tena kompyuta hii ya mezani. Utakuwa na chaguo la kuhamisha historia ya ujumbe kutoka kwenye simu yako."
   },
   "icu:databaseError": {
     "messageformat": "Hitilafu ya hifadhi data"
@@ -177,10 +177,10 @@
     "messageformat": "Futa Kabisa Data Yote"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Historia ya ujumbe yote na picha na video zako zitafutwa kabisa kwenye kifaa hiki. Hii haitafuta data yoyote kwenye simu yako.\n\nUtaweza kutumia Signal kwenye kifaa hiki baada ya kukiunganisha upya. Utakuwa na chaguo la kuhamisha historia ya ujumbe kutoka kwenye simu yako."
+    "messageformat": "Historia ya ujumbe yote na picha na video zako zitafutwa kabisa kwenye kifaa hiki. Hii haitafuta data yoyote kwenye simu yako.\n\nUtaweza kutumia Noise kwenye kifaa hiki baada ya kukiunganisha upya. Utakuwa na chaguo la kuhamisha historia ya ujumbe kutoka kwenye simu yako."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Toleo hili la kanzidata halilingani na toleo la Signal. Hakikisha unafungua toleo jipya zaidi la Signal kwenye kompyuta yako."
+    "messageformat": "Toleo hili la kanzidata halilingani na toleo la Noise. Hakikisha unafungua toleo jipya zaidi la Noise kwenye kompyuta yako."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Haiwezi kufikia ufunguo wa usimbaji wa kanzidata kwa sababu mazingira ya nyuma ya usimbaji wa mfumo wa uendeshaji yamebadilika kutoka {previousBackend} kwenda {currentBackend}. Hii inaweza kutokea endapo mazingira ya kompyuta ya mezani yamebadilika, kwa mfano kati ya GNOME na KDE.\n\nTafadhali badili hadi mazingira ya zamani ya kompyuta ya mezani."
@@ -231,7 +231,7 @@
     "messageformat": "Onyesha Yote"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Toka Signal"
+    "messageformat": "Toka Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Ondoa"
@@ -888,7 +888,7 @@
     "messageformat": "Fundi wa pakiti ya vibandiko"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Kuhusu Signal Desktop"
+    "messageformat": "Kuhusu Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Kushiriki skrini"
@@ -906,7 +906,7 @@
     "messageformat": "Toka"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Tafuta"
@@ -960,7 +960,7 @@
     "messageformat": "Tafuta kwa nambari ya simu"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Karibu Signal"
+    "messageformat": "Karibu Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Pata {whatsNew} katika sasisho hili"
@@ -1032,16 +1032,16 @@
     "messageformat": "Wewe"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Ili kutuma jumbe za sauti, iruhusu Signal Desktop iweze kufikia kipaza sauti chako."
+    "messageformat": "Ili kutuma jumbe za sauti, iruhusu Noise Desktop iweze kufikia kipaza sauti chako."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Ili uweze kupiga simu, sharti uiruhusu Signal Desktop ifikie maikrofoni yako."
+    "messageformat": "Ili uweze kupiga simu, sharti uiruhusu Noise Desktop ifikie maikrofoni yako."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Ili uweze kupiga simu za video, sharti uiruhusu Signal Desktop ifikie kamera yako."
+    "messageformat": "Ili uweze kupiga simu za video, sharti uiruhusu Noise Desktop ifikie kamera yako."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Ruhusu Signal Desktop itumie kamera yako."
+    "messageformat": "Ruhusu Noise Desktop itumie kamera yako."
   },
   "icu:allowAccess": {
     "messageformat": "Ruhusu Ufikiaji"
@@ -1068,13 +1068,13 @@
     "messageformat": "Imenyamazishwa"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal imeshindwa kusasisha. <retryUpdateButton>Jaribu tena kusasisha</retryUpdateButton> au tembelea {url} ili kusanikisha mwenyewe. Halafu, <contactSupportLink>wasiliana na usaidizi</contactSupportLink> kuhusu tatizo hili"
+    "messageformat": "Noise imeshindwa kusasisha. <retryUpdateButton>Jaribu tena kusasisha</retryUpdateButton> au tembelea {url} ili kusanikisha mwenyewe. Halafu, <contactSupportLink>wasiliana na usaidizi</contactSupportLink> kuhusu tatizo hili"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal imeshindwa kusasisha. Tembelea {url} ili kusakinisha mwenyewe. Halafu, <contactSupportLink>wasiliana na usaidizi</contactSupportLink> kuhusu tatizo hili"
+    "messageformat": "Noise imeshindwa kusasisha. Tembelea {url} ili kusakinisha mwenyewe. Halafu, <contactSupportLink>wasiliana na usaidizi</contactSupportLink> kuhusu tatizo hili"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Huenda Signal Desktop ipo katika karantini ya macOS, na haitaweza kusasisha kiotomatiki. Tafadhali jaribu kuhamishia {app} kwenye {folder} kwa kutumia Kitafutaji."
+    "messageformat": "Huenda Noise Desktop ipo katika karantini ya macOS, na haitaweza kusasisha kiotomatiki. Tafadhali jaribu kuhamishia {app} kwenye {folder} kwa kutumia Kitafutaji."
   },
   "icu:ok": {
     "messageformat": "Sawa"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Hitilafu isiyotarajiwa imetokea.</paragraph><paragraph>Tafadhali jaribu tena.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal haiwezi kuunganisha kifaa hiki kwa kutumia mtandao unaoutumia sasa."
+    "messageformat": "Noise haiwezi kuunganisha kifaa hiki kwa kutumia mtandao unaoutumia sasa."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Jaribu Upya"
@@ -1665,7 +1665,7 @@
     "messageformat": "Futa data yote?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Unajaribu kuunganisha akaunti tofauti ya Signal kwenye kompyuta hii. Ukiendelea, data yote iliyo kwenye Signal Desktop itafutwa."
+    "messageformat": "Unajaribu kuunganisha akaunti tofauti ya Signal kwenye kompyuta hii. Ukiendelea, data yote iliyo kwenye Noise Desktop itafutwa."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Endelea"
@@ -1875,7 +1875,7 @@
     "messageformat": "Uthibitishaji wa Kiotomatiki wa Ufunguo"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Ikiwezeshwa, Signal itajaribu kuthibitisha kiotomatiki usimbaji fiche wa magumzo ya 1:1."
+    "messageformat": "Ikiwezeshwa, Noise itajaribu kuthibitisha kiotomatiki usimbaji fiche wa magumzo ya 1:1."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Jifunze Zaidi"
@@ -1893,7 +1893,7 @@
     "messageformat": "Samahani, una vifaa vingi sana vilivyounganishwa tayari. Jaribu kuondoa vingine."
   },
   "icu:installTooOld": {
-    "messageformat": "Sasisha Signal kwenye kifaa hiki ili uunganishe simu yako."
+    "messageformat": "Sasisha Noise kwenye kifaa hiki ili uunganishe simu yako."
   },
   "icu:installErrorHeader": {
     "messageformat": "Kuna kitu kimeenda kombo!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Inaunganisha tena..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Muunganisho wako umepotea. Signal inatafuta upya muunganisho."
+    "messageformat": "Muunganisho wako umepotea. Noise inatafuta upya muunganisho."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal inashiriki {window}."
+    "messageformat": "Noise inashiriki {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Kipengele cha kushiriki skrini cha Signal kimewashwa"
+    "messageformat": "Kipengele cha kushiriki skrini cha Noise kimewashwa"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Inaunganisha tena..."
@@ -2208,7 +2208,7 @@
     "messageformat": "Ruhusa inahitajika"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal inahitaji ruhusa ya kufikia rekodi ya skrini ya kompyuta yako."
+    "messageformat": "Noise inahitaji ruhusa ya kufikia rekodi ya skrini ya kompyuta yako."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Nenda kwenye Mapendeleo ya Mfumo."
@@ -2217,7 +2217,7 @@
     "messageformat": "Bonyeza aikoni ya kufuli kwenye sehemu ya chini kushoto na uweke nenosiri la kompyuta yako."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Kwenye sehemi ya kulia, chagua sanduku lililo karibu na Signal. Usipoona Signal kwenye orodha, bonyeza + uiongeze."
+    "messageformat": "Kwenye sehemi ya kulia, chagua sanduku lililo karibu na Noise. Usipoona Noise kwenye orodha, bonyeza + uiongeze."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Fungua Mapendeleo ya Mfumo"
@@ -2247,10 +2247,10 @@
     "messageformat": "Onyesha kidirisha cha umbizo la jumbe pale ujumbe unapochaguliwa"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Ukaguzi wa uendelezaji utawezeshwa wakati Signal itawashwa tena."
+    "messageformat": "Ukaguzi wa uendelezaji utawezeshwa wakati Noise itawashwa tena."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Ukaguzi wa uendelezaji utazimwa wakati Signal itawashwa tena."
+    "messageformat": "Ukaguzi wa uendelezaji utazimwa wakati Noise itawashwa tena."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Punguza uonyeshe kwenye sehemu ya arifa ya mfumo"
@@ -2274,7 +2274,7 @@
     "messageformat": "Futa data yote?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Futa data na jumbe zote kutoka kwenye toleo hili la Signal Desktop? Akaunti yako ya Signal na data kwenye simu yako au vifaa vingine vilivyounganishwa havitofutwa."
+    "messageformat": "Futa data na jumbe zote kutoka kwenye toleo hili la Noise Desktop? Akaunti yako ya Signal na data kwenye simu yako au vifaa vingine vilivyounganishwa havitofutwa."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Inatenganisha na kufuta data yote…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Futa"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Una data nzee kutokana na usanikishaji wa awali wa Signal Desktop. Ukichagua kuendelea, itafutwa na utaanza kutoka mwanzoni."
+    "messageformat": "Una data nzee kutokana na usanikishaji wa awali wa Noise Desktop. Ukichagua kuendelea, itafutwa na utaanza kutoka mwanzoni."
   },
   "icu:deleteOldData": {
     "messageformat": "Futa Data Nzee"
@@ -2370,7 +2370,7 @@
     "messageformat": "Haijafutwa yote, bofya kwa maelezo"
   },
   "icu:expiredWarning": {
-    "messageformat": "Toleo hili la Signal Desktop limeisha. Tafadhali boresha hadi kwenye toleo la hivi punde zaidi  ili uendelee kutuma ujumbe."
+    "messageformat": "Toleo hili la Noise Desktop limeisha. Tafadhali boresha hadi kwenye toleo la hivi punde zaidi  ili uendelee kutuma ujumbe."
   },
   "icu:upgrade": {
     "messageformat": "Bonyeza ili kwenda kwa signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "Jana {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal huenda ikawa inashindwa kuchakata ujumbe unaoingia."
+    "messageformat": "Noise huenda ikawa inashindwa kuchakata ujumbe unaoingia."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Mwili wa ujumbe ni mrefu sana."
@@ -2643,13 +2643,13 @@
     "messageformat": "Hukuweza kusasisha kikundi. Kagua muunganisho wako kisha ujaribu tena."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Bonyeza kuelekeza Signal Desktop kwenye kifaa chao chako cha mkononi ili kuendelea kutuma ujumbe."
+    "messageformat": "Bonyeza kuelekeza Noise Desktop kwenye kifaa chao chako cha mkononi ili kuendelea kutuma ujumbe."
   },
   "icu:unlinked": {
     "messageformat": "Havijaunganishwa"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Bofya ili kusajili upya au kuendelea kutuma ujumbe. Signal Desktop haijasajiliwa labda kwa sababu umesajili namba ya simu yako kwa kutumia Signal kwenye kifaa tofauti."
+    "messageformat": "Bofya ili kusajili upya au kuendelea kutuma ujumbe. Noise Desktop haijasajiliwa labda kwa sababu umesajili namba ya simu yako kwa kutumia Signal kwenye kifaa tofauti."
   },
   "icu:unregistered": {
     "messageformat": "Haijasajiliwa tena"
@@ -2661,16 +2661,16 @@
     "messageformat": "Jaribu tena sasisho"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Bonyeza kuanza upya Signal"
+    "messageformat": "Bonyeza kuanza upya Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Bonyeza kupakua sasisho"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal haingeweza kusasishwa. Bonyeza kujaribu tena."
+    "messageformat": "Noise haingeweza kusasishwa. Bonyeza kujaribu tena."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Washa upya Signal"
+    "messageformat": "Washa upya Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Puuza sasisho"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} amekutumia ujumbe ambao hauwezi kuchakatishwa ama kuonyeshwa kwa sababu unatumia kipengele mpya cha Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Unaweza kumwomba  {contact}atume ujumbe huu upya kwa vile sasa unatumia toleo lililosasishwa la Signal."
+    "messageformat": "Unaweza kumwomba  {contact}atume ujumbe huu upya kwa vile sasa unatumia toleo lililosasishwa la Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Moja ya kifaa chako imetuma ujumbe ambao hauwezi kuchakatishwa ama kuonyeshwa kwa sababu kinatumia kipengele mpya cha Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Ujumbe wa siku za usoni kama huu utaunganishwa kwa vile sasa unatumia toleo lililosasishwa la Signal."
+    "messageformat": "Ujumbe wa siku za usoni kama huu utaunganishwa kwa vile sasa unatumia toleo lililosasishwa la Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Sasisha Signal"
+    "messageformat": "Sasisha Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Imetazamwa"
@@ -3867,10 +3867,10 @@
     "messageformat": "Simu ya video ambayo haikujibiwa"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal bado inaendelea kufanya kazi"
+    "messageformat": "Noise bado inaendelea kufanya kazi"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal itaendelea kufanya kazi kwenye eneo la arifa. Unaweza ukabadili hili kwenye Mipangilio ya Signal."
+    "messageformat": "Noise itaendelea kufanya kazi kwenye eneo la arifa. Unaweza ukabadili hili kwenye Mipangilio ya Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Simu ya kawaida inayopigwa"
@@ -4227,7 +4227,7 @@
     "messageformat": "Toleo la kiungo halijulikani"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Kiungo hiki hakitumiki katika toleo hili la Signal Desktop."
+    "messageformat": "Kiungo hiki hakitumiki katika toleo hili la Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Huwezi Kujiunga na Kikundi"
@@ -5046,7 +5046,7 @@
     "messageformat": "Mtu huyu hatumii Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop haikubali kupokea ujumbe kwa watu wasiotumia Signal. Muombe mtu huyu asakinishe Signal afurahie huduma salama zaidi ya ujumbe."
+    "messageformat": "Noise Desktop haikubali kupokea ujumbe kwa watu wasiotumia Signal. Muombe mtu huyu asakinishe Signal afurahie huduma salama zaidi ya ujumbe."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Inakagua hali ya usajili wa mwasiliani"
@@ -6247,7 +6247,7 @@
     "messageformat": "Ungependa kuyaghairi mabadiliko haya?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Je, funga Signal na umalize simu?"
+    "messageformat": "Je, funga Noise na umalize simu?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Sio kwa Sasa"
@@ -6533,7 +6533,7 @@
     "messageformat": "Imekamilika kwa {percentage,number,percent}"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Usifunge Signal"
+    "messageformat": "Usifunge Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Kifaa kinaunganishwa"
@@ -6857,7 +6857,7 @@
     "messageformat": "Imeshindwa kuhamisha historia ya gumzo"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Historia yako ya gumzo imeshindwa kuhamishwa kwa sababu Signal haina ruhusa ya kuhifadhi faili kwenye diski. Jaribu kubadilisha ruhusa za diski yako au kusasisha mipangilio yako ya mfumo kisha uhamishe tena."
+    "messageformat": "Historia yako ya gumzo imeshindwa kuhamishwa kwa sababu Noise haina ruhusa ya kuhifadhi faili kwenye diski. Jaribu kubadilisha ruhusa za diski yako au kusasisha mipangilio yako ya mfumo kisha uhamishe tena."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Kuhamisha nakala hifadhi"
@@ -7445,7 +7445,7 @@
     "messageformat": "Weka"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Anzisha tena Signal ili kuweka mabadiliko"
+    "messageformat": "Anzisha tena Noise ili kuweka mabadiliko"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Ili kubadili lugha, programu inapaswa kuanzishwa tena."
@@ -7460,13 +7460,13 @@
     "messageformat": "usalama wa skrini"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Zuia picha za skrini za Signal kwenye kompyuta hii kwa faragha zaidi."
+    "messageformat": "Zuia picha za skrini za Noise kwenye kompyuta hii kwa faragha zaidi."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Uzime ulinzi wa skrini?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Ikiwa imezimwa, hii inaweza kuruhusu Microsoft Windows kupiga picha za skrini za Signal na kuzitumia kwenye vipengele ambavyo huenda visiwe na faragha."
+    "messageformat": "Ikiwa imezimwa, hii inaweza kuruhusu Microsoft Windows kupiga picha za skrini za Noise na kuzitumia kwenye vipengele ambavyo huenda visiwe na faragha."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Lemaza"
@@ -7508,13 +7508,13 @@
     "messageformat": "Inatafuta masasisho"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Inasasisha Signal"
+    "messageformat": "Inasasisha Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Inapakua {currentBytes} ya {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Ili uendelee, sasisha Signal Desktop."
+    "messageformat": "Ili uendelee, sasisha Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Sasisha"
@@ -7526,19 +7526,19 @@
     "messageformat": "Sasisho Linahitajika"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Ili kuendelea kutumia Signal, lazima usasishe hadi toleo jipya."
+    "messageformat": "Ili kuendelea kutumia Noise, lazima usasishe hadi toleo jipya."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Pakua {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Resta Signal ili kusakinisha sasisho."
+    "messageformat": "Resta Noise ili kusakinisha sasisho."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop imeshindwa kusasisha, lakini kuna toleo jipya linalopatikana. Nenda kwa {downloadUrl} usakinishe toleo jipya wewe mwenyewe, kisha uwasiliane na Msaada au utume ripoti ya hitilafu kuhusu tatizo hili."
+    "messageformat": "Noise Desktop imeshindwa kusasisha, lakini kuna toleo jipya linalopatikana. Nenda kwa {downloadUrl} usakinishe toleo jipya wewe mwenyewe, kisha uwasiliane na Msaada au utume ripoti ya hitilafu kuhusu tatizo hili."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Nembo ya Signal"
+    "messageformat": "Nembo ya Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Kuwa na faragha kila mahali."
@@ -7569,7 +7569,7 @@
     "messageformat": "Fungua akaunti mpya ya Signal ukitumia namba yako ya simu."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Nembo ya Signal"
+    "messageformat": "Nembo ya Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Rudi nyuma"
@@ -7962,7 +7962,7 @@
     "messageformat": "Sasisho linahitajika"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Ili uendelee kusajili, tafadhali sasisha utumie toleo jipya kabisa la Signal."
+    "messageformat": "Ili uendelee kusajili, tafadhali sasisha utumie toleo jipya kabisa la Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Sasisha"
@@ -7992,7 +7992,7 @@
     "messageformat": "Wasiliana Msaada"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal haiwezi kufungwa.",
+    "messageformat": "Noise haiwezi kufungwa.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Toleo jipya zaidi la Signal tayari limesakinishwa. Una uhakika unataka kuendelea?",
+    "messageformat": "Toleo jipya zaidi la Noise tayari limesakinishwa. Una uhakika unataka kuendelea?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Bofya “{buttonName}” hapa chini"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Washa \"Signal\""
+    "messageformat": "Washa \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Washa idhini ya kufikia maikrofoni kwa Signal"
+    "messageformat": "Washa idhini ya kufikia maikrofoni kwa Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Washa idhini ya kufikia kamera kwa Signal"
+    "messageformat": "Washa idhini ya kufikia kamera kwa Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Nenda kwenye mipangilio"
@@ -8851,13 +8851,13 @@
     "messageformat": "PIN mpya uliyounda."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Muda si mrefu Signal desktop haitaikubali tena toleo lako la {OS} mfumo wa uendeshaji wa kompyuta yako. Ili kuendelea kutumia Signal, sasisha mfumo wa uendeshaji wa kompyuta kabla ya {expirationDate}. <learnMoreLink>Jifunze zaidi</learnMoreLink>"
+    "messageformat": "Muda si mrefu Noise desktop haitaikubali tena toleo lako la {OS} mfumo wa uendeshaji wa kompyuta yako. Ili kuendelea kutumia Noise, sasisha mfumo wa uendeshaji wa kompyuta kabla ya {expirationDate}. <learnMoreLink>Jifunze zaidi</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal desktop haifanyi tena kazi kwenye kompyuta hii. Ili kutumia Signal desktop tena, sasisha toleo la mfumo wako wa uendeshaji wa {OS}. <learnMoreLink>Jifunze zaidi</learnMoreLink>"
+    "messageformat": "Noise desktop haifanyi tena kazi kwenye kompyuta hii. Ili kutumia Noise desktop tena, sasisha toleo la mfumo wako wa uendeshaji wa {OS}. <learnMoreLink>Jifunze zaidi</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal desktop haifanyi tena kazi kwenye kompyuta hii. Ili kutumia Signal desktop tena, sasisha toleo la mfumo wako wa uendeshaji wa {OS}."
+    "messageformat": "Noise desktop haifanyi tena kazi kwenye kompyuta hii. Ili kutumia Noise desktop tena, sasisha toleo la mfumo wako wa uendeshaji wa {OS}."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Imehaririwa"
@@ -9610,14 +9610,14 @@
     "messageformat": "Futa data yote?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Data yote iliyo kwenye Signal Desktop itafutwa. Kisha unaweza kuchanganua QR code na kuhamisha historia ya jumbe zako kutoka kwenye simu yako."
+    "messageformat": "Data yote iliyo kwenye Noise Desktop itafutwa. Kisha unaweza kuchanganua QR code na kuhamisha historia ya jumbe zako kutoka kwenye simu yako."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Toleo hili lina mabadiliko kidogo na maboresho ya program kuiwezesha Signal kufanya kazi vizuri.",
+    "messageformat": "Toleo hili lina mabadiliko kidogo na maboresho ya program kuiwezesha Noise kufanya kazi vizuri.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Mabadiliko ya ziada, bug fixes na maboresho ya utendaji. Asante kwa kutumia Signal.",
+    "messageformat": "Mabadiliko ya ziada, bug fixes na maboresho ya utendaji. Asante kwa kutumia Noise.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Mabadiliko madogo, marekebisho ya bugs na uboreshaji wa utendaji. Asante kwa kutumia Signal!",
+    "messageformat": "Mabadiliko madogo, marekebisho ya bugs na uboreshaji wa utendaji. Asante kwa kutumia Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

@@ -1,32 +1,27 @@
 <!-- Copyright 2014 Signal Messenger, LLC -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 
-# Signal Desktop
+# Noise
 
-Signal Desktop links with Signal on [Android](https://github.com/signalapp/Signal-Android) or [iOS](https://github.com/signalapp/Signal-iOS) and lets you message from your Windows, macOS, and Linux computers.
+Noise is an unofficial desktop messaging client that links with the Signal app on Android or iOS. It adds a custom CSS editor (Settings → Appearance → Custom CSS) so you can restyle the app.
 
-[Install the production version](https://signal.org/download/) or help us out by [installing the beta version](https://support.signal.org/hc/articles/360007318471-Signal-Beta).
+Noise is a fork of [Signal Desktop](https://github.com/signalapp/Signal-Desktop) and is built from Signal's open source code under the GNU AGPLv3. It is not affiliated with, maintained by or endorsed by Signal Messenger, LLC or the Signal Technology Foundation. "Signal" and the Signal logo are trademarks of the Signal Technology Foundation.
 
-## Got a question?
+Please report problems with Noise in this repository's [issues](https://github.com/freidx/Signal-Desktop-CCSS/issues), not to Signal support.
 
-You can find answers to a number of frequently asked questions on our [support site](https://support.signal.org/).
-The [community forum](https://community.signalusers.org/) is another good place for questions.
+## Updating
 
-## Found a Bug?
+Noise does not auto-update. Download new versions from the [releases page](https://github.com/freidx/Signal-Desktop-CCSS/releases).
 
-Please search for any [existing issues](https://github.com/signalapp/Signal-Desktop/issues) that describe your bug in order to avoid duplicate submissions.
+## Rebranding after an upstream merge
 
-## Have a feature request, question, comment?
+New upstream strings and assets can reintroduce Signal branding. After merging, review new strings that name the app and add them to `scripts/brand/rebrand_locales.py`, then run:
 
-Please use our community forum: https://community.signalusers.org/
-
-## Contributing to the project
-
-Please see [CONTRIBUTING.md](https://github.com/signalapp/Signal-Desktop/blob/main/CONTRIBUTING.md). There are lots of ways to contribute - many that don't involve code!
-
-## Donate to Signal
-
-You can donate to Signal from inside Signal apps (Desktop, Android, or iOS), or via the web here: [Signal Technology Foundation](https://signal.org/donate). Signal is an independent 501c3 nonprofit.
+```sh
+python3 scripts/brand/rebrand_locales.py
+python3 scripts/brand/generate_assets.py
+node scripts/gen-nsis-script.mjs
+```
 
 ## Cryptography Notice
 
@@ -40,5 +35,6 @@ The form and manner of this distribution makes it eligible for export under the 
 ## License
 
 Copyright 2013-2024 Signal Messenger, LLC
+Copyright 2026 freidx (Noise changes)
 
 Licensed under the GNU AGPLv3: https://www.gnu.org/licenses/agpl-3.0.html

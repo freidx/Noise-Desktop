@@ -162,10 +162,10 @@
     "messageformat": "Nezināma grupa"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Nevar atvērt Signal"
+    "messageformat": "Nevar atvērt Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Lai novērstu problēmu, izpildiet Atbalsta lapā pieejamā atkopšanas ceļveža norādījumus vai sazinieties ar Signal atbalsta dienestu.\n\nJa nepieciešams izmantot Signal nekavējoties, varat dzēst savus datus un atkārtoti piesaistīt šo datoru. Jūs varēsiet pārsūtīt ziņu vēsturi no sava tālruņa."
+    "messageformat": "Lai novērstu problēmu, izpildiet Atbalsta lapā pieejamā atkopšanas ceļveža norādījumus vai sazinieties ar Noise atbalsta dienestu.\n\nJa nepieciešams izmantot Noise nekavējoties, varat dzēst savus datus un atkārtoti piesaistīt šo datoru. Jūs varēsiet pārsūtīt ziņu vēsturi no sava tālruņa."
   },
   "icu:databaseError": {
     "messageformat": "Datu bāzes kļūda"
@@ -177,10 +177,10 @@
     "messageformat": "Visu datu neatgriezeniska dzēšana"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Visa ziņu vēsture un multivide tiks neatgriezeniski dzēsta no šīs ierīces. Dati netiks dzēsti no jūsu tālruņa.\n\nŠajā ierīcē Signal varēsiet lietot pēc ierīces atkārtotas piesaistīšanas. Jūs varēsiet pārsūtīt ziņu vēsturi no sava tālruņa."
+    "messageformat": "Visa ziņu vēsture un multivide tiks neatgriezeniski dzēsta no šīs ierīces. Dati netiks dzēsti no jūsu tālruņa.\n\nŠajā ierīcē Noise varēsiet lietot pēc ierīces atkārtotas piesaistīšanas. Jūs varēsiet pārsūtīt ziņu vēsturi no sava tālruņa."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Jūsu datubāzes versija neatbilst šai Signal versijai. Pārliecinieties, vai datorā atvērta jaunākā Signal versija."
+    "messageformat": "Jūsu datubāzes versija neatbilst šai Noise versijai. Pārliecinieties, vai datorā atvērta jaunākā Noise versija."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Nevar piekļūt datu bāzes šifrēšanas atslēgai, jo OS šifrēšanas atslēgu turētāja aizmugursistēma ir mainīta no {previousBackend} uz {currentBackend}. Tas var notikt, ja mainās darbvirsmas vide, piemēram, no GNOME uz KDE.\n\nLūdzu, pārslēdzieties uz iepriekšējo darbvirsmas vidi."
@@ -231,7 +231,7 @@
     "messageformat": "Rādīt visu"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Aizvērt Signal"
+    "messageformat": "Aizvērt Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Atsaukt"
@@ -888,7 +888,7 @@
     "messageformat": "Uzlīmju komplekta izveides programma"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Par Signal Desktop versiju"
+    "messageformat": "Par Noise Desktop versiju"
   },
   "icu:screenShareWindow": {
     "messageformat": "Ekrāna kopīgošana"
@@ -906,7 +906,7 @@
     "messageformat": "Aizvērt"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Meklēt"
@@ -1032,16 +1032,16 @@
     "messageformat": "Jūs"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Lai nosūtītu balss ziņas, ļaujiet lietotnes Signal Desktop versijai piekļūt ierīces mikrofonam."
+    "messageformat": "Lai nosūtītu balss ziņas, ļaujiet lietotnes Noise Desktop versijai piekļūt ierīces mikrofonam."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Lai zvanītu, jums ir jāļauj lietotnes Signal Desktop versijai piekļūt ierīces mikrofonam."
+    "messageformat": "Lai zvanītu, jums ir jāļauj lietotnes Noise Desktop versijai piekļūt ierīces mikrofonam."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Lai veiktu video zvanu, jums ir jāļauj lietotnes Signal Desktop versijai piekļūt kamerai."
+    "messageformat": "Lai veiktu video zvanu, jums ir jāļauj lietotnes Noise Desktop versijai piekļūt kamerai."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Sniegt Signal Desktop piekļuvi kamerai."
+    "messageformat": "Sniegt Noise Desktop piekļuvi kamerai."
   },
   "icu:allowAccess": {
     "messageformat": "Atļaut piekļuvi"
@@ -1068,13 +1068,13 @@
     "messageformat": "Izslēgta skaņa"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal nevarēja atjaunināt. <retryUpdateButton>Mēģiniet atjaunināt vēlreiz</retryUpdateButton> vai apmeklējiet {url}, lai instalētu atjauninājumu manuāli. Pēc tam informējiet <contactSupportLink>atbalsta dienestu</contactSupportLink> par problēmu, sazinoties ar to"
+    "messageformat": "Noise nevarēja atjaunināt. <retryUpdateButton>Mēģiniet atjaunināt vēlreiz</retryUpdateButton> vai apmeklējiet {url}, lai instalētu atjauninājumu manuāli. Pēc tam informējiet <contactSupportLink>atbalsta dienestu</contactSupportLink> par problēmu, sazinoties ar to"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal nevarēja atjaunināt. Apmeklējiet {url}, lai instalētu atjauninājumu manuāli. Pēc tam informējiet <contactSupportLink>atbalsta dienestu</contactSupportLink> par problēmu, sazinoties ar to."
+    "messageformat": "Noise nevarēja atjaunināt. Apmeklējiet {url}, lai instalētu atjauninājumu manuāli. Pēc tam informējiet <contactSupportLink>atbalsta dienestu</contactSupportLink> par problēmu, sazinoties ar to."
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop, visticamāk, atrodas macOS karantīnā, un šo lietotnes versiju nevarēs automātiski atjaunināt. Pārvietojiet {app}uz {folder}, izmantojot meklētāju."
+    "messageformat": "Noise Desktop, visticamāk, atrodas macOS karantīnā, un šo lietotnes versiju nevarēs automātiski atjaunināt. Pārvietojiet {app}uz {folder}, izmantojot meklētāju."
   },
   "icu:ok": {
     "messageformat": "Ok"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Radās neparedzēta kļūda.</paragraph><paragraph>Lūdzu, mēģiniet vēlreiz.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal nevar piesaistīt šo ierīci, izmantojot jūsu pašreizējo tīklu."
+    "messageformat": "Noise nevar piesaistīt šo ierīci, izmantojot jūsu pašreizējo tīklu."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Mēģināt vēlreiz"
@@ -1665,7 +1665,7 @@
     "messageformat": "Vai dzēst visus datus?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Jūs šai darbvirsmai cenšaties piesaistīt citu Signal kontu. Ja turpināsiet, visi esošie Signal Desktop dati tiks dzēsti."
+    "messageformat": "Jūs šai darbvirsmai cenšaties piesaistīt citu Signal kontu. Ja turpināsiet, visi esošie Noise Desktop dati tiks dzēsti."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Turpināt"
@@ -1875,7 +1875,7 @@
     "messageformat": "Automātiskā atslēgas verifikācija"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Pēc tās iespējošanas Signal mēģinās automātiski verificēt 1:1 sarunu šifrēšanu."
+    "messageformat": "Pēc tās iespējošanas Noise mēģinās automātiski verificēt 1:1 sarunu šifrēšanu."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Uzzināt vairāk"
@@ -1893,7 +1893,7 @@
     "messageformat": "Diemžēl jums jau sasaistīts pārāk daudz ierīču. Mēģiniet kādu noņemt."
   },
   "icu:installTooOld": {
-    "messageformat": "Atjauniniet lietotni Signal šajā ierīcē, lai saistītu savu tālruni."
+    "messageformat": "Atjauniniet lietotni Noise šajā ierīcē, lai saistītu savu tālruni."
   },
   "icu:installErrorHeader": {
     "messageformat": "Kaut kas sagāja grīstē!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Veido savienojumu vēlreiz…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Savienojums tika pārtraukts. Signal atkārtoti veido savienojumu."
+    "messageformat": "Savienojums tika pārtraukts. Noise atkārtoti veido savienojumu."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal koplieto {window}."
+    "messageformat": "Noise koplieto {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal ekrāna kopīgošana ir aktīva"
+    "messageformat": "Noise ekrāna kopīgošana ir aktīva"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Veido savienojumu vēlreiz…"
@@ -2208,7 +2208,7 @@
     "messageformat": "Nepieciešama atļauja"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Lietotnei Signal ir nepieciešama atļauja, lai piekļūtu datora ekrāna ierakstīšanai."
+    "messageformat": "Lietotnei Noise ir nepieciešama atļauja, lai piekļūtu datora ekrāna ierakstīšanai."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Atveriet sadaļu Sistēmas preferences."
@@ -2217,7 +2217,7 @@
     "messageformat": "Apakšējā kreisajā stūrī noklikšķiniet uz bloķēšanas ikonas un ievadiet sava datora paroli."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Labajā pusē atzīmējiet izvēles rūtiņu blakus lietotnei Signal. Ja sarakstā neredzat Signal, noklikšķiniet uz +, lai to pievienotu."
+    "messageformat": "Labajā pusē atzīmējiet izvēles rūtiņu blakus lietotnei Noise. Ja sarakstā neredzat Noise, noklikšķiniet uz +, lai to pievienotu."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Atvērt Sistēmas preferences"
@@ -2247,10 +2247,10 @@
     "messageformat": "Rādīt teksta formatēšanas uznirstošo izvēlni, kad ir atlasīts teksts"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Pareizrakstības pārbaude tiks iespējota nākamajā lietotnes Signal startēšanas reizē."
+    "messageformat": "Pareizrakstības pārbaude tiks iespējota nākamajā lietotnes Noise startēšanas reizē."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Pareizrakstības pārbaude tiks atspējota nākamajā lietotnes Signal startēšanas reizē."
+    "messageformat": "Pareizrakstības pārbaude tiks atspējota nākamajā lietotnes Noise startēšanas reizē."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimizēt sistēmas teknē"
@@ -2274,7 +2274,7 @@
     "messageformat": "Vai dzēst visus datus?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Vai dzēst visus datus un ziņas no šīs Signal Desktop versijas? Jūsu Signal konts un dati tālrunī vai citās piesaistītās ierīcēs netiks dzēsti."
+    "messageformat": "Vai dzēst visus datus un ziņas no šīs Noise Desktop versijas? Jūsu Signal konts un dati tālrunī vai citās piesaistītās ierīcēs netiks dzēsti."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Notiek atvienošana un visu datu dzēšana…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Dzēst"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Jums ir novecojuši dati no iepriekšējas Signal Desktop versijas instalācijas. Izvēloties turpināt, šie dati tiks dzēsti un jūs sāksiet no nulles."
+    "messageformat": "Jums ir novecojuši dati no iepriekšējas Noise Desktop versijas instalācijas. Izvēloties turpināt, šie dati tiks dzēsti un jūs sāksiet no nulles."
   },
   "icu:deleteOldData": {
     "messageformat": "Dzēst vecos datus"
@@ -2415,7 +2415,7 @@
     "messageformat": "Vakar, {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Iespējams, Signal nespēj apstrādāt ienākošu ziņojumu."
+    "messageformat": "Iespējams, Noise nespēj apstrādāt ienākošu ziņojumu."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Ziņas pamatteksts ir pārāk garš."
@@ -2643,13 +2643,13 @@
     "messageformat": "Grupu nevarēja atjaunināt. Pārbaudiet savienojumu un mēģiniet vēlreiz."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Noklišķiniet, lai no jauna savienotu Signal Desktop ar jūsu mobilo ierīci un turpinātu ziņapmaiņu."
+    "messageformat": "Noklišķiniet, lai no jauna savienotu Noise Desktop ar jūsu mobilo ierīci un turpinātu ziņapmaiņu."
   },
   "icu:unlinked": {
     "messageformat": "Atsaistīts"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Noklikšķiniet, lai reģistrētu atkārtoti un turpinātu ziņapmaiņu. Iespējams, ka Signal Desktop nav reģistrēts, jo esat reģistrējuši savu tālruņa numuru lietotnē Signal citā ierīcē."
+    "messageformat": "Noklikšķiniet, lai reģistrētu atkārtoti un turpinātu ziņapmaiņu. Iespējams, ka Noise Desktop nav reģistrēts, jo esat reģistrējuši savu tālruņa numuru lietotnē Signal citā ierīcē."
   },
   "icu:unregistered": {
     "messageformat": "Vairs nav reģistrēts"
@@ -2661,13 +2661,13 @@
     "messageformat": "Vēlreiz mēģināt atjaunināt"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Noklikšķiniet, lai restartētu Signal"
+    "messageformat": "Noklikšķiniet, lai restartētu Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Noklikšķiniet, lai lejupielādētu atjauninājumu"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Nevarēja atjaunināt Signal. Noklikšķiniet, lai mēģinātu vēlreiz."
+    "messageformat": "Nevarēja atjaunināt Noise. Noklikšķiniet, lai mēģinātu vēlreiz."
   },
   "icu:autoUpdateRestartButtonLabel": {
     "messageformat": "Pārstartēt Signālu"
@@ -3276,13 +3276,13 @@
     "messageformat": "{contact}nosūtīja jums ziņu, kuru nevar apstrādāt vai parādīt, jo tajā izmantota jauna Signal funkcija."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Jūs varat lūgt {contact} atkārtoti nosūtīt šo ziņu tagad, kad izmantojat jaunāko Signal versiju."
+    "messageformat": "Jūs varat lūgt {contact} atkārtoti nosūtīt šo ziņu tagad, kad izmantojat jaunāko Noise versiju."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Viena no jūsu ierīcēm nosūtīja ziņu, kuru šeit nevar apstrādāt vai parādīt, jo tajā izmantota jauna Signal funkcija."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Tagad, kad izmantojat jaunāko Signal versiju. līdzīgas ziņas tiks sinhronizētas."
+    "messageformat": "Tagad, kad izmantojat jaunāko Noise versiju. līdzīgas ziņas tiks sinhronizētas."
   },
   "icu:Message--update-signal": {
     "messageformat": "Aktualizēt Signālu"
@@ -3867,10 +3867,10 @@
     "messageformat": "Neatbildēts videozvans"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal joprojām darbojas"
+    "messageformat": "Noise joprojām darbojas"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal turpinās darboties paziņojumu sadaļā. Varat to mainīt Signal iestatījumos."
+    "messageformat": "Noise turpinās darboties paziņojumu sadaļā. Varat to mainīt Noise iestatījumos."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Ienākošs balss zvans"
@@ -4227,7 +4227,7 @@
     "messageformat": "Nezināma saites versija."
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Šī Signal Desktop versija neatbalsta šo saiti."
+    "messageformat": "Šī Noise Desktop versija neatbalsta šo saiti."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Nevar pievienoties grupai"
@@ -5046,7 +5046,7 @@
     "messageformat": "Šis cilvēks neizmanto Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop versija neatbalsta ziņapmaiņu ar personām, kas nav Signal kontaktpersonas. Lūdziet šai personai instalēt Signal, lai nodrošinātu drošāku ziņapmaiņu."
+    "messageformat": "Noise Desktop versija neatbalsta ziņapmaiņu ar personām, kas nav Signal kontaktpersonas. Lūdziet šai personai instalēt Signal, lai nodrošinātu drošāku ziņapmaiņu."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Pārbauda kontaktpersonas reģistrācijas statusu"
@@ -6247,7 +6247,7 @@
     "messageformat": "Vai vēlaties atmest šīs izmaiņas?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Vai aizvērt Signal un pārtraukt zvanu?"
+    "messageformat": "Vai aizvērt Noise un pārtraukt zvanu?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Ne tagad"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} pabeigti"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Neaizveriet Signal lietotni"
+    "messageformat": "Neaizveriet Noise lietotni"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Piesaista ierīci"
@@ -6857,7 +6857,7 @@
     "messageformat": "Neizdodas eksportēt sarunu vēsturi"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Sarunu vēsturi nevar eksportēt, jo Signal nav atļaujas ierakstīt failus diskā. Mēģiniet mainīt diska atļaujas vai atjaunināt sistēmas iestatījumus un pēc tam eksportējiet vēlreiz."
+    "messageformat": "Sarunu vēsturi nevar eksportēt, jo Noise nav atļaujas ierakstīt failus diskā. Mēģiniet mainīt diska atļaujas vai atjaunināt sistēmas iestatījumus un pēc tam eksportējiet vēlreiz."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Rezerves kopiju eksportēšana"
@@ -7445,7 +7445,7 @@
     "messageformat": "Iestatīt"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Restartējiet Signal, lai piemērotu izmaiņas"
+    "messageformat": "Restartējiet Noise, lai piemērotu izmaiņas"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Lai mainītu valodu, lietotne ir jārestartē."
@@ -7460,13 +7460,13 @@
     "messageformat": "Ekrāna aizsardzība"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Neļaut šajā datorā uzņemt Signal ekrānuzņēmumus privātuma nolūkos."
+    "messageformat": "Neļaut šajā datorā uzņemt Noise ekrānuzņēmumus privātuma nolūkos."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Vai atspējot ekrāna drošību?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Ja šī opcija ir atspējota, Microsoft Windows var uzņemt Signal ekrānuzņēmumus un izmantot tos funkcijām, kas, iespējams, nav privātas."
+    "messageformat": "Ja šī opcija ir atspējota, Microsoft Windows var uzņemt Noise ekrānuzņēmumus un izmantot tos funkcijām, kas, iespējams, nav privātas."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Atspējot"
@@ -7508,13 +7508,13 @@
     "messageformat": "Pārbauda, vai ir pieejami atjauninājumi"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Atjauno Signal"
+    "messageformat": "Atjauno Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Lejupielādē {currentBytes} no {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Lai turpinātu, atjauniniet Signal Desktop."
+    "messageformat": "Lai turpinātu, atjauniniet Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Atjaunināt"
@@ -7526,19 +7526,19 @@
     "messageformat": "Nepieciešams atjauninājums"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Lai turpinātu lietot Signal, jums ir jāatjaunina uz jaunāko versiju."
+    "messageformat": "Lai turpinātu lietot Noise, jums ir jāatjaunina uz jaunāko versiju."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Lejupielādēt {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Restartējiet Signal, lai instalētu atjauninājumu."
+    "messageformat": "Restartējiet Noise, lai instalētu atjauninājumu."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop neizdevās atjaunināt, taču ir pieejama jauna versija. Dodieties uz vietni {downloadUrl} un manuāli instalējiet jauno versiju, pēc tam sazinieties ar atbalsta dienestu vai ziņojiet par kļūdu saistībā šo problēmu."
+    "messageformat": "Noise Desktop neizdevās atjaunināt, taču ir pieejama jauna versija. Dodieties uz vietni {downloadUrl} un manuāli instalējiet jauno versiju, pēc tam sazinieties ar atbalsta dienestu vai ziņojiet par kļūdu saistībā šo problēmu."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal logotips"
+    "messageformat": "Noise logotips"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Saglabājiet privātumu."
@@ -7569,7 +7569,7 @@
     "messageformat": "Izveidot jaunu Signal kontu, izmantojot savu tālruņa numuru."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal logotips"
+    "messageformat": "Noise logotips"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Atpakaļ"
@@ -7962,7 +7962,7 @@
     "messageformat": "Nepieciešams atjauninājums"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Lai turpinātu reģistrāciju, atjauniniet Signal uz jaunāko versiju."
+    "messageformat": "Lai turpinātu reģistrāciju, atjauniniet Noise uz jaunāko versiju."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Atjaunināt"
@@ -7992,7 +7992,7 @@
     "messageformat": "Sazināties ar atbalstu"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Neizdodas aizvērt Signal.",
+    "messageformat": "Neizdodas aizvērt Noise.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Jaunāka Signal versija jau ir instalēta. Vai tiešām vēlaties turpināt?",
+    "messageformat": "Jaunāka Noise versija jau ir instalēta. Vai tiešām vēlaties turpināt?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Klikšķiniet \"{buttonName}\" zemāk"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Ieslēdziet \"Signal\""
+    "messageformat": "Ieslēdziet \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Iespējot mikrofona piekļuvi lietotnei Signal"
+    "messageformat": "Iespējot mikrofona piekļuvi lietotnei Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Iespējot kameras piekļuvi lietotnei Signal"
+    "messageformat": "Iespējot kameras piekļuvi lietotnei Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Atvērt iestatījumus"
@@ -8851,13 +8851,13 @@
     "messageformat": "Izveidots jauns PIN."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Drīzumā Signal Desktop vairs neatbalstīs jūsu datora {OS} versiju. Lai turpinātu lietot Signal, atjauniniet datora operētājsistēmu līdz {expirationDate}. <learnMoreLink>Lasīt vairāk</learnMoreLink>"
+    "messageformat": "Drīzumā Noise Desktop vairs neatbalstīs jūsu datora {OS} versiju. Lai turpinātu lietot Noise, atjauniniet datora operētājsistēmu līdz {expirationDate}. <learnMoreLink>Lasīt vairāk</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop vairs nedarbojas šajā datorā. Lai atkal izmantotu Signal Desktop, atjauniniet sava datora {OS} versiju. <learnMoreLink>Lasīt vairāk</learnMoreLink>"
+    "messageformat": "Noise Desktop vairs nedarbojas šajā datorā. Lai atkal izmantotu Noise Desktop, atjauniniet sava datora {OS} versiju. <learnMoreLink>Lasīt vairāk</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop vairs nedarbojas šajā datorā. Lai atkal izmantotu Signal Desktop, atjauniniet sava datora {OS} versiju."
+    "messageformat": "Noise Desktop vairs nedarbojas šajā datorā. Lai atkal izmantotu Noise Desktop, atjauniniet sava datora {OS} versiju."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Rediģēta"
@@ -9610,14 +9610,14 @@
     "messageformat": "Vai dzēst visus datus?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Visi esošie Signal Desktop dati tiks dzēsti. Jūs varat skenēt šo QR kodu un pārsūtīt ziņu vēsturi no sava tālruņa."
+    "messageformat": "Visi esošie Noise Desktop dati tiks dzēsti. Jūs varat skenēt šo QR kodu un pārsūtīt ziņu vēsturi no sava tālruņa."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Šī versija ietver vairākus nelielus uzlabojumus un kļūdu labojumus, lai Signal darbotos bez problēmām.",
+    "messageformat": "Šī versija ietver vairākus nelielus uzlabojumus un kļūdu labojumus, lai Noise darbotos bez problēmām.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Papildu nelielas izmaiņas, kļūdu labojumi un veiktspējas uzlabojumi. Paldies, ka lietojat Signal!",
+    "messageformat": "Papildu nelielas izmaiņas, kļūdu labojumi un veiktspējas uzlabojumi. Paldies, ka lietojat Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Nelielas izmaiņas, kļūdu labojumi un darbības uzlabojumi. Paldies, ka lietojat Signal!",
+    "messageformat": "Nelielas izmaiņas, kļūdu labojumi un darbības uzlabojumi. Paldies, ka lietojat Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

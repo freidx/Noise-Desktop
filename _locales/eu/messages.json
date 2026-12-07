@@ -162,10 +162,10 @@
     "messageformat": "Talde ezezaguna"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Ezin da ireki Signal"
+    "messageformat": "Ezin da ireki Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Arazoa konpontzen laguntzeko, jarraitu laguntza-orriko berreskuratze-gidari, edo jarri harremanetan Signal-en laguntza-zerbitzuarekin.\n\nSignal lehenbailehen erabili behar baduzu, datuak ezabatu eta ordenagailu hau berriro lotzeko aukera duzu. Telefonoko mezu-historia transferitu ahalko duzu."
+    "messageformat": "Arazoa konpontzen laguntzeko, jarraitu laguntza-orriko berreskuratze-gidari, edo jarri harremanetan Noise-en laguntza-zerbitzuarekin.\n\nNoise lehenbailehen erabili behar baduzu, datuak ezabatu eta ordenagailu hau berriro lotzeko aukera duzu. Telefonoko mezu-historia transferitu ahalko duzu."
   },
   "icu:databaseError": {
     "messageformat": "Datubasearen Errorea"
@@ -177,10 +177,10 @@
     "messageformat": "Ezabatu datu guztiak betiko"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Zure mezu-historia eta multimedia-eduki guztiak betiko ezabatuko dira gailu honetatik. Horrek ez du daturik ezabatuko telefonotik.\n\nGailu honetan Signal erabili ahal izateko, berriro lotu beharko duzu. Telefonoko mezu-historia transferitu ahalko duzu."
+    "messageformat": "Zure mezu-historia eta multimedia-eduki guztiak betiko ezabatuko dira gailu honetatik. Horrek ez du daturik ezabatuko telefonotik.\n\nGailu honetan Noise erabili ahal izateko, berriro lotu beharko duzu. Telefonoko mezu-historia transferitu ahalko duzu."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Zure datu-basearen bertsioa ez dator bat Signal-en bertsio honekin. Ziurtatu Signal-en bertsio berriena erabiltzen ari zarela ordenagailuan."
+    "messageformat": "Zure datu-basearen bertsioa ez dator bat Noise-en bertsio honekin. Ziurtatu Noise-en bertsio berriena erabiltzen ari zarela ordenagailuan."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Ezin da atzitu datu-baseko enkriptatze-gakoa, sistema eragilearen enkriptatze-gako sortaren backend-a jada ez baita {previousBackend}, {currentBackend} baizik. Ordenagailuaren ingurunea aldatzean gerta daiteke hori; adibidez, GNOME-tik KDE-ra aldatzean.\n\nAldatu ordenagailuaren aurreko ingurunera."
@@ -231,7 +231,7 @@
     "messageformat": "Erakutsi Denak"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Irten Signal-etik"
+    "messageformat": "Irten Noise-etik"
   },
   "icu:editMenuUndo": {
     "messageformat": "Desegin"
@@ -888,7 +888,7 @@
     "messageformat": "Eranskailuen paketeak sortzeko tresna"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal Desktop-i buruz"
+    "messageformat": "Noise Desktop-i buruz"
   },
   "icu:screenShareWindow": {
     "messageformat": "Pantaila partekatzen"
@@ -906,7 +906,7 @@
     "messageformat": "Irten"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Bilatu"
@@ -960,7 +960,7 @@
     "messageformat": "Bilatu telefono-zenbakiaren arabera"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Ongi etorri Signal-era"
+    "messageformat": "Ongi etorri Noise-era"
   },
   "icu:whatsNew": {
     "messageformat": "Ikusi eguneratze honen {whatsNew}"
@@ -1032,16 +1032,16 @@
     "messageformat": "Zu"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Audio-mezuak bidaltzeko, eman mikrofonoa atzitzeko baimena Signal Desktop-i."
+    "messageformat": "Audio-mezuak bidaltzeko, eman mikrofonoa atzitzeko baimena Noise Desktop-i."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Deitzeko, Signal Desktop-i zure mikrofonoa erabiltzeko baimena eman behar diozu."
+    "messageformat": "Deitzeko, Noise Desktop-i zure mikrofonoa erabiltzeko baimena eman behar diozu."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Bideodeietarako, baimena eman behar diozu Signal-Desktop-i zure kamera erabiltzeko."
+    "messageformat": "Bideodeietarako, baimena eman behar diozu Noise-Desktop-i zure kamera erabiltzeko."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Eman Signal Desktop-i kamera erabiltzeko baimena."
+    "messageformat": "Eman Noise Desktop-i kamera erabiltzeko baimena."
   },
   "icu:allowAccess": {
     "messageformat": "Sartzeko Baimena Eman"
@@ -1068,13 +1068,13 @@
     "messageformat": "Jakinarazpenak desaktibatuta"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Ezin izan da eguneratu Signal. <retryUpdateButton>Saiatu berriro</retryUpdateButton> edo, eskuz instalatzeko, joan {url} helbidera. Ondoren, jakinarazi arazo hau <contactSupportLink>laguntza-zerbitzuari</contactSupportLink>"
+    "messageformat": "Ezin izan da eguneratu Noise. <retryUpdateButton>Saiatu berriro</retryUpdateButton> edo, eskuz instalatzeko, joan {url} helbidera. Ondoren, jakinarazi arazo hau <contactSupportLink>laguntza-zerbitzuari</contactSupportLink>"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Ezin izan da eguneratu Signal. Eskuz instalatzeko, joan {url} helbidera. Ondoren, jakinarazi arazo hau <contactSupportLink>laguntza-zerbitzuari</contactSupportLink>"
+    "messageformat": "Ezin izan da eguneratu Noise. Eskuz instalatzeko, joan {url} helbidera. Ondoren, jakinarazi arazo hau <contactSupportLink>laguntza-zerbitzuari</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop ziur aski macOS koarentena batean dago eta ezingo da automatikoki eguneratu. Mesedez, Finder erabiliz saia zaitez mugitzen {app} aplikazioa {folder} karpetara."
+    "messageformat": "Noise Desktop ziur aski macOS koarentena batean dago eta ezingo da automatikoki eguneratu. Mesedez, Finder erabiliz saia zaitez mugitzen {app} aplikazioa {folder} karpetara."
   },
   "icu:ok": {
     "messageformat": "Ados"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Ustekabeko errore bat gertatu da.</paragraph><paragraph>Saiatu berriro.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Une honetako sarea erabilita, Signal-ek ezin du lotu gailu hau."
+    "messageformat": "Une honetako sarea erabilita, Noise-ek ezin du lotu gailu hau."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Berriro saiatu"
@@ -1665,7 +1665,7 @@
     "messageformat": "Datu guztiak ezabatu nahi dituzu?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Ordenagailu honekin Signal-eko beste kontu bat lotu nahian zabiltza. Jarraituz gero, une honetan Signal Desktop-en dauden datu guztiak ezabatu egingo dira."
+    "messageformat": "Ordenagailu honekin Signal-eko beste kontu bat lotu nahian zabiltza. Jarraituz gero, une honetan Noise Desktop-en dauden datu guztiak ezabatu egingo dira."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Jarraitu"
@@ -1875,7 +1875,7 @@
     "messageformat": "Gakoen egiaztapen automatikoa"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Gaitzen baduzu, Signal automatikoki saiatuko da banakako txaten enkriptatzea egiaztatzen."
+    "messageformat": "Gaitzen baduzu, Noise automatikoki saiatuko da banakako txaten enkriptatzea egiaztatzen."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Informazio gehiago"
@@ -1893,7 +1893,7 @@
     "messageformat": "Zoritxarrez, gailu gehiegi dauzkazu lotuta, saia zaitez batzuk ezabatzen"
   },
   "icu:installTooOld": {
-    "messageformat": "Eguneratu Signal gailu honetan zure telefonoa lotzeko"
+    "messageformat": "Eguneratu Noise gailu honetan zure telefonoa lotzeko"
   },
   "icu:installErrorHeader": {
     "messageformat": "Zerbait oker joan da"
@@ -2181,13 +2181,13 @@
     "messageformat": "Berriro konektatzen…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Konexioa galdu duzu. Signal berriro konektatzen ari da."
+    "messageformat": "Konexioa galdu duzu. Noise berriro konektatzen ari da."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal {window} partekatzen ari da."
+    "messageformat": "Noise {window} partekatzen ari da."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal-eko pantaila partekatzen"
+    "messageformat": "Noise-eko pantaila partekatzen"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Berriro konektatzen…"
@@ -2208,7 +2208,7 @@
     "messageformat": "Baimena behar da"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Ordenagailuaren pantaila grabatzeko aukera erabiltzeko baimena behar du Signal-ek."
+    "messageformat": "Ordenagailuaren pantaila grabatzeko aukera erabiltzeko baimena behar du Noise-ek."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Joan sistemaren hobespenetara."
@@ -2217,7 +2217,7 @@
     "messageformat": "Egin klik beheko ezkerreko blokeo-ikonoan eta idatzi ordenagailuaren pasahitza."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Eskuinean, markatu Signal-en ondoko laukia. Zerrendan Signal ikusten ez baduzu, egin klik + botoian hura gehitzeko."
+    "messageformat": "Eskuinean, markatu Noise-en ondoko laukia. Zerrendan Noise ikusten ez baduzu, egin klik + botoian hura gehitzeko."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Ireki sistemaren hobespenak"
@@ -2247,10 +2247,10 @@
     "messageformat": "Erakutsi testu-formatuaren menu gainerakorra testua hautatzen denean"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Ortografia egiaztatuko da Signal irekitzen den hurrengo aldian."
+    "messageformat": "Ortografia egiaztatuko da Noise irekitzen den hurrengo aldian."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Ortografia egiaztatzea desaktibatuko da Signal irekitzen den hurrengo aldian."
+    "messageformat": "Ortografia egiaztatzea desaktibatuko da Noise irekitzen den hurrengo aldian."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimizatu sistemaren erretilura"
@@ -2274,7 +2274,7 @@
     "messageformat": "Datu guztiak garbitu nahi dituzu?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal-en ordenagailurako bertsio honetako datu eta mezu guztiak ezabatu nahi dituzu? Telefonoan nahiz lotutako beste gailu batzuetan, Signal-eko kontua eta datuak ez dira ezabatuko."
+    "messageformat": "Noise-en ordenagailurako bertsio honetako datu eta mezu guztiak ezabatu nahi dituzu? Telefonoan nahiz lotutako beste gailu batzuetan, Signal-eko kontua eta datuak ez dira ezabatuko."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Deskonektatzen eta datu guztiak ezabatzen…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Ezabatu"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Ordenagailurako Signal-en aurreko instalazio baten datu zaharkituak dauzkazu. Aurrera jarraituz gero, ezabatu egingo dira, eta zerotik hasi beharko duzu."
+    "messageformat": "Ordenagailurako Noise-en aurreko instalazio baten datu zaharkituak dauzkazu. Aurrera jarraituz gero, ezabatu egingo dira, eta zerotik hasi beharko duzu."
   },
   "icu:deleteOldData": {
     "messageformat": "Ezabatu datu zaharrak"
@@ -2370,7 +2370,7 @@
     "messageformat": "Partzialki ezabatuta; sakatu xehetasunak ikusteko"
   },
   "icu:expiredWarning": {
-    "messageformat": "Signal Desktop bertsio hau iraungi da. Mesedez, mezuak bidaltzen jarraitzeko, eguneratu azken bertsiora."
+    "messageformat": "Noise Desktop bertsio hau iraungi da. Mesedez, mezuak bidaltzen jarraitzeko, eguneratu azken bertsiora."
   },
   "icu:upgrade": {
     "messageformat": "Egin klik signal.org/download helbidera joateko"
@@ -2415,7 +2415,7 @@
     "messageformat": "Atzo {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Agian Signal-ek ezin du prozesatu sarrerako mezu bat."
+    "messageformat": "Agian Noise-ek ezin du prozesatu sarrerako mezu bat."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Mezuaren gorputza luzeegia da."
@@ -2643,13 +2643,13 @@
     "messageformat": "Ezin izan da eguneratu taldea. Egiaztatu konektatuta zaudela eta saiatu berriro"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Mezuak bidaltzen jarraitzeko, egin klik ordenagailurako Signal gailu mugikorrarekin berriro lotzeko."
+    "messageformat": "Mezuak bidaltzen jarraitzeko, egin klik ordenagailurako Noise gailu mugikorrarekin berriro lotzeko."
   },
   "icu:unlinked": {
     "messageformat": "Lotu gabe"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Egin klik berriro erregistratzeko eta mezuak bidaltzen jarraitzeko. Ziurrenik Signal-eko telefono-zenbakia beste gailu batekin erregistratu duzulako kendu da erregistrotik Signal Desktop."
+    "messageformat": "Egin klik berriro erregistratzeko eta mezuak bidaltzen jarraitzeko. Ziurrenik Signal-eko telefono-zenbakia beste gailu batekin erregistratu duzulako kendu da erregistrotik Noise Desktop."
   },
   "icu:unregistered": {
     "messageformat": "Jada ez dago erregistratuta"
@@ -2661,16 +2661,16 @@
     "messageformat": "Saiatu berriro eguneratzen"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Egin klik Signal berrabiarazteko"
+    "messageformat": "Egin klik Noise berrabiarazteko"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Egin klik eguneratzea deskargatzeko"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Ezin izan da eguneratu Signal. Egin klik berriro saiatzeko."
+    "messageformat": "Ezin izan da eguneratu Noise. Egin klik berriro saiatzeko."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Berrabiarazi Signal"
+    "messageformat": "Berrabiarazi Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Egin ez ikusi eguneratzeari"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact}erabiltzaileak prozesatu edo erakusti ezin daitekeen mezu bat bidali dizu; arrazoia zera da:  mezuak Signal-en ezagarri berria erabiltzen du."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Kontuan hartuta orain Signal-en bertsio eguneratua erabiltzen ari zarela, {contact} erabiltzaileari eska diezaiokezu bere mezua berriro bidaltzeko."
+    "messageformat": "Kontuan hartuta orain Noise-en bertsio eguneratua erabiltzen ari zarela, {contact} erabiltzaileari eska diezaiokezu bere mezua berriro bidaltzeko."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Zure gailuetako batek prozesa edo ikusi ezin daitekeen mezu bat bidali du; honen arrazioa zera da: mezuak Signal-en ezaugarri berri bat erablitzen du."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Orain Signal-en bertsio eguneratua erabiltzen duzunez, hemendik aurrera horrelako mezuak sinkronizatuko dira."
+    "messageformat": "Orain Noise-en bertsio eguneratua erabiltzen duzunez, hemendik aurrera horrelako mezuak sinkronizatuko dira."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Eguneratu Signal"
+    "messageformat": "Eguneratu Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Ikusita"
@@ -3867,10 +3867,10 @@
     "messageformat": "Erantzun gabeo bideodeia"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal abian da oraindik"
+    "messageformat": "Noise abian da oraindik"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal-ek abian jarraituko du jakinarazpen-eremuan. Hori aldatzeko, joan ezarpenetara."
+    "messageformat": "Noise-ek abian jarraituko du jakinarazpen-eremuan. Hori aldatzeko, joan ezarpenetara."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Sarrerako ahots-deia"
@@ -4227,7 +4227,7 @@
     "messageformat": "Estekaren bertsio ezezaguna"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Esteka hau ezin da Signal Desktopen bertsio honekin ireki."
+    "messageformat": "Esteka hau ezin da Noise Desktopen bertsio honekin ireki."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Ezin zara sartu taldean"
@@ -5046,7 +5046,7 @@
     "messageformat": "Pertsona honek ez du Signal erabiltzen"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal-en ordenagailurako bertsioak ez du onartzen Signal-eko kontaktuak ez direnei mezuak bidaltzea. Eskatu pertsona honi Signal instalatzeko, mezularitza-esperientzia seguruagoa izan dezazuen."
+    "messageformat": "Noise-en ordenagailurako bertsioak ez du onartzen Signal-eko kontaktuak ez direnei mezuak bidaltzea. Eskatu pertsona honi Signal instalatzeko, mezularitza-esperientzia seguruagoa izan dezazuen."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Kontaktuaren erregistro-egoera egiaztatzen"
@@ -6247,7 +6247,7 @@
     "messageformat": "Baztertu nahi dituzu aldaketa hauek?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signal itxi eta deia amaitu nahi duzu?"
+    "messageformat": "Noise itxi eta deia amaitu nahi duzu?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Orain ez"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} osatuta"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Ez itxi Signal"
+    "messageformat": "Ez itxi Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Gailua lotzen"
@@ -6857,7 +6857,7 @@
     "messageformat": "Ezin da esportatu txat-historia"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Ezin da esportatu txat-historia, Signal-ek ez daukalako fitxategiak diskoan idazteko baimenik. Saiatu diskoaren baimenak edo eguneratu sistema-ezarpenak, eta saiatu berriro."
+    "messageformat": "Ezin da esportatu txat-historia, Noise-ek ez daukalako fitxategiak diskoan idazteko baimenik. Saiatu diskoaren baimenak edo eguneratu sistema-ezarpenak, eta saiatu berriro."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Babeskopia esportatzen"
@@ -7445,7 +7445,7 @@
     "messageformat": "Ezarri"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Aplikatzeko, berrabiarazi Signal"
+    "messageformat": "Aplikatzeko, berrabiarazi Noise"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Hizkuntza aldatzeko, aplikazioa berrabiarazi behar da."
@@ -7460,13 +7460,13 @@
     "messageformat": "Pantailaren segurtasuna"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Pribatutasuna babesteko, ez eman Signal-en pantaila-argazkiak ateratzeko baimenik ordenagailu honetan."
+    "messageformat": "Pribatutasuna babesteko, ez eman Noise-en pantaila-argazkiak ateratzeko baimenik ordenagailu honetan."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Pantailako babesa desgaitu nahi duzu?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Desgaitzen baduzu, baliteke Microsoft Windows-ek Signal-en pantaila-argazkiak ateratzea, eta haiek pribatuak ez diren eginbideetan erabiltzea."
+    "messageformat": "Desgaitzen baduzu, baliteke Microsoft Windows-ek Noise-en pantaila-argazkiak ateratzea, eta haiek pribatuak ez diren eginbideetan erabiltzea."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Desaktibatu"
@@ -7508,13 +7508,13 @@
     "messageformat": "Egiaztatu eguneraketarik dagoen"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal eguneratzen"
+    "messageformat": "Noise eguneratzen"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{currentBytes}/{totalBytes} deskargatzen ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Jarraitzeko, eguneratu Signal Desktop."
+    "messageformat": "Jarraitzeko, eguneratu Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Eguneratu"
@@ -7526,19 +7526,19 @@
     "messageformat": "Eguneratu behar da"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal erabiltzen jarraitzeko, azken bertsiora eguneratu behar duzu."
+    "messageformat": "Noise erabiltzen jarraitzeko, azken bertsiora eguneratu behar duzu."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Deskargatu {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Berrabiarazi Signal eguneratzea instalatzeko."
+    "messageformat": "Berrabiarazi Noise eguneratzea instalatzeko."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Ezin izan da eguneratu Signal Desktop, baina bertsio berri bat dago eskuragarri. Joan {downloadUrl} atalera eta instalatu bertsio berria eskuz. Ondoren, jarri harremanetan laguntza-zerbitzuarekin edo jakinarazi arazo honi buruzko akats bat."
+    "messageformat": "Ezin izan da eguneratu Noise Desktop, baina bertsio berri bat dago eskuragarri. Joan {downloadUrl} atalera eta instalatu bertsio berria eskuz. Ondoren, jarri harremanetan laguntza-zerbitzuarekin edo jakinarazi arazo honi buruzko akats bat."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal-en logoa"
+    "messageformat": "Noise-en logoa"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Eraman pribatutasuna zurekin."
@@ -7569,7 +7569,7 @@
     "messageformat": "Sortu Signal-eko kontu berri bat zure telefono-zenbakia erabiliz."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal-en logoa"
+    "messageformat": "Noise-en logoa"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Atzera"
@@ -7962,7 +7962,7 @@
     "messageformat": "Eguneratu behar da"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Erregistroarekin jarraitzeko, eguneratu Signal azken bertsiora."
+    "messageformat": "Erregistroarekin jarraitzeko, eguneratu Noise azken bertsiora."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Eguneratu"
@@ -7992,7 +7992,7 @@
     "messageformat": "Jarri harremanetan laguntza-zerbitzuarekin"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Ezin da Signal itxi",
+    "messageformat": "Ezin da Noise itxi",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal-en bertsio berriago bat instalatuta dago jada. Ziur aurrera egin nahi duzula?",
+    "messageformat": "Noise-en bertsio berriago bat instalatuta dago jada. Ziur aurrera egin nahi duzula?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Sakatu \"{buttonName}\" behean"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Aktibatu \"Signal\""
+    "messageformat": "Aktibatu \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Eman mikrofonorako sarbidea Signal-i"
+    "messageformat": "Eman mikrofonorako sarbidea Noise-i"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Eman kamerarako sarbidea Signal-i"
+    "messageformat": "Eman kamerarako sarbidea Noise-i"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Joan ezarpenetara"
@@ -8851,13 +8851,13 @@
     "messageformat": "Sortu da PIN berria."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Ordenagailurako Signal aplikazioak laster ez du onartuko ordenagailuaren bertsioa ({OS}). Signal erabiltzen jarraitzeko, eguneratu ordenagailuaren sistema eragilea {expirationDate} aurretik. <learnMoreLink>Informazio gehiago</learnMoreLink>"
+    "messageformat": "Ordenagailurako Noise aplikazioak laster ez du onartuko ordenagailuaren bertsioa ({OS}). Noise erabiltzen jarraitzeko, eguneratu ordenagailuaren sistema eragilea {expirationDate} aurretik. <learnMoreLink>Informazio gehiago</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Ordenagailuko Signal aplikazioak jada ez du funtzionatzen ordenagailu honetan. Ordenagailuko Signal aplikazioa berriro erabiltzeko, eguneratu ordenagailuaren bertsioa ({OS}). <learnMoreLink>Informazio gehiago</learnMoreLink>"
+    "messageformat": "Ordenagailuko Noise aplikazioak jada ez du funtzionatzen ordenagailu honetan. Ordenagailuko Noise aplikazioa berriro erabiltzeko, eguneratu ordenagailuaren bertsioa ({OS}). <learnMoreLink>Informazio gehiago</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Ordenagailuko Signal aplikazioak jada ez du funtzionatzen ordenagailu honetan. Ordenagailuko Signal aplikazioa berriro erabiltzeko, eguneratu ordenagailuaren bertsioa ({OS})."
+    "messageformat": "Ordenagailuko Noise aplikazioak jada ez du funtzionatzen ordenagailu honetan. Ordenagailuko Noise aplikazioa berriro erabiltzeko, eguneratu ordenagailuaren bertsioa ({OS})."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Editatua"
@@ -9610,14 +9610,14 @@
     "messageformat": "Datu guztiak ezabatu nahi dituzu?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Une honetan Signal Desktop-en dauden datu guztiak ezabatu egingo dira. Ondoren, QR kodea eskanea dezakezu, eta mezu-historia telefonotik transferitu."
+    "messageformat": "Une honetan Noise Desktop-en dauden datu guztiak ezabatu egingo dira. Ondoren, QR kodea eskanea dezakezu, eta mezu-historia telefonotik transferitu."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Bertsio honek hainbat doikuntza txiki eta akats konpontzen ditu Signal-ek ondo funtzionatzen jarraitzeko.",
+    "messageformat": "Bertsio honek hainbat doikuntza txiki eta akats konpontzen ditu Noise-ek ondo funtzionatzen jarraitzeko.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Ukitu txiki gehigarriak, errore-konponketak eta errendimendu-hobekuntzak. Mila esker Signal erabiltzeagatik!",
+    "messageformat": "Ukitu txiki gehigarriak, errore-konponketak eta errendimendu-hobekuntzak. Mila esker Noise erabiltzeagatik!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Doikuntza txikiak, akats-konponketak eta errendimendu-hobekuntzak. Eskerrik asko Signal erabiltzeagatik!",
+    "messageformat": "Doikuntza txikiak, akats-konponketak eta errendimendu-hobekuntzak. Eskerrik asko Noise erabiltzeagatik!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

@@ -107,6 +107,10 @@
     "messageformat": "Custom CSS",
     "description": "Title of the custom CSS editor page and its entry in Appearance settings"
   },
+  "icu:unofficialForkNotice": {
+    "messageformat": "Noise is an unofficial fork of Signal Desktop and is not affiliated with or endorsed by Signal.",
+    "description": "Shown in About, on the welcome screen and in the empty chat pane to make clear this app is not made by Signal"
+  },
   "icu:CustomCssPage__description": {
     "messageformat": "CSS entered here is applied to every window and saved automatically.",
     "description": "Description at the top of the custom CSS editor page in settings"
@@ -240,11 +244,11 @@
     "description": "Shown as the name of a group if we don't have any information about it"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Can’t Open Signal",
+    "messageformat": "Can’t Open Noise",
     "description": "Title of a popup if the app cannot start up properly"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "To help fix the issue, follow the recovery guide on the support page or contact Signal support to help fix the issue.\n\nIf you need to use Signal right away, you can delete your data and relink this desktop. You will have the option to transfer message history from your phone.",
+    "messageformat": "To help fix the issue, follow the recovery guide on the support page or contact Noise support to help fix the issue.\n\nIf you need to use Noise right away, you can delete your data and relink this desktop. You will have the option to transfer message history from your phone.",
     "description": "Description shown in a popup if the app cannot start up properly"
   },
   "icu:databaseError": {
@@ -260,11 +264,11 @@
     "description": "Header of a confirmation popup shown if the database cannot start up properly and the user selects 'delete data and restart'"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "All of your message history and media will be permanently deleted from this device. This will not delete any data from your phone.\n\nYou will be able to use Signal on this device after relinking it. You will have the option to transfer message history from your phone.",
+    "messageformat": "All of your message history and media will be permanently deleted from this device. This will not delete any data from your phone.\n\nYou will be able to use Noise on this device after relinking it. You will have the option to transfer message history from your phone.",
     "description": "Description of a confirmation popup shown if the database cannot start up properly and the user selects 'delete data and restart'"
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "The version of your database does not match this version of Signal. Make sure you are opening the newest version of Signal on your computer.",
+    "messageformat": "The version of your database does not match this version of Noise. Make sure you are opening the newest version of Noise on your computer.",
     "description": "Text in a popup shown if the app cannot start because the user started an older version of Signal"
   },
   "icu:databaseError__safeStorageBackendChange": {
@@ -332,7 +336,7 @@
     "description": "Application menu command to show all application windows"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Quit Signal",
+    "messageformat": "Quit Noise",
     "description": "Application menu command to close the application"
   },
   "icu:editMenuUndo": {
@@ -1204,7 +1208,7 @@
     "description": "Title of the window that pops up with Signal Desktop preferences in it"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "About Signal Desktop",
+    "messageformat": "About Noise",
     "description": "Item under the Help menu, which opens a small about window"
   },
   "icu:screenShareWindow": {
@@ -1228,7 +1232,7 @@
     "description": "Command in the tray icon menu, to quit the application"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop",
+    "messageformat": "Noise",
     "description": "Tooltip for the tray icon"
   },
   "icu:search": {
@@ -1300,7 +1304,7 @@
     "description": "Shown when search could be a valid phone number, with one sub-item that will kick off the search"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Welcome to Signal"
+    "messageformat": "Welcome to Noise"
   },
   "icu:whatsNew": {
     "messageformat": "See {whatsNew} in this update",
@@ -1395,19 +1399,19 @@
     "description": "Shown when the user represented is the current user."
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "To send voice messages, allow Signal Desktop to access your microphone.",
+    "messageformat": "To send voice messages, allow Noise to access your microphone.",
     "description": "Shown if the user attempts to send an audio message without audio permissions turned on"
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "For calling, you must allow Signal Desktop to access your microphone.",
+    "messageformat": "For calling, you must allow Noise to access your microphone.",
     "description": "Shown if the user attempts access the microphone for calling without audio permissions turned on"
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "For video calling, you must allow Signal Desktop to access your camera.",
+    "messageformat": "For video calling, you must allow Noise to access your camera.",
     "description": "Shown if the user attempts access the camera for video calling without video permissions turned on"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera.",
+    "messageformat": "Allow Noise to access your camera.",
     "description": "Shown if the user attempts to access the camera outside of calling without camera permissions turned on"
   },
   "icu:allowAccess": {
@@ -1443,15 +1447,15 @@
     "description": "Label for icon showing conversation is muted"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal couldn't update. <retryUpdateButton>Retry update</retryUpdateButton> or visit {url} to install it manually. Then, <contactSupportLink>contact support</contactSupportLink> about this problem",
+    "messageformat": "Noise couldn't update. <retryUpdateButton>Retry update</retryUpdateButton> or visit {url} to install it manually. Then, <contactSupportLink>contact support</contactSupportLink> about this problem",
     "description": "Shown if a general error happened while trying to install update package"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal couldn't update. Visit {url} to install it manually. Then, <contactSupportLink>contact support</contactSupportLink> about this problem",
+    "messageformat": "Noise couldn't update. Visit {url} to install it manually. Then, <contactSupportLink>contact support</contactSupportLink> about this problem",
     "description": "Shown if a general error happened while trying to install update package and manual update is required"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop is likely in a macOS quarantine, and will not be able to auto-update. Please try moving {app} to {folder} with Finder.",
+    "messageformat": "Noise is likely in a macOS quarantine, and will not be able to auto-update. Please try moving {app} to {folder} with Finder.",
     "description": "Shown on MacOS if running on a read-only volume and we cannot update"
   },
   "icu:ok": {
@@ -2203,7 +2207,7 @@
     "description": "Shown on the install screen if the QR code fails to load due to an unknown error"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal cannot link this device using your current network.",
+    "messageformat": "Noise cannot link this device using your current network.",
     "description": "Shown on the install screen if the QR code fails to load due to a network error"
   },
   "icu:Install__qr-failed-load__retry": {
@@ -2227,7 +2231,7 @@
     "description": "Title of the confirmation dialog shown while relinking Signal Desktop if the new account would delete local data"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "You’re attempting to link a different Signal account to this desktop. If you continue, all data currently in Signal Desktop will be deleted.",
+    "messageformat": "You’re attempting to link a different Signal account to this desktop. If you continue, all data currently in Noise will be deleted.",
     "description": "Body of the confirmation dialog shown while relinking Signal Desktop if the new account would delete local data"
   },
   "icu:Install__confirm-data-deletion__continue": {
@@ -2507,7 +2511,7 @@
     "description": "Preferences > Privacy Page > Key Transparency Checkbox > Label"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "When enabled, Signal will attempt to automatically verify the encryption of 1:1 chats.",
+    "messageformat": "When enabled, Noise will attempt to automatically verify the encryption of 1:1 chats.",
     "description": "Preferences > Privacy Page > Key Transparency Checkbox > Description"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
@@ -2530,7 +2534,7 @@
     "messageformat": "Sorry, you have too many devices linked already. Try removing some."
   },
   "icu:installTooOld": {
-    "messageformat": "Update Signal on this device to link your phone."
+    "messageformat": "Update Noise on this device to link your phone."
   },
   "icu:installErrorHeader": {
     "messageformat": "Something went wrong!"
@@ -2910,15 +2914,15 @@
     "description": "Title for the share screen reconnecting notification"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Your connection was lost. Signal is reconnecting.",
+    "messageformat": "Your connection was lost. Noise is reconnecting.",
     "description": "Body text for the share screen reconnecting notification"
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal is sharing {window}.",
+    "messageformat": "Noise is sharing {window}.",
     "description": "Text that appears in the screen sharing controller to inform person that they are presenting"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal screen sharing is active",
+    "messageformat": "Noise screen sharing is active",
     "description": "Text that appears in the screen sharing controller to inform person that they are presenting"
   },
   "icu:calling__presenting--reconnecting": {
@@ -2946,7 +2950,7 @@
     "description": "Shown as the title for the modal that requests screen recording permissions"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal needs permission to access your computer's screen recording.",
+    "messageformat": "Noise needs permission to access your computer's screen recording.",
     "description": "Shown as the description for the modal that requests screen recording permissions"
   },
   "icu:calling__presenting--permission-instruction-step1": {
@@ -2958,7 +2962,7 @@
     "description": "Shown as the description for the modal that requests screen recording permissions"
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "On the right, check the box next to Signal. If you don’t see Signal in the list, click the + to add it.",
+    "messageformat": "On the right, check the box next to Noise. If you don’t see Noise in the list, click the + to add it.",
     "description": "Shown as the description for the modal that requests screen recording permissions"
   },
   "icu:calling__presenting--permission-open": {
@@ -2998,11 +3002,11 @@
     "description": "Description of the text-formatting popover menu setting"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Spell check will be enabled the next time Signal starts.",
+    "messageformat": "Spell check will be enabled the next time Noise starts.",
     "description": "Shown when the user enables spellcheck to indicate that they must restart Signal."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Spell check will be disabled the next time Signal starts.",
+    "messageformat": "Spell check will be disabled the next time Noise starts.",
     "description": "Shown when the user disables spellcheck to indicate that they must restart Signal."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
@@ -3034,7 +3038,7 @@
     "description": "Header of the full-screen delete data confirmation screen"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Delete all data and messages from this version of Signal Desktop? Your Signal account and data on your phone or other linked devices will not be deleted.",
+    "messageformat": "Delete all data and messages from this version of Noise? Your Signal account and data on your phone or other linked devices will not be deleted.",
     "description": "Text describing what exactly will happen if the user clicks the button to delete all data"
   },
   "icu:deleteAllDataProgress": {
@@ -3086,7 +3090,7 @@
     "description": "Button in big confirm dialog first shown when user chooses to delete their account"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "You have obsolete data from a prior installation of Signal Desktop. If you choose to continue, it will be deleted and you will start from scratch.",
+    "messageformat": "You have obsolete data from a prior installation of Noise. If you choose to continue, it will be deleted and you will start from scratch.",
     "description": "Shown if user last ran Signal Desktop before October 2018"
   },
   "icu:deleteOldData": {
@@ -3161,7 +3165,7 @@
     "description": "Shown on a message which was deleted for everyone if the delete wasn't successfully sent to everyone"
   },
   "icu:expiredWarning": {
-    "messageformat": "This version of Signal Desktop has expired. Please upgrade to the latest version to continue messaging.",
+    "messageformat": "This version of Noise has expired. Please upgrade to the latest version to continue messaging.",
     "description": "Warning notification that this version of the app has expired"
   },
   "icu:upgrade": {
@@ -3221,7 +3225,7 @@
     "description": "Timestamp format string for displaying \"Yesterday\" and the time"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal may be failing to process an incoming message.",
+    "messageformat": "Noise may be failing to process an incoming message.",
     "description": "Shown to non-production users if the same envelope timestamp is the first three times within an hour."
   },
   "icu:messageBodyTooLong": {
@@ -3521,13 +3525,13 @@
     "description": "Shown in the modal when we can't update a group"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Click to relink Signal Desktop to your mobile device to continue messaging."
+    "messageformat": "Click to relink Noise to your mobile device to continue messaging."
   },
   "icu:unlinked": {
     "messageformat": "Unlinked"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Click to re-register and continue messaging. Signal Desktop is unregistered likely because you registered your phone number with Signal on a different device."
+    "messageformat": "Click to re-register and continue messaging. Noise is unregistered likely because you registered your phone number with Signal on a different device."
   },
   "icu:unregistered": {
     "messageformat": "No longer registered"
@@ -3539,17 +3543,17 @@
     "messageformat": "Retry update"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Click to restart Signal"
+    "messageformat": "Click to restart Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Click to download update"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal couldn’t update. Click to try again.",
+    "messageformat": "Noise couldn’t update. Click to try again.",
     "description": "Shown in update dialog when partial update fails and we have to ask user to download full update"
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Restart Signal"
+    "messageformat": "Restart Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Ignore update"
@@ -4334,16 +4338,16 @@
     "messageformat": "{contact} sent you a message that can't be processed or displayed because it uses a new Signal feature."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "You can ask {contact} to re-send this message now that you are using an up-to-date version of Signal."
+    "messageformat": "You can ask {contact} to re-send this message now that you are using an up-to-date version of Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "One of your devices sent a message that can't be processed or displayed because it uses a new Signal feature."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Future messages like this will be synchronized now that you are using an up-to-date version of Signal."
+    "messageformat": "Future messages like this will be synchronized now that you are using an up-to-date version of Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Update Signal",
+    "messageformat": "Update Noise",
     "description": "Text for a button which will take user to Signal download page"
   },
   "icu:Message--tap-to-view--viewed": {
@@ -5119,11 +5123,11 @@
     "description": "Shown in conversation history when your video call is missed or declined"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal is still running",
+    "messageformat": "Noise is still running",
     "description": "Shown in a notification title when Signal is minimized to tray"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal will keep running in the notification area. You can change this in Signal settings.",
+    "messageformat": "Noise will keep running in the notification area. You can change this in Noise settings.",
     "description": "Shown in a notification body when Signal is minimized to tray"
   },
   "icu:incomingAudioCall": {
@@ -5599,7 +5603,7 @@
     "description": "This group link is no longer valid."
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "This link is not supported by this version of Signal Desktop.",
+    "messageformat": "This link is not supported by this version of Noise.",
     "description": "Shown if you click a group link and we can't get information about it"
   },
   "icu:GroupV2--join--link-revoked--title": {
@@ -6671,7 +6675,7 @@
     "description": "Title for the composition area for the SMS-only contact"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop does not support messaging non-Signal contacts. Ask this person to install Signal for a more secure messaging experience.",
+    "messageformat": "Noise does not support messaging non-Signal contacts. Ask this person to install Signal for a more secure messaging experience.",
     "description": "Body for the composition area for the SMS-only contact"
   },
   "icu:CompositionArea--sms-only__spinner-label": {
@@ -8216,7 +8220,7 @@
     "description": "ConfirmationDialog text for discarding changes"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Close Signal and end the call?",
+    "messageformat": "Close Noise and end the call?",
     "description": "ConfirmationDialog title when trying to close the app while in a call."
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
@@ -8597,7 +8601,7 @@
     "description": "(Deleted 2026/12/03) Label shown beneath animated progress bar showing progress"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal",
+    "messageformat": "Do not close Noise",
     "description": "Warning shown while export is happening - closing Signal would interrupt the process"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
@@ -9029,7 +9033,7 @@
     "description": "Title of dialog shown when we attempted to save a file during export but got a permissions error"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Your chat history can’t be exported because Signal doesn’t have permission to write files to disk. Try changing your disk's permissions or updating your system settings and then export again.",
+    "messageformat": "Your chat history can’t be exported because Noise doesn’t have permission to write files to disk. Try changing your disk's permissions or updating your system settings and then export again.",
     "description": "Detail text in dialog shown when we attempted to save a file during export but got a permissions error"
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
@@ -9813,7 +9817,7 @@
     "description": "Button to set language preference"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Restart Signal to apply",
+    "messageformat": "Restart Noise to apply",
     "description": "Title for restart Signal modal to apply language changes"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
@@ -9833,7 +9837,7 @@
     "description": "Label of checkbox in Settings > Privacy > Application"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Prevent screenshots of Signal on this computer for added privacy.",
+    "messageformat": "Prevent screenshots of Noise on this computer for added privacy.",
     "description": "Description of checkbox in Settings > Privacy > Application"
   },
   "icu:Preferences__content-protection__modal--title": {
@@ -9841,7 +9845,7 @@
     "description": "Title of confirm disabling screen security modal in Settings > Privacy > Application"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "If disabled, this may allow Microsoft Windows to capture screenshots of Signal and use them for features that may not be private.",
+    "messageformat": "If disabled, this may allow Microsoft Windows to capture screenshots of Noise and use them for features that may not be private.",
     "description": "Body of confirm disabling screen security modal in Settings > Privacy > Application"
   },
   "icu:Preferences__content-protection__modal--disable": {
@@ -9897,7 +9901,7 @@
     "description": "Text shown with an indeterminate spinner while Signal Desktop checks the internet for newer versions"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Updating Signal",
+    "messageformat": "Updating Noise",
     "description": "Text shown with a progress bar as Signal Desktop is downloading an updated version"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
@@ -9905,7 +9909,7 @@
     "description": "Shown below progress bar to provide the details of download. currentBytes and totalBytes will be like 5 GB or 10 GB."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "To continue, update Signal Desktop.",
+    "messageformat": "To continue, update Noise.",
     "description": "The body of update dialog on install screen when app update is required before proceeding"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
@@ -9921,7 +9925,7 @@
     "description": "The title of update dialog on install screen when user OS is unsupported"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "To continue using Signal, you must update to the latest version.",
+    "messageformat": "To continue using Noise, you must update to the latest version.",
     "description": "The body of update dialog on install screen when auto update is downloaded and available."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
@@ -9929,15 +9933,15 @@
     "description": "The text of a confirmation button in update dialog on install screen when manual update is ready to be downloaded."
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Restart Signal to install the update.",
+    "messageformat": "Restart Noise to install the update.",
     "description": "The body of the update dialog on install screen when manual update was downloaded."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop failed to update, but there is a new version available. Go to {downloadUrl} and install the new version manually, then either contact support or file a bug about this problem.",
+    "messageformat": "Noise failed to update, but there is a new version available. Go to {downloadUrl} and install the new version manually, then either contact support or file a bug about this problem.",
     "description": "The body of the update dialog on install screen when update cannot be installed."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal Logo",
+    "messageformat": "Noise Logo",
     "description": "Alt text for the signal logo at the top left of the first screen shown in the app"
   },
   "icu:EntryPoint--Title--Line1": {
@@ -9977,7 +9981,7 @@
     "description": "Description of first button, to create a totally new account, on dialog shown when user clicks More options"
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal Logo",
+    "messageformat": "Noise Logo",
     "description": "Alt text for the signal logo at the top left of the standalone registration screens"
   },
   "icu:StandaloneRegistration--back": {
@@ -10501,7 +10505,7 @@
     "description": "Header for dialog shown during registration if Desktop discovers it is out of date"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "To continue with registration, please update to the latest version of Signal.",
+    "messageformat": "To continue with registration, please update to the latest version of Noise.",
     "description": "Description for dialog shown during registration if Desktop discovers it is out of date"
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
@@ -10541,7 +10545,7 @@
     "description": "Button to contact support, on dialog shown during registration if something unexpected goes wrong"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal cannot be closed.",
+    "messageformat": "Noise cannot be closed.",
     "description": "First line of the dialog displayed when Windows installer can't close application automatically and needs user intervention to complete the installation.",
     "ignoreUnused": true
   },
@@ -10566,7 +10570,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "A newer version of Signal is already installed. Are you sure you want to continue?",
+    "messageformat": "A newer version of Noise is already installed. Are you sure you want to continue?",
     "description": "A text of the dialog displayed when user tries to overwrite Signal installation with an older version.",
     "ignoreUnused": true
   },
@@ -10575,7 +10579,7 @@
     "description": "A title of the dialog displayed when starting an application after a recent crash"
   },
   "icu:CrashReportDialog__body": {
-    "messageformat": "Signal restarted after a crash. You can submit a crash report to help Signal investigate the issue.",
+    "messageformat": "Noise restarted after a crash. You can submit a crash report to help Signal investigate the issue.",
     "description": "The body of the dialog displayed when starting an application after a recent crash"
   },
   "icu:CrashReportDialog__submit": {
@@ -10715,15 +10719,15 @@
     "description": "Text of the first step of the instructions from MediaPermissionsModal"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Turn on “Signal”",
+    "messageformat": "Turn on “Noise”",
     "description": "macOS only. Text of the second step of the instructions from MediaPermissionsModal"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Enable microphone access for Signal",
+    "messageformat": "Enable microphone access for Noise",
     "description": "Windows only. Text of the second step of the instructions from MediaPermissionsModal"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Enable camera access for Signal",
+    "messageformat": "Enable camera access for Noise",
     "description": "Windows only. Text of the second step of the instructions from MediaPermissionsModal"
   },
   "icu:MediaPermissionsModal__open": {
@@ -11683,15 +11687,15 @@
     "description": "Toast message when Signal PIN was changed successfully."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal Desktop will no longer support your computer’s version of {OS} soon. To keep using Signal, update your computer’s operating system by {expirationDate}. <learnMoreLink>Learn more</learnMoreLink>",
+    "messageformat": "Noise will no longer support your computer’s version of {OS} soon. To keep using Noise, update your computer’s operating system by {expirationDate}. <learnMoreLink>Learn more</learnMoreLink>",
     "description": "Body of a dialog displayed on unsupported operating systems"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop no longer works on this computer. To use Signal Desktop again, update your computer’s version of {OS}. <learnMoreLink>Learn more</learnMoreLink>",
+    "messageformat": "Noise no longer works on this computer. To use Noise again, update your computer’s version of {OS}. <learnMoreLink>Learn more</learnMoreLink>",
     "description": "Body of a dialog displayed on unsupported operating systems"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop no longer works on this computer. To use Signal Desktop again, update your computer’s version of {OS}.",
+    "messageformat": "Noise no longer works on this computer. To use Noise again, update your computer’s version of {OS}.",
     "description": "Body of a dialog displayed on unsupported operating systems"
   },
   "icu:MessageMetadata__edited": {
@@ -12695,16 +12699,16 @@
     "description": "Title in confirmation dialog shown when user is unlinked and chose to delete data and relink"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "All current data in Signal Desktop will be deleted. You can then scan a QR code and transfer your message history from your phone.",
+    "messageformat": "All current data in Noise will be deleted. You can then scan a QR code and transfer your message history from your phone.",
     "description": "Description in confirmation dialog shown when user is unlinked and chose to delete data and relink"
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "This version contains a number of small tweaks and bug fixes to keep Signal running smoothly.",
+    "messageformat": "This version contains a number of small tweaks and bug fixes to keep Noise running smoothly.",
     "description": "Release notes for releases that only include bug fixes",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Additional small tweaks, bug fixes, and performance enhancements. Thanks for using Signal!",
+    "messageformat": "Additional small tweaks, bug fixes, and performance enhancements. Thanks for using Noise!",
     "description": "Release notes for releases that only include bug fixes",
     "ignoreUnused": true
   },
@@ -12729,12 +12733,12 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Small tweaks, bug fixes, and performance enhancements. Thanks for using Signal!",
+    "messageformat": "Small tweaks, bug fixes, and performance enhancements. Thanks for using Noise!",
     "description": "Release notes for releases that only include bug fixes",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop now supports contact sharing too, so you can maintain eye contact with your computer screen without having to make physical contact with your smartphone.",
+    "messageformat": "Noise now supports contact sharing too, so you can maintain eye contact with your computer screen without having to make physical contact with your smartphone.",
     "description": "(Deleted 2026/11/05) Release notes for 8.34"
   },
   "icu:WhatsNew__8.34--1": {

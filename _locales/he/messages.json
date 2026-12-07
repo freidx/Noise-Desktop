@@ -162,10 +162,10 @@
     "messageformat": "קבוצה לא ידועה"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "לא ניתן לפתוח את Signal"
+    "messageformat": "לא ניתן לפתוח את Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "כדי לעזור לפתור את הבעיה, יש לעקוב אחר מדריך השחזור בדף התמיכה או ליצור קשר עם התמיכה של Signal.\n\nאם יש לך צורך מידי להשתמש ב–Signal, באפשרותך למחוק את הנתונים שלך ולקשר מחדש את שולחן עבודה זה. תהיה לך את האפשרות להעביר היסטוריית הודעות מהטלפון שלך."
+    "messageformat": "כדי לעזור לפתור את הבעיה, יש לעקוב אחר מדריך השחזור בדף התמיכה או ליצור קשר עם התמיכה של Noise.\n\nאם יש לך צורך מידי להשתמש ב–Noise, באפשרותך למחוק את הנתונים שלך ולקשר מחדש את שולחן עבודה זה. תהיה לך את האפשרות להעביר היסטוריית הודעות מהטלפון שלך."
   },
   "icu:databaseError": {
     "messageformat": "שגיאת מסד נתונים"
@@ -177,10 +177,10 @@
     "messageformat": "מחיקת כל הנתונים לצמיתות"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "כל היסטוריית ההודעות והמדיה שלך יימחקו לצמיתות מהמכשיר הזה. זה לא ימחק נתונים מהטלפון שלך.\n\nתהיה לך אפשרות להשתמש ב–Signal במכשיר הזה לאחר קישורו מחדש. תהיה לך את האפשרות להעביר היסטוריית הודעות מהטלפון שלך."
+    "messageformat": "כל היסטוריית ההודעות והמדיה שלך יימחקו לצמיתות מהמכשיר הזה. זה לא ימחק נתונים מהטלפון שלך.\n\nתהיה לך אפשרות להשתמש ב–Noise במכשיר הזה לאחר קישורו מחדש. תהיה לך את האפשרות להעביר היסטוריית הודעות מהטלפון שלך."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "הגרסה של מסד הנתונים שלך לא תואמת לגרסה זו של Signal. יש לוודא שפתחת את הגרסה החדשה ביותר של Signal במחשב שלך."
+    "messageformat": "הגרסה של מסד הנתונים שלך לא תואמת לגרסה זו של Noise. יש לוודא שפתחת את הגרסה החדשה ביותר של Noise במחשב שלך."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "לא הצלחנו לגשת למפתח ההצפנה של מסד הנתונים כי מחזיק המפתחות להצפנת מערכת ההפעלה השתנה מ–{previousBackend} ל–{currentBackend}. זה יכול להתרחש אם סביבת שולחן העבודה משתנה, למשל בין GNOME ל–KDE.\n\nיש לעבור לסביבת שולחן העבודה הקודמת."
@@ -231,7 +231,7 @@
     "messageformat": "הראה הכל"
   },
   "icu:appMenuQuit": {
-    "messageformat": "צא מן Signal"
+    "messageformat": "צא מן Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "בטל עשייה"
@@ -888,7 +888,7 @@
     "messageformat": "יוצר חבילות מדבקות"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "אודות Signal Desktop"
+    "messageformat": "אודות Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "שיתוף מסך"
@@ -906,7 +906,7 @@
     "messageformat": "צא"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "חיפוש"
@@ -960,7 +960,7 @@
     "messageformat": "מצא לפי מספר טלפון"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "ברוך הבא אל Signal"
+    "messageformat": "ברוך הבא אל Noise"
   },
   "icu:whatsNew": {
     "messageformat": "ראה {whatsNew} בעדכון זה"
@@ -1032,16 +1032,16 @@
     "messageformat": "את/ה"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "כדי לשלוח הודעות קוליות, צריך לאפשר ל–Signal Desktop גישה למיקרופון שלך."
+    "messageformat": "כדי לשלוח הודעות קוליות, צריך לאפשר ל–Noise Desktop גישה למיקרופון שלך."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "לצורך התקשרות, אתה חייב להתיר אל Signal Desktop להשיג גישה אל המיקרופון שלך."
+    "messageformat": "לצורך התקשרות, אתה חייב להתיר אל Noise Desktop להשיג גישה אל המיקרופון שלך."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "לצורך התקשרות וידאו, אתה חייב להתיר אל Signal Desktop להשיג גישה אל המצלמה שלך."
+    "messageformat": "לצורך התקשרות וידאו, אתה חייב להתיר אל Noise Desktop להשיג גישה אל המצלמה שלך."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "צריך לתת ל–Signal לשולחן העבודה גישה למצלמה שלך."
+    "messageformat": "צריך לתת ל–Noise לשולחן העבודה גישה למצלמה שלך."
   },
   "icu:allowAccess": {
     "messageformat": "התר גישה"
@@ -1068,13 +1068,13 @@
     "messageformat": "מושתק"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal לא הצליחה להתעדכן. אפשר <retryUpdateButton>לנסות לעדכן שוב</retryUpdateButton> או לבקר בכתובת {url} כדי להתקין באופן ידני. לאחר מכן, יש <contactSupportLink>ליצור קשר עם התמיכה</contactSupportLink> לגבי הבעיה הזו."
+    "messageformat": "Noise לא הצליחה להתעדכן. אפשר <retryUpdateButton>לנסות לעדכן שוב</retryUpdateButton> או לבקר בכתובת {url} כדי להתקין באופן ידני. לאחר מכן, יש <contactSupportLink>ליצור קשר עם התמיכה</contactSupportLink> לגבי הבעיה הזו."
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal לא הצליחה להתעדכן. אפשר לבקר בכתובת {url} כדי להתקין באופן ידני. לאחר מכן, יש <contactSupportLink>ליצור קשר עם התמיכה</contactSupportLink> לגבי הבעיה הזו."
+    "messageformat": "Noise לא הצליחה להתעדכן. אפשר לבקר בכתובת {url} כדי להתקין באופן ידני. לאחר מכן, יש <contactSupportLink>ליצור קשר עם התמיכה</contactSupportLink> לגבי הבעיה הזו."
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop ככל הנראה בהסגר macOS, ולא יוכל להתעדכן באופן אוטומטי. אנא נסה להעביר את  {app} אל {folder} עם Finder."
+    "messageformat": "Noise Desktop ככל הנראה בהסגר macOS, ולא יוכל להתעדכן באופן אוטומטי. אנא נסה להעביר את  {app} אל {folder} עם Finder."
   },
   "icu:ok": {
     "messageformat": "אישור"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>אירעה שגיאה בלתי צפויה.</paragraph><paragraph>יש לנסות שוב.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal לא יכולה לקשר את המכשיר הזה באמצעות הרשת הנוכחית שלך."
+    "messageformat": "Noise לא יכולה לקשר את המכשיר הזה באמצעות הרשת הנוכחית שלך."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "נסה שוב"
@@ -1665,7 +1665,7 @@
     "messageformat": "למחוק את כל הנתונים?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "ניסית לקשר חשבון Signal אחר למחשב הזה.אם תמשיכ/י, כל הנתונים הנוכחיים של Signal לשולחן העבודה יימחקו."
+    "messageformat": "ניסית לקשר חשבון Signal אחר למחשב הזה.אם תמשיכ/י, כל הנתונים הנוכחיים של Noise לשולחן העבודה יימחקו."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "המשך"
@@ -1875,7 +1875,7 @@
     "messageformat": "אימות מפתח אוטומטי"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "כשהאפשרות הזו מופעלת, Signal תנסה לאמת אוטומטית את ההצפנה של צ׳אטים אישיים."
+    "messageformat": "כשהאפשרות הזו מופעלת, Noise תנסה לאמת אוטומטית את ההצפנה של צ׳אטים אישיים."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "למידע נוסף"
@@ -1893,7 +1893,7 @@
     "messageformat": "סליחה, יש לך כבר יותר מדי מכשירים מקושרים. נסה להסיר קצת."
   },
   "icu:installTooOld": {
-    "messageformat": "עדכן את Signal על מכשיר זה כדי לקשר את הטלפון שלך."
+    "messageformat": "עדכן את Noise על מכשיר זה כדי לקשר את הטלפון שלך."
   },
   "icu:installErrorHeader": {
     "messageformat": "משהו השתבש!"
@@ -2181,13 +2181,13 @@
     "messageformat": "מתחבר מחדש…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "החיבור שלך אבד. Signal מתחברת מחדש."
+    "messageformat": "החיבור שלך אבד. Noise מתחברת מחדש."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal משתף את {window}."
+    "messageformat": "Noise משתף את {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "שיתוף המסך של Signal פעיל"
+    "messageformat": "שיתוף המסך של Noise פעיל"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "מתחבר מחדש…"
@@ -2208,7 +2208,7 @@
     "messageformat": "הרשאה דרושה"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal צריך הרשאה כדי להשיג גישה אל הקלטת מסך של המחשב שלך."
+    "messageformat": "Noise צריך הרשאה כדי להשיג גישה אל הקלטת מסך של המחשב שלך."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "לך אל העדפות מערכת."
@@ -2217,7 +2217,7 @@
     "messageformat": "לחץ על איקון המנעול בקצה התחתון השמאלי והכנס את סיסמת המחשב שלך."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "בצד ימין, סמן את התיבה ליד Signal. אם אתה לא רואה את Signal ברשימה, לחץ על + כדי להוסיף אותו."
+    "messageformat": "בצד ימין, סמן את התיבה ליד Noise. אם אתה לא רואה את Noise ברשימה, לחץ על + כדי להוסיף אותו."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "פתח העדפות מערכת"
@@ -2247,10 +2247,10 @@
     "messageformat": "הצגת תפריט קופץ של עיצוב טקסט בעת בחירת טקסט"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "בדיקת איות תאופשר בפעם הבאה ש־Signal יופעל."
+    "messageformat": "בדיקת איות תאופשר בפעם הבאה ש־Noise יופעל."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "בדיקת איות תושבת בפעם הבאה ש־Signal יופעל."
+    "messageformat": "בדיקת איות תושבת בפעם הבאה ש־Noise יופעל."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "מזער אל מגש המערכת"
@@ -2274,7 +2274,7 @@
     "messageformat": "למחוק את כל הנתונים?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "למחוק את כל הנתונים וההודעות מגרסה זו של Signal לשולחן העבודה? חשבון Signal שלך והנתונים בטלפון שלך או במכשירים מקושרים אחרים לא יימחקו."
+    "messageformat": "למחוק את כל הנתונים וההודעות מגרסה זו של Noise לשולחן העבודה? חשבון Signal שלך והנתונים בטלפון שלך או במכשירים מקושרים אחרים לא יימחקו."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "התנתקות ומחיקת כל הנתונים בתהליך…"
@@ -2313,7 +2313,7 @@
     "messageformat": "מחיקה"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "יש לך נתונים מיושנים מהתקנה קודמת של Signal Desktop. אם בא לך להמשיך, הם יימחקו ו–Signal תתחיל מאפס."
+    "messageformat": "יש לך נתונים מיושנים מהתקנה קודמת של Noise Desktop. אם בא לך להמשיך, הם יימחקו ו–Noise תתחיל מאפס."
   },
   "icu:deleteOldData": {
     "messageformat": "מחיקת נתונים ישנים"
@@ -2370,7 +2370,7 @@
     "messageformat": "נמחק חלקית, יש ללחוץ לפרטים"
   },
   "icu:expiredWarning": {
-    "messageformat": "גרסה זו של Signal Desktop פגה. אנא שדרג אל הגרסה האחרונה כדי להמשיך בשליחת הודעות."
+    "messageformat": "גרסה זו של Noise Desktop פגה. אנא שדרג אל הגרסה האחרונה כדי להמשיך בשליחת הודעות."
   },
   "icu:upgrade": {
     "messageformat": "לחץ כדי ללכת אל signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "אתמול {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "יתכן ש–Signal לא מצליחה לעבד הודעה נכנסת."
+    "messageformat": "יתכן ש–Noise לא מצליחה לעבד הודעה נכנסת."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "גוף ההודעה ארוך מדי."
@@ -2643,13 +2643,13 @@
     "messageformat": "נכשל בעדכון הקבוצה. בדוק את החיבור שלך ונסה שוב."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "לחץ כדי לקשר מחדש את Signal Desktop אל המכשיר הנייד שלך כדי להמשיך בשליחת הודעות."
+    "messageformat": "לחץ כדי לקשר מחדש את Noise Desktop אל המכשיר הנייד שלך כדי להמשיך בשליחת הודעות."
   },
   "icu:unlinked": {
     "messageformat": "לא מקושר"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "יש ללחוץ כדי להירשם מחדש ולהמשיך לשלוח הודעות. Signal Desktop כבר לא רשומה, כנראה בגלל שרשמת את מספר הטלפון שלך ב–Signal על מכשיר אחר."
+    "messageformat": "יש ללחוץ כדי להירשם מחדש ולהמשיך לשלוח הודעות. Noise Desktop כבר לא רשומה, כנראה בגלל שרשמת את מספר הטלפון שלך ב–Signal על מכשיר אחר."
   },
   "icu:unregistered": {
     "messageformat": "ההרשמה כבר לא בתוקף"
@@ -2661,16 +2661,16 @@
     "messageformat": "נסה שוב עדכון"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "לחץ כדי להפעיל מחדש את Signal"
+    "messageformat": "לחץ כדי להפעיל מחדש את Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "לחץ כדי להוריד עדכון"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal לא היה יכול להתעדכן. לחץ כדי לנסות שוב."
+    "messageformat": "Noise לא היה יכול להתעדכן. לחץ כדי לנסות שוב."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "הפעל מחדש את Signal"
+    "messageformat": "הפעל מחדש את Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "התעלם מעדכון"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} שלח לך הודעה שאינה יכולה להיות מעובדת או להיות מוצגת מאחר שהיא משתמשת במאפיין חדש של Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "אתה יכול לבקש מן {contact} לשלוח מחדש הודעה זו כעת כשאתה משתמש בגרסה עדכנית של Signal."
+    "messageformat": "אתה יכול לבקש מן {contact} לשלוח מחדש הודעה זו כעת כשאתה משתמש בגרסה עדכנית של Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "אחד מהמכשירים שלך שלח הודעה שאינה יכולה להיות מעובדת או להיות מוצגת מאחר שהיא משתמשת במאפיין חדש של Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "הודעות עתידיות כמו זאת יסונכרנו כעת כשאתה משתמש בגרסה עדכנית של Signal."
+    "messageformat": "הודעות עתידיות כמו זאת יסונכרנו כעת כשאתה משתמש בגרסה עדכנית של Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "עדכן את Signal"
+    "messageformat": "עדכן את Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "הוצג"
@@ -3867,10 +3867,10 @@
     "messageformat": "שיחת וידאו שלא נענתה"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal עדיין פועלת"
+    "messageformat": "Noise עדיין פועלת"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal תמשיך לפעול באזור ההתראות. אפשר לשנות את זה בהגדרות של Signal."
+    "messageformat": "Noise תמשיך לפעול באזור ההתראות. אפשר לשנות את זה בהגדרות של Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "שיחה קולית נכנסת"
@@ -4227,7 +4227,7 @@
     "messageformat": "גרסת קישור בלתי ידועה"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "קישור זה אינו נתמך ע״י גרסה זו של Signal Desktop."
+    "messageformat": "קישור זה אינו נתמך ע״י גרסה זו של Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "לא ניתן להצטרף לקבוצה"
@@ -5046,7 +5046,7 @@
     "messageformat": "האיש הזה לא משתמש ב־Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop אינו תומך בהתכתבות עם אנשי קשר שאינם של Signal. בקש מהאיש הזה להתקין את Signal עבור חוויה מאובטחת יותר של התכתבות."
+    "messageformat": "Noise Desktop אינו תומך בהתכתבות עם אנשי קשר שאינם של Signal. בקש מהאיש הזה להתקין את Signal עבור חוויה מאובטחת יותר של התכתבות."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "בודק מעמד הרשמה של איש קשר"
@@ -6247,7 +6247,7 @@
     "messageformat": "האם אתה רוצה להשליך שינויים אלו?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "לסגור את Signal ולסיים את השיחה?"
+    "messageformat": "לסגור את Noise ולסיים את השיחה?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "לא עכשיו"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} הושלמו"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "אין לסגור את Signal"
+    "messageformat": "אין לסגור את Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "מקשר מכשיר"
@@ -6857,7 +6857,7 @@
     "messageformat": "לא ניתן לייצא היסטוריית צ'אט"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "לא ניתן לייצא את היסטוריית הצ'אט כי ל–Signal אין הרשאה לכתוב קבצים לדיסק. כדאי לשנות את הרשאות הדיסק או לעדכן את הגדרות המערכת שלך ולנסות לייצא שוב."
+    "messageformat": "לא ניתן לייצא את היסטוריית הצ'אט כי ל–Noise אין הרשאה לכתוב קבצים לדיסק. כדאי לשנות את הרשאות הדיסק או לעדכן את הגדרות המערכת שלך ולנסות לייצא שוב."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "ייצוא גיבוי"
@@ -7445,7 +7445,7 @@
     "messageformat": "הגדרה"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "יש להפעיל מחדש את Signal כדי להחיל את השינויים"
+    "messageformat": "יש להפעיל מחדש את Noise כדי להחיל את השינויים"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "כדי להחליף שפה, יש להפעיל מחדש את האפליקציה."
@@ -7460,13 +7460,13 @@
     "messageformat": "אבטחת מסך"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "למנוע צילומי מסך של Signal במחשב זה לפרטיות מוגברת."
+    "messageformat": "למנוע צילומי מסך של Noise במחשב זה לפרטיות מוגברת."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "להשבית את אבטחת המסך?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "ההשבתה עלולה לאפשר ל–Microsoft Windows ללכוד צילומי מסך של Signal ולהשתמש בהם עבור פיצ׳רים שיתכן שאינם פרטיים."
+    "messageformat": "ההשבתה עלולה לאפשר ל–Microsoft Windows ללכוד צילומי מסך של Noise ולהשתמש בהם עבור פיצ׳רים שיתכן שאינם פרטיים."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "השבת"
@@ -7508,13 +7508,13 @@
     "messageformat": "עדכונים בבדיקה"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal בעדכון"
+    "messageformat": "Noise בעדכון"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "מורידים {currentBytes} מתוך {totalBytes} ({percentage,number,percent})…"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "כדי להמשיך, יש לעדכן את Signal לשולחן העבודה."
+    "messageformat": "כדי להמשיך, יש לעדכן את Noise לשולחן העבודה."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "עדכן"
@@ -7526,19 +7526,19 @@
     "messageformat": "נדרש עדכון"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "כדי להמשיך להשתמש ב–Signal, צריך לעדכן לגרסה האחרונה."
+    "messageformat": "כדי להמשיך להשתמש ב–Noise, צריך לעדכן לגרסה האחרונה."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "הורדה {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "צריך להפעיל מחדש את Signal כדי להתקין את העדכון."
+    "messageformat": "צריך להפעיל מחדש את Noise כדי להתקין את העדכון."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "העדכון של Signal לשולחן עבודה נכשל, אבל יש גרסה חדשה יותר שזמינה. אפשר ללכת אל {downloadUrl} ולהתקין את הגרסה החדשה באופן ידני, ואז ליצור קשר עם התמיכה או להגיש דיווח על באג לגבי בעיה זו."
+    "messageformat": "העדכון של Noise לשולחן עבודה נכשל, אבל יש גרסה חדשה יותר שזמינה. אפשר ללכת אל {downloadUrl} ולהתקין את הגרסה החדשה באופן ידני, ואז ליצור קשר עם התמיכה או להגיש דיווח על באג לגבי בעיה זו."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "לוגו Signal"
+    "messageformat": "לוגו Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "פרטיות שהולכת איתך לכל מקום"
@@ -7569,7 +7569,7 @@
     "messageformat": "יצירת חשבון Signal חדש באמצעות מספר הטלפון שלך."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "לוגו Signal"
+    "messageformat": "לוגו Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "הקודם"
@@ -7962,7 +7962,7 @@
     "messageformat": "נדרש עדכון"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "כדי להמשיך ברישום, צריך לעדכן לגרסה האחרונה של Signal."
+    "messageformat": "כדי להמשיך ברישום, צריך לעדכן לגרסה האחרונה של Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "עדכן"
@@ -7992,7 +7992,7 @@
     "messageformat": "יצירת קשר עם התמיכה"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal לא יכול להיסגר.",
+    "messageformat": "Noise לא יכול להיסגר.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "גרסה חדשה יותר של Signal כבר מותקנת. בטוח שבא לך להמשיך?",
+    "messageformat": "גרסה חדשה יותר של Noise כבר מותקנת. בטוח שבא לך להמשיך?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "ללחוץ על ״{buttonName}״ למטה"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "להפעיל את ״Signal״"
+    "messageformat": "להפעיל את ״Noise״"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "לתת ל–Signal גישה למיקרופון שלך"
+    "messageformat": "לתת ל–Noise גישה למיקרופון שלך"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "לתת ל–Signal גישה למצלמה שלך"
+    "messageformat": "לתת ל–Noise גישה למצלמה שלך"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "מעבר להגדרות"
@@ -8851,13 +8851,13 @@
     "messageformat": "נוצר PIN חדש."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal לשולחן עבודה בקרוב תפסיק לתמוך בגרסת {OS} של המחשב שלך. כדי להמשיך להשתמש ב–Signal, צריך לעדכן את מערכת ההפעלה של המחשב שלך עד {expirationDate}. <learnMoreLink>למידע נוסף</learnMoreLink>"
+    "messageformat": "Noise לשולחן עבודה בקרוב תפסיק לתמוך בגרסת {OS} של המחשב שלך. כדי להמשיך להשתמש ב–Noise, צריך לעדכן את מערכת ההפעלה של המחשב שלך עד {expirationDate}. <learnMoreLink>למידע נוסף</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal לשולחן עבודה כבר לא פועלת על המחשב הזה. כדי לחזור להשתמש ב–Signal לשולחן עבודה, צריך לעדכן את גרסת {OS} של המחשב שלך. <learnMoreLink>למידע נוסף</learnMoreLink>"
+    "messageformat": "Noise לשולחן עבודה כבר לא פועלת על המחשב הזה. כדי לחזור להשתמש ב–Noise לשולחן עבודה, צריך לעדכן את גרסת {OS} של המחשב שלך. <learnMoreLink>למידע נוסף</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal לשולחן עבודה כבר לא פועלת על המחשב הזה. כדי לחזור להשתמש ב–Signal לשולחן עבודה, צריך לעדכן את גרסת {OS} של המחשב שלך."
+    "messageformat": "Noise לשולחן עבודה כבר לא פועלת על המחשב הזה. כדי לחזור להשתמש ב–Noise לשולחן עבודה, צריך לעדכן את גרסת {OS} של המחשב שלך."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "נערך"
@@ -9610,14 +9610,14 @@
     "messageformat": "למחוק את כל הנתונים?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "כל הנתונים הנוכחיים של Signal לשולחן העבודה יימחקו. לאחר מכן, אפשר יהיה לסרוק קוד QR ולהעביר את היסטוריית ההודעות שלך מהטלפון שלך."
+    "messageformat": "כל הנתונים הנוכחיים של Noise לשולחן העבודה יימחקו. לאחר מכן, אפשר יהיה לסרוק קוד QR ולהעביר את היסטוריית ההודעות שלך מהטלפון שלך."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "גרסה זו מכילה מספר של שפצורים קטנים ותיקוני תקלים כדי לשמור על Signal שירוץ באופן חלק.",
+    "messageformat": "גרסה זו מכילה מספר של שפצורים קטנים ותיקוני תקלים כדי לשמור על Noise שירוץ באופן חלק.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "עוד כמה התאמות קטנות, תיקוני באגים ושיפורים. תודה על השימוש ב-Signal!",
+    "messageformat": "עוד כמה התאמות קטנות, תיקוני באגים ושיפורים. תודה על השימוש ב-Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "התאמות קטנות, תיקוני באגים ושיפורי ביצועים. תודה על השימוש ב-Signal!",
+    "messageformat": "התאמות קטנות, תיקוני באגים ושיפורי ביצועים. תודה על השימוש ב-Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

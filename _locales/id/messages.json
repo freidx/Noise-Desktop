@@ -162,10 +162,10 @@
     "messageformat": "Grup tidak dikenal"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Tidak Bisa Buka Signal"
+    "messageformat": "Tidak Bisa Buka Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Untuk mengatasi masalah ini, ikuti panduan pemulihan di halaman dukungan atau hubungi dukungan Signal.\n\nJika Anda ingin langsung memakai Signal, silakan hapus data dan hubungkan kembali desktop ini. Nanti akan ada opsi mentransfer riwayat pesan dari ponsel Anda."
+    "messageformat": "Untuk mengatasi masalah ini, ikuti panduan pemulihan di halaman dukungan atau hubungi dukungan Noise.\n\nJika Anda ingin langsung memakai Noise, silakan hapus data dan hubungkan kembali desktop ini. Nanti akan ada opsi mentransfer riwayat pesan dari ponsel Anda."
   },
   "icu:databaseError": {
     "messageformat": "Kesalahan Database"
@@ -177,10 +177,10 @@
     "messageformat": "Hapus Permanen Semua Data"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Semua riwayat pesan dan media Anda akan dihapus permanen dari perangkat ini. Tindakan ini tidak akan menghapus data apa pun dari ponsel Anda.\n\nAnda bisa memakai Signal di perangkat ini setelah menghubungkannya lagi. Nanti akan ada opsi mentransfer riwayat pesan dari ponsel Anda."
+    "messageformat": "Semua riwayat pesan dan media Anda akan dihapus permanen dari perangkat ini. Tindakan ini tidak akan menghapus data apa pun dari ponsel Anda.\n\nAnda bisa memakai Noise di perangkat ini setelah menghubungkannya lagi. Nanti akan ada opsi mentransfer riwayat pesan dari ponsel Anda."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Versi basis data Anda tidak cocok dengan versi Signal ini. Pastikan Anda membuka Signal versi terbaru di komputer Anda."
+    "messageformat": "Versi basis data Anda tidak cocok dengan versi Noise ini. Pastikan Anda membuka Noise versi terbaru di komputer Anda."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Tidak dapat mengakses kunci enkripsi database karena backend keyring enkripsi OS telah berubah dari {previousBackend} menjadi {currentBackend}. Ini dapat terjadi jika lingkungan desktop diganti, misalnya antara GNOME dan KDE.\n\nHarap ganti ke lingkungan desktop sebelumnya."
@@ -231,7 +231,7 @@
     "messageformat": "Tampilkan Semua"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Keluar dari Signal"
+    "messageformat": "Keluar dari Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Urungkan"
@@ -888,7 +888,7 @@
     "messageformat": "Pembuat Paket Stiker"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Tentang Signal Desktop"
+    "messageformat": "Tentang Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Berbagi layar"
@@ -906,7 +906,7 @@
     "messageformat": "Keluar"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Cari"
@@ -960,7 +960,7 @@
     "messageformat": "Cari berdasarkan nomor telepon"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Selamat datang di Signal"
+    "messageformat": "Selamat datang di Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Lihat {whatsNew} pada pembaruan ini"
@@ -1032,16 +1032,16 @@
     "messageformat": "Anda"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Untuk mengirimkan pesan suara, izinkan Signal Desktop mengakses mikrofon Anda."
+    "messageformat": "Untuk mengirimkan pesan suara, izinkan Noise Desktop mengakses mikrofon Anda."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Untuk melakukan panggilan, Anda harus mengizinkan Signal Desktop mengakses mikrofon Anda."
+    "messageformat": "Untuk melakukan panggilan, Anda harus mengizinkan Noise Desktop mengakses mikrofon Anda."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Untuk panggilan video, Anda harus mengizinkan Signal Desktop mengakses kamera Anda."
+    "messageformat": "Untuk panggilan video, Anda harus mengizinkan Noise Desktop mengakses kamera Anda."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Izinkan Signal Desktop mengakses kamera Anda."
+    "messageformat": "Izinkan Noise Desktop mengakses kamera Anda."
   },
   "icu:allowAccess": {
     "messageformat": "Izinkan Akses"
@@ -1068,13 +1068,13 @@
     "messageformat": "Dibisukan"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal tidak dapat diperbarui. <retryUpdateButton>Coba lagi perbarui</retryUpdateButton> atau buka {url} untuk instal secara manual. Lalu, <contactSupportLink>hubungi dukungan</contactSupportLink> untuk menyampaikan masalah ini"
+    "messageformat": "Noise tidak dapat diperbarui. <retryUpdateButton>Coba lagi perbarui</retryUpdateButton> atau buka {url} untuk instal secara manual. Lalu, <contactSupportLink>hubungi dukungan</contactSupportLink> untuk menyampaikan masalah ini"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal tidak dapat diperbarui. Buka {url} untuk menginstal secara manual. Lalu, <contactSupportLink>hubungi dukungan</contactSupportLink> untuk menyampaikan masalah ini"
+    "messageformat": "Noise tidak dapat diperbarui. Buka {url} untuk menginstal secara manual. Lalu, <contactSupportLink>hubungi dukungan</contactSupportLink> untuk menyampaikan masalah ini"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop sepertinya berada di karantina macOS dan tidak dapat melakukan pembaruan otomatis. Coba pindahkan {app} ke {folder} melalui Finder."
+    "messageformat": "Noise Desktop sepertinya berada di karantina macOS dan tidak dapat melakukan pembaruan otomatis. Coba pindahkan {app} ke {folder} melalui Finder."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Terjadi kesalahan tak terduga.</paragraph><paragraph>Mohon coba lagi.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal tidak dapat menghubungkan perangkat ini menggunakan jaringan Anda saat ini."
+    "messageformat": "Noise tidak dapat menghubungkan perangkat ini menggunakan jaringan Anda saat ini."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Coba lagi"
@@ -1665,7 +1665,7 @@
     "messageformat": "Hapus semua data?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Anda mencoba menghubungkan akun Signal yang berbeda ke desktop ini. Jika dilanjutkan, semua data yang saat ini ada di Signal Desktop akan dihapus."
+    "messageformat": "Anda mencoba menghubungkan akun Signal yang berbeda ke desktop ini. Jika dilanjutkan, semua data yang saat ini ada di Noise Desktop akan dihapus."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Lanjutkan"
@@ -1875,7 +1875,7 @@
     "messageformat": "Verifikasi kunci otomatis"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Jika diaktifkan, Signal akan mencoba memverifikasi enkripsi chat 1:1 secara otomatis."
+    "messageformat": "Jika diaktifkan, Noise akan mencoba memverifikasi enkripsi chat 1:1 secara otomatis."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Pelajari Selengkapnya"
@@ -1893,7 +1893,7 @@
     "messageformat": "Maaf, Anda menautkan perangkat terlalu banyak. Coba hapus sebagian."
   },
   "icu:installTooOld": {
-    "messageformat": "Perbarui Signal di perangkat ini untuk menautkan ponsel Anda."
+    "messageformat": "Perbarui Noise di perangkat ini untuk menautkan ponsel Anda."
   },
   "icu:installErrorHeader": {
     "messageformat": "Sesuatu berjalan keliru!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Menghubungkan ulang…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Koneksi Anda terputus. Signal sedang menghubungkan kembali."
+    "messageformat": "Koneksi Anda terputus. Noise sedang menghubungkan kembali."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal sedang menunjukkan layar {window}"
+    "messageformat": "Noise sedang menunjukkan layar {window}"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Berbagi layar Signal saat ini aktif"
+    "messageformat": "Berbagi layar Noise saat ini aktif"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Menghubungkan ulang…"
@@ -2208,7 +2208,7 @@
     "messageformat": "Perizinan diperlukan"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal memerlukan perizinan untuk mengakses perekam layar komputer Anda."
+    "messageformat": "Noise memerlukan perizinan untuk mengakses perekam layar komputer Anda."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Pergi ke Preferensi Sistem"
@@ -2217,7 +2217,7 @@
     "messageformat": "Klik pada ikon kunci pada bagian bawah kiri dan masukkan kata sandi kompiuter Anda."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Pada bagian kanan, periksa kotak di samping Signal. Jika Anda tidak melihat Signal di dalam daftar, klik + untuk menambahkannya."
+    "messageformat": "Pada bagian kanan, periksa kotak di samping Noise. Jika Anda tidak melihat Noise di dalam daftar, klik + untuk menambahkannya."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Buka Preferensi Sistem"
@@ -2247,10 +2247,10 @@
     "messageformat": "Menampilkan popover format teks saat teks dipilih"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Pengecek ejaan aktif saat Signal diaktifkan kembali."
+    "messageformat": "Pengecek ejaan aktif saat Noise diaktifkan kembali."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Pengecek ejaan akan dimatikan saat Signal dinyalakan kembali."
+    "messageformat": "Pengecek ejaan akan dimatikan saat Noise dinyalakan kembali."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Kecilkan ke baki sistem"
@@ -2274,7 +2274,7 @@
     "messageformat": "Hapus semua data?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Hapus semua data dan pesan dari versi Signal Desktop ini? Akun Signal dan data di ponsel Anda atau perangkat terhubung lainnya tidak akan dihapus."
+    "messageformat": "Hapus semua data dan pesan dari versi Noise Desktop ini? Akun Signal dan data di ponsel Anda atau perangkat terhubung lainnya tidak akan dihapus."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Memutus koneksi dan menghapus semua data …"
@@ -2313,7 +2313,7 @@
     "messageformat": "Hapus"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Anda menyimpan data lama dari instalasi Signal Desktop sebelumnya. Jika Anda memilih untuk lanjut, data tersebut akan dihapus dan Anda harus memulai dari awal."
+    "messageformat": "Anda menyimpan data lama dari instalasi Noise Desktop sebelumnya. Jika Anda memilih untuk lanjut, data tersebut akan dihapus dan Anda harus memulai dari awal."
   },
   "icu:deleteOldData": {
     "messageformat": "Hapus Data Lama"
@@ -2370,7 +2370,7 @@
     "messageformat": "Terhapus sebagian, klik untuk detailnya"
   },
   "icu:expiredWarning": {
-    "messageformat": "Versi Signal Desktop ini telah kedaluwarsa. Mohom memutakhirkan ke versi terbaru untuk melanjutkan pengiriman pesan."
+    "messageformat": "Versi Noise Desktop ini telah kedaluwarsa. Mohom memutakhirkan ke versi terbaru untuk melanjutkan pengiriman pesan."
   },
   "icu:upgrade": {
     "messageformat": "Klik untuk pergi ke signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "Kemarin {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal mungkin gagal memproses pesan masuk."
+    "messageformat": "Noise mungkin gagal memproses pesan masuk."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Pesan terlalu panjang."
@@ -2643,13 +2643,13 @@
     "messageformat": "Gagal memperbarui grup. Periksa koneksi Anda dan coba lagi."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Klik untuk menyambungkan ulang Signal Desktop dengan perangkat seluler Anda untuk melanjutkan bertukar pesan."
+    "messageformat": "Klik untuk menyambungkan ulang Noise Desktop dengan perangkat seluler Anda untuk melanjutkan bertukar pesan."
   },
   "icu:unlinked": {
     "messageformat": "Tidak tersambung"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Klik untuk mendaftarkan ulang dan lanjut berkirim pesan. Signal Desktop tidak terdaftar, kemungkinan karena Anda mendaftarkan nomor telepon Anda di Signal pada perangkat lain."
+    "messageformat": "Klik untuk mendaftarkan ulang dan lanjut berkirim pesan. Noise Desktop tidak terdaftar, kemungkinan karena Anda mendaftarkan nomor telepon Anda di Signal pada perangkat lain."
   },
   "icu:unregistered": {
     "messageformat": "Sudah tidak terdaftar"
@@ -2661,16 +2661,16 @@
     "messageformat": "Ulangi pembaruan"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Klik untuk memulai ulang Signal"
+    "messageformat": "Klik untuk memulai ulang Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Klik untuk mengunduh pembaruan"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal tidak dapat melakukan pembaruan. Klik untuk mencoba lagi."
+    "messageformat": "Noise tidak dapat melakukan pembaruan. Klik untuk mencoba lagi."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Mulai ulang Signal"
+    "messageformat": "Mulai ulang Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Lewati pembaruan"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} mengirimkan Anda pesan yang tidak dapat diproses atau ditampilkan karena menggunakan fitur baru Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Anda dapat meminta {contact} untuk mengirim ulang pesan ini saat Anda menggunakan versi Signal terbaru."
+    "messageformat": "Anda dapat meminta {contact} untuk mengirim ulang pesan ini saat Anda menggunakan versi Noise terbaru."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Salah satu perangkat Anda mengirimkan pesan yang tidak dapat diproses atau ditampilkan karena menggunakan fitur baru Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Pesan-pesan seperti ini selanjutnya akan disinkronisasi saat Anda menggunakan versi Signal terbaru."
+    "messageformat": "Pesan-pesan seperti ini selanjutnya akan disinkronisasi saat Anda menggunakan versi Noise terbaru."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Perbarui Signal"
+    "messageformat": "Perbarui Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Dilihat"
@@ -3867,10 +3867,10 @@
     "messageformat": "Panggilan video tidak terjawab"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal masih berjalan"
+    "messageformat": "Noise masih berjalan"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal akan terus berjalan di area notifikasi. Anda dapat mengubahnya di pengaturan Signal."
+    "messageformat": "Noise akan terus berjalan di area notifikasi. Anda dapat mengubahnya di pengaturan Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Panggilan suara masuk"
@@ -4227,7 +4227,7 @@
     "messageformat": "Versi tautan tidak diketahui"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Tautan ini tidak didukung oleh Signal Desktop versi ini."
+    "messageformat": "Tautan ini tidak didukung oleh Noise Desktop versi ini."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Tidak Dapat Bergabung Grup"
@@ -5046,7 +5046,7 @@
     "messageformat": "Orang ini tidak menggunakan Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop tidak mendukung pertukaran pesan ke kontak yang tidak menggunakan Signal. Minta orang ini memasang Signal untuk pengalaman bertukar pesan yang lebih aman."
+    "messageformat": "Noise Desktop tidak mendukung pertukaran pesan ke kontak yang tidak menggunakan Signal. Minta orang ini memasang Signal untuk pengalaman bertukar pesan yang lebih aman."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Memeriksa status pendaftaran kontak"
@@ -6247,7 +6247,7 @@
     "messageformat": "Anda ingin membatalkan perubahan ini?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Tutup Signal dan akhiri panggilan?"
+    "messageformat": "Tutup Noise dan akhiri panggilan?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Jangan Sekarang"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} selesai"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Jangan tutup Signal"
+    "messageformat": "Jangan tutup Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Menghubungkan perangkat"
@@ -6857,7 +6857,7 @@
     "messageformat": "Tidak dapat mengekspor riwayat chat"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Riwayat chat Anda tidak dapat diekspor karena Signal tidak memiliki izin untuk menulis file ke disk. Coba ubah izin disk Anda atau perbarui pengaturan sistem dan kemudian ekspor lagi."
+    "messageformat": "Riwayat chat Anda tidak dapat diekspor karena Noise tidak memiliki izin untuk menulis file ke disk. Coba ubah izin disk Anda atau perbarui pengaturan sistem dan kemudian ekspor lagi."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Mengekspor cadangan"
@@ -7445,7 +7445,7 @@
     "messageformat": "Atur"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Mulai ulang Signal untuk menerapkan"
+    "messageformat": "Mulai ulang Noise untuk menerapkan"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Untuk mengubah bahasa, aplikasi perlu dimulai ulang."
@@ -7460,13 +7460,13 @@
     "messageformat": "Keamanan layar"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Cegah pengambilan tangkapan layar Signal di komputer ini, sebagai langkah privasi tambahan."
+    "messageformat": "Cegah pengambilan tangkapan layar Noise di komputer ini, sebagai langkah privasi tambahan."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Nonaktifkan keamanan layar?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Jika dinonaktifkan, Microsoft Windows bisa mengambil tangkapan layar Signal dan menggunakannya untuk fitur-fitur yang mungkin tidak privat."
+    "messageformat": "Jika dinonaktifkan, Microsoft Windows bisa mengambil tangkapan layar Noise dan menggunakannya untuk fitur-fitur yang mungkin tidak privat."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Nonaktifkan"
@@ -7508,13 +7508,13 @@
     "messageformat": "Memeriksa pembaruan"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Memperbarui Signal"
+    "messageformat": "Memperbarui Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Mengunduh {currentBytes} dari {totalBytes} ({percentage,number,percent}) …"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Perbarui Signal Desktop untuk melanjutkan."
+    "messageformat": "Perbarui Noise Desktop untuk melanjutkan."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Perbarui"
@@ -7526,19 +7526,19 @@
     "messageformat": "Diperlukan Pembaruan"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Untuk terus menggunakan Signal, Anda harus memperbarui aplikasi ke versi terbaru."
+    "messageformat": "Untuk terus menggunakan Noise, Anda harus memperbarui aplikasi ke versi terbaru."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Unduh {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Mulai ulang Signal untuk menginstal pembaruan."
+    "messageformat": "Mulai ulang Noise untuk menginstal pembaruan."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop gagal memperbarui, tetapi ada versi baru yang tersedia. Buka {downloadUrl} dan instal versi baru secara manual, lalu hubungi dukungan atau laporkan bug tentang masalah ini."
+    "messageformat": "Noise Desktop gagal memperbarui, tetapi ada versi baru yang tersedia. Buka {downloadUrl} dan instal versi baru secara manual, lalu hubungi dukungan atau laporkan bug tentang masalah ini."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Privasi terjaga di mana saja."
@@ -7569,7 +7569,7 @@
     "messageformat": "Buat akun Signal baru dengan nomor telepon Anda."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Kembali"
@@ -7962,7 +7962,7 @@
     "messageformat": "Diperlukan pembaruan"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Untuk melanjutkan registrasi, perbarui Signal ke versi terbaru."
+    "messageformat": "Untuk melanjutkan registrasi, perbarui Noise ke versi terbaru."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Perbarui"
@@ -7992,7 +7992,7 @@
     "messageformat": "Hubungi tim dukungan"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal tidak dapat ditutup.",
+    "messageformat": "Noise tidak dapat ditutup.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Versi Signal yang lebih baru telah diinstal. Anda yakin ingin melanjutkan?",
+    "messageformat": "Versi Noise yang lebih baru telah diinstal. Anda yakin ingin melanjutkan?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Klik \"{buttonName}\" di bawah ini"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Aktifkan \"Signal\""
+    "messageformat": "Aktifkan \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Aktifkan akses mikrofon untuk Signal"
+    "messageformat": "Aktifkan akses mikrofon untuk Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Aktifkan akses kamera untuk Signal"
+    "messageformat": "Aktifkan akses kamera untuk Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Buka pengaturan"
@@ -8851,13 +8851,13 @@
     "messageformat": "PIN baru dibuat."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Dalam waktu dekat, Signal Desktop tidak akan lagi mendukung versi {OS} di komputer Anda. Agar bisa terus menggunakan Signal, perbarui sistem operasi komputer Anda paling lambat {expirationDate}. <learnMoreLink>Selengkapnya</learnMoreLink>"
+    "messageformat": "Dalam waktu dekat, Noise Desktop tidak akan lagi mendukung versi {OS} di komputer Anda. Agar bisa terus menggunakan Noise, perbarui sistem operasi komputer Anda paling lambat {expirationDate}. <learnMoreLink>Selengkapnya</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop sudah tidak berfungsi di komputer ini. Untuk menggunakan Signal Desktop lagi, perbarui versi {OS} komputer Anda. <learnMoreLink>Selengkapnya</learnMoreLink>"
+    "messageformat": "Noise Desktop sudah tidak berfungsi di komputer ini. Untuk menggunakan Noise Desktop lagi, perbarui versi {OS} komputer Anda. <learnMoreLink>Selengkapnya</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop sudah tidak berfungsi di komputer ini. Untuk menggunakan Signal Desktop lagi, perbarui versi {OS} komputer Anda."
+    "messageformat": "Noise Desktop sudah tidak berfungsi di komputer ini. Untuk menggunakan Noise Desktop lagi, perbarui versi {OS} komputer Anda."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Diedit"
@@ -9610,14 +9610,14 @@
     "messageformat": "Hapus semua data?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Semua data yang saat ini ada di Signal Desktop akan dihapus. Setelah itu, Anda bisa memindai kode QR dan mentransfer riwayat pesan dari ponsel."
+    "messageformat": "Semua data yang saat ini ada di Noise Desktop akan dihapus. Setelah itu, Anda bisa memindai kode QR dan mentransfer riwayat pesan dari ponsel."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Versi ini mengandung sejumlah perubahan kecil dan perbaikan bug agar Signal tetap berjalan lancar.",
+    "messageformat": "Versi ini mengandung sejumlah perubahan kecil dan perbaikan bug agar Noise tetap berjalan lancar.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Tambahan penyesuaian kecil, perbaikan bug, dan peningkatan performa. Terima kasih telah menggunakan Signal!",
+    "messageformat": "Tambahan penyesuaian kecil, perbaikan bug, dan peningkatan performa. Terima kasih telah menggunakan Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Tambahan penyesuaian kecil, perbaikan bug, dan peningkatan performa. Terima kasih telah menggunakan Signal!",
+    "messageformat": "Tambahan penyesuaian kecil, perbaikan bug, dan peningkatan performa. Terima kasih telah menggunakan Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

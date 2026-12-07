@@ -6,6 +6,7 @@ import type { JSX } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { useEscapeHandling } from '../hooks/useEscapeHandling.dom.ts';
 import { tw } from '../axo/tw.dom.tsx';
+import { PROJECT_URL } from '../types/support.std.ts';
 
 export type AboutProps = Readonly<{
   closeAbout: () => unknown;
@@ -48,11 +49,11 @@ export function About({
         <div className="About__Body">{env}</div>
         <br />
         <div>
-          <a href="https://signal.org">signal.org</a>
+          <a href={PROJECT_URL}>{PROJECT_URL.replace('https://', '')}</a>
         </div>
         <br />
         <div>
-          <a href="https://github.com/signalapp/Signal-Desktop/blob/main/ACKNOWLEDGMENTS.md">
+          <a href={`${PROJECT_URL}/blob/main/ACKNOWLEDGMENTS.md`}>
             {i18n('icu:softwareAcknowledgments')}
           </a>
         </div>
@@ -60,7 +61,7 @@ export function About({
           <a href="https://signal.org/legal">{i18n('icu:privacyPolicy')}</a>
         </div>
         <div className={tw('text-secondary')}>
-          {i18n('icu:signalNonProfit')}
+          {i18n('icu:unofficialForkNotice')}
         </div>
       </div>
     </div>

@@ -44,7 +44,7 @@ import { setup as setupCrashReports } from './crashReports.main.ts';
 import { setup as setupSpellChecker } from './spell_check.main.ts';
 import { getDNSFallback } from './dns-fallback.main.ts';
 import { redactAll, addSensitivePath } from './privacy.main.ts';
-import { createSupportUrl } from '../ts/util/createSupportUrl.std.ts';
+import { PROJECT_ISSUES_URL } from '../ts/types/support.std.ts';
 import { missingCaseError } from '../ts/util/missingCaseError.std.ts';
 import { strictAssert } from '../ts/util/assert.std.ts';
 import { drop } from '../ts/util/drop.std.ts';
@@ -1311,7 +1311,7 @@ const TEN_MINUTES = 10 * 60 * 1000;
 setTimeout(readyForUpdates, TEN_MINUTES);
 
 function openContactUs() {
-  drop(shell.openExternal(createSupportUrl({ locale: app.getLocale() })));
+  drop(shell.openExternal(PROJECT_ISSUES_URL));
 }
 
 function openJoinTheBeta() {

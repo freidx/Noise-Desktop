@@ -162,10 +162,10 @@
     "messageformat": "Bilinməyən qrup"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal-ı açmaq mümkün deyil"
+    "messageformat": "Noise-ı açmaq mümkün deyil"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Problemin həllinə kömək etmək üçün dəstək səhifəsində bərpa etmə təlimatlarına əməl edin və ya Signal dəstək komandası ilə əlaqə saxlayın.\n\nDərhal Signal-dan istifadə etməlisinizsə, məlumatlarınızı silib bu masaüstünə təkrar qoşula bilərsiniz. Mesaj tarixçəsini telefonunuzdan köçürmə seçiminiz olacaq."
+    "messageformat": "Problemin həllinə kömək etmək üçün dəstək səhifəsində bərpa etmə təlimatlarına əməl edin və ya Noise dəstək komandası ilə əlaqə saxlayın.\n\nDərhal Noise-dan istifadə etməlisinizsə, məlumatlarınızı silib bu masaüstünə təkrar qoşula bilərsiniz. Mesaj tarixçəsini telefonunuzdan köçürmə seçiminiz olacaq."
   },
   "icu:databaseError": {
     "messageformat": "Verilənlər bazası xətası"
@@ -177,10 +177,10 @@
     "messageformat": "Bütün məlumatları daimi olaraq sil"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Bütün mesaj tarixçəniz və media faylı bu cihazdan daimi olaraq silinəcək. Bu əməliyyat telefonunuzdan heç bir verilənləri silməyəcək.\n\nSignal-ı bu cihazda yenidən əlaqələndirdikdən sonra ondan istifadə edə bilərsiniz. Mesaj tarixçəsini telefonunuzdan köçürmə seçiminiz olacaq."
+    "messageformat": "Bütün mesaj tarixçəniz və media faylı bu cihazdan daimi olaraq silinəcək. Bu əməliyyat telefonunuzdan heç bir verilənləri silməyəcək.\n\nNoise-ı bu cihazda yenidən əlaqələndirdikdən sonra ondan istifadə edə bilərsiniz. Mesaj tarixçəsini telefonunuzdan köçürmə seçiminiz olacaq."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Məlumat bazanızın versiyası Signal-ın bu versiyasına uyğun gəlmir. Kompüterinizdə Signal-ın ən son versiyasını açdığınızdan əmin olun."
+    "messageformat": "Məlumat bazanızın versiyası Noise-ın bu versiyasına uyğun gəlmir. Kompüterinizdə Noise-ın ən son versiyasını açdığınızdan əmin olun."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "ƏS şifrələmə açarının arxa ucu {previousBackend} -dan {currentBackend} -a dəyişdiyi üçün məlumat bazasının şifrələmə açarına giriş mümkün deyil. Misal üçün masaüstü mühiti GNOME və KDE arasında dəyişdikdə bu baş verə bilər.\n\nƏvvəlki masaüstü mühitinə keçin."
@@ -231,7 +231,7 @@
     "messageformat": "Hamısını göstər"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal-dan çıx"
+    "messageformat": "Noise-dan çıx"
   },
   "icu:editMenuUndo": {
     "messageformat": "Geri al"
@@ -888,7 +888,7 @@
     "messageformat": "Stiker paketi hazırlayıcı"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal Masaüstü haqqında"
+    "messageformat": "Noise Masaüstü haqqında"
   },
   "icu:screenShareWindow": {
     "messageformat": "Ekran paylaşımı"
@@ -906,7 +906,7 @@
     "messageformat": "Çıx"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Masaüstü"
+    "messageformat": "Noise Masaüstü"
   },
   "icu:search": {
     "messageformat": "Axtar"
@@ -960,7 +960,7 @@
     "messageformat": "Telefon nömrəsinə görə tap"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Signal-a xoş gəldiniz"
+    "messageformat": "Noise-a xoş gəldiniz"
   },
   "icu:whatsNew": {
     "messageformat": "Bu yeniləmədə {whatsNew} baxın"
@@ -1032,16 +1032,16 @@
     "messageformat": "Siz"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Səsli mesaj göndərmək üçün \"Signal Masaüstü\"nün cihazın mikrofonuna daxil olmasına icazə verin."
+    "messageformat": "Səsli mesaj göndərmək üçün \"Noise Masaüstü\"nün cihazın mikrofonuna daxil olmasına icazə verin."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Zəng etmək üçün, \"Signal Masaüstü\"nün mikrofonunuza müraciətinə icazə verməlisiniz."
+    "messageformat": "Zəng etmək üçün, \"Noise Masaüstü\"nün mikrofonunuza müraciətinə icazə verməlisiniz."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Görüntülü zəng etmək üçün, \"Signal Masaüstü\"nün kameranıza müraciətinə icazə verməlisiniz."
+    "messageformat": "Görüntülü zəng etmək üçün, \"Noise Masaüstü\"nün kameranıza müraciətinə icazə verməlisiniz."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Signal Desktop-a cihaz kamerasına giriş icazəsi verin."
+    "messageformat": "Noise Desktop-a cihaz kamerasına giriş icazəsi verin."
   },
   "icu:allowAccess": {
     "messageformat": "Müraciətə icazə ver"
@@ -1068,13 +1068,13 @@
     "messageformat": "Səssizdə"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal-ı yeniləmək mümkün olmadı. <retryUpdateButton>Təkrar yeniləməyə cəhd edin</retryUpdateButton> və ya əl ilə quraşdırmaq üçün {url} keçidinə daxil olun. Daha sonra isə bu problemlə bağlı <contactSupportLink>dəstək xidməti ilə əlaqə</contactSupportLink> saxlayın"
+    "messageformat": "Noise-ı yeniləmək mümkün olmadı. <retryUpdateButton>Təkrar yeniləməyə cəhd edin</retryUpdateButton> və ya əl ilə quraşdırmaq üçün {url} keçidinə daxil olun. Daha sonra isə bu problemlə bağlı <contactSupportLink>dəstək xidməti ilə əlaqə</contactSupportLink> saxlayın"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal-ı yeniləmək mümkün olmadı. Əl ilə quraşdırmaq üçün {url} keçidinə daxil olun. Daha sonra isə bu problemlə bağlı <contactSupportLink>dəstək xidməti ilə əlaqə</contactSupportLink> saxlayın"
+    "messageformat": "Noise-ı yeniləmək mümkün olmadı. Əl ilə quraşdırmaq üçün {url} keçidinə daxil olun. Daha sonra isə bu problemlə bağlı <contactSupportLink>dəstək xidməti ilə əlaqə</contactSupportLink> saxlayın"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Masaüstü, böyük ehtimalla macOS karantinindədir və avtomatik yenilənə bilməyəcək. Zəhmət olmasa Finder ilə {app} tətbiqini {folder} qovluğuna köçürün."
+    "messageformat": "Noise Masaüstü, böyük ehtimalla macOS karantinindədir və avtomatik yenilənə bilməyəcək. Zəhmət olmasa Finder ilə {app} tətbiqini {folder} qovluğuna köçürün."
   },
   "icu:ok": {
     "messageformat": "Oldu"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Gözlənilməz bir xəta baş verdi.</paragraph> <paragraph>Yenidən cəhd edin.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal cari şəbəkənizdən istifadə edərək bu cihaza qoşula bilmir."
+    "messageformat": "Noise cari şəbəkənizdən istifadə edərək bu cihaza qoşula bilmir."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Yenidən sına"
@@ -1665,7 +1665,7 @@
     "messageformat": "Bütün verilənlər silinsin?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Siz fərqli bir Signal hesabını bu masaüstü ilə əlaqələndirməyə cəhd edirsiniz. Davam etsəniz, hazırda Signal Desktop-da olan bütün verilənlər silinəcək."
+    "messageformat": "Siz fərqli bir Signal hesabını bu masaüstü ilə əlaqələndirməyə cəhd edirsiniz. Davam etsəniz, hazırda Noise Desktop-da olan bütün verilənlər silinəcək."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Davam et"
@@ -1875,7 +1875,7 @@
     "messageformat": "Avtomatik şifrə yoxlaması"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Aktivləşdirildikdə, Signal birə-bir çatların şifrələməsini avtomatik yoxlamağa cəhd edəcək."
+    "messageformat": "Aktivləşdirildikdə, Noise birə-bir çatların şifrələməsini avtomatik yoxlamağa cəhd edəcək."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Daha ətraflı"
@@ -1893,7 +1893,7 @@
     "messageformat": "Təəssüf ki, həddən çox cihazla əlaqə əlaqələndirdiniz. Bəzilərini çıxartmağa çalışın"
   },
   "icu:installTooOld": {
-    "messageformat": "Telefonunuzu əlaqələndirmək üçün bu cihazda Signal-ı yeniləyin."
+    "messageformat": "Telefonunuzu əlaqələndirmək üçün bu cihazda Noise-ı yeniləyin."
   },
   "icu:installErrorHeader": {
     "messageformat": "Nəsə səhv getdi!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Yenidən bağlantı qurulur..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Bağlantını itirdiniz. Signal yenidən qoşulur."
+    "messageformat": "Bağlantını itirdiniz. Noise yenidən qoşulur."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal, {window} pəncərəsini paylaşır."
+    "messageformat": "Noise, {window} pəncərəsini paylaşır."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal ekran paylaşımı aktivdir"
+    "messageformat": "Noise ekran paylaşımı aktivdir"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Yenidən bağlantı qurulur..."
@@ -2208,7 +2208,7 @@
     "messageformat": "İcazə lazımdır"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal-ın, kompüterin ekranının yazılmasına müraciət etməsi üçün icazəyə ehtiyacı var."
+    "messageformat": "Noise-ın, kompüterin ekranının yazılmasına müraciət etməsi üçün icazəyə ehtiyacı var."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Sistem tərcihlərinə get"
@@ -2217,7 +2217,7 @@
     "messageformat": "Sol altdakı kilid nişanına klikləyin və kompüterinizin şifrəsini daxil edin."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Sağda, Signal-ın yanındakı qutunu işarələyin. Siyahıda Signal-ı görmürsünüzsə, əlavə etmək üçün \"+\" nişanına klikləyin."
+    "messageformat": "Sağda, Noise-ın yanındakı qutunu işarələyin. Siyahıda Noise-ı görmürsünüzsə, əlavə etmək üçün \"+\" nişanına klikləyin."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Sistem tərcihlərini aç"
@@ -2247,10 +2247,10 @@
     "messageformat": "Mətni seçdikdən sonra formatlama menyusunu açın"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Yazı yoxlanışı, Signal növbəti dəfə başladılanda fəallaşdırılacaq."
+    "messageformat": "Yazı yoxlanışı, Noise növbəti dəfə başladılanda fəallaşdırılacaq."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Yazı yoxlanışı, Signal növbəti dəfə başladılanda sıradan çıxarılacaq."
+    "messageformat": "Yazı yoxlanışı, Noise növbəti dəfə başladılanda sıradan çıxarılacaq."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Sistem sətrinə kiçilt"
@@ -2274,7 +2274,7 @@
     "messageformat": "Bütün verilənlər silinsin?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal Desktop-un bu versiyasından bütün verilənlər və mesajlar silinsin? Signal hesabınız və telefonunuzdakı verilənlər, yaxud da əlaqələndirilmiş digər cihazlar silinməyəcək."
+    "messageformat": "Noise Desktop-un bu versiyasından bütün verilənlər və mesajlar silinsin? Signal hesabınız və telefonunuzdakı verilənlər, yaxud da əlaqələndirilmiş digər cihazlar silinməyəcək."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Bağlantı kəsilir və bütün verilənlər silinir…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Sil"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "\"Signal Masaüstü\"nün əvvəlki quraşdırmasından qalma köhnə verilənləriniz var. \"Davam et\"i seçsəniz, bu verilənlər silinəcək və sıfırdan başlayacaqsınız."
+    "messageformat": "\"Noise Masaüstü\"nün əvvəlki quraşdırmasından qalma köhnə verilənləriniz var. \"Davam et\"i seçsəniz, bu verilənlər silinəcək və sıfırdan başlayacaqsınız."
   },
   "icu:deleteOldData": {
     "messageformat": "Köhnə verilənləri sil"
@@ -2370,7 +2370,7 @@
     "messageformat": "Qismən silindi, təfərrüatlar üçün klikləyin"
   },
   "icu:expiredWarning": {
-    "messageformat": "\"Signal Masaüstü\"nün bu versiyasının istifadə müddəti bitib. Zəhmət olmasa mesajlaşmağa davam etmək üçün son versiyaya yüksəldin."
+    "messageformat": "\"Noise Masaüstü\"nün bu versiyasının istifadə müddəti bitib. Zəhmət olmasa mesajlaşmağa davam etmək üçün son versiyaya yüksəldin."
   },
   "icu:upgrade": {
     "messageformat": "signal.org/download ünvanına getmək üçün klikləyin"
@@ -2415,7 +2415,7 @@
     "messageformat": "Dünən {time} radələrində"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal gələn mesajı emal edə bilmir."
+    "messageformat": "Noise gələn mesajı emal edə bilmir."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Mesaj gövdəsi çox uzundur."
@@ -2643,13 +2643,13 @@
     "messageformat": "Bu qrup yenilənmədi. İnternet bağlantınızı yoxlayıb yenidən sınayın."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Mesajlaşmağa davam etmək üçün Signal Masaüstü ilə cihazınızı əlaqələndirmək üçün klikləyin."
+    "messageformat": "Mesajlaşmağa davam etmək üçün Noise Masaüstü ilə cihazınızı əlaqələndirmək üçün klikləyin."
   },
   "icu:unlinked": {
     "messageformat": "Əlaqə kəsildi"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Yenidən qeydiyyatdan keçmək və mesajlaşmaq üçün klikləyin. Ehtimal ki, telefon nömrəniz fərqli bir cihazda Signal qeydiyyatına alındığı üçün Signal Desktop-da qeydiyyatda deyilsiniz."
+    "messageformat": "Yenidən qeydiyyatdan keçmək və mesajlaşmaq üçün klikləyin. Ehtimal ki, telefon nömrəniz fərqli bir cihazda Signal qeydiyyatına alındığı üçün Noise Desktop-da qeydiyyatda deyilsiniz."
   },
   "icu:unregistered": {
     "messageformat": "Artıq qeydiyyatda deyilsiniz"
@@ -2661,16 +2661,16 @@
     "messageformat": "Yenidən sınayın"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Signal-ı yenidən başlatmaq üçün klikləyin"
+    "messageformat": "Noise-ı yenidən başlatmaq üçün klikləyin"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Yeniləməni endirmək üçün klikləyin"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal yenilənə bilmədi. Yenidən sınamaq üçün klikləyin."
+    "messageformat": "Noise yenilənə bilmədi. Yenidən sınamaq üçün klikləyin."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal-ı yenidən başlat"
+    "messageformat": "Noise-ı yenidən başlat"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Yeniləməyə əhəmiyyət vermə"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact}, Signal-ın yeni özəlliyini istifadə edən bir mesaj göndərdiyi üçün emal oluna və ya görüntülənə bilmir."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Signal-ın son versiyasını istifadə etdiyinizə görə {contact} əlaqəsindən bu mesajı təkrar göndərməsini xahiş edə bilərsiniz."
+    "messageformat": "Noise-ın son versiyasını istifadə etdiyinizə görə {contact} əlaqəsindən bu mesajı təkrar göndərməsini xahiş edə bilərsiniz."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Cihazlarınızdan biri, Signal-ın yeni özəlliyini istifadə edən bir mesaj göndərdiyi üçün emal oluna və ya görüntülənə bilmir."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Signal-ın son versiyasını istifadə etdiyinizə görə gələcəkdəki bunun kimi mesajlar artıq eyniləşdiriləcək."
+    "messageformat": "Noise-ın son versiyasını istifadə etdiyinizə görə gələcəkdəki bunun kimi mesajlar artıq eyniləşdiriləcək."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal-ı yenilə"
+    "messageformat": "Noise-ı yenilə"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Baxıldı"
@@ -3867,10 +3867,10 @@
     "messageformat": "Cavablanmamış görüntülü zəng"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal işləməyə davam edir"
+    "messageformat": "Noise işləməyə davam edir"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal bildirişlər bölməsində işləməyə davam edəcək. Signal parametrlərindən bunu dəyişə bilərsiniz."
+    "messageformat": "Noise bildirişlər bölməsində işləməyə davam edəcək. Noise parametrlərindən bunu dəyişə bilərsiniz."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Gələn audio zəng"
@@ -4227,7 +4227,7 @@
     "messageformat": "Bilinməyən bağlantı versiyası"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Bu bağlantı \"Signal Masaüstü\"nün bu versiyası tərəfindən dəstəklənmir."
+    "messageformat": "Bu bağlantı \"Noise Masaüstü\"nün bu versiyası tərəfindən dəstəklənmir."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Qrupa qoşulmaq olmur"
@@ -5046,7 +5046,7 @@
     "messageformat": "Bu şəxs Signal istifadə etmir"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Masaüstü, Signal-da qeydiyyatda keçməyən əlaqələrə mesaj göndərilməsini dəstəkləmir. Daha güvənli mesajlaşma təcrübəsi üçün bu şəxsdən Signal-ı quraşdırmasını xahiş edin."
+    "messageformat": "Noise Masaüstü, Signal-da qeydiyyatda keçməyən əlaqələrə mesaj göndərilməsini dəstəkləmir. Daha güvənli mesajlaşma təcrübəsi üçün bu şəxsdən Signal-ı quraşdırmasını xahiş edin."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Əlaqənin qeydiyyat vəziyyətini yoxlayın"
@@ -6247,7 +6247,7 @@
     "messageformat": "Bu dəyişiklikləri ləğv etmək istəyirsiniz?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signal bağlanaraq zəng sonlandırılsın?"
+    "messageformat": "Noise bağlanaraq zəng sonlandırılsın?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "İndi yox"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} tamamlandı"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signal-ı bağlama"
+    "messageformat": "Noise-ı bağlama"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Cihazla əlaqə yaradılır"
@@ -6857,7 +6857,7 @@
     "messageformat": "Çat tarixçəsini ixrac etmək mümkün deyil"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Signal faylları diskə köçürmək icazəsinə malik olmadığı üçün çat tarixçənizi ixrac etmək mümkün deyil. Disk icazələrini dəyişib və ya sistem parametrlərini yeniləyib, yenidən ixrac edin."
+    "messageformat": "Noise faylları diskə köçürmək icazəsinə malik olmadığı üçün çat tarixçənizi ixrac etmək mümkün deyil. Disk icazələrini dəyişib və ya sistem parametrlərini yeniləyib, yenidən ixrac edin."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Ehtiyat nüsxə ixrac olunur"
@@ -7445,7 +7445,7 @@
     "messageformat": "Tənzimlə"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Tətbiq etmək üçün Signal-ı yenidən başladın"
+    "messageformat": "Tətbiq etmək üçün Noise-ı yenidən başladın"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Dili dəyişmək üçün tətbiq yenidən başladılmalıdır."
@@ -7460,13 +7460,13 @@
     "messageformat": "Ekran təhlükəsizliyi"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Əlavə məxfilik üçün bu kompüterdə Signal ekran görüntülərinin qarşısını alın."
+    "messageformat": "Əlavə məxfilik üçün bu kompüterdə Noise ekran görüntülərinin qarşısını alın."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Ekran təhlükəsizliyi qeyri-aktiv edilsin?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Qeyri-aktiv edildikdə, bu, Microsoft Windows-un Signal ekran görüntülərini çəkməsinə və onlardan məxfi olmayan xüsusiyyətlər üçün istifadə etməsinə icazə verə bilər."
+    "messageformat": "Qeyri-aktiv edildikdə, bu, Microsoft Windows-un Noise ekran görüntülərini çəkməsinə və onlardan məxfi olmayan xüsusiyyətlər üçün istifadə etməsinə icazə verə bilər."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Qeyri-aktiv et"
@@ -7508,13 +7508,13 @@
     "messageformat": "Yeniləmələr yoxlanılır"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal yenilənir"
+    "messageformat": "Noise yenilənir"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{currentBytes} / {totalBytes} endirilir ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Davam etmək üçün Signal Desktop-u yeniləyin."
+    "messageformat": "Davam etmək üçün Noise Desktop-u yeniləyin."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Yenilə"
@@ -7526,19 +7526,19 @@
     "messageformat": "Yeniləmə tələb olunur"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal-dan istifadəyə davam etmək üçün ən son versiyanı yükləyin."
+    "messageformat": "Noise-dan istifadəyə davam etmək üçün ən son versiyanı yükləyin."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Buradan {downloadSize} endir"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Yeniləməni quraşdırmaq üçün Signal-ı yenidən başladın."
+    "messageformat": "Yeniləməni quraşdırmaq üçün Noise-ı yenidən başladın."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "\"Signal Desktop\"u yeniləmək mümkün olmadı, lakin yeni versiya mövcuddur. {downloadUrl} ünvanına keçin və yeni versiyanı əl ilə quraşdırın, sonra dəstək şöbəsi ilə əlaqə saxlayın və ya bu problem haqqında bildirin."
+    "messageformat": "\"Noise Desktop\"u yeniləmək mümkün olmadı, lakin yeni versiya mövcuddur. {downloadUrl} ünvanına keçin və yeni versiyanı əl ilə quraşdırın, sonra dəstək şöbəsi ilə əlaqə saxlayın və ya bu problem haqqında bildirin."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal loqosu"
+    "messageformat": "Noise loqosu"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Məxfiliyinizi hər yerdə qoruyun."
@@ -7569,7 +7569,7 @@
     "messageformat": "Telefon nömrəsindən istifadə edərək yeni Signal hesabı yaradın."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal loqosu"
+    "messageformat": "Noise loqosu"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Geri"
@@ -7962,7 +7962,7 @@
     "messageformat": "Yeniləmə tələb olunur"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Qeydiyyata davam etmək üçün Signal-ın son versiyasını yeniləyin."
+    "messageformat": "Qeydiyyata davam etmək üçün Noise-ın son versiyasını yeniləyin."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Yenilə"
@@ -7992,7 +7992,7 @@
     "messageformat": "Dəstək xidməti ilə əlaqə saxlayın"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal, bağlanıla bilmir.",
+    "messageformat": "Noise, bağlanıla bilmir.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal-ın daha yeni bir versiyası artıq quraşdırılıb. Davam etmək istədiyinizə əminsiniz?",
+    "messageformat": "Noise-ın daha yeni bir versiyası artıq quraşdırılıb. Davam etmək istədiyinizə əminsiniz?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Aşağıdakı \"{buttonName}\" düyməsinə klikləyin"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "\"Signal\"ı açın"
+    "messageformat": "\"Noise\"ı açın"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Signal üçün mikrofona giriş icazəsini aktivləşdirin"
+    "messageformat": "Noise üçün mikrofona giriş icazəsini aktivləşdirin"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Signal üçün kameraya giriş icazəsini aktivləşdirin"
+    "messageformat": "Noise üçün kameraya giriş icazəsini aktivləşdirin"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Parametrlərə keçin"
@@ -8851,13 +8851,13 @@
     "messageformat": "Yeni PIN yaradıldı."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktop tezliklə kompüterinizin {OS} versiyasını artıq dəstəkləməyəcək. Signal-dan istifadəyə davam etmək üçün kompüterinizin əməliyyat sistemini {expirationDate} tarixinə qədər yeniləyin. <learnMoreLink>Daha ətraflı</learnMoreLink>"
+    "messageformat": "Noise desktop tezliklə kompüterinizin {OS} versiyasını artıq dəstəkləməyəcək. Noise-dan istifadəyə davam etmək üçün kompüterinizin əməliyyat sistemini {expirationDate} tarixinə qədər yeniləyin. <learnMoreLink>Daha ətraflı</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal desktop artıq bu kompüterdə işləmir. Signal desktop-dan yenidən istifadə etmək üçün kompüterinizin {OS} versiyasını yeniləyin. <learnMoreLink>Daha ətraflı</learnMoreLink>"
+    "messageformat": "Noise desktop artıq bu kompüterdə işləmir. Noise desktop-dan yenidən istifadə etmək üçün kompüterinizin {OS} versiyasını yeniləyin. <learnMoreLink>Daha ətraflı</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal desktop artıq bu kompüterdə işləmir. Signal desktop-dan yenidən istifadə etmək üçün kompüterinizin {OS} versiyasını yeniləyin."
+    "messageformat": "Noise desktop artıq bu kompüterdə işləmir. Noise desktop-dan yenidən istifadə etmək üçün kompüterinizin {OS} versiyasını yeniləyin."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Düzəldilib"
@@ -9610,14 +9610,14 @@
     "messageformat": "Bütün verilənlər silinsin?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Signal Desktop-da olan bütün cari verilənlər silinəcək. Bu zaman QR kodu skan edərək telefonunuzdan mesaj tarixçəsini köçürə bilərsiniz."
+    "messageformat": "Noise Desktop-da olan bütün cari verilənlər silinəcək. Bu zaman QR kodu skan edərək telefonunuzdan mesaj tarixçəsini köçürə bilərsiniz."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Bu versiya, Signal-ın problemsiz işləməsini təmin etmək üçün kiçik düzəltmələr və xəta düzəltmələri ehtiva edir.",
+    "messageformat": "Bu versiya, Noise-ın problemsiz işləməsini təmin etmək üçün kiçik düzəltmələr və xəta düzəltmələri ehtiva edir.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Əlavə kiçik düzəlişlər edilir, xətalar aradan qaldırılır və effektivlik artırılır. Signal-dan istifadə etdiyiniz üçün təşəkkürlər!",
+    "messageformat": "Əlavə kiçik düzəlişlər edilir, xətalar aradan qaldırılır və effektivlik artırılır. Noise-dan istifadə etdiyiniz üçün təşəkkürlər!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Kiçik spesifik tənzimləmələr, xəta düzəlişləri və məhsuldarlığın artırılması. Signal istifadə etdiyiniz üçün təşəkkürlər!",
+    "messageformat": "Kiçik spesifik tənzimləmələr, xəta düzəlişləri və məhsuldarlığın artırılması. Noise istifadə etdiyiniz üçün təşəkkürlər!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

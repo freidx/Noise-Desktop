@@ -162,10 +162,10 @@
     "messageformat": "Непозната група"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Отварање Signal-а није успело"
+    "messageformat": "Отварање Noise-а није успело"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Да бисте решили проблем, пратите водич за опоравак на страници за подршку или се обратите подршци Signal-а да бисте решили проблем.\n\nАко желите одмах да користите Signal, можете да избришете своје податке и поново повежете овај рачунар. Имаћете могућност да пренесете историју порука са телефона."
+    "messageformat": "Да бисте решили проблем, пратите водич за опоравак на страници за подршку или се обратите подршци Noise-а да бисте решили проблем.\n\nАко желите одмах да користите Noise, можете да избришете своје податке и поново повежете овај рачунар. Имаћете могућност да пренесете историју порука са телефона."
   },
   "icu:databaseError": {
     "messageformat": "Грешка у бази података"
@@ -177,10 +177,10 @@
     "messageformat": "Трајно избриши све податке"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Ваша целокупна историја порука и медији биће трајно избрисани са овог уређаја. Тиме нећете избрисати никакве податке са телефона.\n\nМоћи ћете да користите Signal на овом уређају након што га поново повежете. Имаћете могућност да пренесете историју порука са телефона."
+    "messageformat": "Ваша целокупна историја порука и медији биће трајно избрисани са овог уређаја. Тиме нећете избрисати никакве податке са телефона.\n\nМоћи ћете да користите Noise на овом уређају након што га поново повежете. Имаћете могућност да пренесете историју порука са телефона."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Верзија ваше базе података не одговара овој верзији Signal-а. Проверите да ли сте отворили најновију верзију Signal-а на рачунару."
+    "messageformat": "Верзија ваше базе података не одговара овој верзији Noise-а. Проверите да ли сте отворили најновију верзију Noise-а на рачунару."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Приступање кључу за шифровање базе података није успело јер је позадински део кључева за шифровање оперативног система промењен са {previousBackend} на {currentBackend}. То се може десити ако се промени окружење радне површине, на пример са окружења GNOME на KDE.\n\nВратите се на претходно окружење радне површине."
@@ -231,7 +231,7 @@
     "messageformat": "Прикажи све"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Затвори Signal"
+    "messageformat": "Затвори Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Поништи"
@@ -888,7 +888,7 @@
     "messageformat": "Креатор пакета налепница"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "О Signal Desktop-у"
+    "messageformat": "О Noise Desktop-у"
   },
   "icu:screenShareWindow": {
     "messageformat": "Дељење екрана"
@@ -906,7 +906,7 @@
     "messageformat": "Затвори"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Претрага"
@@ -960,7 +960,7 @@
     "messageformat": "Пронађите по броју телефона"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Добро дошли на Signal"
+    "messageformat": "Добро дошли на Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Погледајте {whatsNew} у овом ажурирању"
@@ -1032,16 +1032,16 @@
     "messageformat": "Ви"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Да бисте могли да шаљете гласовне поруке, дозволите Signal Desktop-у да приступи микрофону."
+    "messageformat": "Да бисте могли да шаљете гласовне поруке, дозволите Noise Desktop-у да приступи микрофону."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Да бисте могли да обављате позиве, дозволите Signal Desktop-у да приступи микрофону."
+    "messageformat": "Да бисте могли да обављате позиве, дозволите Noise Desktop-у да приступи микрофону."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Да бисте могли да обављате видео позиве, дозволите Signal Desktop-у да приступи камери."
+    "messageformat": "Да бисте могли да обављате видео позиве, дозволите Noise Desktop-у да приступи камери."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Дозволите Signal Desktop-у да приступи вашој камери."
+    "messageformat": "Дозволите Noise Desktop-у да приступи вашој камери."
   },
   "icu:allowAccess": {
     "messageformat": "Дозволи приступ"
@@ -1068,13 +1068,13 @@
     "messageformat": "Обавештења су искључена"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Ажурирање Signal-а није успело. <retryUpdateButton>Поново пробајте да га ажурирате</retryUpdateButton> или посетите {url} да бисте га ручно инсталирали. Затим се <contactSupportLink>обратите подршци</contactSupportLink> у вези са овим проблемом"
+    "messageformat": "Ажурирање Noise-а није успело. <retryUpdateButton>Поново пробајте да га ажурирате</retryUpdateButton> или посетите {url} да бисте га ручно инсталирали. Затим се <contactSupportLink>обратите подршци</contactSupportLink> у вези са овим проблемом"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Ажурирање Signal-а није успело. Посетите {url} да бисте га ручно инсталирали. Затим се <contactSupportLink>обратите подршци</contactSupportLink> у вези са овим проблемом"
+    "messageformat": "Ажурирање Noise-а није успело. Посетите {url} да бисте га ручно инсталирали. Затим се <contactSupportLink>обратите подршци</contactSupportLink> у вези са овим проблемом"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop је вероватно у карантину macOS-а и неће моћи да се аутоматски ажурира. Пробајте да померите {app} у {folder} помоћу Finder-а."
+    "messageformat": "Noise Desktop је вероватно у карантину macOS-а и неће моћи да се аутоматски ажурира. Пробајте да померите {app} у {folder} помоћу Finder-а."
   },
   "icu:ok": {
     "messageformat": "У реду"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Дошло је до неочекиване грешке.</paragraph><paragraph>Молимо вас, покушајте поново.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Сигнал не може да повеже овај уређај користећи вашу тренутну мрежу."
+    "messageformat": "Noise не може да повеже овај уређај користећи вашу тренутну мрежу."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Пробај поново"
@@ -1665,7 +1665,7 @@
     "messageformat": "Желите ли да избришете све податке?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "У току је покушај повезивања другог налога на Signal-у са овим рачунаром. Ако наставите, сви подаци који су тренутно на Signal Desktop-у ће бити избрисани."
+    "messageformat": "У току је покушај повезивања другог налога на Signal-у са овим рачунаром. Ако наставите, сви подаци који су тренутно на Noise Desktop-у ће бити избрисани."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Настави"
@@ -1875,7 +1875,7 @@
     "messageformat": "Аутоматска верификација кључа"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Када је та опција омогућена, Signal ће покушати да аутоматски потврди шифровање ћаскања један на један."
+    "messageformat": "Када је та опција омогућена, Noise ће покушати да аутоматски потврди шифровање ћаскања један на један."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Сазнајте више"
@@ -1893,7 +1893,7 @@
     "messageformat": "Већ сте повезали превише уређаја. Пробајте да уклоните неке од њих."
   },
   "icu:installTooOld": {
-    "messageformat": "Ажурирајте Signal на овом уређају да бисте га повезали са телефоном."
+    "messageformat": "Ажурирајте Noise на овом уређају да бисте га повезали са телефоном."
   },
   "icu:installErrorHeader": {
     "messageformat": "Дошло је до грешке!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Поново повезујемо…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Веза је изгубљена. Signal се поново повезује."
+    "messageformat": "Веза је изгубљена. Noise се поново повезује."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal приказује {window}."
+    "messageformat": "Noise приказује {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Дељење екрана на Signal-у је активно"
+    "messageformat": "Дељење екрана на Noise-у је активно"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Поново повезујемо…"
@@ -2208,7 +2208,7 @@
     "messageformat": "Потребна је дозвола"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal-у је потребна дозвола за приступ снимању екрана на вашем рачунару."
+    "messageformat": "Noise-у је потребна дозвола за приступ снимању екрана на вашем рачунару."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Идите на системска подешавања."
@@ -2217,7 +2217,7 @@
     "messageformat": "Кликните на икону са катанцем у доњем левом углу и унесите лозинку рачунара."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Сa десне стране означите поље поред Signal-а. Ако не видите Signal на листи, кликните на + и додајте га."
+    "messageformat": "Сa десне стране означите поље поред Noise-а. Ако не видите Noise на листи, кликните на + и додајте га."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Отвори системска подешавања"
@@ -2247,10 +2247,10 @@
     "messageformat": "Прикажи искачући прозор за форматирање текста када је текст изабран"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Провера правописа ће бити укључена приликом следећег покретања Signal-а."
+    "messageformat": "Провера правописа ће бити укључена приликом следећег покретања Noise-а."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Провера правописа ће бити искључена када следећи пут покренете Signal."
+    "messageformat": "Провера правописа ће бити искључена када следећи пут покренете Noise."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Минимизирај у системску палету"
@@ -2274,7 +2274,7 @@
     "messageformat": "Желите ли да избришете све податке?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Желите ли да избришете све податке и поруке из ове верзије Signal Desktop-а? Ваш налог на Signal-у и подаци на вашем телефону или другим повезаним уређајима неће бити избрисани."
+    "messageformat": "Желите ли да избришете све податке и поруке из ове верзије Noise Desktop-а? Ваш налог на Signal-у и подаци на вашем телефону или другим повезаним уређајима неће бити избрисани."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Прекидамо везу и бришемо све податке…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Избриши"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Имате застареле податке из претходне инсталације Signal Desktop-а. Ако наставите, биће избрисани и кренућете од нуле."
+    "messageformat": "Имате застареле податке из претходне инсталације Noise Desktop-а. Ако наставите, биће избрисани и кренућете од нуле."
   },
   "icu:deleteOldData": {
     "messageformat": "Избриши старе податке"
@@ -2370,7 +2370,7 @@
     "messageformat": "Делимично обрисано, кликни за детаље"
   },
   "icu:expiredWarning": {
-    "messageformat": "Ова верзија Signal Desktop-а је застарела. Да бисте наставили са дописивањем, надоградите апликацију на најновију верзију."
+    "messageformat": "Ова верзија Noise Desktop-а је застарела. Да бисте наставили са дописивањем, надоградите апликацију на најновију верзију."
   },
   "icu:upgrade": {
     "messageformat": "Кликните да одете на signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "Јуче {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal можда не успева да обради долазну поруку."
+    "messageformat": "Noise можда не успева да обради долазну поруку."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Порука је предуга."
@@ -2643,13 +2643,13 @@
     "messageformat": "Ажурирање групе није успело. Проверите да ли сте повезани на интернет и пробајте поново."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Кликните да бисте поново повезали Signal Desktop са вашим мобилним уређајем и наставили да се дописујете."
+    "messageformat": "Кликните да бисте поново повезали Noise Desktop са вашим мобилним уређајем и наставили да се дописујете."
   },
   "icu:unlinked": {
     "messageformat": "Прекинута веза"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Кликните да се поново региструјете и наставите да шаљете поруке. Нисте више регистровани преко Signal Desktop-а највероватније зато што је ваш број телефона регистрован на Signal-у на другом уређају."
+    "messageformat": "Кликните да се поново региструјете и наставите да шаљете поруке. Нисте више регистровани преко Noise Desktop-а највероватније зато што је ваш број телефона регистрован на Signal-у на другом уређају."
   },
   "icu:unregistered": {
     "messageformat": "Нисте више регистровани"
@@ -2661,16 +2661,16 @@
     "messageformat": "Пробај поново са ажурирањем"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Кликните да бисте поново покренули Signal"
+    "messageformat": "Кликните да бисте поново покренули Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Кликните да преузмете ажурирање"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Ажурирање Signal-а није успело. Кликните да пробате поново."
+    "messageformat": "Ажурирање Noise-а није успело. Кликните да пробате поново."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Поново покрени Signal"
+    "messageformat": "Поново покрени Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Занемари ажурирање"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} вам је послао/ла поруку која не може бити обрађена нити приказана јер користи нове функционалности Signal-а."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Можете да затражите да вам {contact} поново пошаље ову поруку сада када користите најновију верзију Signal-а."
+    "messageformat": "Можете да затражите да вам {contact} поново пошаље ову поруку сада када користите најновију верзију Noise-а."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Један од ваших уређаја је послао поруку која не може бити обрађена нити приказана јер користи нову функционалност Signal-а."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Будуће поруке попут ове биће сада синхронизоване пошто користите најновију верзију Signal-а."
+    "messageformat": "Будуће поруке попут ове биће сада синхронизоване пошто користите најновију верзију Noise-а."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Ажурирајте Signal"
+    "messageformat": "Ажурирајте Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Прочитано"
@@ -3867,10 +3867,10 @@
     "messageformat": "Пропуштен видео позив"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal и даље ради"
+    "messageformat": "Noise и даље ради"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal ће наставити да ради у пољу са обавештењима. То можете променити у подешавањима Signal-а."
+    "messageformat": "Noise ће наставити да ради у пољу са обавештењима. То можете променити у подешавањима Noise-а."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Долазни гласовни позив"
@@ -4227,7 +4227,7 @@
     "messageformat": "Непозната верзија линка"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Ова верзија Signal Desktop-а не подржава овај линк."
+    "messageformat": "Ова верзија Noise Desktop-а не подржава овај линк."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Не можете да се придружите групи"
@@ -5046,7 +5046,7 @@
     "messageformat": "Ова особа не користи Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop не подржава дописивање са контактима који не користе Signal. Затражите од те особе да инсталира Signal да бисте се безбедније дописивали."
+    "messageformat": "Noise Desktop не подржава дописивање са контактима који не користе Signal. Затражите од те особе да инсталира Signal да бисте се безбедније дописивали."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Провера статуса регистрације контакта"
@@ -6247,7 +6247,7 @@
     "messageformat": "Желите ли да одбаците измене?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Желите ли да затворите Signal и прекинете позив?"
+    "messageformat": "Желите ли да затворите Noise и прекинете позив?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Не сада"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} зaвршено"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Не затварајте Signal"
+    "messageformat": "Не затварајте Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Повезивање уређаја"
@@ -6857,7 +6857,7 @@
     "messageformat": "Извоз историје ћаскања није могућ"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Извоз ваше историје ћаскања није могућ јер Signal нема дозволу да записује фајлове на диск. Покушајте да промените дозволе на диску или да ажурирате систем и извезите поново."
+    "messageformat": "Извоз ваше историје ћаскања није могућ јер Noise нема дозволу да записује фајлове на диск. Покушајте да промените дозволе на диску или да ажурирате систем и извезите поново."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Резервна копија се извози"
@@ -7445,7 +7445,7 @@
     "messageformat": "Постави"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Поново покрените Signal да примените"
+    "messageformat": "Поново покрените Noise да примените"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Да бисте променили језик, апликација мора поново да се покрене."
@@ -7460,13 +7460,13 @@
     "messageformat": "Безбедност екрана"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Спречите креирање снимака екрана Signal-а на овом рачунару да бисте имали додатну приватност."
+    "messageformat": "Спречите креирање снимака екрана Noise-а на овом рачунару да бисте имали додатну приватност."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Желите ли да деактивирате безбедност екрана?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Ако је ова опција деактивирана, Microsoft Windows ће моћи да прави снимке екрана Signal-а и користи их за функције које можда нису приватне."
+    "messageformat": "Ако је ова опција деактивирана, Microsoft Windows ће моћи да прави снимке екрана Noise-а и користи их за функције које можда нису приватне."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Искључи"
@@ -7508,13 +7508,13 @@
     "messageformat": "Проверавају се доступна ажурирања"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Ажурирање Signal-а"
+    "messageformat": "Ажурирање Noise-а"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Преузимање {currentBytes} од {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Ажурирајте Signal Desktop за наставак."
+    "messageformat": "Ажурирајте Noise Desktop за наставак."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Сачувај"
@@ -7526,19 +7526,19 @@
     "messageformat": "Неопходно је ажурирање апликације"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Да бисте наставили са коришћењем Signal-а, морате да га ажурирате на најновију верзију."
+    "messageformat": "Да бисте наставили са коришћењем Noise-а, морате да га ажурирате на најновију верзију."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Преузми {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Рестартујте Signal да инсталирате нову верзију."
+    "messageformat": "Рестартујте Noise да инсталирате нову верзију."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop није успео да се ажурира, али је доступна нова верзија. Идите на {downloadUrl} и ручно инсталирајте нову верзију, а затим се обратите подршци или пријавите грешку у вези са овим проблемом."
+    "messageformat": "Noise Desktop није успео да се ажурира, али је доступна нова верзија. Идите на {downloadUrl} и ручно инсталирајте нову верзију, а затим се обратите подршци или пријавите грешку у вези са овим проблемом."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Логотип Signal-а"
+    "messageformat": "Логотип Noise-а"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Приватност носите са собом."
@@ -7569,7 +7569,7 @@
     "messageformat": "Креирајте нови налог на Signal-у помоћу броја телефона."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Логотип Signal-а"
+    "messageformat": "Логотип Noise-а"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Назад"
@@ -7962,7 +7962,7 @@
     "messageformat": "Неопходно је ажурирање апликације"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Да бисте наставили са регистрацијом, ажурирајте Signal на најновију верзију."
+    "messageformat": "Да бисте наставили са регистрацијом, ажурирајте Noise на најновију верзију."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Сачувај"
@@ -7992,7 +7992,7 @@
     "messageformat": "Обратите се подршци"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal не може да се затвори.",
+    "messageformat": "Noise не може да се затвори.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Новија верзија Signal-а је већ инсталирана. Да ли сте сигурни да желите да наставите?",
+    "messageformat": "Новија верзија Noise-а је већ инсталирана. Да ли сте сигурни да желите да наставите?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Кликните на дугме „{buttonName}“ у наставку"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Укључите „Signal“"
+    "messageformat": "Укључите „Noise“"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Дозволите Signal-у приступ микрофону"
+    "messageformat": "Дозволите Noise-у приступ микрофону"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Дозволите Signal-у приступ камери"
+    "messageformat": "Дозволите Noise-у приступ камери"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Иди на подешавања"
@@ -8851,13 +8851,13 @@
     "messageformat": "Нови PIN је креиран."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal Desktop ускоро више неће подржавати верзију {OS}-а на вашем уређају. Да бисте наставили да користите Signal, ажурирајте оперативни систем рачунара до {expirationDate}. <learnMoreLink>Сазнајте више</learnMoreLink>"
+    "messageformat": "Noise Desktop ускоро више неће подржавати верзију {OS}-а на вашем уређају. Да бисте наставили да користите Noise, ажурирајте оперативни систем рачунара до {expirationDate}. <learnMoreLink>Сазнајте више</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop више не ради на овом рачунару. Да бисте поново користили Signal Desktop, ажурирајте верзију {OS}-а на рачунару. <learnMoreLink>Сазнајте више</learnMoreLink>"
+    "messageformat": "Noise Desktop више не ради на овом рачунару. Да бисте поново користили Noise Desktop, ажурирајте верзију {OS}-а на рачунару. <learnMoreLink>Сазнајте више</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop више не ради на овом рачунару. Да бисте поново користили Signal Desktop, ажурирајте верзију {OS}-а на рачунару."
+    "messageformat": "Noise Desktop више не ради на овом рачунару. Да бисте поново користили Noise Desktop, ажурирајте верзију {OS}-а на рачунару."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Измењено"
@@ -9610,14 +9610,14 @@
     "messageformat": "Желите ли да избришете све податке?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Сви подаци који су тренутно на Signal Desktop-у ће бити избрисани. Онда можете да скенирате QR код и пребаците историју порука с телефона."
+    "messageformat": "Сви подаци који су тренутно на Noise Desktop-у ће бити избрисани. Онда можете да скенирате QR код и пребаците историју порука с телефона."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Ова верзија садржи низ мањих подешавања и исправки грешака како би Signal радио несметано.",
+    "messageformat": "Ова верзија садржи низ мањих подешавања и исправки грешака како би Noise радио несметано.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Обавили смо додатна мања подешавања, исправке грешака и побољшања перформанси. Хвала што користите Signal!",
+    "messageformat": "Обавили смо додатна мања подешавања, исправке грешака и побољшања перформанси. Хвала што користите Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Обавили смо мања фина прилагођавања, исправке грешака и побољшања перформанси. Хвала што користите Signal!",
+    "messageformat": "Обавили смо мања фина прилагођавања, исправке грешака и побољшања перформанси. Хвала што користите Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

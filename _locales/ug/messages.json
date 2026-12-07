@@ -162,10 +162,10 @@
     "messageformat": "نامەلۇم گۇرۇپپا"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal ئېچىلمىدى"
+    "messageformat": "Noise ئېچىلمىدى"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "مەسىلىنى ھەل قىلىشقا ياردەم بېرىش ئۈچۈن ، قوللاش بېتىدىكى ئەسلىگە كەلتۈرۈش قوللانمىسىغا ئەگىشىڭ ياكى Signal ياردەم مەركىزى بىلەن ئالاقىلىشىپ مەسىلىنى ھەل قىلىڭ.\n\nئەگەر Signal نى دەرھال ئىشلەتمەكچى بولسىڭىز ، سانلىق مەلۇماتلىرىڭىزنى ئۆچۈرۈپ بۇ ئۈستەلۈستىنى قايتا ئۇلىسىڭىز بولىدۇ. تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكەشنى تاللاش ئىمكانىيىتىڭىز بار."
+    "messageformat": "مەسىلىنى ھەل قىلىشقا ياردەم بېرىش ئۈچۈن ، قوللاش بېتىدىكى ئەسلىگە كەلتۈرۈش قوللانمىسىغا ئەگىشىڭ ياكى Noise ياردەم مەركىزى بىلەن ئالاقىلىشىپ مەسىلىنى ھەل قىلىڭ.\n\nئەگەر Noise نى دەرھال ئىشلەتمەكچى بولسىڭىز ، سانلىق مەلۇماتلىرىڭىزنى ئۆچۈرۈپ بۇ ئۈستەلۈستىنى قايتا ئۇلىسىڭىز بولىدۇ. تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكەشنى تاللاش ئىمكانىيىتىڭىز بار."
   },
   "icu:databaseError": {
     "messageformat": "ساندان خاتالىقى"
@@ -177,10 +177,10 @@
     "messageformat": "بارلىق سانلىق مەلۇماتلارنى مەڭگۈلۈك ئۆچۈرۈش"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "بارلىق ئۇچۇرلىشىش تارىخىىڭىز ۋە مېديا بۇ ئۈسكۈنىدىن مەڭگۈلۈك ئۆچۈرىۋېتىلىدۇ. بۇ سىزنىڭ تېلېفونىڭىزدىكى ھېچقانداق سانلىق مەلۇماتنى ئۆچۈرمەيدۇ.\n\nئۇنى قايتا ئۇلىغاندىن كېيىن Signal نى بۇ ئۈسكۈنىدە ئىشلىتەلەيسىز. تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكەشنى تاللاش ئىمكانىيىتىڭىز بار."
+    "messageformat": "بارلىق ئۇچۇرلىشىش تارىخىىڭىز ۋە مېديا بۇ ئۈسكۈنىدىن مەڭگۈلۈك ئۆچۈرىۋېتىلىدۇ. بۇ سىزنىڭ تېلېفونىڭىزدىكى ھېچقانداق سانلىق مەلۇماتنى ئۆچۈرمەيدۇ.\n\nئۇنى قايتا ئۇلىغاندىن كېيىن Noise نى بۇ ئۈسكۈنىدە ئىشلىتەلەيسىز. تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكەشنى تاللاش ئىمكانىيىتىڭىز بار."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "سىزنىڭ ساندانىڭىزنىڭ نەشرى Signalنىڭ بۇ نەشرىگە ماس كەلمەيدۇ. كومپيۇتېرىڭىزدا Signalنىڭ ئەڭ يېڭى نەشىرىنى ئېچىۋاتقانلىقىڭىزنى جەزملەشتۈرۈڭ."
+    "messageformat": "سىزنىڭ ساندانىڭىزنىڭ نەشرى Noiseنىڭ بۇ نەشرىگە ماس كەلمەيدۇ. كومپيۇتېرىڭىزدا Noiseنىڭ ئەڭ يېڭى نەشىرىنى ئېچىۋاتقانلىقىڭىزنى جەزملەشتۈرۈڭ."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "ئۇچۇر ئامبىرىنى شىفىرلاشتۇرۇش ئاچقۇچىنى زىيارەت قىلالمىدى ، چۈنكى OS شىفىرلاشتۇرۇش ئاچقۇچ ھالقىسىنىڭ ئاخىرقى ئۇچى {previousBackend} دىن {currentBackend} گە ئۆزگەردى. بۇ ئەھۋال ئۈستەل يۈزى مۇھىتى ئۆزگەرگەندە يۈز بېرىدۇ ، مەسىلەن GNOME بىلەن KDE ئارىلىقىدا.\n\nئالدىنقى ئۈستەل مۇھىتىغا ئالماشتۇرۇڭ."
@@ -231,7 +231,7 @@
     "messageformat": "ھەممىسىنى كۆرسىتىش"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal دىن چېكىنىش"
+    "messageformat": "Noise دىن چېكىنىش"
   },
   "icu:editMenuUndo": {
     "messageformat": "يېنىۋال"
@@ -888,7 +888,7 @@
     "messageformat": "چاپلاق بوغچىسى قۇرغۇچى"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal ئۈستەليۈزى نەشرى ھەققىدە"
+    "messageformat": "Noise ئۈستەليۈزى نەشرى ھەققىدە"
   },
   "icu:screenShareWindow": {
     "messageformat": "ئېكران ئورتاقلىشىش"
@@ -906,7 +906,7 @@
     "messageformat": "چېكىنىش"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal ئۈستەليۈزى نەشرى"
+    "messageformat": "Noise ئۈستەليۈزى نەشرى"
   },
   "icu:search": {
     "messageformat": "ئىزدە"
@@ -960,7 +960,7 @@
     "messageformat": "تېلېفون نومۇرى بىلەن تېپىڭ"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "‫Signal غا خۇش كەلدىڭىز"
+    "messageformat": "‫Noise غا خۇش كەلدىڭىز"
   },
   "icu:whatsNew": {
     "messageformat": "بۇ يېڭىلاشتىكى «{whatsNew}» نى كۆرۈش"
@@ -1032,16 +1032,16 @@
     "messageformat": "سىز"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "ئاۋازلىق ئۇچۇر يوللاش ئۈچۈن، Signal ئۈستەليۈزى نەشرىنىڭ مىكروفوننى ئىشلىتىشىگە رۇخسەت قىلىڭ."
+    "messageformat": "ئاۋازلىق ئۇچۇر يوللاش ئۈچۈن، Noise ئۈستەليۈزى نەشرىنىڭ مىكروفوننى ئىشلىتىشىگە رۇخسەت قىلىڭ."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "ئاۋازلىق چاقىرىق قىلىش ئۈچۈن، Signal ئۈستەليۈزى نەشرىنىڭ مىكروفوننى ئىشلىتىشىگە رۇخسەت قىلىشىڭىز كېرەك."
+    "messageformat": "ئاۋازلىق چاقىرىق قىلىش ئۈچۈن، Noise ئۈستەليۈزى نەشرىنىڭ مىكروفوننى ئىشلىتىشىگە رۇخسەت قىلىشىڭىز كېرەك."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "ۋىدېيولۇق چاقىرىق قىلىش ئۈچۈن، Signal ئۈستەليۈزى نەشرىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىشىڭىز كېرەك."
+    "messageformat": "ۋىدېيولۇق چاقىرىق قىلىش ئۈچۈن، Noise ئۈستەليۈزى نەشرىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىشىڭىز كېرەك."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Signal ئۈستەليۈزى نۇسخىسىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىش."
+    "messageformat": "Noise ئۈستەليۈزى نۇسخىسىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىش."
   },
   "icu:allowAccess": {
     "messageformat": "ئىشلىتىشكە رۇخسەت"
@@ -1074,7 +1074,7 @@
     "messageformat": "سىگنال يېڭىلىنالمىدى. قولدا قاچىلاش ئۈچۈن {url} نى زىيارەت قىلىڭ. ئاندىن ، بۇ مەسىلە ھەققىدە <contactSupportLink>ياردەم ئۈچۈن ئالاقىلىشىڭ</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal ئۈستەليۈزى نەشرى macOS نىڭ ئايرىۋېتىلگەن رايونىدا بولۇشى مۇمكىن، ئاپتوماتىك يېڭىلىغىلى بولمايدۇ. «{app}» نى Finder دا «{folder}» گە يۆتكەڭ."
+    "messageformat": "Noise ئۈستەليۈزى نەشرى macOS نىڭ ئايرىۋېتىلگەن رايونىدا بولۇشى مۇمكىن، ئاپتوماتىك يېڭىلىغىلى بولمايدۇ. «{app}» نى Finder دا «{folder}» گە يۆتكەڭ."
   },
   "icu:ok": {
     "messageformat": "بولىدۇ"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph> كۈتۈلمىگەن خاتالىق كۆرۈلدى.</paragraph><paragraph> قايتا سىناڭ.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal نۆۋەتتىكى تورنى ئىشلىتىپ بۇ ئۈسكۈنىنى باغلىيالمايدۇ."
+    "messageformat": "Noise نۆۋەتتىكى تورنى ئىشلىتىپ بۇ ئۈسكۈنىنى باغلىيالمايدۇ."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "قايتا سىنا"
@@ -1665,7 +1665,7 @@
     "messageformat": "بارلىق سانلىق مەلۇماتنى ئۆچۈرەمسىز؟"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "سىز بۇ ئۈستەليۈزى نۇسخىسىغا باشقا بىر Signal ھېساباتىنى ئۇلاشقا ئۇرۇنىۋاتىسىز. ئەگەر داۋاملاشتۇرسىڭىز، ھازىرقى Signal ئۈستەليۈزى نۇسخىسىدىكى بارلىق سانلىق-مەلۇماتلار ئۆچۈرۈلىدۇ."
+    "messageformat": "سىز بۇ ئۈستەليۈزى نۇسخىسىغا باشقا بىر Signal ھېساباتىنى ئۇلاشقا ئۇرۇنىۋاتىسىز. ئەگەر داۋاملاشتۇرسىڭىز، ھازىرقى Noise ئۈستەليۈزى نۇسخىسىدىكى بارلىق سانلىق-مەلۇماتلار ئۆچۈرۈلىدۇ."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "داۋاملاشتۇرۇش"
@@ -1875,7 +1875,7 @@
     "messageformat": "ئاپتوماتىك ئاچقۇچ دەلىللەش"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "قوزغىتىلغاندا، Signal، ئىككى كىشى ئوتتۇرىسىدىكى(1:1) سۆھبەتلىرىنىڭ شىفىرلىنىشىنى ئاپتوماتىك دەلىللەشنى سىنايدۇ."
+    "messageformat": "قوزغىتىلغاندا، Noise، ئىككى كىشى ئوتتۇرىسىدىكى(1:1) سۆھبەتلىرىنىڭ شىفىرلىنىشىنى ئاپتوماتىك دەلىللەشنى سىنايدۇ."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "تەپسىلات"
@@ -1893,7 +1893,7 @@
     "messageformat": "كەچۈرۈڭ، ئۇلانغان ئۈسكۈنە سانى بەك كۆپ بولۇپ كەتتى. بەزىلىرىنى چىقىرىۋېتىڭ."
   },
   "icu:installTooOld": {
-    "messageformat": "تېلېفونغا ئۇلاش ئۈچۈن بۇ ئۈسكۈنىدىكى Signal نى يېڭىلاڭ."
+    "messageformat": "تېلېفونغا ئۇلاش ئۈچۈن بۇ ئۈسكۈنىدىكى Noise نى يېڭىلاڭ."
   },
   "icu:installErrorHeader": {
     "messageformat": "خاتالىق كۆرۈلدى!"
@@ -2181,10 +2181,10 @@
     "messageformat": "قايتا ئۇلىنىۋاتىدۇ..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "ئۇلىنىشىڭىز يوقاپ كەتتى. Signal قايتا ئۇلىنىۋاتىدۇ."
+    "messageformat": "ئۇلىنىشىڭىز يوقاپ كەتتى. Noise قايتا ئۇلىنىۋاتىدۇ."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal {window} ئېكرانىنى ئورتاقلىشىۋاتىدۇ."
+    "messageformat": "Noise {window} ئېكرانىنى ئورتاقلىشىۋاتىدۇ."
   },
   "icu:calling__presenting--info--unknown": {
     "messageformat": "سىگنالنىڭ ئېكران ئورتاقلىشىشى قوزغىتىلدى"
@@ -2208,7 +2208,7 @@
     "messageformat": "ئىجازەت لازىم"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "كومپيۇتېرىڭىزنىڭ ئېكرانىنى خاتىرىلەش ئۈچۈن Signal غا ئىجازەت لازىم."
+    "messageformat": "كومپيۇتېرىڭىزنىڭ ئېكرانىنى خاتىرىلەش ئۈچۈن Noise غا ئىجازەت لازىم."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "سىستېما مايىللىقىغا كىرىڭ."
@@ -2217,7 +2217,7 @@
     "messageformat": "ئاستى سول تەرەپتىكى سىنبەلگىنى چېكىڭ ۋە كومپيۇتېرىڭىزنىڭ مەخپىي نومۇرىنى كىرگۈزۈڭ."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "ئوڭ تەرەپتە Signal نىڭ يېنىدىكى كاتەكچىگە بەلگە قويۇڭ. ئەگەر تىزىملىكتە Signal نى كۆرمىسىڭىز، + بەلگىسىنى چېكىپ ئۇنى قوشۇڭ."
+    "messageformat": "ئوڭ تەرەپتە Noise نىڭ يېنىدىكى كاتەكچىگە بەلگە قويۇڭ. ئەگەر تىزىملىكتە Noise نى كۆرمىسىڭىز، + بەلگىسىنى چېكىپ ئۇنى قوشۇڭ."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "سىستېما مايىللىقىنى ئېچىش"
@@ -2247,10 +2247,10 @@
     "messageformat": "تېكىست تاللانغاندا تېكىست فورماتلاش سەكرىمە كۆزنىكىنى كۆرسىتىش"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "كېيىنكى قېتىم Signal قوزغىتىلغاندا ئىملا تەكشۈرۈش ئىقتىدارى قوزغىتىلىدۇ."
+    "messageformat": "كېيىنكى قېتىم Noise قوزغىتىلغاندا ئىملا تەكشۈرۈش ئىقتىدارى قوزغىتىلىدۇ."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "كېيىنكى قېتىم Signal قوزغىتىلغاندا ئىملا تەكشۈرۈش ئىقتىدارى توختىتىلىدۇ."
+    "messageformat": "كېيىنكى قېتىم Noise قوزغىتىلغاندا ئىملا تەكشۈرۈش ئىقتىدارى توختىتىلىدۇ."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "سىستېما تەخسىسىگە كىچىكلىتىش"
@@ -2274,7 +2274,7 @@
     "messageformat": "بارلىق سانلىق مەلۇماتنى ئۆچۈرەمسىز؟"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal ئۈستەليۈزىنىڭ بۇ قېتىملىق نەشرىدىكى بارلىق سانلىق مەلۇمات ۋە ئۇچۇرلارنى ئۆچۈرەمسىز؟ سىگنال ھېساباتىڭىز ، تېلېفونىڭىز ياكى باشقا ئۇلانغان ئۈسكۈنىلەردىكى سانلىق مەلۇماتلىرىڭىز ئۆچۈرۈلمەيدۇ."
+    "messageformat": "Noise ئۈستەليۈزىنىڭ بۇ قېتىملىق نەشرىدىكى بارلىق سانلىق مەلۇمات ۋە ئۇچۇرلارنى ئۆچۈرەمسىز؟ سىگنال ھېساباتىڭىز ، تېلېفونىڭىز ياكى باشقا ئۇلانغان ئۈسكۈنىلەردىكى سانلىق مەلۇماتلىرىڭىز ئۆچۈرۈلمەيدۇ."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "بارلىق سانلىق مەلۇماتلارنى ئۇلىنىشتىن ئاجرىتىۋاتىدۇ ۋە ئۆچۈرىۋاتىدۇ…"
@@ -2313,7 +2313,7 @@
     "messageformat": "ئۆچۈر"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "بۇرۇن قاچىلىغان Signal ئۈستەليۈزى نەشرىدىكى ۋاقتى ئۆتكەن سانلىق مەلۇماتلار بار بولۇپ، ئەگەر داۋاملاشتۇرسىڭىز، ئۇلار ئۆچۈرۈلىدۇ ۋە ھەممىنى باشتىن باشلايسىز."
+    "messageformat": "بۇرۇن قاچىلىغان Noise ئۈستەليۈزى نەشرىدىكى ۋاقتى ئۆتكەن سانلىق مەلۇماتلار بار بولۇپ، ئەگەر داۋاملاشتۇرسىڭىز، ئۇلار ئۆچۈرۈلىدۇ ۋە ھەممىنى باشتىن باشلايسىز."
   },
   "icu:deleteOldData": {
     "messageformat": "كونا سانلىق مەلۇماتلارنى ئۆچۈرۈش"
@@ -2370,7 +2370,7 @@
     "messageformat": "قىسمەن ئۆچۈرۈلدى، تەپسىلاتلارنى چېكىپ كۆرۈڭ"
   },
   "icu:expiredWarning": {
-    "messageformat": "بۇ Signal ئۈستەليۈزى نەشرىنىڭ ۋاقتى توشقان. ئۇچۇر يوللاش ۋە قوبۇل قىلىش ئۈچۈن ئۇنى يېڭىلاڭ."
+    "messageformat": "بۇ Noise ئۈستەليۈزى نەشرىنىڭ ۋاقتى توشقان. ئۇچۇر يوللاش ۋە قوبۇل قىلىش ئۈچۈن ئۇنى يېڭىلاڭ."
   },
   "icu:upgrade": {
     "messageformat": "بۇ يەرنى چېكىپ signal.org/download غا كىرىڭ"
@@ -2643,13 +2643,13 @@
     "messageformat": "گۇرۇپپىنى يېڭىلىيالمىدى. تور ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "داۋاملىق ئۇچۇر يوللاش ئۈچۈن Signal ئۈستەليۈزى نەشرىنى كۆچمە ئۈسكۈنىڭىزگە قايتا ئۇلاڭ."
+    "messageformat": "داۋاملىق ئۇچۇر يوللاش ئۈچۈن Noise ئۈستەليۈزى نەشرىنى كۆچمە ئۈسكۈنىڭىزگە قايتا ئۇلاڭ."
   },
   "icu:unlinked": {
     "messageformat": "ئۇلانمىغان"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "چېكىپ قايتىدىن تىزىملىتىڭ ۋە داۋاملىق ئۇچۇر يوللاڭ. Signal ئۈستەليۈزى نۇسخىسى تىزىماتتىن چىقىرىۋېتىلگەن چۈنكى سىز تېلېفون نومۇرىڭىزنى باشقا بىر ئۈسكۈنىدە Signal غا تىزىملاتقان ئېھتىماللىقىڭىز بار."
+    "messageformat": "چېكىپ قايتىدىن تىزىملىتىڭ ۋە داۋاملىق ئۇچۇر يوللاڭ. Noise ئۈستەليۈزى نۇسخىسى تىزىماتتىن چىقىرىۋېتىلگەن چۈنكى سىز تېلېفون نومۇرىڭىزنى باشقا بىر ئۈسكۈنىدە Signal غا تىزىملاتقان ئېھتىماللىقىڭىز بار."
   },
   "icu:unregistered": {
     "messageformat": "ئەمدى تىزىماتتا يوق"
@@ -2661,16 +2661,16 @@
     "messageformat": "يېڭىلاشنى قايتا سىناش"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "چېكىپ Signal نى قايتا قوزغىتىڭ"
+    "messageformat": "چېكىپ Noise نى قايتا قوزغىتىڭ"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "چېكىپ يېڭىلانمىنى چۈشۈرۈڭ"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal نى يېڭىلىيالمىدى. چېكىپ قايتا سىناڭ."
+    "messageformat": "Noise نى يېڭىلىيالمىدى. چېكىپ قايتا سىناڭ."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal نى قايتا قوزغىتىش"
+    "messageformat": "Noise نى قايتا قوزغىتىش"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "يېڭىلاشنى ساقىت قىلىش"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} سىزگە ئەۋەتكەن ئۇچۇردا Signal نىڭ بىر يېڭى ئىقتىدارى قوللىنىلغاچقا، ئۇنى بىر تەرەپ قىلالمىدى ياكى كۆرسىتەلمىدى."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "«{contact}» دىن بۇ ئۇچۇرنى قايتا ئەۋەتىشنى سوراڭ، سىز ھازىر Signal نىڭ يېڭى نەشرىنى ئىشلىتىۋاتىسىز."
+    "messageformat": "«{contact}» دىن بۇ ئۇچۇرنى قايتا ئەۋەتىشنى سوراڭ، سىز ھازىر Noise نىڭ يېڭى نەشرىنى ئىشلىتىۋاتىسىز."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "سىزنىڭ بىر ئۈسكىنىڭىز ئەۋەتكەن ئۇچۇردا Signal نىڭ بىر يېڭى ئىقتىدارى قوللىنىلغاچقا، ئۇنى بىر تەرەپ قىلالمىدى ياكى كۆرسىتەلمىدى."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Signal نىڭ ئەڭ يېڭى نەشرىنى ئىشلىتىۋاتقان بولغاچقا، بۇنىڭغا ئوخشاش ئالاھىدە ئۇچۇرلار دەرھال ماسقەدەملىنىدۇ."
+    "messageformat": "Noise نىڭ ئەڭ يېڭى نەشرىنى ئىشلىتىۋاتقان بولغاچقا، بۇنىڭغا ئوخشاش ئالاھىدە ئۇچۇرلار دەرھال ماسقەدەملىنىدۇ."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal نى يېڭىلا"
+    "messageformat": "Noise نى يېڭىلا"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "كۆرگەن"
@@ -3867,10 +3867,10 @@
     "messageformat": "جاۋابسىز ۋىدېيولۇق چاقىرىق"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal يەنىلا ئىجرا بولۇۋاتىدۇ"
+    "messageformat": "Noise يەنىلا ئىجرا بولۇۋاتىدۇ"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal ئۇقتۇرۇش رايونىدا داۋاملىق ئىجرا بولىدۇ. بۇنى Signal تەڭشىكىدە ئۆزگەرتەلەيسىز."
+    "messageformat": "Noise ئۇقتۇرۇش رايونىدا داۋاملىق ئىجرا بولىدۇ. بۇنى Noise تەڭشىكىدە ئۆزگەرتەلەيسىز."
   },
   "icu:incomingAudioCall": {
     "messageformat": "كەلگەن ئاۋازلىق چاقىرىق"
@@ -4227,7 +4227,7 @@
     "messageformat": "نامەلۇم ئۇلانما نۇسخىسى"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "بۇ نۇسخىدىكى Signal ئۈستەليۈزى نەشرى بۇ ئۇلانمىنى قوللىمايدۇ."
+    "messageformat": "بۇ نۇسخىدىكى Noise ئۈستەليۈزى نەشرى بۇ ئۇلانمىنى قوللىمايدۇ."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "گۇرۇپپىغا قوشۇلالمايدۇ"
@@ -5046,7 +5046,7 @@
     "messageformat": "بۇ كىشى Signal ئىشلەتمەيدۇ"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal ئۈستەليۈزى نەشرى Signal ئالاقىداشلار تىزىملىكىدە يوق كىشىلەرگە ئۇچۇر يوللاشنى قوللىمايدۇ. ئۇچۇرلىشىش مۇلازىمىتىنىڭ تېخىمۇ بىخەتەر بولۇشى ئۈچۈن بۇ كىشىنى Signal قاچىلاشقا تەكلىپ قىلىڭ."
+    "messageformat": "Noise ئۈستەليۈزى نەشرى Signal ئالاقىداشلار تىزىملىكىدە يوق كىشىلەرگە ئۇچۇر يوللاشنى قوللىمايدۇ. ئۇچۇرلىشىش مۇلازىمىتىنىڭ تېخىمۇ بىخەتەر بولۇشى ئۈچۈن بۇ كىشىنى Signal قاچىلاشقا تەكلىپ قىلىڭ."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "ئالاقىداشنىڭ تىزىملىتىش ھالىتىنى تەكشۈرۈۋاتىدۇ"
@@ -6247,7 +6247,7 @@
     "messageformat": "بۇ ئۆزگەرتىشلەرنى  تاشلىۋېتەمسىز؟"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signal نى ئېتىپ چاقىرىقنى ئاخىرلاشتۇرامسىز؟"
+    "messageformat": "Noise نى ئېتىپ چاقىرىقنى ئاخىرلاشتۇرامسىز؟"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "ھازىر ئەمەس"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} تاماملاندى"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signal نى تاقىماڭ"
+    "messageformat": "Noise نى تاقىماڭ"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "ئۈسكۈنىنى باغلاۋاتىدۇ…"
@@ -6857,7 +6857,7 @@
     "messageformat": "سۆھبەت تارىخىنى ئېكسپورت قىلالمىدى"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "سۆھبەت تارىخىڭىزنى ئېكسپورت قىلغىلى بولمايدۇ، چۈنكى Signalنىڭ ساقلاش دىسكىسىغا ھۆججەت كىرگۈزۈش ھوقۇقى يوق. دىسكىڭىزنىڭ ئىجازەتنامىسىنى ئۆزگەرتىڭ ياكى سىستېما تەڭشىكىڭىزنى يېڭىلاپ ئاندىن قايتا ئېكسپورت قىلىڭ."
+    "messageformat": "سۆھبەت تارىخىڭىزنى ئېكسپورت قىلغىلى بولمايدۇ، چۈنكى Noiseنىڭ ساقلاش دىسكىسىغا ھۆججەت كىرگۈزۈش ھوقۇقى يوق. دىسكىڭىزنىڭ ئىجازەتنامىسىنى ئۆزگەرتىڭ ياكى سىستېما تەڭشىكىڭىزنى يېڭىلاپ ئاندىن قايتا ئېكسپورت قىلىڭ."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "زاپاسنى ئىكسپورتلاش"
@@ -7445,7 +7445,7 @@
     "messageformat": "بېكىتىش"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "قوللىنىش ئۈچۈن Signal نى قايتا قوزغىتىڭ"
+    "messageformat": "قوللىنىش ئۈچۈن Noise نى قايتا قوزغىتىڭ"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "تىلنى ئۆزگەرتىش ئۈچۈن ئەپنى قايتا قوزغىتىش كېرەك."
@@ -7460,13 +7460,13 @@
     "messageformat": "ئېكران بىخەتەرلىكى"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "قوشۇمچە مەخپىيەتلىك ئۈچۈن بۇ كومپيۇتېردىكى Signal نىڭ ئېكران سۈرىتىنىڭ تارتىۋېلىنىشىنىڭ ئالدىنى ئېلىڭ."
+    "messageformat": "قوشۇمچە مەخپىيەتلىك ئۈچۈن بۇ كومپيۇتېردىكى Noise نىڭ ئېكران سۈرىتىنىڭ تارتىۋېلىنىشىنىڭ ئالدىنى ئېلىڭ."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "ئېكران بىخەتەرلىكىنى چەكلەمسىز؟"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "ئەگەر چەكلەنگەن بولسا ، بۇ مىكروسوفت Windows نىڭ Signal نىڭ ئېكران سۈرىتىنى تارتىۋېلىشىغا ھەمدە شەخسىي بولمىغان يەرلەردە ئىشلىتىشىگە يول قويىدۇ."
+    "messageformat": "ئەگەر چەكلەنگەن بولسا ، بۇ مىكروسوفت Windows نىڭ Noise نىڭ ئېكران سۈرىتىنى تارتىۋېلىشىغا ھەمدە شەخسىي بولمىغان يەرلەردە ئىشلىتىشىگە يول قويىدۇ."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "چەكلە"
@@ -7508,13 +7508,13 @@
     "messageformat": "يېڭى نەشىر نۇسخىلىرىنى ئىزدەۋاتىدۇ"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal نى يېڭىلاش"
+    "messageformat": "Noise نى يېڭىلاش"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{totalBytes} نىڭ {currentBytes} تى چۈشۈۋاتىدۇ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "داۋاملاشتۇرۇش ئۈچۈن Signal ئۈستەليۈزى نۇسخىسىنى يېڭىلاڭ."
+    "messageformat": "داۋاملاشتۇرۇش ئۈچۈن Noise ئۈستەليۈزى نۇسخىسىنى يېڭىلاڭ."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "يېڭىلا"
@@ -7526,19 +7526,19 @@
     "messageformat": "يېڭىلاش كېرەك"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal نى داۋاملىق ئىشلىتىش ئۈچۈن، يېڭى نەشرىگە يېڭىلاڭ."
+    "messageformat": "Noise نى داۋاملىق ئىشلىتىش ئۈچۈن، يېڭى نەشرىگە يېڭىلاڭ."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "چۈشۈرۈش {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "يېڭىلاش ئۈچۈن Signal نى قايتا قوزغىتىڭ."
+    "messageformat": "يېڭىلاش ئۈچۈن Noise نى قايتا قوزغىتىڭ."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal ئۈستەليۈزىنىڭ يېڭى نەشرى چىققان بولسىمۇ، ئۇنى يېڭى نەشرىگە يېڭىلىغىلى بولمىدى. «{downloadUrl}» گە كىرىپ يېڭى نەشرىنى قولدا قاچىلاڭ ۋە ياردەمچى خادىم بىلەن ئالاقىلىشىپ ياكى دوكلات يوللاپ بۇ مەسىلىنى دوكلات قىلىڭ."
+    "messageformat": "Noise ئۈستەليۈزىنىڭ يېڭى نەشرى چىققان بولسىمۇ، ئۇنى يېڭى نەشرىگە يېڭىلىغىلى بولمىدى. «{downloadUrl}» گە كىرىپ يېڭى نەشرىنى قولدا قاچىلاڭ ۋە ياردەمچى خادىم بىلەن ئالاقىلىشىپ ياكى دوكلات يوللاپ بۇ مەسىلىنى دوكلات قىلىڭ."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal لوگوسى"
+    "messageformat": "Noise لوگوسى"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "شەخسىيىتىڭىزنى ئۆزىڭىز بىلەن بىللە ئېلىپ يۈرۈڭ."
@@ -7569,7 +7569,7 @@
     "messageformat": "تېلېفون نومۇرىڭىزنى ئىشلىتىپ يېڭى بىر ھېسابات قۇرۇڭ."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal لوگوسى"
+    "messageformat": "Noise لوگوسى"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "قايت"
@@ -7962,7 +7962,7 @@
     "messageformat": "يېڭىلاش لازىم"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Signal نىڭ ئەڭ يېڭى نەشرىگە يېڭىلاپ تىزىملىتىشنى داۋاملاشتۇرۇڭ."
+    "messageformat": "Noise نىڭ ئەڭ يېڭى نەشرىگە يېڭىلاپ تىزىملىتىشنى داۋاملاشتۇرۇڭ."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "يېڭىلا"
@@ -7992,7 +7992,7 @@
     "messageformat": "ياردەم خادىمى بىلەن ئالاقىلىشىش"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal نى ئەتكىلى بولمىدى.",
+    "messageformat": "Noise نى ئەتكىلى بولمىدى.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal نىڭ يېڭى نەشرى ئورنىتىلدى. داۋاملاشتۇرامسىز؟",
+    "messageformat": "Noise نىڭ يېڭى نەشرى ئورنىتىلدى. داۋاملاشتۇرامسىز؟",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "تۆۋەندىكى « {buttonName} » نى چېكىڭ"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "«Signal» نى ئېچىڭ"
+    "messageformat": "«Noise» نى ئېچىڭ"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Signal ئۈچۈن مىكروفوننى ئېچىۋېتىڭ"
+    "messageformat": "Noise ئۈچۈن مىكروفوننى ئېچىۋېتىڭ"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Signal ئۈچۈن كامېرانى ئېچىۋېتىڭ"
+    "messageformat": "Noise ئۈچۈن كامېرانى ئېچىۋېتىڭ"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "تەڭشەكلەرگە يۆتكەل"
@@ -8851,13 +8851,13 @@
     "messageformat": "يېڭى PIN نومۇر قۇرۇلدى."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "قىسقا ۋاقىتتىن كېيىن Signal كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى قوللىمايدۇ. Signal نى داۋاملىق ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ مەشغۇلات سىستېمىسىنى «{expirationDate}» دىن بۇرۇن يېڭىلاڭ <learnMoreLink>تەپسىلاتى</learnMoreLink>"
+    "messageformat": "قىسقا ۋاقىتتىن كېيىن Noise كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى قوللىمايدۇ. Noise نى داۋاملىق ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ مەشغۇلات سىستېمىسىنى «{expirationDate}» دىن بۇرۇن يېڭىلاڭ <learnMoreLink>تەپسىلاتى</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "بۇ كومپيۇتېردا Signal نى ئەمدى ئىشلەتكىلى بولمايدۇ. Signal نىڭ ئۈستەليۈزى نەشرىنى قايتا ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى يېڭىلاڭ. <learnMoreLink>تەپسىلاتى</learnMoreLink>"
+    "messageformat": "بۇ كومپيۇتېردا Noise نى ئەمدى ئىشلەتكىلى بولمايدۇ. Noise نىڭ ئۈستەليۈزى نەشرىنى قايتا ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى يېڭىلاڭ. <learnMoreLink>تەپسىلاتى</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "بۇ كومپيۇتېردا Signal نى ئەمدى ئىشلەتكىلى بولمايدۇ. Signal نىڭ ئۈستەليۈزى نەشرىنى قايتا ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى يېڭىلاڭ."
+    "messageformat": "بۇ كومپيۇتېردا Noise نى ئەمدى ئىشلەتكىلى بولمايدۇ. Noise نىڭ ئۈستەليۈزى نەشرىنى قايتا ئىشلىتىش ئۈچۈن، كومپيۇتېرىڭىزنىڭ {OS} نەشرىنى يېڭىلاڭ."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "تەھرىرلەنگەن"
@@ -9610,14 +9610,14 @@
     "messageformat": "بارلىق سانلىق مەلۇماتنى ئۆچۈرەمسىز؟"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Signal ئۈستەليۈزى نۇسخىسىدا ھازىر بار بولغان ھەممە مەلۇماتلار ئۆچۈرۈلىدۇ. ئۇنىڭدىن كىيىن، QR كودىنى سكاننېرلاپ تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكىيەلەيسىز."
+    "messageformat": "Noise ئۈستەليۈزى نۇسخىسىدا ھازىر بار بولغان ھەممە مەلۇماتلار ئۆچۈرۈلىدۇ. ئۇنىڭدىن كىيىن، QR كودىنى سكاننېرلاپ تېلېفونىڭىزدىن ئۇچۇر تارىخىنى يۆتكىيەلەيسىز."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Signal نىڭ راۋان ئىجرا بولۇشى ئۈچۈن بۇ نەشرىدە بىر قانچە كىچىك ئۆزگەرتىشلەر ئېلىپ بېرىلدى ۋە كاشىلىلار ئوڭشالدى.",
+    "messageformat": "Noise نىڭ راۋان ئىجرا بولۇشى ئۈچۈن بۇ نەشرىدە بىر قانچە كىچىك ئۆزگەرتىشلەر ئېلىپ بېرىلدى ۋە كاشىلىلار ئوڭشالدى.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "قوشۇمچە كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Signal نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
+    "messageformat": "قوشۇمچە كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Noise نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Signal نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
+    "messageformat": "كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Noise نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

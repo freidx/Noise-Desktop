@@ -9,6 +9,7 @@ import { ContactName } from './ContactName.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
+import { PRODUCTION_DOWNLOAD_URL } from '../../types/support.std.ts';
 
 export type ContactType = {
   id: string;
@@ -88,7 +89,7 @@ export function UnsupportedMessage({
           <div>
             <Button
               onClick={() => {
-                openLinkInWebBrowser('https://signal.org/download');
+                openLinkInWebBrowser(PRODUCTION_DOWNLOAD_URL);
               }}
               size={ButtonSize.Small}
               variant={ButtonVariant.SystemMessage}

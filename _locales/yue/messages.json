@@ -162,10 +162,10 @@
     "messageformat": "不明嘅群組"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "開唔到 Signal"
+    "messageformat": "開唔到 Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "要解決呢個問題，請依照支援頁面嘅復原指南操作，或者聯絡 Signal 支援幫手。\n\n如果你需要即刻用 Signal，可以選擇刪除資料，然後重新連結呢部桌面電腦。你可以選擇由手機轉移訊息紀錄。"
+    "messageformat": "要解決呢個問題，請依照支援頁面嘅復原指南操作，或者聯絡 Noise 支援幫手。\n\n如果你需要即刻用 Noise，可以選擇刪除資料，然後重新連結呢部桌面電腦。你可以選擇由手機轉移訊息紀錄。"
   },
   "icu:databaseError": {
     "messageformat": "資料庫錯誤"
@@ -177,10 +177,10 @@
     "messageformat": "永久刪除所有資料"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "你嘅所有訊息紀錄同媒體將會喺呢部機度永久刪除。呢個操作唔會刪除你手機嘅任何資料。\n\n重新連結之後，你就可以喺呢部機度用 Signal 喇。你可以選擇由手機轉移訊息紀錄。"
+    "messageformat": "你嘅所有訊息紀錄同媒體將會喺呢部機度永久刪除。呢個操作唔會刪除你手機嘅任何資料。\n\n重新連結之後，你就可以喺呢部機度用 Noise 喇。你可以選擇由手機轉移訊息紀錄。"
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "你嘅資料庫版本同呢個 Signal 版本唔相符。請確定你喺電腦用緊嘅係最新版本嘅 Signal。"
+    "messageformat": "你嘅資料庫版本同呢個 Noise 版本唔相符。請確定你喺電腦用緊嘅係最新版本嘅 Noise。"
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "存取唔到資料庫加密金鑰，因為作業系統嘅加密金鑰環後端由 {previousBackend} 改咗做 {currentBackend}。如果桌面環境有變（例如由 GNOME 轉用 KDE，或者調返轉），就有可能發生呢種情況。\n\n請轉返去之前嘅桌面環境。"
@@ -231,7 +231,7 @@
     "messageformat": "顯示全部"
   },
   "icu:appMenuQuit": {
-    "messageformat": "關閉 Signal"
+    "messageformat": "關閉 Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "還原"
@@ -888,7 +888,7 @@
     "messageformat": "貼圖包製作工具"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "關於 Signal 桌面版"
+    "messageformat": "關於 Noise 桌面版"
   },
   "icu:screenShareWindow": {
     "messageformat": "分享畫面"
@@ -906,7 +906,7 @@
     "messageformat": "離開"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal 桌面版"
+    "messageformat": "Noise 桌面版"
   },
   "icu:search": {
     "messageformat": "搜尋"
@@ -960,7 +960,7 @@
     "messageformat": "用電話冧把嚟搵"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "歡迎使用 Signal"
+    "messageformat": "歡迎使用 Noise"
   },
   "icu:whatsNew": {
     "messageformat": "睇吓今次更新有咩{whatsNew}"
@@ -1032,16 +1032,16 @@
     "messageformat": "你"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "你要允許 Signal 桌面版存取你個咪，先可以傳送語音訊息㗎。"
+    "messageformat": "你要允許 Noise 桌面版存取你個咪，先可以傳送語音訊息㗎。"
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "你一定要允許咗 Signal 桌面版存取你個咪，先用到通話功能㗎。"
+    "messageformat": "你一定要允許咗 Noise 桌面版存取你個咪，先用到通話功能㗎。"
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "你一定要允許咗 Signal 桌面版存取你個咪，先用到視像通話㗎。"
+    "messageformat": "你一定要允許咗 Noise 桌面版存取你個咪，先用到視像通話㗎。"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "允許 Signal 桌面版存取你個相機。"
+    "messageformat": "允許 Noise 桌面版存取你個相機。"
   },
   "icu:allowAccess": {
     "messageformat": "允許存取"
@@ -1068,13 +1068,13 @@
     "messageformat": "靜咗音"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "更新唔到 Signal。<retryUpdateButton>試吓更新多次</retryUpdateButton>或者去 {url} 手動安裝，然後<contactSupportLink>聯絡支援團隊</contactSupportLink>報告呢個問題"
+    "messageformat": "更新唔到 Noise。<retryUpdateButton>試吓更新多次</retryUpdateButton>或者去 {url} 手動安裝，然後<contactSupportLink>聯絡支援團隊</contactSupportLink>報告呢個問題"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "更新唔到 Signal。你可以去 {url} 手動安裝，然後<contactSupportLink>聯絡支援團隊</contactSupportLink>報告呢個問題"
+    "messageformat": "更新唔到 Noise。你可以去 {url} 手動安裝，然後<contactSupportLink>聯絡支援團隊</contactSupportLink>報告呢個問題"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal 桌面版似乎喺 macOS 隔離區，而且冇辦法自動更新。請你嘗試用 Finder 將 {app} 移去 {folder}。"
+    "messageformat": "Noise 桌面版似乎喺 macOS 隔離區，而且冇辦法自動更新。請你嘗試用 Finder 將 {app} 移去 {folder}。"
   },
   "icu:ok": {
     "messageformat": "確定"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>發生未預期嘅錯誤。</paragraph><paragraph>請你再試多次啦。</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal 用唔到你用緊嘅網絡去連結呢部機。"
+    "messageformat": "Noise 用唔到你用緊嘅網絡去連結呢部機。"
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "再試多次"
@@ -1665,7 +1665,7 @@
     "messageformat": "係咪要清除所有資料？"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "你嘗試緊將另一個 Signal 帳戶連結去呢部桌面電腦。如果你繼續，系統會刪除而家 Signal 桌面版嘅所有資料。"
+    "messageformat": "你嘗試緊將另一個 Signal 帳戶連結去呢部桌面電腦。如果你繼續，系統會刪除而家 Noise 桌面版嘅所有資料。"
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "繼續"
@@ -1875,7 +1875,7 @@
     "messageformat": "自動金鑰驗證"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "啟用嗰陣，Signal 會嘗試自動驗證 1 對 1 聊天嘅加密。"
+    "messageformat": "啟用嗰陣，Noise 會嘗試自動驗證 1 對 1 聊天嘅加密。"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "了解詳情"
@@ -1893,7 +1893,7 @@
     "messageformat": "唔好意思，你連結咗太多部機。請你試吓移除返一啲裝置。"
   },
   "icu:installTooOld": {
-    "messageformat": "喺呢部機度更新 Signal 嚟連結你部手機。"
+    "messageformat": "喺呢部機度更新 Noise 嚟連結你部手機。"
   },
   "icu:installErrorHeader": {
     "messageformat": "系統出現咗啲問題！"
@@ -2181,13 +2181,13 @@
     "messageformat": "重新連緊線..."
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "你斷咗線。Signal 而家重新連緊線。"
+    "messageformat": "你斷咗線。Noise 而家重新連緊線。"
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal 分享緊 {window}。"
+    "messageformat": "Noise 分享緊 {window}。"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signal 嘅螢幕分享功能已經啟用"
+    "messageformat": "Noise 嘅螢幕分享功能已經啟用"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "重新連緊線..."
@@ -2208,7 +2208,7 @@
     "messageformat": "需要權限"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal 要有存取權先可以錄到電腦螢幕。"
+    "messageformat": "Noise 要有存取權先可以錄到電腦螢幕。"
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "去系統偏好設定。"
@@ -2217,7 +2217,7 @@
     "messageformat": "㩒左下角嘅鎖定圖示，然後輸入你嘅電腦密碼。"
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "喺右邊剔 Signal 隔離嗰個格仔。如果你喺清單度搵唔到 Signal 嘅話，可以㩒個加號嚟新增 Signal。"
+    "messageformat": "喺右邊剔 Noise 隔離嗰個格仔。如果你喺清單度搵唔到 Noise 嘅話，可以㩒個加號嚟新增 Noise。"
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "打開系統偏好設定"
@@ -2247,10 +2247,10 @@
     "messageformat": "喺揀選咗文字嘅時候，顯示文字格式彈出式選單"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "下次啟動 Signal 嗰陣就會啟用拼寫檢查。"
+    "messageformat": "下次啟動 Noise 嗰陣就會啟用拼寫檢查。"
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "下次啟動 Signal 嗰陣就會停用拼寫檢查。"
+    "messageformat": "下次啟動 Noise 嗰陣就會停用拼寫檢查。"
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "縮細放入系統匣"
@@ -2274,7 +2274,7 @@
     "messageformat": "係咪要清除所有資料呀？"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "係咪要刪除呢個 Signal 桌面版版本嘅所有資料同訊息？你嘅 Signal 帳戶同埋手機或者其他已連結裝置上面嘅資料係唔會刪除嘅。"
+    "messageformat": "係咪要刪除呢個 Noise 桌面版版本嘅所有資料同訊息？你嘅 Signal 帳戶同埋手機或者其他已連結裝置上面嘅資料係唔會刪除嘅。"
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "中斷緊連接，同刪除緊資料…"
@@ -2313,7 +2313,7 @@
     "messageformat": "刪除"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "你之前安裝嘅 Signal 桌面版入面有過時嘅資料。如果你選擇繼續，呢啲資料就會被刪除，你就會從頭開始過喇。"
+    "messageformat": "你之前安裝嘅 Noise 桌面版入面有過時嘅資料。如果你選擇繼續，呢啲資料就會被刪除，你就會從頭開始過喇。"
   },
   "icu:deleteOldData": {
     "messageformat": "刪除舊資料"
@@ -2370,7 +2370,7 @@
     "messageformat": "刪除咗一部分，㩒一下了解詳情"
   },
   "icu:expiredWarning": {
-    "messageformat": "呢個 Signal 桌面版本已經過咗期。請你升級到最新版本嚟繼續收發訊息啦。"
+    "messageformat": "呢個 Noise 桌面版本已經過咗期。請你升級到最新版本嚟繼續收發訊息啦。"
   },
   "icu:upgrade": {
     "messageformat": "㩒呢度去 signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "琴日 {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal 可能處理唔到一個收到嘅訊息。"
+    "messageformat": "Noise 可能處理唔到一個收到嘅訊息。"
   },
   "icu:messageBodyTooLong": {
     "messageformat": "訊息太長。"
@@ -2643,13 +2643,13 @@
     "messageformat": "更新唔到呢個群組。請檢查吓網絡連線然後再試過啦。"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "㩒一吓再重新將 Signal 桌面版連去你嘅流動裝置，方便你繼續收發訊息。"
+    "messageformat": "㩒一吓再重新將 Noise 桌面版連去你嘅流動裝置，方便你繼續收發訊息。"
   },
   "icu:unlinked": {
     "messageformat": "解除咗連結"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "點擊再重新註冊然後繼續傳送訊息。Signal 桌面版冇註冊，原因好可能係你喺另一部裝置度用咗同一個電話冧把註冊 Signal。"
+    "messageformat": "點擊再重新註冊然後繼續傳送訊息。Noise 桌面版冇註冊，原因好可能係你喺另一部裝置度用咗同一個電話冧把註冊 Signal。"
   },
   "icu:unregistered": {
     "messageformat": "註冊已經冇效"
@@ -2661,16 +2661,16 @@
     "messageformat": "再試吓更新"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "㩒一吓嚟重新啟動 Signal"
+    "messageformat": "㩒一吓嚟重新啟動 Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "㩒一吓嚟下載更新"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "更新唔到 Signal。㩒一吓再試過啦。"
+    "messageformat": "更新唔到 Noise。㩒一吓再試過啦。"
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "重新啟動 Signal"
+    "messageformat": "重新啟動 Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "忽略更新"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} 傳送咗一個訊息俾你。呢個訊息用咗 Signal 嘅全新功能，所以冇辦法處理或者顯示出嚟。"
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "你而家用緊最新版本嘅 Signal 喇，你可以叫 {contact} 傳送多次呢個訊息俾你。"
+    "messageformat": "你而家用緊最新版本嘅 Noise 喇，你可以叫 {contact} 傳送多次呢個訊息俾你。"
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "你有一部裝置用咗 Signal 嘅全新功能傳送訊息，我哋冇辦法處理或者顯示出嚟。"
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "你而家用緊最新版本嘅 Signal，以後呢類訊息會自動同步㗎喇。"
+    "messageformat": "你而家用緊最新版本嘅 Noise，以後呢類訊息會自動同步㗎喇。"
   },
   "icu:Message--update-signal": {
-    "messageformat": "更新 Signal"
+    "messageformat": "更新 Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "睇咗"
@@ -3867,10 +3867,10 @@
     "messageformat": "未接嘅視像通話"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal 仍然運作緊"
+    "messageformat": "Noise 仍然運作緊"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal 會繼續喺通知區域運作。你可以喺 Signal 設定入面更改呢個設定。"
+    "messageformat": "Noise 會繼續喺通知區域運作。你可以喺 Noise 設定入面更改呢個設定。"
   },
   "icu:incomingAudioCall": {
     "messageformat": "語音通話來電"
@@ -4227,7 +4227,7 @@
     "messageformat": "不明嘅連結版本"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "呢個 Signal 桌面版嘅版本唔支援呢條連結。"
+    "messageformat": "呢個 Noise 桌面版嘅版本唔支援呢條連結。"
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "加入唔到群組"
@@ -5046,7 +5046,7 @@
     "messageformat": "呢個人冇用緊 Signal 喎"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal 桌面版係唔可以用嚟同冇用緊 Signal 嘅聯絡人通訊㗎。你可以請佢安裝 Signal，享受吓更加安全嘅通訊體驗。"
+    "messageformat": "Noise 桌面版係唔可以用嚟同冇用緊 Signal 嘅聯絡人通訊㗎。你可以請佢安裝 Signal，享受吓更加安全嘅通訊體驗。"
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "檢查緊聯絡人嘅註冊狀態"
@@ -6247,7 +6247,7 @@
     "messageformat": "你係咪想取消呢啲變更呀？"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "係咪要閂咗 Signal 同收線？"
+    "messageformat": "係咪要閂咗 Noise 同收線？"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "遲啲先啦"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} 完成"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "唔好閂 Signal"
+    "messageformat": "唔好閂 Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "連結緊部機"
@@ -6857,7 +6857,7 @@
     "messageformat": "匯出唔到聊天紀錄"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "匯出唔到聊天紀錄，因為 Signal 冇權限將檔案寫入磁碟。試下更改磁碟權限或者更新系統設定，然後再匯出。"
+    "messageformat": "匯出唔到聊天紀錄，因為 Noise 冇權限將檔案寫入磁碟。試下更改磁碟權限或者更新系統設定，然後再匯出。"
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "匯出備份"
@@ -7445,7 +7445,7 @@
     "messageformat": "設定"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "重新打開 Signal 嚟套用"
+    "messageformat": "重新打開 Noise 嚟套用"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "要轉語言，需要重新開過個 app。"
@@ -7460,13 +7460,13 @@
     "messageformat": "防止畫面截圖"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "防止呢部電腦用 Signal 嘅時候截圖，以增加私隱。"
+    "messageformat": "防止呢部電腦用 Noise 嘅時候截圖，以增加私隱。"
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "係咪要停用防止畫面截圖？"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "如果停用，Microsoft Windows 有機會攞到 Signal 嘅畫面截圖，然後用喺私隱唔受保障嘅功能度。"
+    "messageformat": "如果停用，Microsoft Windows 有機會攞到 Noise 嘅畫面截圖，然後用喺私隱唔受保障嘅功能度。"
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "停用"
@@ -7508,13 +7508,13 @@
     "messageformat": "睇緊有冇更新"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "更新緊 Signal"
+    "messageformat": "更新緊 Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "下載緊 {currentBytes} / {totalBytes} ({percentage,number,percent})……"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "如果想繼續，請先更新 Signal 桌面版。"
+    "messageformat": "如果想繼續，請先更新 Noise 桌面版。"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "更新"
@@ -7526,19 +7526,19 @@
     "messageformat": "需要更新"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "想繼續用 Signal 嘅話，請先更新至最新版本。"
+    "messageformat": "想繼續用 Noise 嘅話，請先更新至最新版本。"
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "下載 {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "重新啟動 Signal 嚟安裝更新版本。"
+    "messageformat": "重新啟動 Noise 嚟安裝更新版本。"
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal 桌面版更新唔到，但係有新版本可以用。你可以去 {downloadUrl} 手動安裝新版本，然後聯絡支援團隊或者就呢個問題回報錯誤。"
+    "messageformat": "Noise 桌面版更新唔到，但係有新版本可以用。你可以去 {downloadUrl} 手動安裝新版本，然後聯絡支援團隊或者就呢個問題回報錯誤。"
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal 標誌"
+    "messageformat": "Noise 標誌"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "讓私隱與你同在。"
@@ -7569,7 +7569,7 @@
     "messageformat": "用你嘅電話冧把建立一個新嘅 Signal 帳戶。"
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal 標誌"
+    "messageformat": "Noise 標誌"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "返轉頭"
@@ -7962,7 +7962,7 @@
     "messageformat": "需要更新"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "想繼續註冊嘅話，請更新至 Signal 嘅最新版本。"
+    "messageformat": "想繼續註冊嘅話，請更新至 Noise 嘅最新版本。"
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "更新"
@@ -7992,7 +7992,7 @@
     "messageformat": "聯絡支援團隊"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "閂唔到 Signal。",
+    "messageformat": "閂唔到 Noise。",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "已經安裝咗較新嘅 Signal 版本。你係咪確定要繼續？",
+    "messageformat": "已經安裝咗較新嘅 Noise 版本。你係咪確定要繼續？",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "㩒下面嘅「{buttonName}」"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "打開「Signal」"
+    "messageformat": "打開「Noise」"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "允許 Signal 存取個咪"
+    "messageformat": "允許 Noise 存取個咪"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "允許 Signal 存取相機"
+    "messageformat": "允許 Noise 存取相機"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "前往設定"
@@ -8851,13 +8851,13 @@
     "messageformat": "建立咗新嘅 PIN 碼。"
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal 桌面版即將停止支援 {OS} 電腦版本。要繼續用 Signal 嘅話，請你喺 {expirationDate} 之前更新電腦嘅作業系統。<learnMoreLink>了解詳情</learnMoreLink>"
+    "messageformat": "Noise 桌面版即將停止支援 {OS} 電腦版本。要繼續用 Noise 嘅話，請你喺 {expirationDate} 之前更新電腦嘅作業系統。<learnMoreLink>了解詳情</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal 桌面版唔可以再喺呢部電腦運作。要再次使用 Signal 桌面版嘅話，請更新你嘅 {OS} 電腦版本。<learnMoreLink>了解詳情</learnMoreLink>"
+    "messageformat": "Noise 桌面版唔可以再喺呢部電腦運作。要再次使用 Noise 桌面版嘅話，請更新你嘅 {OS} 電腦版本。<learnMoreLink>了解詳情</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal 桌面版唔可以再喺呢部電腦運作。要再次使用 Signal 桌面版嘅話，請更新你嘅 {OS} 電腦版本。"
+    "messageformat": "Noise 桌面版唔可以再喺呢部電腦運作。要再次使用 Noise 桌面版嘅話，請更新你嘅 {OS} 電腦版本。"
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "編輯咗"
@@ -9610,14 +9610,14 @@
     "messageformat": "係咪要清除所有資料？"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "系統會刪除而家 Signal 桌面版嘅所有資料。你之後可以掃描二維碼，將手機度嘅訊息紀錄轉移過嚟。"
+    "messageformat": "系統會刪除而家 Noise 桌面版嘅所有資料。你之後可以掃描二維碼，將手機度嘅訊息紀錄轉移過嚟。"
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "呢個版本包含咗少少調整同埋錯誤修復，等 Signal 可以順暢運作。",
+    "messageformat": "呢個版本包含咗少少調整同埋錯誤修復，等 Noise 可以順暢運作。",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "我哋額外做咗啲調整、修復咗一啲錯誤，同埋加強咗程式功能。多謝你使用 Signal！",
+    "messageformat": "我哋額外做咗啲調整、修復咗一啲錯誤，同埋加強咗程式功能。多謝你使用 Noise！",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "我哋做咗啲調整、修復咗一啲錯誤，同埋加強咗程式功能。多謝你使用 Signal！",
+    "messageformat": "我哋做咗啲調整、修復咗一啲錯誤，同埋加強咗程式功能。多謝你使用 Noise！",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

@@ -162,10 +162,10 @@
     "messageformat": "Unbekannte Gruppe"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signal kann nicht geöffnet werden"
+    "messageformat": "Noise kann nicht geöffnet werden"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Befolge die Schritte zur Wiederherstellung auf der Support-Seite oder kontaktiere den Signal Support, um dir dabei zu helfen, dieses Problem zu beheben.\n\nWenn du Signal sofort verwenden möchtest, kannst du deine Daten löschen und diesen Computer neu koppeln. Du hast dann die Option, den Nachrichtenverlauf von deinem Telefon zu übertragen."
+    "messageformat": "Befolge die Schritte zur Wiederherstellung auf der Support-Seite oder kontaktiere den Noise Support, um dir dabei zu helfen, dieses Problem zu beheben.\n\nWenn du Noise sofort verwenden möchtest, kannst du deine Daten löschen und diesen Computer neu koppeln. Du hast dann die Option, den Nachrichtenverlauf von deinem Telefon zu übertragen."
   },
   "icu:databaseError": {
     "messageformat": "Datenbankfehler"
@@ -177,10 +177,10 @@
     "messageformat": "Alle Daten unwiderruflich löschen"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Dein Nachrichtenverlauf und deine Medieninhalte werden dauerhaft von diesem Gerät gelöscht. Dabei werden keine Daten von deinem Telefon gelöscht.\n\nDu kannst Signal auf diesem Gerät verwenden, nachdem du es neu gekoppelt hast. Du hast dann die Option, den Nachrichtenverlauf von deinem Telefon zu übertragen."
+    "messageformat": "Dein Nachrichtenverlauf und deine Medieninhalte werden dauerhaft von diesem Gerät gelöscht. Dabei werden keine Daten von deinem Telefon gelöscht.\n\nDu kannst Noise auf diesem Gerät verwenden, nachdem du es neu gekoppelt hast. Du hast dann die Option, den Nachrichtenverlauf von deinem Telefon zu übertragen."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Die Version in deiner Datenbank stimmt nicht mit dieser Version von Signal überein. Überprüfe, ob du die neueste Version von Signal auf deinem Computer geöffnet hast."
+    "messageformat": "Die Version in deiner Datenbank stimmt nicht mit dieser Version von Noise überein. Überprüfe, ob du die neueste Version von Noise auf deinem Computer geöffnet hast."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Zugriff auf den Schlüssel zur Verschlüsselung der Datenbank ist nicht möglich, da das Verschlüsselungs-Keyring-Backend von {previousBackend} zu {currentBackend} geändert wurde. Dies kann auftreten, wenn sich die Desktop-Umgebung ändert, zum Beispiel von GNOME zu KDE.\n\nBitte wechsle zur vorherigen Desktop-Umgebung."
@@ -231,7 +231,7 @@
     "messageformat": "Alle anzeigen"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signal beenden"
+    "messageformat": "Noise beenden"
   },
   "icu:editMenuUndo": {
     "messageformat": "Rückgängig"
@@ -888,7 +888,7 @@
     "messageformat": "Sticker-Set-Ersteller"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Über Signal Desktop"
+    "messageformat": "Über Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Teilen des Bildschirms"
@@ -906,7 +906,7 @@
     "messageformat": "Beenden"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Suchen"
@@ -960,7 +960,7 @@
     "messageformat": "Nach Telefonnummer suchen"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Willkommen bei Signal"
+    "messageformat": "Willkommen bei Noise"
   },
   "icu:whatsNew": {
     "messageformat": "{whatsNew} in dieser Aktualisierung"
@@ -1032,16 +1032,16 @@
     "messageformat": "Du"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Zum Senden von Sprachnachrichten musst du Signal Desktop den Zugriff auf dein Mikrofon erlauben."
+    "messageformat": "Zum Senden von Sprachnachrichten musst du Noise Desktop den Zugriff auf dein Mikrofon erlauben."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Für Anrufe musst du Signal Zugriff auf dein Mikrofon erlauben."
+    "messageformat": "Für Anrufe musst du Noise Zugriff auf dein Mikrofon erlauben."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Für Videoanrufe musst du Signal Zugriff auf deine Kamera erlauben."
+    "messageformat": "Für Videoanrufe musst du Noise Zugriff auf deine Kamera erlauben."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Erlaube Signal Desktop den Zugriff auf deine Kamera."
+    "messageformat": "Erlaube Noise Desktop den Zugriff auf deine Kamera."
   },
   "icu:allowAccess": {
     "messageformat": "Zugriff erlauben"
@@ -1068,13 +1068,13 @@
     "messageformat": "Stumm"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal konnte nicht aktualisiert werden. Versuche, <retryUpdateButton>erneut zu aktualisieren</retryUpdateButton>, oder besuche {url}, um Signal manuell zu installieren. Kontaktiere danach den <contactSupportLink>Support</contactSupportLink> hinsichtlich dieses Problems."
+    "messageformat": "Noise konnte nicht aktualisiert werden. Versuche, <retryUpdateButton>erneut zu aktualisieren</retryUpdateButton>, oder besuche {url}, um Noise manuell zu installieren. Kontaktiere danach den <contactSupportLink>Support</contactSupportLink> hinsichtlich dieses Problems."
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal konnte nicht aktualisiert werden. Besuche {url}, um Signal manuell zu installieren. Kontaktiere danach den <contactSupportLink>Support</contactSupportLink> hinsichtlich dieses Problems."
+    "messageformat": "Noise konnte nicht aktualisiert werden. Besuche {url}, um Noise manuell zu installieren. Kontaktiere danach den <contactSupportLink>Support</contactSupportLink> hinsichtlich dieses Problems."
   },
   "icu:readOnlyVolume": {
-    "messageformat": "macOS hat Signal Desktop vermutlich unter Dateiquarantäne gestellt und Signal kann daher nicht automatisch aktualisiert werden. Bitte versuche mit Finder, {app} in den Ordner {folder} zu verschieben."
+    "messageformat": "macOS hat Noise Desktop vermutlich unter Dateiquarantäne gestellt und Noise kann daher nicht automatisch aktualisiert werden. Bitte versuche mit Finder, {app} in den Ordner {folder} zu verschieben."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>Ein unerwarteter Fehler ist aufgetreten</paragraph>. <paragraph>Bitte versuche es erneut</paragraph>."
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal kann dieses Gerät nicht über dein aktuelles Netzwerk koppeln."
+    "messageformat": "Noise kann dieses Gerät nicht über dein aktuelles Netzwerk koppeln."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Erneut versuchen"
@@ -1665,7 +1665,7 @@
     "messageformat": "Alle Daten löschen?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Du versuchst gerade, ein anderes Signal-Konto mit diesem Desktop zu koppeln. Wenn du fortfährst, werden alle derzeit in Signal Desktop gespeicherten Daten gelöscht."
+    "messageformat": "Du versuchst gerade, ein anderes Signal-Konto mit diesem Desktop zu koppeln. Wenn du fortfährst, werden alle derzeit in Noise Desktop gespeicherten Daten gelöscht."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Fortfahren"
@@ -1875,7 +1875,7 @@
     "messageformat": "Automatische Schlüssel-Verifizierung"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Wenn diese Option aktiviert ist, versucht Signal, die Verschlüsselung von Einzelchats automatisch zu verifizieren."
+    "messageformat": "Wenn diese Option aktiviert ist, versucht Noise, die Verschlüsselung von Einzelchats automatisch zu verifizieren."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Mehr erfahren"
@@ -1893,7 +1893,7 @@
     "messageformat": "Es sind bereits zu viele Geräte gekoppelt. Versuche einige zu entfernen."
   },
   "icu:installTooOld": {
-    "messageformat": "Aktualisiere Signal auf diesem Gerät, um es mit deinem Mobiltelefon zu koppeln."
+    "messageformat": "Aktualisiere Noise auf diesem Gerät, um es mit deinem Mobiltelefon zu koppeln."
   },
   "icu:installErrorHeader": {
     "messageformat": "Etwas ist schiefgelaufen!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Neu verbinden …"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Deine Verbindung wurde unterbrochen. Signal stellt die Verbindung wieder her."
+    "messageformat": "Deine Verbindung wurde unterbrochen. Noise stellt die Verbindung wieder her."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal teilt gerade {window}."
+    "messageformat": "Noise teilt gerade {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Die Signal-Bildschirmfreigabe ist aktiviert"
+    "messageformat": "Die Noise-Bildschirmfreigabe ist aktiviert"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Neu verbinden …"
@@ -2208,7 +2208,7 @@
     "messageformat": "Berechtigung erforderlich"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal benötigt die Berechtigung, den Bildschirm deines Computers aufzeichnen zu können."
+    "messageformat": "Noise benötigt die Berechtigung, den Bildschirm deines Computers aufzeichnen zu können."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Öffne die Systemeinstellungen."
@@ -2217,7 +2217,7 @@
     "messageformat": "Klicke auf das Schlosssymbol unten links und gib das Passwort deines Computers ein."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "Aktiviere rechts das Feld neben »Signal«. Falls du Signal auf der Liste nicht siehst, klicke auf »+«, um es hinzuzufügen."
+    "messageformat": "Aktiviere rechts das Feld neben »Noise«. Falls du Noise auf der Liste nicht siehst, klicke auf »+«, um es hinzuzufügen."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Systemeinstellungen öffnen"
@@ -2247,10 +2247,10 @@
     "messageformat": "Zeigt das Pop-over zur Textformatierung an, wenn Text ausgewählt ist"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Die Rechtschreibprüfung wird beim nächsten Start von Signal aktiviert."
+    "messageformat": "Die Rechtschreibprüfung wird beim nächsten Start von Noise aktiviert."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Die Rechtschreibprüfung wird beim nächsten Start von Signal deaktiviert."
+    "messageformat": "Die Rechtschreibprüfung wird beim nächsten Start von Noise deaktiviert."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "In Taskleiste minimieren"
@@ -2274,7 +2274,7 @@
     "messageformat": "Alle Daten löschen?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Alle Daten und Nachrichten von dieser Version von Signal Desktop löschen? Dein Signal-Konto und die Daten auf deinem Telefon oder auf anderen gekoppelten Geräten werden nicht gelöscht."
+    "messageformat": "Alle Daten und Nachrichten von dieser Version von Noise Desktop löschen? Dein Signal-Konto und die Daten auf deinem Telefon oder auf anderen gekoppelten Geräten werden nicht gelöscht."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Verbindung wird getrennt und alle Daten werden gelöscht …"
@@ -2313,7 +2313,7 @@
     "messageformat": "Löschen"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Du hast veraltete Daten aus einer früheren Installation von Signal Desktop. Falls du fortfährst, werden sämtliche Daten gelöscht und du beginnst komplett neu."
+    "messageformat": "Du hast veraltete Daten aus einer früheren Installation von Noise Desktop. Falls du fortfährst, werden sämtliche Daten gelöscht und du beginnst komplett neu."
   },
   "icu:deleteOldData": {
     "messageformat": "Alte Daten löschen"
@@ -2370,7 +2370,7 @@
     "messageformat": "Teilweise gelöscht, für Details klicken"
   },
   "icu:expiredWarning": {
-    "messageformat": "Diese Version von Signal Desktop ist veraltet. Bitte führe eine Aktualisierung auf die aktuellste Version durch, um weiterhin Nachrichten austauschen zu können."
+    "messageformat": "Diese Version von Noise Desktop ist veraltet. Bitte führe eine Aktualisierung auf die aktuellste Version durch, um weiterhin Nachrichten austauschen zu können."
   },
   "icu:upgrade": {
     "messageformat": "Anklicken, um signal.org/download aufzurufen"
@@ -2415,7 +2415,7 @@
     "messageformat": "Gestern, {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal kann eine eingehende Nachricht möglicherweise nicht verarbeiten."
+    "messageformat": "Noise kann eine eingehende Nachricht möglicherweise nicht verarbeiten."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "Nachricht ist zu lang."
@@ -2643,13 +2643,13 @@
     "messageformat": "Die Gruppe konnte nicht aktualisiert werden. Überprüfe deine Internetverbindung und versuche es erneut."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Anklicken, um Signal Desktop erneut mit deinem Mobilgerät zu koppeln und so weiterhin Nachrichten austauschen zu können."
+    "messageformat": "Anklicken, um Noise Desktop erneut mit deinem Mobilgerät zu koppeln und so weiterhin Nachrichten austauschen zu können."
   },
   "icu:unlinked": {
     "messageformat": "Entkoppelt"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Klicke um dich neu bei Signal zu registrieren und weiter Nachrichten senden und empfangen zu können. Signal Desktop ist nicht mehr registriert. Das liegt wahrscheinlich daran, dass du deine Telefonnummer mit Signal auf einem anderen Gerät registriert hast."
+    "messageformat": "Klicke um dich neu bei Signal zu registrieren und weiter Nachrichten senden und empfangen zu können. Noise Desktop ist nicht mehr registriert. Das liegt wahrscheinlich daran, dass du deine Telefonnummer mit Signal auf einem anderen Gerät registriert hast."
   },
   "icu:unregistered": {
     "messageformat": "Nicht mehr registriert"
@@ -2661,16 +2661,16 @@
     "messageformat": "Versuche erneut zu aktualisieren"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Anklicken, um Signal neu zu starten"
+    "messageformat": "Anklicken, um Noise neu zu starten"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Anklicken, um die Aktualisierung herunterzuladen"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal konnte nicht aktualisiert werden. Anklicken, um es erneut zu versuchen."
+    "messageformat": "Noise konnte nicht aktualisiert werden. Anklicken, um es erneut zu versuchen."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signal neu starten"
+    "messageformat": "Noise neu starten"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Aktualisierung ignorieren"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} hat dir eine Nachricht gesendet, die nicht verarbeitet oder angezeigt werden kann, da sie ein neues Signal-Feature nutzt."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Da du nun eine aktuelle Signal-Version verwendest, kannst du {contact} bitten, diese Nachricht erneut zu senden."
+    "messageformat": "Da du nun eine aktuelle Noise-Version verwendest, kannst du {contact} bitten, diese Nachricht erneut zu senden."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Eines deiner Geräte hat eine Nachricht gesendet, die nicht verarbeitet oder angezeigt werden kann, da sie ein neues Signal-Feature nutzt."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Da du nun eine aktuelle Version von Signal verwendest, werden zukünftige Nachrichten wie diese synchronisiert werden."
+    "messageformat": "Da du nun eine aktuelle Version von Noise verwendest, werden zukünftige Nachrichten wie diese synchronisiert werden."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signal aktualisieren"
+    "messageformat": "Noise aktualisieren"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Angesehen"
@@ -3867,10 +3867,10 @@
     "messageformat": "Unbeantworteter Videoanruf"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal ist immer noch aktiv"
+    "messageformat": "Noise ist immer noch aktiv"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal bleibt im Benachrichtigungsbereich aktiv. Das kannst du in den Signal-Einstellungen ändern."
+    "messageformat": "Noise bleibt im Benachrichtigungsbereich aktiv. Das kannst du in den Noise-Einstellungen ändern."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Eingehender Sprachanruf"
@@ -4227,7 +4227,7 @@
     "messageformat": "Ungültige Link-Version"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Dieser Link wird nicht von dieser Version von Signal Desktop unterstützt."
+    "messageformat": "Dieser Link wird nicht von dieser Version von Noise Desktop unterstützt."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Gruppenbeitritt nicht möglich"
@@ -5046,7 +5046,7 @@
     "messageformat": "Diese Person verwendet Signal nicht"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop unterstützt keine Kommunikation mit Kontakten, die Signal nicht verwenden. Bitte diese Person, für eine sicherere Kommunikation Signal zu installieren."
+    "messageformat": "Noise Desktop unterstützt keine Kommunikation mit Kontakten, die Signal nicht verwenden. Bitte diese Person, für eine sicherere Kommunikation Signal zu installieren."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Registrierungsstatus des Kontakts wird überprüft"
@@ -6247,7 +6247,7 @@
     "messageformat": "Möchtest du diese Änderungen verwerfen?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signal schließen und Anruf beenden?"
+    "messageformat": "Noise schließen und Anruf beenden?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Jetzt nicht"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} abgeschlossen"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signal bitte nicht schließen"
+    "messageformat": "Noise bitte nicht schließen"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Gerät koppeln"
@@ -6857,7 +6857,7 @@
     "messageformat": "Chat-Verlauf kann nicht exportiert werden"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Dein Chat-Verlauf kann nicht exportiert werden, weil Signal keine Berechtigung hat, Dateien auf die Festplatte zu schreiben. Ändere die Berechtigungen deiner Festplatte oder aktualisiere deine Systemeinstellungen und versuche dann, die Daten erneut zu exportieren."
+    "messageformat": "Dein Chat-Verlauf kann nicht exportiert werden, weil Noise keine Berechtigung hat, Dateien auf die Festplatte zu schreiben. Ändere die Berechtigungen deiner Festplatte oder aktualisiere deine Systemeinstellungen und versuche dann, die Daten erneut zu exportieren."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Backup wird exportiert"
@@ -7445,7 +7445,7 @@
     "messageformat": "Festlegen"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Zum Anwenden Signal neu starten"
+    "messageformat": "Zum Anwenden Noise neu starten"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Um die Sprache zu ändern, muss die App neu gestartet werden."
@@ -7460,13 +7460,13 @@
     "messageformat": "Bildschirmschutz"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Screenshots von Signal auf diesem Rechner für höheren Datenschutz deaktivieren."
+    "messageformat": "Screenshots von Noise auf diesem Rechner für höheren Datenschutz deaktivieren."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Bildschirmschutz deaktivieren?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Wenn diese Option deaktiviert ist, kann Microsoft Windows Screenshots von Signal machen und sie für Funktionen verwenden, die möglicherweise nicht privater Natur sind."
+    "messageformat": "Wenn diese Option deaktiviert ist, kann Microsoft Windows Screenshots von Noise machen und sie für Funktionen verwenden, die möglicherweise nicht privater Natur sind."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Deaktivieren"
@@ -7508,13 +7508,13 @@
     "messageformat": "Sucht nach Updates"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signal wird aktualisiert"
+    "messageformat": "Noise wird aktualisiert"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "{currentBytes} von {totalBytes} ({percentage,number,percent}) werden heruntergeladen ..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Aktualisiere Signal Desktop, um fortzufahren."
+    "messageformat": "Aktualisiere Noise Desktop, um fortzufahren."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Aktualisieren"
@@ -7526,19 +7526,19 @@
     "messageformat": "Update erforderlich"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Um Signal weiterhin nutzen zu können, musst du auf die neueste Version aktualisieren."
+    "messageformat": "Um Noise weiterhin nutzen zu können, musst du auf die neueste Version aktualisieren."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Herunterladen {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Starte Signal neu um das Update zu installieren."
+    "messageformat": "Starte Noise neu um das Update zu installieren."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop konnte nicht aktualisiert werden, aber es ist eine neue Version verfügbar. Gehe zu {downloadUrl} und installiere die neue Version manuell. Kontaktiere anschließend den Support oder reiche einen Fehlerbericht zu diesem Problem ein."
+    "messageformat": "Noise Desktop konnte nicht aktualisiert werden, aber es ist eine neue Version verfügbar. Gehe zu {downloadUrl} und installiere die neue Version manuell. Kontaktiere anschließend den Support oder reiche einen Fehlerbericht zu diesem Problem ein."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signal Logo"
+    "messageformat": "Noise Logo"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Privatsphäre immer dabei."
@@ -7569,7 +7569,7 @@
     "messageformat": "Erstelle ein neues Signal-Konto mit deiner Telefonnummer."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signal Logo"
+    "messageformat": "Noise Logo"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Zurück"
@@ -7962,7 +7962,7 @@
     "messageformat": "Update erforderlich"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Um mit der Registrierung fortzufahren, aktualisiere bitte auf die neueste Version von Signal."
+    "messageformat": "Um mit der Registrierung fortzufahren, aktualisiere bitte auf die neueste Version von Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Aktualisieren"
@@ -7992,7 +7992,7 @@
     "messageformat": "Support kontaktieren"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal kann nicht geschlossen werden.",
+    "messageformat": "Noise kann nicht geschlossen werden.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Eine neuere Version von Signal ist bereits installiert. Möchtest du wirklich fortfahren?",
+    "messageformat": "Eine neuere Version von Noise ist bereits installiert. Möchtest du wirklich fortfahren?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Unten auf »{buttonName}« klicken"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "»Signal« einschalten"
+    "messageformat": "»Noise« einschalten"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Mikrofonzugriff für Signal aktivieren"
+    "messageformat": "Mikrofonzugriff für Noise aktivieren"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Kamerazugriff für Signal aktivieren"
+    "messageformat": "Kamerazugriff für Noise aktivieren"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Zu Einstellungen"
@@ -8851,13 +8851,13 @@
     "messageformat": "Neue PIN erstellt."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal Desktop wird die {OS}-Version deines Computers bald nicht mehr unterstützen. Um Signal weiterhin nutzen zu können, aktualisiere das Betriebssystem deines Computers bis {expirationDate}. <learnMoreLink>Mehr erfahren</learnMoreLink>"
+    "messageformat": "Noise Desktop wird die {OS}-Version deines Computers bald nicht mehr unterstützen. Um Noise weiterhin nutzen zu können, aktualisiere das Betriebssystem deines Computers bis {expirationDate}. <learnMoreLink>Mehr erfahren</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal Desktop funktioniert auf diesem Computer nicht mehr. Um Signal Desktop wieder verwenden zu können, aktualisiere die {OS}-Version deines Computers. <learnMoreLink>Mehr erfahren</learnMoreLink>"
+    "messageformat": "Noise Desktop funktioniert auf diesem Computer nicht mehr. Um Noise Desktop wieder verwenden zu können, aktualisiere die {OS}-Version deines Computers. <learnMoreLink>Mehr erfahren</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal Desktop funktioniert auf diesem Computer nicht mehr. Um Signal Desktop wieder verwenden zu können, aktualisiere die {OS}-Version deines Computers."
+    "messageformat": "Noise Desktop funktioniert auf diesem Computer nicht mehr. Um Noise Desktop wieder verwenden zu können, aktualisiere die {OS}-Version deines Computers."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Bearbeitet"
@@ -9610,14 +9610,14 @@
     "messageformat": "Alle Daten löschen?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Alle derzeit in Signal Desktop gespeicherten Daten werden gelöscht. Du kannst danach einen QR-Code scannen und deinen Nachrichtenverlauf von deinem Telefon übertragen."
+    "messageformat": "Alle derzeit in Noise Desktop gespeicherten Daten werden gelöscht. Du kannst danach einen QR-Code scannen und deinen Nachrichtenverlauf von deinem Telefon übertragen."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Diese Version enthält eine Reihe kleinerer Optimierungen und Fehlerbehebungen, damit Signal weiterhin reibungslos funktioniert.",
+    "messageformat": "Diese Version enthält eine Reihe kleinerer Optimierungen und Fehlerbehebungen, damit Noise weiterhin reibungslos funktioniert.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Zusätzliche kleine Optimierungen, Fehlerbehebungen und Leistungsverbesserungen. Danke, dass du Signal verwendest!",
+    "messageformat": "Zusätzliche kleine Optimierungen, Fehlerbehebungen und Leistungsverbesserungen. Danke, dass du Noise verwendest!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Kleine Optimierungen, Fehlerbehebungen und Leistungsverbesserungen. Danke, dass du Signal nutzt!",
+    "messageformat": "Kleine Optimierungen, Fehlerbehebungen und Leistungsverbesserungen. Danke, dass du Noise nutzt!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

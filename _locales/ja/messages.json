@@ -162,10 +162,10 @@
     "messageformat": "不明なグループ"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Signalを開けません"
+    "messageformat": "Noiseを開けません"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "問題解決のために、サポートページに記載されている復元ガイドを実行するか、Signalサポートへお問い合わせください。\n\nすぐにSignalを使う必要がある場合は、データを消去してこのデスクトップを再リンクすることができます。ご利用中のスマートフォンからメッセージ履歴を移行するかどうかを選択できます。"
+    "messageformat": "問題解決のために、サポートページに記載されている復元ガイドを実行するか、Noiseサポートへお問い合わせください。\n\nすぐにNoiseを使う必要がある場合は、データを消去してこのデスクトップを再リンクすることができます。ご利用中のスマートフォンからメッセージ履歴を移行するかどうかを選択できます。"
   },
   "icu:databaseError": {
     "messageformat": "データベースのエラー"
@@ -177,10 +177,10 @@
     "messageformat": "すべてのデータを完全に消去します"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "過去のすべてのメッセージとメディアはお使いの端末から完全に消去されます。ご利用中のスマートフォンのデータは消去されません。\n\n再リンクすると、この端末でSignalを使用できるようになります。ご利用中のスマートフォンからメッセージ履歴を移行するかどうかを選択できます。"
+    "messageformat": "過去のすべてのメッセージとメディアはお使いの端末から完全に消去されます。ご利用中のスマートフォンのデータは消去されません。\n\n再リンクすると、この端末でNoiseを使用できるようになります。ご利用中のスマートフォンからメッセージ履歴を移行するかどうかを選択できます。"
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "データベースのバージョンと、開いたSignalのバージョンが一致しません。ご利用のコンピューターで、最新バージョンのSignalを開いているかをお確かめください。"
+    "messageformat": "データベースのバージョンと、開いたNoiseのバージョンが一致しません。ご利用のコンピューターで、最新バージョンのNoiseを開いているかをお確かめください。"
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "OS暗号化キーリングバックエンドが{previousBackend}から{currentBackend}に変更されたため、データベース暗号化キーにアクセスできません。これは、デスクトップ環境がGNOMEとKDEの間で変更された場合などに発生することがあります。\n\n以前のデスクトップ環境に切り替えてください。"
@@ -231,7 +231,7 @@
     "messageformat": "すべて表示"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Signalを終了"
+    "messageformat": "Noiseを終了"
   },
   "icu:editMenuUndo": {
     "messageformat": "元に戻す"
@@ -888,7 +888,7 @@
     "messageformat": "Sticker Pack Creator"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Signal Desktopについて"
+    "messageformat": "Noise Desktopについて"
   },
   "icu:screenShareWindow": {
     "messageformat": "共有中の画面"
@@ -906,7 +906,7 @@
     "messageformat": "終了"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "検索"
@@ -960,7 +960,7 @@
     "messageformat": "電話番号で検索"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Signalへようこそ"
+    "messageformat": "Noiseへようこそ"
   },
   "icu:whatsNew": {
     "messageformat": "このアップデートの{whatsNew}をご覧ください"
@@ -1032,16 +1032,16 @@
     "messageformat": "あなた"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "音声メッセージを送るには、Signalのマイクへのアクセスを許可してください。"
+    "messageformat": "音声メッセージを送るには、Noiseのマイクへのアクセスを許可してください。"
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "通話を始めるために、Signal Desktopにマイクへのアクセスを許可してください。"
+    "messageformat": "通話を始めるために、Noise Desktopにマイクへのアクセスを許可してください。"
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "ビデオ通話を始めるために、Signal Desktopにカメラへのアクセスを許可してください。"
+    "messageformat": "ビデオ通話を始めるために、Noise Desktopにカメラへのアクセスを許可してください。"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Signal Desktopにカメラへのアクセスを許可してください。"
+    "messageformat": "Noise Desktopにカメラへのアクセスを許可してください。"
   },
   "icu:allowAccess": {
     "messageformat": "アクセスを許可"
@@ -1068,13 +1068,13 @@
     "messageformat": "ミュート中"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signalをアップデートできませんでした。<retryUpdateButton>もう一度アップデートを試す</retryUpdateButton>か、{url}から手動でインストールしてください。その後、この問題を<contactSupportLink>サポートまでお知らせください</contactSupportLink>"
+    "messageformat": "Noiseをアップデートできませんでした。<retryUpdateButton>もう一度アップデートを試す</retryUpdateButton>か、{url}から手動でインストールしてください。その後、この問題を<contactSupportLink>サポートまでお知らせください</contactSupportLink>"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signalをアップデートできませんでした。{url}から手動でインストールしてください。その後、この問題について<contactSupportLink>サポートに連絡してください</contactSupportLink>"
+    "messageformat": "Noiseをアップデートできませんでした。{url}から手動でインストールしてください。その後、この問題について<contactSupportLink>サポートに連絡してください</contactSupportLink>"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop が macOS の検疫にかかっていて自動更新できないようです。{app}を Finder で{folder}へ移動してください。"
+    "messageformat": "Noise Desktop が macOS の検疫にかかっていて自動更新できないようです。{app}を Finder で{folder}へ移動してください。"
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>不明なエラーが発生しました。</paragraph><paragraph>再度お試しください。</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "今お使いのネットワークでは、Signalはこの端末をリンクできません。"
+    "messageformat": "今お使いのネットワークでは、Noiseはこの端末をリンクできません。"
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "再試行"
@@ -1665,7 +1665,7 @@
     "messageformat": "すべてのデータを消去しますか？"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "このデスクトップに別のSignalアカウントをリンクしようとしています。続行すると、Signal Desktop内の既存のすべてのデータが消去されます。"
+    "messageformat": "このデスクトップに別のSignalアカウントをリンクしようとしています。続行すると、Noise Desktop内の既存のすべてのデータが消去されます。"
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "続ける"
@@ -1875,7 +1875,7 @@
     "messageformat": "自動キー確認"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "有効にすると、Signalは1対1のチャットの暗号化を自動的に確認します。"
+    "messageformat": "有効にすると、Noiseは1対1のチャットの暗号化を自動的に確認します。"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "詳しく見る"
@@ -1893,7 +1893,7 @@
     "messageformat": "結び付けているデバイスが多すぎます。どれかを切り離してください。"
   },
   "icu:installTooOld": {
-    "messageformat": "スマートフォンとリンクするために Signal を更新してください。"
+    "messageformat": "スマートフォンとリンクするために Noise を更新してください。"
   },
   "icu:installErrorHeader": {
     "messageformat": "エラーが発生しました！"
@@ -2181,13 +2181,13 @@
     "messageformat": "再接続しています…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "接続が失われました。Signalは再接続中です。"
+    "messageformat": "接続が失われました。Noiseは再接続中です。"
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signalが {window} を共有しています。"
+    "messageformat": "Noiseが {window} を共有しています。"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Signalの画面共有がアクティブです"
+    "messageformat": "Noiseの画面共有がアクティブです"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "再接続しています…"
@@ -2208,7 +2208,7 @@
     "messageformat": "アクセス許可が必要です"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signalにこのコンピュータの画面収録の権限が必要です。"
+    "messageformat": "Noiseにこのコンピュータの画面収録の権限が必要です。"
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "システム環境設定を開いてください。"
@@ -2217,7 +2217,7 @@
     "messageformat": "左下の鍵アイコンをクリックし、コンピュータのパスワードを入力してください。"
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "右側にある「Signal」の横のボックスをチェックしてください。リストにSignalが表示されていない場合は、「+」をクリックして追加してください。"
+    "messageformat": "右側にある「Noise」の横のボックスをチェックしてください。リストにNoiseが表示されていない場合は、「+」をクリックして追加してください。"
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "システム環境設定を開く"
@@ -2247,10 +2247,10 @@
     "messageformat": "テキスト選択時にテキスト書式ポップオーバーを表示する"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "スペルチェックはSignalの再起動後に有効になります。"
+    "messageformat": "スペルチェックはNoiseの再起動後に有効になります。"
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "スペルチェックはSignalの再起動後に無効になります。"
+    "messageformat": "スペルチェックはNoiseの再起動後に無効になります。"
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "システムトレイへ最小化"
@@ -2274,7 +2274,7 @@
     "messageformat": "すべてのデータを消去しますか？"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Signal Desktopからすべてのデータとメッセージを消去しますか？Signalアカウントやスマートフォンのデータ、その他のリンク済み端末のデータは消去されません。"
+    "messageformat": "Noise Desktopからすべてのデータとメッセージを消去しますか？Signalアカウントやスマートフォンのデータ、その他のリンク済み端末のデータは消去されません。"
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "接続を切って全データを消去しています…"
@@ -2313,7 +2313,7 @@
     "messageformat": "消去"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "以前のバージョンの Signal Desktop で利用していた、すでに利用できなくなっているデータが残っています。続行するとこのデータは消去され、フレッシュな状態で改めて利用を始めることになります。"
+    "messageformat": "以前のバージョンの Noise Desktop で利用していた、すでに利用できなくなっているデータが残っています。続行するとこのデータは消去され、フレッシュな状態で改めて利用を始めることになります。"
   },
   "icu:deleteOldData": {
     "messageformat": "古いデータを消去"
@@ -2415,7 +2415,7 @@
     "messageformat": "昨日 {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signalが受信メッセージの処理に失敗している可能性があります。"
+    "messageformat": "Noiseが受信メッセージの処理に失敗している可能性があります。"
   },
   "icu:messageBodyTooLong": {
     "messageformat": "メッセージが長すぎます。"
@@ -2643,13 +2643,13 @@
     "messageformat": "グループを更新できませんでした。インターネット接続を確認して再度試してください。"
   },
   "icu:unlinkedWarning": {
-    "messageformat": "クリックすると、Signal Desktopとスマートフォンが再リンクされ、メッセージのやり取りが継続されます。"
+    "messageformat": "クリックすると、Noise Desktopとスマートフォンが再リンクされ、メッセージのやり取りが継続されます。"
   },
   "icu:unlinked": {
     "messageformat": "未リンク"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "クリックして再登録し、メッセージのやり取りを継続してください。別の端末でSignalに電話番号を登録したため、Signal Desktopの登録が解除された可能性があります。"
+    "messageformat": "クリックして再登録し、メッセージのやり取りを継続してください。別の端末でSignalに電話番号を登録したため、Noise Desktopの登録が解除された可能性があります。"
   },
   "icu:unregistered": {
     "messageformat": "登録されていません"
@@ -2661,16 +2661,16 @@
     "messageformat": "アップデートを再試行"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Signalを再起動する"
+    "messageformat": "Noiseを再起動する"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "アップデートをダウンロードする"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signalのアップデートが失敗しました。クリックして再試行してください。"
+    "messageformat": "Noiseのアップデートが失敗しました。クリックして再試行してください。"
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Signalを再起動する"
+    "messageformat": "Noiseを再起動する"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "アップデートを無視"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} からメッセージが届きましたが、Signalの新機能を利用しているため処理または表示できません。"
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Signalを最新バージョンに更新したため、{contact} にメッセージの再送を依頼できます。"
+    "messageformat": "Noiseを最新バージョンに更新したため、{contact} にメッセージの再送を依頼できます。"
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "別の端末でSignalの新機能を使用してメッセージを送信したため、処理または表示できません。"
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Signalを最新バージョンに更新したため、今後はこのようなメッセージも同期されます。"
+    "messageformat": "Noiseを最新バージョンに更新したため、今後はこのようなメッセージも同期されます。"
   },
   "icu:Message--update-signal": {
-    "messageformat": "Signalをアップデートする"
+    "messageformat": "Noiseをアップデートする"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "閲覧済み"
@@ -3867,10 +3867,10 @@
     "messageformat": "ビデオ通話応答なし"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signalはまだ動作中です"
+    "messageformat": "Noiseはまだ動作中です"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signalは通知エリアで動作し続けます。これはSignalの設定で変更できます。"
+    "messageformat": "Noiseは通知エリアで動作し続けます。これはNoiseの設定で変更できます。"
   },
   "icu:incomingAudioCall": {
     "messageformat": "音声通話着信"
@@ -4227,7 +4227,7 @@
     "messageformat": "不明なリンクバージョン"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "このリンクは、このバージョンのSignal Desktopではサポートしていません。"
+    "messageformat": "このリンクは、このバージョンのNoise Desktopではサポートしていません。"
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "グループに参加できません"
@@ -5046,7 +5046,7 @@
     "messageformat": "この方はSignalを使用していません"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktopは、Signal以外の連絡先とのメッセージ送受信をサポートしていません。この方には、より安全なメッセージ送受信を実現するために、Signalをインストールするよう依頼してください。"
+    "messageformat": "Noise Desktopは、Signal以外の連絡先とのメッセージ送受信をサポートしていません。この方には、より安全なメッセージ送受信を実現するために、Signalをインストールするよう依頼してください。"
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "連絡先の登録状況を確認しています"
@@ -6247,7 +6247,7 @@
     "messageformat": "変更を破棄しますか？"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Signalを閉じて通話を終了しますか？"
+    "messageformat": "Noiseを閉じて通話を終了しますか？"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "今はしない"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} 完了"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Signalを閉じないでください"
+    "messageformat": "Noiseを閉じないでください"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "端末をリンクしています"
@@ -6857,7 +6857,7 @@
     "messageformat": "チャット履歴をエクスポートできません"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Signalには、ディスクにファイルを書き込む権限がないため、チャット履歴をエクスポートできません。ディスクの権限を変更するか、システム設定を更新してからもう一度エクスポートしてください。"
+    "messageformat": "Noiseには、ディスクにファイルを書き込む権限がないため、チャット履歴をエクスポートできません。ディスクの権限を変更するか、システム設定を更新してからもう一度エクスポートしてください。"
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "バックアップをエクスポートしています"
@@ -7445,7 +7445,7 @@
     "messageformat": "設定する"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "適用するにはSignalを再起動します"
+    "messageformat": "適用するにはNoiseを再起動します"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "言語を変更するには、アプリを再起動する必要があります。"
@@ -7460,13 +7460,13 @@
     "messageformat": "画面のセキュリティ"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "プライバシーをさらに強化するため、このコンピューター上でSignalのスクリーンショットを撮影できないようにします。"
+    "messageformat": "プライバシーをさらに強化するため、このコンピューター上でNoiseのスクリーンショットを撮影できないようにします。"
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "スクリーンセキュリティを無効にしますか？"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "無効にすると、Microsoft WindowsがSignalのスクリーンショットを撮影して、プライベートではない機能に使用される可能性があります。"
+    "messageformat": "無効にすると、Microsoft WindowsがNoiseのスクリーンショットを撮影して、プライベートではない機能に使用される可能性があります。"
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "無効"
@@ -7508,13 +7508,13 @@
     "messageformat": "アップデートを確認しています"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Signalをアップデート中です"
+    "messageformat": "Noiseをアップデート中です"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "ダウンロード中：{totalBytes} のうち {currentBytes} （{percentage,number,percent}）"
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "続けるには、Signal Desktopをアップデートしてください。"
+    "messageformat": "続けるには、Noise Desktopをアップデートしてください。"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "アップデートする"
@@ -7526,19 +7526,19 @@
     "messageformat": "アップデートが必要です"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Signal を引き続きご利用いただくには、最新バージョンにアップデートする必要があります。"
+    "messageformat": "Noise を引き続きご利用いただくには、最新バージョンにアップデートする必要があります。"
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "ダウンロード {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "アップデートのインストール完了には Signal の再起動が必要です。"
+    "messageformat": "アップデートのインストール完了には Noise の再起動が必要です。"
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop はアップデートに失敗しましたが、ご利用可能な新しいバージョンがあります。{downloadUrl} へアクセスして新しいバージョンを手動でインストールしてから、サポートへ連絡するか、この問題についてのバグを報告してください。"
+    "messageformat": "Noise Desktop はアップデートに失敗しましたが、ご利用可能な新しいバージョンがあります。{downloadUrl} へアクセスして新しいバージョンを手動でインストールしてから、サポートへ連絡するか、この問題についてのバグを報告してください。"
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Signalのロゴ"
+    "messageformat": "Noiseのロゴ"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "あなたにプライバシーを。"
@@ -7569,7 +7569,7 @@
     "messageformat": "電話番号で新しいSignalアカウントを作成します。"
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Signalのロゴ"
+    "messageformat": "Noiseのロゴ"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "戻る"
@@ -7962,7 +7962,7 @@
     "messageformat": "アップデートが必要です"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "登録を続行するには、Signal の最新バージョンにアップデートしてください。"
+    "messageformat": "登録を続行するには、Noise の最新バージョンにアップデートしてください。"
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "アップデート"
@@ -7992,7 +7992,7 @@
     "messageformat": "サポートに問い合わせる"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signalを終了できません。",
+    "messageformat": "Noiseを終了できません。",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "Signal の新しいバージョンがすでにインストールされています。本当にインストールしますか？",
+    "messageformat": "Noise の新しいバージョンがすでにインストールされています。本当にインストールしますか？",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "下にある「{buttonName}」をクリックする"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "「Signal」をオンにする"
+    "messageformat": "「Noise」をオンにする"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Signalにマイクへのアクセスを許可してください"
+    "messageformat": "Noiseにマイクへのアクセスを許可してください"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Signalにカメラへのアクセスを許可してください"
+    "messageformat": "Noiseにカメラへのアクセスを許可してください"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "設定へ"
@@ -8851,13 +8851,13 @@
     "messageformat": "新しいPINを作成しました。"
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktopは、まもなくお使いのコンピュータの{OS}バージョンのサポートを終了します。Signalを引き続き利用するには、{expirationDate}までにコンピュ―タのオペレーティングシステムを更新してください。<learnMoreLink>詳しく見る</learnMoreLink>"
+    "messageformat": "Noise desktopは、まもなくお使いのコンピュータの{OS}バージョンのサポートを終了します。Noiseを引き続き利用するには、{expirationDate}までにコンピュ―タのオペレーティングシステムを更新してください。<learnMoreLink>詳しく見る</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "このコンピュータではSignal desktopは動作しなくなりました。Signal desktopを再びご利用になる場合は、お使いのコンピュータのバージョン{OS}をアップデートしてください。<learnMoreLink>詳しく見る</learnMoreLink>"
+    "messageformat": "このコンピュータではNoise desktopは動作しなくなりました。Noise desktopを再びご利用になる場合は、お使いのコンピュータのバージョン{OS}をアップデートしてください。<learnMoreLink>詳しく見る</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "このコンピュータではSignal desktopは動作しなくなりました。Signal desktopを再びご利用になる場合は、お使いのコンピュータのバージョン{OS}をアップデートしてください。"
+    "messageformat": "このコンピュータではNoise desktopは動作しなくなりました。Noise desktopを再びご利用になる場合は、お使いのコンピュータのバージョン{OS}をアップデートしてください。"
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "編集済み"
@@ -9610,14 +9610,14 @@
     "messageformat": "すべてのデータを消去しますか？"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Signal Desktop内の、既存のすべてのデータが消去されます。その後、QRコードをスキャンしてスマートフォンからメッセージ履歴を移行できます。"
+    "messageformat": "Noise Desktop内の、既存のすべてのデータが消去されます。その後、QRコードをスキャンしてスマートフォンからメッセージ履歴を移行できます。"
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Signalをスムーズに動作させるための微調整とバグ修正を行いました。",
+    "messageformat": "Noiseをスムーズに動作させるための微調整とバグ修正を行いました。",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "追加の微調整、バグ修正、パフォーマンスの向上。 シグナルをご利用いただきありがとうございます。",
+    "messageformat": "追加の微調整、バグ修正、パフォーマンスの向上。 Noiseをご利用いただきありがとうございます。",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "細かな微調整、バグ修正、パフォーマンスの向上。 Signalをご利用いただきありがとうございます。",
+    "messageformat": "細かな微調整、バグ修正、パフォーマンスの向上。 Noiseをご利用いただきありがとうございます。",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

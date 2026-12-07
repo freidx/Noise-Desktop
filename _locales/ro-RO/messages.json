@@ -162,10 +162,10 @@
     "messageformat": "Grup necunoscut"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "Nu se poate deschide Signal"
+    "messageformat": "Nu se poate deschide Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "Pentru a ajuta la remedierea problemei, urmează ghidul de recuperare de pe pagina de asistență sau contactează asistența Signal ca să te ajute.\n\nDacă trebuie să utilizezi Signal imediat, îți poți șterge datele și reconectezi acest desktop. Vei avea opțiunea de a transfera istoricul mesajelor de pe telefon."
+    "messageformat": "Pentru a ajuta la remedierea problemei, urmează ghidul de recuperare de pe pagina de asistență sau contactează asistența Noise ca să te ajute.\n\nDacă trebuie să utilizezi Noise imediat, îți poți șterge datele și reconectezi acest desktop. Vei avea opțiunea de a transfera istoricul mesajelor de pe telefon."
   },
   "icu:databaseError": {
     "messageformat": "Eroare de bază de date"
@@ -177,10 +177,10 @@
     "messageformat": "Elimină definitiv toate datele"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "Tot istoricul mesajelor și conținutul media vor fi șterse definitiv de pe acest dispozitiv. Asta nu va șterge datele de pe telefonul tău.\n\nVei putea folosi Signal pe acest dispozitiv după ce îl reconectezi. Vei avea opțiunea de a transfera istoricul mesajelor de pe telefon."
+    "messageformat": "Tot istoricul mesajelor și conținutul media vor fi șterse definitiv de pe acest dispozitiv. Asta nu va șterge datele de pe telefonul tău.\n\nVei putea folosi Noise pe acest dispozitiv după ce îl reconectezi. Vei avea opțiunea de a transfera istoricul mesajelor de pe telefon."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "Versiunea bazei de date nu se potrivește cu această versiune de Signal. Asigură-te că deschizi cea mai nouă versiune de Signal pe computer."
+    "messageformat": "Versiunea bazei de date nu se potrivește cu această versiune de Noise. Asigură-te că deschizi cea mai nouă versiune de Noise pe computer."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "Nu se poate accesa cheia de criptare a bazei de date deoarece backend-ul de criptare al sistemului de operare s-a schimbat de la {previousBackend} la {currentBackend}. Acest lucru se poate întâmpla dacă mediul desktop se schimbă, de exemplu între GNOME și KDE.\n\nTreci la mediul desktop anterior."
@@ -231,7 +231,7 @@
     "messageformat": "Afișează tot"
   },
   "icu:appMenuQuit": {
-    "messageformat": "Închide Signal"
+    "messageformat": "Închide Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "Anulează"
@@ -888,7 +888,7 @@
     "messageformat": "Creator pachet cu autocolante"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "Despre Signal Desktop"
+    "messageformat": "Despre Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "Se partajează ecranul"
@@ -906,7 +906,7 @@
     "messageformat": "Închide"
   },
   "icu:signalDesktop": {
-    "messageformat": "Signal Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "Caută"
@@ -960,7 +960,7 @@
     "messageformat": "Caută după numărul de telefon"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "Bun venit la Signal"
+    "messageformat": "Bun venit la Noise"
   },
   "icu:whatsNew": {
     "messageformat": "Vezi {whatsNew} în această actualizare"
@@ -1032,16 +1032,16 @@
     "messageformat": "Tu"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "Pentru a trimite mesaje vocale, permite aplicației Signal Desktop accesul la microfonul tău."
+    "messageformat": "Pentru a trimite mesaje vocale, permite aplicației Noise Desktop accesul la microfonul tău."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "Pentru a apela, trebuie să-i permiți lui Signal Desktop să-ți acceseze microfonul."
+    "messageformat": "Pentru a apela, trebuie să-i permiți lui Noise Desktop să-ți acceseze microfonul."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "Pentru apeluri video, trebuie să-i permiți lui Signal Desktop să-ți acceseze camera."
+    "messageformat": "Pentru apeluri video, trebuie să-i permiți lui Noise Desktop să-ți acceseze camera."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Permite accesul pentru Signal Desktop la camera ta foto."
+    "messageformat": "Permite accesul pentru Noise Desktop la camera ta foto."
   },
   "icu:allowAccess": {
     "messageformat": "Permite accesul"
@@ -1068,13 +1068,13 @@
     "messageformat": "Fără sunet"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "Signal nu s-a putut actualiza. <retryUpdateButton>Reîncearcă actualizarea</retryUpdateButton> sau vizitează {url} ca să-l instalezi manual. Apoi, <contactSupportLink>contactează asistența</contactSupportLink> referitor la problemă"
+    "messageformat": "Noise nu s-a putut actualiza. <retryUpdateButton>Reîncearcă actualizarea</retryUpdateButton> sau vizitează {url} ca să-l instalezi manual. Apoi, <contactSupportLink>contactează asistența</contactSupportLink> referitor la problemă"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "Signal nu a putut fi actualizat. Mergi la {url} pentru a-l instala manual. Apoi, <contactSupportLink>contactează asistența</contactSupportLink> despre această problemă"
+    "messageformat": "Noise nu a putut fi actualizat. Mergi la {url} pentru a-l instala manual. Apoi, <contactSupportLink>contactează asistența</contactSupportLink> despre această problemă"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop se află probabil în carantină macOS, și nu va putea fi actualizat automat. Te rugăm să încearci să muți {app} în {folder} folosind Finder."
+    "messageformat": "Noise Desktop se află probabil în carantină macOS, și nu va putea fi actualizat automat. Te rugăm să încearci să muți {app} în {folder} folosind Finder."
   },
   "icu:ok": {
     "messageformat": "OK"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>A apărut o eroare neașteptată.</paragraph><paragraph>Te rugăm să încerci din nou.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "Signal nu poate asocia acest dispozitiv folosind rețeaua curentă."
+    "messageformat": "Noise nu poate asocia acest dispozitiv folosind rețeaua curentă."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "Încearcă din nou"
@@ -1665,7 +1665,7 @@
     "messageformat": "Ștergi toate datele?"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "Încerci să asociezi un alt cont Signal la acest computer. Dacă continui, toate datele existente în prezent în Signal Desktop vor fi șterse."
+    "messageformat": "Încerci să asociezi un alt cont Signal la acest computer. Dacă continui, toate datele existente în prezent în Noise Desktop vor fi șterse."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "Continuă"
@@ -1875,7 +1875,7 @@
     "messageformat": "Verificare automată a codului"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "Când este activat, Signal va încerca să verifice automat criptarea conversațiilor 1:1."
+    "messageformat": "Când este activat, Noise va încerca să verifice automat criptarea conversațiilor 1:1."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "Află mai multe"
@@ -1893,7 +1893,7 @@
     "messageformat": "Ne pare rău, ai prea multe dispozitive asociate deja. Încearcă să elimini câteva."
   },
   "icu:installTooOld": {
-    "messageformat": "Actualizează Signal de pe acest dispozitiv pentru a asocia telefonul tău."
+    "messageformat": "Actualizează Noise de pe acest dispozitiv pentru a asocia telefonul tău."
   },
   "icu:installErrorHeader": {
     "messageformat": "Ceva nu a funcționat!"
@@ -2181,13 +2181,13 @@
     "messageformat": "Se reconectează…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "Conexiunea ta s-a pierdut. Signal se reconectează."
+    "messageformat": "Conexiunea ta s-a pierdut. Noise se reconectează."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal partajează {window}"
+    "messageformat": "Noise partajează {window}"
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "Distribuirea ecranului Signal este activă"
+    "messageformat": "Distribuirea ecranului Noise este activă"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "Se reconectează…"
@@ -2208,7 +2208,7 @@
     "messageformat": "E nevoie de permisiune"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "Signal are nevoie de permisiune pentru a accesa înregistrarea ecranului tău."
+    "messageformat": "Noise are nevoie de permisiune pentru a accesa înregistrarea ecranului tău."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "Mergi la preferințe sistem."
@@ -2217,7 +2217,7 @@
     "messageformat": "Apasă pe pictograma lacăt din stânga jos și introdu parola calculatorului tău."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "În partea dreapta, bifează caseta de lângă Signal. Dacă nu găsești Signal în listă, apasă + pentru a-l adăuga."
+    "messageformat": "În partea dreapta, bifează caseta de lângă Noise. Dacă nu găsești Noise în listă, apasă + pentru a-l adăuga."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "Deschide preferințe sistem"
@@ -2247,10 +2247,10 @@
     "messageformat": "Arată caseta de formatare a textului când este selectat textul"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "Verificarea ortografică va fi activată la următoarea pornire a Signal."
+    "messageformat": "Verificarea ortografică va fi activată la următoarea pornire a Noise."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "Verificarea ortografică va fi dezactivată la următoarea pornire a Signal."
+    "messageformat": "Verificarea ortografică va fi dezactivată la următoarea pornire a Noise."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "Minimizare în bara de sistem"
@@ -2274,7 +2274,7 @@
     "messageformat": "Ștergi toate datele?"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "Ștergi toate datele și mesajele din această versiune de Signal Desktop? Contul tău Signal și datele de pe telefon sau alte dispozitive conectate nu vor fi șterse."
+    "messageformat": "Ștergi toate datele și mesajele din această versiune de Noise Desktop? Contul tău Signal și datele de pe telefon sau alte dispozitive conectate nu vor fi șterse."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "Se deconectează și se șterg toate datele…"
@@ -2313,7 +2313,7 @@
     "messageformat": "Șterge"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Ai date învechite de la o instalare anterioara a Signal Desktop. Dacă alegi să continui, acestea vor fi șterse și vei începe de la zero."
+    "messageformat": "Ai date învechite de la o instalare anterioara a Noise Desktop. Dacă alegi să continui, acestea vor fi șterse și vei începe de la zero."
   },
   "icu:deleteOldData": {
     "messageformat": "Șterge Datele Vechi"
@@ -2370,7 +2370,7 @@
     "messageformat": "Eliminat parțial, dă clic pentru detalii"
   },
   "icu:expiredWarning": {
-    "messageformat": "Această versiune de Signal Desktop a expirat. Te rugăm actualizează la cea mai recentă versiune pentru a putea trimite mesaje în continuare."
+    "messageformat": "Această versiune de Noise Desktop a expirat. Te rugăm actualizează la cea mai recentă versiune pentru a putea trimite mesaje în continuare."
   },
   "icu:upgrade": {
     "messageformat": "Apasă pentru a deschide signal.org/download"
@@ -2643,13 +2643,13 @@
     "messageformat": "Actualizarea grupului a eșuat. Verifică conexiunea și încearcă din nou."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "Apasă pentru a asocia din nou Signal Desktop cu dispozitivul tău mobil și pentru a continua să trimiți mesaje."
+    "messageformat": "Apasă pentru a asocia din nou Noise Desktop cu dispozitivul tău mobil și pentru a continua să trimiți mesaje."
   },
   "icu:unlinked": {
     "messageformat": "Disociat"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "Dă clic ca să te reînscrii și să continui să dai mesaje. Probabil că aplicația Signal Desktop nu este înregistrată deoarece ți-ai înscris numărul de telefon în Signal de pe un alt dispozitiv."
+    "messageformat": "Dă clic ca să te reînscrii și să continui să dai mesaje. Probabil că aplicația Noise Desktop nu este înregistrată deoarece ți-ai înscris numărul de telefon în Signal de pe un alt dispozitiv."
   },
   "icu:unregistered": {
     "messageformat": "Nu mai este înregistrat(ă)"
@@ -2661,16 +2661,16 @@
     "messageformat": "Reîncearcă actualizarea"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "Apasă pentru a reporni Signal"
+    "messageformat": "Apasă pentru a reporni Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "Apasă pentru a descărca actualizarea"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "Signal nu a putut fi actualizat. Apasă pentru a încerca din nou."
+    "messageformat": "Noise nu a putut fi actualizat. Apasă pentru a încerca din nou."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "Repornește Signal"
+    "messageformat": "Repornește Noise"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "Ignoră actualizarea"
@@ -3276,16 +3276,16 @@
     "messageformat": "{contact} v-a trimis un mesaj ce nu poate fi procesat sau afișat deoarece folosește o nouă funcționalitate Signal."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "Îl poți ruga pe {contact} să retrimită acest mesaj acum că folosești o versiune actualizată de Signal."
+    "messageformat": "Îl poți ruga pe {contact} să retrimită acest mesaj acum că folosești o versiune actualizată de Noise."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "Unul dintre dispozitivele tale a trimis un mesaj ce nu poate fi procesat sau afișat pentru că utilizează o nouă funcționalitate Signal."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "Mesajele viitoare de acest tip vor fi sincronizate acum că folosești o versiune actualizată a Signal."
+    "messageformat": "Mesajele viitoare de acest tip vor fi sincronizate acum că folosești o versiune actualizată a Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "Actualizează Signal"
+    "messageformat": "Actualizează Noise"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "Vizualizată"
@@ -3867,10 +3867,10 @@
     "messageformat": "Apel video nepreluat"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal încă funcționează"
+    "messageformat": "Noise încă funcționează"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal va continua să funcționeze în zona de notificări. Poți schimba asta în setările Signal."
+    "messageformat": "Noise va continua să funcționeze în zona de notificări. Poți schimba asta în setările Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "Apel de intrare vocal"
@@ -4227,7 +4227,7 @@
     "messageformat": "Versiune de link necunoscută"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "Acest link nu este acceptat de această versiune de Signal Desktop."
+    "messageformat": "Acest link nu este acceptat de această versiune de Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "Nu se poate realiza alăturarea la grup."
@@ -5046,7 +5046,7 @@
     "messageformat": "Această persoană nu folosește Signal"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "Signal Desktop nu poate trimite mesaje persoanelor de contact ce nu folosesc Signal. Roagă această persoană să instaleze Signal pentru a avea o conversație mai sigură."
+    "messageformat": "Noise Desktop nu poate trimite mesaje persoanelor de contact ce nu folosesc Signal. Roagă această persoană să instaleze Signal pentru a avea o conversație mai sigură."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "Se verifică starea înregistrări persoanei de contact"
@@ -6247,7 +6247,7 @@
     "messageformat": "Vrei să renunți la aceste schimbări?"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "Închizi Signal și închei apelul?"
+    "messageformat": "Închizi Noise și închei apelul?"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "Nu acum"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} finalizat"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Nu închide Signal"
+    "messageformat": "Nu închide Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "Se asociază dispozitivul"
@@ -6857,7 +6857,7 @@
     "messageformat": "Nu se poate exporta istoricul conversațiilor"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "Istoricul conversațiilor nu poate fi exportat deoarece Signal nu are permisiunea de a scrie fișiere pe disc. Încearcă să modifici permisiunile discului sau să actualizezi setările de sistem, apoi exportă din nou."
+    "messageformat": "Istoricul conversațiilor nu poate fi exportat deoarece Noise nu are permisiunea de a scrie fișiere pe disc. Încearcă să modifici permisiunile discului sau să actualizezi setările de sistem, apoi exportă din nou."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "Se exportă copia de rezervă"
@@ -7445,7 +7445,7 @@
     "messageformat": "Aplicare"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "Repornește Signal pentru a aplica"
+    "messageformat": "Repornește Noise pentru a aplica"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "Pentru a schimba limba, aplicația trebuie să repornească."
@@ -7460,13 +7460,13 @@
     "messageformat": "Securitate ecran"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "Pentru o confidențialitate sporită, împiedică capturile de ecran de pe Signal, pe acest computer."
+    "messageformat": "Pentru o confidențialitate sporită, împiedică capturile de ecran de pe Noise, pe acest computer."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Dezactivezi securitatea ecranului?"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "Dacă este dezactivată, această opțiune ar putea permite Microsoft Windows să facă capturi de ecran ale Signal și să le utilizeze pentru funcții care pot să nu fie private."
+    "messageformat": "Dacă este dezactivată, această opțiune ar putea permite Microsoft Windows să facă capturi de ecran ale Noise și să le utilizeze pentru funcții care pot să nu fie private."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "Dezactivează"
@@ -7508,13 +7508,13 @@
     "messageformat": "Verifică actualizări"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "Se actualizează Signal"
+    "messageformat": "Se actualizează Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "Se descarcă {currentBytes} din {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Ca să continui, actualizează Signal Desktop."
+    "messageformat": "Ca să continui, actualizează Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Actualizează"
@@ -7526,19 +7526,19 @@
     "messageformat": "Actualizare necesară"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "Ca să continui să folosești Signal, trebuie să actualizezi la cea mai recentă versiune."
+    "messageformat": "Ca să continui să folosești Noise, trebuie să actualizezi la cea mai recentă versiune."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "Descarcă {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "Restartează Signal ca să instalezi actualizarea."
+    "messageformat": "Restartează Noise ca să instalezi actualizarea."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "Signal Desktop nu a reușit să se actualizeze, dar există o nouă versiune disponibilă. Mergi la {downloadUrl} și instalează noua versiune manual, apoi fie contactezi serviciul de asistență sau raportezi un bug despre această problemă."
+    "messageformat": "Noise Desktop nu a reușit să se actualizeze, dar există o nouă versiune disponibilă. Mergi la {downloadUrl} și instalează noua versiune manual, apoi fie contactezi serviciul de asistență sau raportezi un bug despre această problemă."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "Ia confidențialitatea cu tine."
@@ -7569,7 +7569,7 @@
     "messageformat": "Creează un cont Signal nou folosindu-ți numărul de telefon."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "Logo Signal"
+    "messageformat": "Logo Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "Înapoi"
@@ -7962,7 +7962,7 @@
     "messageformat": "Actualizare Necesară"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "Ca să continui cu înregistrarea, actualizează la cea mai recentă versiune de Signal."
+    "messageformat": "Ca să continui cu înregistrarea, actualizează la cea mai recentă versiune de Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "Actualizează"
@@ -7992,7 +7992,7 @@
     "messageformat": "Contactează Asistența"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "Signal nu poate fi închis",
+    "messageformat": "Noise nu poate fi închis",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "O versiune mai nouă de Signal este deja instalată. Sigur vrei să continui?",
+    "messageformat": "O versiune mai nouă de Noise este deja instalată. Sigur vrei să continui?",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "Dă clic pe „{buttonName}” de mai jos"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "Activează „Signal”"
+    "messageformat": "Activează „Noise”"
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "Activează-ți accesul la microfon pentru Signal"
+    "messageformat": "Activează-ți accesul la microfon pentru Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "Activează accesul la cameră pentru Signal"
+    "messageformat": "Activează accesul la cameră pentru Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Mergi la setări"
@@ -8851,13 +8851,13 @@
     "messageformat": "Nou PIN creat."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktop nu va mai accepta versiunea calculatorului tău de {OS} în curând. Ca să continui să folosești Signal, actualizează-ți sistemul de operare al calculatorului până la {expirationDate}. <learnMoreLink>Află mai multe</learnMoreLink>"
+    "messageformat": "Noise desktop nu va mai accepta versiunea calculatorului tău de {OS} în curând. Ca să continui să folosești Noise, actualizează-ți sistemul de operare al calculatorului până la {expirationDate}. <learnMoreLink>Află mai multe</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal desktop nu mai funcționează pe acest calculator. Ca să folosești Signal desktop din nou, actualizează-ți versiunea calculatorului de {OS}. <learnMoreLink>Află mai multe</learnMoreLink>"
+    "messageformat": "Noise desktop nu mai funcționează pe acest calculator. Ca să folosești Noise desktop din nou, actualizează-ți versiunea calculatorului de {OS}. <learnMoreLink>Află mai multe</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal desktop nu mai funcționează pe acest calculator. Ca să folosești Signal desktop din nou, actualizează-ți versiunea calculatorului de {OS}."
+    "messageformat": "Noise desktop nu mai funcționează pe acest calculator. Ca să folosești Noise desktop din nou, actualizează-ți versiunea calculatorului de {OS}."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Editat"
@@ -9610,14 +9610,14 @@
     "messageformat": "Ștergi toate datele?"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "Toate datele actuale din Signal Desktop vor fi șterse. Apoi poți scana un cod QR și transfera istoricul mesajelor de pe telefon."
+    "messageformat": "Toate datele actuale din Noise Desktop vor fi șterse. Apoi poți scana un cod QR și transfera istoricul mesajelor de pe telefon."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "Această versiune conține o serie de mici modificări și remedieri ale unor erori pentru ca Signal să funcționeze fără probleme.",
+    "messageformat": "Această versiune conține o serie de mici modificări și remedieri ale unor erori pentru ca Noise să funcționeze fără probleme.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "Reparări de bug-uri, mici ajustări și îmbunătățiri ale performanței. Îți mulțumim că folosești Signal!",
+    "messageformat": "Reparări de bug-uri, mici ajustări și îmbunătățiri ale performanței. Îți mulțumim că folosești Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "Mici ajustări, soluționări de bug-uri și îmbunătățiri ale performanței. Mersi că folosești Signal!",
+    "messageformat": "Mici ajustări, soluționări de bug-uri și îmbunătățiri ale performanței. Mersi că folosești Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {

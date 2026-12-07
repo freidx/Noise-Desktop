@@ -162,10 +162,10 @@
     "messageformat": "مجموعة غير معروفة"
   },
   "icu:cantOpenSignalError": {
-    "messageformat": "تعذَّر فتح سيجنال"
+    "messageformat": "تعذَّر فتح Noise"
   },
   "icu:cantOpenSignalError__detail": {
-    "messageformat": "للمساعدة في حلّ هذه المشكلة، اتّبع دليل الاستعادة على صفحة الدعم أو تواصَل مع قسم الدعم في سيجنال لمساعدتك على حلّ المشكلة.\n\nإذا كُنتَ بحاجة إلى استخدام سيجنال الآن، يُمكنك مسح بياناتك وإعادة ربط هذا الحاسوب. سَيكون لديك الخيار لتحويل سِجل رسائلك من هاتفك."
+    "messageformat": "للمساعدة في حلّ هذه المشكلة، اتّبع دليل الاستعادة على صفحة الدعم أو تواصَل مع قسم الدعم في Noise لمساعدتك على حلّ المشكلة.\n\nإذا كُنتَ بحاجة إلى استخدام Noise الآن، يُمكنك مسح بياناتك وإعادة ربط هذا الحاسوب. سَيكون لديك الخيار لتحويل سِجل رسائلك من هاتفك."
   },
   "icu:databaseError": {
     "messageformat": "حدث خطأ في قاعدة البيانات"
@@ -177,10 +177,10 @@
     "messageformat": "حذف جميع البيانات نهائيًا"
   },
   "icu:databaseError__deleteDataConfirmation__detail": {
-    "messageformat": "سيُحذَف سِجل رسائلك والوسائط بشكل نهائي من هذا الجهاز. لن يُؤدي هذا إلى حذف أي بيانات من هاتفك.\n\nستتمكَّن من استخدام سيجنال على هذا الجهاز بعد إعادة ربطه. سَيكون لديك الخيار لتحويل سِجل رسائلك من هاتفك."
+    "messageformat": "سيُحذَف سِجل رسائلك والوسائط بشكل نهائي من هذا الجهاز. لن يُؤدي هذا إلى حذف أي بيانات من هاتفك.\n\nستتمكَّن من استخدام Noise على هذا الجهاز بعد إعادة ربطه. سَيكون لديك الخيار لتحويل سِجل رسائلك من هاتفك."
   },
   "icu:databaseError__startOldVersion": {
-    "messageformat": "لا يتطابق إصدار قاعدة بياناتك مع إصدار سيجنال هذا. تأكَّد من فتح أحدث إصدار لِسيجنال على حاسوبك."
+    "messageformat": "لا يتطابق إصدار قاعدة بياناتك مع إصدار Noise هذا. تأكَّد من فتح أحدث إصدار لِNoise على حاسوبك."
   },
   "icu:databaseError__safeStorageBackendChange": {
     "messageformat": "تعذَّر الوصول إلى مفتاح تشفير قاعدة البيانات لأن الواجهة الخلفية لحلقة مفاتيح تشفير نظام التشغيل تغيَّرت من {previousBackend} إلى {currentBackend}. يُمكن أن يَحدث هذا إذا تغيَّرت بيئة سطح المكتب، مثلًا بين GNOME وKDE.\n\nيُرجى الرجوع إلى بيئة سطح المكتب السابقة."
@@ -231,7 +231,7 @@
     "messageformat": "إظهار الكل"
   },
   "icu:appMenuQuit": {
-    "messageformat": "مغادرة سيجنال"
+    "messageformat": "مغادرة Noise"
   },
   "icu:editMenuUndo": {
     "messageformat": "تراجُع"
@@ -888,7 +888,7 @@
     "messageformat": "مُنشِئ مجموعة المُلصَقات في سيجنال"
   },
   "icu:aboutSignalDesktop": {
-    "messageformat": "عن سيجنال Desktop"
+    "messageformat": "عن Noise Desktop"
   },
   "icu:screenShareWindow": {
     "messageformat": "مشاركة الشاشة"
@@ -906,7 +906,7 @@
     "messageformat": "المغادرة"
   },
   "icu:signalDesktop": {
-    "messageformat": "سيجنال Desktop"
+    "messageformat": "Noise Desktop"
   },
   "icu:search": {
     "messageformat": "بحث"
@@ -960,7 +960,7 @@
     "messageformat": "إيجاد بحسب رقم الهاتف"
   },
   "icu:welcomeToSignal": {
-    "messageformat": "مرحبًا بك في سيجنال"
+    "messageformat": "مرحبًا بك في Noise"
   },
   "icu:whatsNew": {
     "messageformat": "اطَّلِع على {whatsNew} في هذا التحديث"
@@ -1032,16 +1032,16 @@
     "messageformat": "أنت"
   },
   "icu:audioPermissionNeeded": {
-    "messageformat": "لإرسال رسائل صوتية، اسمح لسيجنال Desktop بالوصول إلى الميكروفون."
+    "messageformat": "لإرسال رسائل صوتية، اسمح لNoise Desktop بالوصول إلى الميكروفون."
   },
   "icu:audioCallingPermissionNeeded": {
-    "messageformat": "للاتصال، يجب أن تسمح لسيجنال Desktop بالوصول إلى الميكروفون."
+    "messageformat": "للاتصال، يجب أن تسمح لNoise Desktop بالوصول إلى الميكروفون."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "للقيام بمكالمات الفيديو، يجب السماح لسيجنال Desktop بالوصول إلى الكاميرا."
+    "messageformat": "للقيام بمكالمات الفيديو، يجب السماح لNoise Desktop بالوصول إلى الكاميرا."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "السماح لسيجنال Desktop بالوصول إلى الكاميرا الخاصة بك."
+    "messageformat": "السماح لNoise Desktop بالوصول إلى الكاميرا الخاصة بك."
   },
   "icu:allowAccess": {
     "messageformat": "منح الصلاحية"
@@ -1068,13 +1068,13 @@
     "messageformat": "دردشة مكتومة"
   },
   "icu:cannotUpdateDetail-v2": {
-    "messageformat": "تعذَّر تحديث سيجنال. <retryUpdateButton>جرِّب التحديث من جديد</retryUpdateButton> أو زُر {url} لتثبيته يدويًا. ثم <contactSupportLink>تواصَل مع قسم الدعم</contactSupportLink> حول هذه المشكلة"
+    "messageformat": "تعذَّر تحديث Noise. <retryUpdateButton>جرِّب التحديث من جديد</retryUpdateButton> أو زُر {url} لتثبيته يدويًا. ثم <contactSupportLink>تواصَل مع قسم الدعم</contactSupportLink> حول هذه المشكلة"
   },
   "icu:cannotUpdateRequireManualDetail-v2": {
-    "messageformat": "تعذَّر تحديث سيجنال. زُر {url} لتثبيته يدويًا. ثم <contactSupportLink>تواصَل مع قسم الدعم</contactSupportLink> حول هذه المشكلة"
+    "messageformat": "تعذَّر تحديث Noise. زُر {url} لتثبيته يدويًا. ثم <contactSupportLink>تواصَل مع قسم الدعم</contactSupportLink> حول هذه المشكلة"
   },
   "icu:readOnlyVolume": {
-    "messageformat": "من المحتمل أن يكون سيجنال Desktop في وحدة عزل نظام iOS، لذا لن يكون قادرًا على التحديث التلقائي. يُرجى محاولة نقل {app} إلى {folder} باستخدام Finder."
+    "messageformat": "من المحتمل أن يكون Noise Desktop في وحدة عزل نظام iOS، لذا لن يكون قادرًا على التحديث التلقائي. يُرجى محاولة نقل {app} إلى {folder} باستخدام Finder."
   },
   "icu:ok": {
     "messageformat": "موافق"
@@ -1647,7 +1647,7 @@
     "messageformat": "<paragraph>‫حدث خطأ غير متوقَّع.</paragraph><paragraph>يُرجى المحاولة مرّة أخرى.</paragraph>"
   },
   "icu:Install__qr-failed-load__error--network": {
-    "messageformat": "لا يُمكن لسيجنال ربط هذا الجهاز باستخدام شبكتك الحالية."
+    "messageformat": "لا يُمكن لNoise ربط هذا الجهاز باستخدام شبكتك الحالية."
   },
   "icu:Install__qr-failed-load__retry": {
     "messageformat": "إعادة المُحاولة"
@@ -1665,7 +1665,7 @@
     "messageformat": "هل ترغبُ بحذف جميع البيانات؟"
   },
   "icu:Install__confirm-data-deletion__body": {
-    "messageformat": "يبدو أنك تحاول ربط حساب سيجنال آخر بهذا الحاسوب. إذا واصلت، فستُحذف جميع البيانات الموجودة حالياً على سيجنال Desktop."
+    "messageformat": "يبدو أنك تحاول ربط حساب سيجنال آخر بهذا الحاسوب. إذا واصلت، فستُحذف جميع البيانات الموجودة حالياً على Noise Desktop."
   },
   "icu:Install__confirm-data-deletion__continue": {
     "messageformat": "متابعة"
@@ -1875,7 +1875,7 @@
     "messageformat": "التحقُّق التلقائي من المفاتيح"
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
-    "messageformat": "عند التفعيل، سيحاول سيجنال التحقُّق تلقائيًا من تشفير المحاثات الفردية."
+    "messageformat": "عند التفعيل، سيحاول Noise التحقُّق تلقائيًا من تشفير المحاثات الفردية."
   },
   "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
     "messageformat": "اعرف المزيد"
@@ -1893,7 +1893,7 @@
     "messageformat": "عُذرًا، لديك أجهزة كثيرة مرتبطة مُسبقًا. حاوِل إزالة بعضها."
   },
   "icu:installTooOld": {
-    "messageformat": "قُم بتحديث سيجنال على هذا الجهاز لتستطيع ربط هاتفك."
+    "messageformat": "قُم بتحديث Noise على هذا الجهاز لتستطيع ربط هاتفك."
   },
   "icu:installErrorHeader": {
     "messageformat": "حدث خطأ ما!"
@@ -2181,13 +2181,13 @@
     "messageformat": "جارٍ إعادة الاتصال…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "انقطع اتصالك. سيجنال يُعيد الاتصال."
+    "messageformat": "انقطع اتصالك. Noise يُعيد الاتصال."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "يشارك سيجنال {window}."
+    "messageformat": "يشارك Noise {window}."
   },
   "icu:calling__presenting--info--unknown": {
-    "messageformat": "ميزة مشاركة الشاشة على سيجنال مُفعَّلة"
+    "messageformat": "ميزة مشاركة الشاشة على Noise مُفعَّلة"
   },
   "icu:calling__presenting--reconnecting": {
     "messageformat": "جارٍ إعادة الاتصال…"
@@ -2208,7 +2208,7 @@
     "messageformat": "الحصول على الإذن مطلوب"
   },
   "icu:calling__presenting--macos-permission-description": {
-    "messageformat": "يحتاج سيجنال إذن الوصول إلى تسجيل شاشة الحاسوب."
+    "messageformat": "يحتاج Noise إذن الوصول إلى تسجيل شاشة الحاسوب."
   },
   "icu:calling__presenting--permission-instruction-step1": {
     "messageformat": "انتقِل إلى تفضيلات النظام."
@@ -2217,7 +2217,7 @@
     "messageformat": "اضغط على أيقونة القفل التي في يسار الجزء السفلي، ثم أدخِل كلمة سر الحاسوب."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "على اليمين، حدِّد المربع الذي بجانب سيجنال. إذا لم يظهر لك سيجنال في اللائحة، يكفي الضغط على + لإضافته."
+    "messageformat": "على اليمين، حدِّد المربع الذي بجانب Noise. إذا لم يظهر لك Noise في اللائحة، يكفي الضغط على + لإضافته."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "فتح تفضيلات النظام"
@@ -2247,10 +2247,10 @@
     "messageformat": "إظهار تنبيه تنسيق النص عند تحديد النص"
   },
   "icu:spellCheckWillBeEnabled": {
-    "messageformat": "سيتمُّ تفعيل التدقيق الإملائي عندما تقوم بتشغيل سيجنال في المرّة القادمة."
+    "messageformat": "سيتمُّ تفعيل التدقيق الإملائي عندما تقوم بتشغيل Noise في المرّة القادمة."
   },
   "icu:spellCheckWillBeDisabled": {
-    "messageformat": "سيتمُّ تعطيل التدقيق الإملائي عندما تقوم بتشغيل سيجنال المرّة القادمة."
+    "messageformat": "سيتمُّ تعطيل التدقيق الإملائي عندما تقوم بتشغيل Noise المرّة القادمة."
   },
   "icu:SystemTraySetting__minimize-to-system-tray": {
     "messageformat": "تصغير إلى نافذة النظام"
@@ -2274,7 +2274,7 @@
     "messageformat": "هل ترغبُ بحذف جميع البيانات؟"
   },
   "icu:deleteAllDataBody": {
-    "messageformat": "هل ترغبُ بحذف جميع البيانات والرسائل من هذا الإصدار من سيجنال Desktop؟ حساب سيجنال الخاص بك وبياناتك على هاتفك أو أي أجهزة أخرى مُرتبِطة لن يتم حذفها."
+    "messageformat": "هل ترغبُ بحذف جميع البيانات والرسائل من هذا الإصدار من Noise Desktop؟ حساب سيجنال الخاص بك وبياناتك على هاتفك أو أي أجهزة أخرى مُرتبِطة لن يتم حذفها."
   },
   "icu:deleteAllDataProgress": {
     "messageformat": "جارٍ فصل وحذف جميع البيانات…"
@@ -2313,7 +2313,7 @@
     "messageformat": "حذف"
   },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "لديك بيانات قديمة لم تعد تنفع من تثبيت سابق لسيجنال Desktop. إذا اخترتَ المتابعة، فستُحذَف وستبدأ بعدها من الصفر."
+    "messageformat": "لديك بيانات قديمة لم تعد تنفع من تثبيت سابق لNoise Desktop. إذا اخترتَ المتابعة، فستُحذَف وستبدأ بعدها من الصفر."
   },
   "icu:deleteOldData": {
     "messageformat": "حذف البيانات القديمة"
@@ -2370,7 +2370,7 @@
     "messageformat": "حذف جزئي، انقر لعرض التفاصيل"
   },
   "icu:expiredWarning": {
-    "messageformat": "انتهت صلاحية هذا الإصدار من سيجنال Desktop. يُرجى التحديث لأحدث إصدار للتمكُّن من التراسُل."
+    "messageformat": "انتهت صلاحية هذا الإصدار من Noise Desktop. يُرجى التحديث لأحدث إصدار للتمكُّن من التراسُل."
   },
   "icu:upgrade": {
     "messageformat": "‫يُرجى الضغط على زر الفأرة لزيارة signal.org/download"
@@ -2415,7 +2415,7 @@
     "messageformat": "البارحة {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "قد يكون سيجنال غير قادر على معالجة رسالة واردة."
+    "messageformat": "قد يكون Noise غير قادر على معالجة رسالة واردة."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "نص الرسالة طويل جدًا."
@@ -2643,13 +2643,13 @@
     "messageformat": "فشل تحديث المجموعة. يُرجى التحقُّق من اتصالك بالإنترنت ثم المحاولة مرّة أخرى."
   },
   "icu:unlinkedWarning": {
-    "messageformat": "انقر على زر الفأرة لإعادة ربط سيجنال Desktop مع جهازك المحمول للاستمرار في التراسُل."
+    "messageformat": "انقر على زر الفأرة لإعادة ربط Noise Desktop مع جهازك المحمول للاستمرار في التراسُل."
   },
   "icu:unlinked": {
     "messageformat": "غير مرتبط"
   },
   "icu:unregisteredWarning": {
-    "messageformat": "انقر لإعادة التسجيل ومتابعة المراسلة. نسخة سيجنال Desktop غير مُسجّلة، غالبًا بسبب قيامك بتسجيل رقم هاتفك على سيجنال باستخدام جهازٍ مختلف."
+    "messageformat": "انقر لإعادة التسجيل ومتابعة المراسلة. نسخة Noise Desktop غير مُسجّلة، غالبًا بسبب قيامك بتسجيل رقم هاتفك على سيجنال باستخدام جهازٍ مختلف."
   },
   "icu:unregistered": {
     "messageformat": "لم يعد مُسجَّلًا"
@@ -2661,16 +2661,16 @@
     "messageformat": "إعادة مُحاولة التحديث"
   },
   "icu:autoUpdateNewVersionMessage": {
-    "messageformat": "انقر لإعادة تشغيل سيجنال"
+    "messageformat": "انقر لإعادة تشغيل Noise"
   },
   "icu:downloadNewVersionMessage": {
     "messageformat": "انقر لتنزيل التحديث"
   },
   "icu:downloadFullNewVersionMessage": {
-    "messageformat": "‫لم يتمكن سيجنال من التحديث. يُرجى النقر للمحاولة مرّة أخرى."
+    "messageformat": "‫لم يتمكن Noise من التحديث. يُرجى النقر للمحاولة مرّة أخرى."
   },
   "icu:autoUpdateRestartButtonLabel": {
-    "messageformat": "‫إعادة تشغيل سيجنال‬"
+    "messageformat": "‫إعادة تشغيل Noise‬"
   },
   "icu:autoUpdateIgnoreButtonLabel": {
     "messageformat": "تجاهل التحديث"
@@ -3276,16 +3276,16 @@
     "messageformat": "أرسَلَ {contact} لك رسالة لا يمكن معالجتها ولا عرضها لأنها تستخدم ميزة سيجنال جديدة."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
-    "messageformat": "بما أنك أصبحت تستخدم إصدار سيجنال مُحدَّث، يمكنك الطلب من {contact} إعادة إرسال هذه الرسالة."
+    "messageformat": "بما أنك أصبحت تستخدم إصدار Noise مُحدَّث، يمكنك الطلب من {contact} إعادة إرسال هذه الرسالة."
   },
   "icu:Message--from-me-unsupported-message": {
     "messageformat": "أرسلَ أحد أجهزتك رسالة لا يمكن معالجتها ولا عرضها لأنها تستخدم ميزة سيجنال جديدة."
   },
   "icu:Message--from-me-unsupported-message-ask-to-resend": {
-    "messageformat": "الرسائل المستقبلية كهذه ستتمُّ مزامنتها الآن كونك تستخدم نسخة مُحدَّثة من سيجنال."
+    "messageformat": "الرسائل المستقبلية كهذه ستتمُّ مزامنتها الآن كونك تستخدم نسخة مُحدَّثة من Noise."
   },
   "icu:Message--update-signal": {
-    "messageformat": "‫تحديث سيجنال‬"
+    "messageformat": "‫تحديث Noise‬"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "تمَّت المشاهدة"
@@ -3867,10 +3867,10 @@
     "messageformat": "مكالمة فيديو لم يتم الرد عليها"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "لا يزال سيجنال قيد التشغيل"
+    "messageformat": "لا يزال Noise قيد التشغيل"
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "سيَستمر سيجنال بالعمل في منطقة الإشعارات. يُمكنك تغيير هذا في إعدادات سيجنال."
+    "messageformat": "سيَستمر Noise بالعمل في منطقة الإشعارات. يُمكنك تغيير هذا في إعدادات Noise."
   },
   "icu:incomingAudioCall": {
     "messageformat": "مكالمة صوتية واردة"
@@ -4227,7 +4227,7 @@
     "messageformat": "نسخة الرابط غير صالحة"
   },
   "icu:GroupV2--join--unknown-link-version": {
-    "messageformat": "هذا الرابط غير مدعوم بواسطة هذا اﻹصدار من سيجنال Desktop."
+    "messageformat": "هذا الرابط غير مدعوم بواسطة هذا اﻹصدار من Noise Desktop."
   },
   "icu:GroupV2--join--link-revoked--title": {
     "messageformat": "لم يتمكن من الانضمام إلى المجموعة."
@@ -5046,7 +5046,7 @@
     "messageformat": "‫لا يستخدم هذا الشخص سيجنال"
   },
   "icu:CompositionArea--sms-only__body": {
-    "messageformat": "‫لا يدعم سيجنال Desktop جهات اتصال غير مُسجَّلة في سيجنال. يجب الطلب من هذا الشخص أن يقوم بتثبيت سيجنال للتراسُل بشكلٍ آمن."
+    "messageformat": "‫لا يدعم Noise Desktop جهات اتصال غير مُسجَّلة في سيجنال. يجب الطلب من هذا الشخص أن يقوم بتثبيت سيجنال للتراسُل بشكلٍ آمن."
   },
   "icu:CompositionArea--sms-only__spinner-label": {
     "messageformat": "جارٍ التحقُّق من حالة تسجيل جهة الاتصال"
@@ -6247,7 +6247,7 @@
     "messageformat": "هل تريد تجاهل هذه التغييرات؟"
   },
   "icu:ConfirmationDialog__Title--in-call-close-requested": {
-    "messageformat": "هل تريد إغلاق سيجنال وإنهاء المكالمة؟"
+    "messageformat": "هل تريد إغلاق Noise وإنهاء المكالمة؟"
   },
   "icu:ConfirmationDialog__Title--close-requested-not-now": {
     "messageformat": "ليس الآن"
@@ -6533,7 +6533,7 @@
     "messageformat": "{percentage,number,percent} اكتملَ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "لا تُغلِق تطبيق سيجنال"
+    "messageformat": "لا تُغلِق تطبيق Noise"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
     "messageformat": "ربط الجهاز"
@@ -6857,7 +6857,7 @@
     "messageformat": "يتعذَّر تصدير سجل الدردشة"
   },
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
-    "messageformat": "يتعذَّر تصدير سجل الدردشة الخاص بك لأن سيجنال ليس لديه الإذن لكتابة الملفات على القرص. حاوِل تغيير أذونات قرصك أو حدِّث إعدادات نظامك ثم حاوِل التصدير من جديد."
+    "messageformat": "يتعذَّر تصدير سجل الدردشة الخاص بك لأن Noise ليس لديه الإذن لكتابة الملفات على القرص. حاوِل تغيير أذونات قرصك أو حدِّث إعدادات نظامك ثم حاوِل التصدير من جديد."
   },
   "icu:LocalBackupExport--ProgressDialog--Header": {
     "messageformat": "جارٍ تصدير النسخة الاحتياطية"
@@ -7445,7 +7445,7 @@
     "messageformat": "تعيين"
   },
   "icu:Preferences__LanguageModal__Restart__Title": {
-    "messageformat": "إعادة تشغيل سيجنال للتطبيق"
+    "messageformat": "إعادة تشغيل Noise للتطبيق"
   },
   "icu:Preferences__LanguageModal__Restart__Description": {
     "messageformat": "لتغيير اللغة، يجب إعادة تشغيل التطبيق."
@@ -7460,13 +7460,13 @@
     "messageformat": "تأمين الشاشة"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "منع التقاط لقطات شاشة لسيجنال على هذا الكمبيوتر لمزيد من الخصوصية."
+    "messageformat": "منع التقاط لقطات شاشة لNoise على هذا الكمبيوتر لمزيد من الخصوصية."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "هل ترغبُ بتعطيل أمان الشاشة؟"
   },
   "icu:Preferences__content-protection__modal--body": {
-    "messageformat": "إذا قُمتَ بتعطيل هذا الخيار، قد يسمح هذا لـ Microsoft Windows بالتقاط لقطات شاشة لسيجنال واستخدامها في ميزات قد لا تكون خاصة."
+    "messageformat": "إذا قُمتَ بتعطيل هذا الخيار، قد يسمح هذا لـ Microsoft Windows بالتقاط لقطات شاشة لNoise واستخدامها في ميزات قد لا تكون خاصة."
   },
   "icu:Preferences__content-protection__modal--disable": {
     "messageformat": "تعطيل"
@@ -7508,13 +7508,13 @@
     "messageformat": "جارٍ البحث عن تحديثات"
   },
   "icu:InstallScreenUpdateDialog--updating-signal": {
-    "messageformat": "جارٍ تحديث سيجنال"
+    "messageformat": "جارٍ تحديث Noise"
   },
   "icu:InstallScreenUpdateDialog--download-progress": {
     "messageformat": "جارٍ تنزيل {currentBytes} من أصل {totalBytes} ({percentage,number,percent})..."
   },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "للمواصلة، قُم بتحديث سيجنال Desktop."
+    "messageformat": "للمواصلة، قُم بتحديث Noise Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "تحديث"
@@ -7526,19 +7526,19 @@
     "messageformat": "التحديث مطلوب"
   },
   "icu:InstallScreenUpdateDialog--auto-update__body": {
-    "messageformat": "لِمواصلة استخدام سيجنال، عليك التحديث إلى آخر إصدار."
+    "messageformat": "لِمواصلة استخدام Noise، عليك التحديث إلى آخر إصدار."
   },
   "icu:InstallScreenUpdateDialog--manual-update__action": {
     "messageformat": "تنزيل {downloadSize}"
   },
   "icu:InstallScreenUpdateDialog--downloaded__body": {
-    "messageformat": "أعِد تشغيل سيجنال لتثبيت التحديث."
+    "messageformat": "أعِد تشغيل Noise لتثبيت التحديث."
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
-    "messageformat": "تعذَّر تحديث سيجنال Desktop، لكن هناك إصدار جديد متوفر. انتقِل إلى {downloadUrl} وثبِّت الإصدار الجديد يدويًا، ثم تواصَل مع الدعم أو بلِّغ عن خطأ بشأن هذا المشكلة."
+    "messageformat": "تعذَّر تحديث Noise Desktop، لكن هناك إصدار جديد متوفر. انتقِل إلى {downloadUrl} وثبِّت الإصدار الجديد يدويًا، ثم تواصَل مع الدعم أو بلِّغ عن خطأ بشأن هذا المشكلة."
   },
   "icu:EntryPoint--signal-logo": {
-    "messageformat": "شعار سيجنال"
+    "messageformat": "شعار Noise"
   },
   "icu:EntryPoint--Title--Line1": {
     "messageformat": "خصوصيتك لن تفارقك."
@@ -7569,7 +7569,7 @@
     "messageformat": "أنشئ حسابك في سيجنال باستخدام رقم هاتفك المحمول."
   },
   "icu:StandaloneRegistration--signal-logo": {
-    "messageformat": "شعار سيجنال"
+    "messageformat": "شعار Noise"
   },
   "icu:StandaloneRegistration--back": {
     "messageformat": "الرجوع"
@@ -7962,7 +7962,7 @@
     "messageformat": "التحديث مطلوب"
   },
   "icu:StandaloneRegistration--UpdateRequired--description": {
-    "messageformat": "لمتابعة التسجيل، يُرجى التحديث إلى أحدث إصدار من سيجنال."
+    "messageformat": "لمتابعة التسجيل، يُرجى التحديث إلى أحدث إصدار من Noise."
   },
   "icu:StandaloneRegistration--UpdateRequired--update": {
     "messageformat": "تحديث"
@@ -7992,7 +7992,7 @@
     "messageformat": "الاتصال بالدعم"
   },
   "icu:NSIS__retry-dialog--first-line": {
-    "messageformat": "‫لا يمكن إغلاق سيجنال.",
+    "messageformat": "‫لا يمكن إغلاق Noise.",
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
@@ -8012,7 +8012,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__semver-downgrade": {
-    "messageformat": "هناك إصدار أحدث من سيجنال مُثبَّت بالفعل. هل أنت متأكِّد من أنك تريد المواصلة؟",
+    "messageformat": "هناك إصدار أحدث من Noise مُثبَّت بالفعل. هل أنت متأكِّد من أنك تريد المواصلة؟",
     "ignoreUnused": true
   },
   "icu:CrashReportDialog__title": {
@@ -8124,13 +8124,13 @@
     "messageformat": "اضغط على \"{buttonName}\" في الأسفل"
   },
   "icu:MediaPermissionsModal__step-2": {
-    "messageformat": "تشغيل \"سيجنال\""
+    "messageformat": "تشغيل \"Noise\""
   },
   "icu:MediaPermissionsModal__step-2--windows--microphone": {
-    "messageformat": "اسمح بالوصول إلى الميكروفون عند استخدام سيجنال"
+    "messageformat": "اسمح بالوصول إلى الميكروفون عند استخدام Noise"
   },
   "icu:MediaPermissionsModal__step-2--windows--camera": {
-    "messageformat": "اسمح بالوصول إلى الكاميرا عند استخدام سيجنال"
+    "messageformat": "اسمح بالوصول إلى الكاميرا عند استخدام Noise"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "انتقِل إلى الإعدادات"
@@ -8851,13 +8851,13 @@
     "messageformat": "تمَّ إنشاء رقم تعريف شخصي (PIN) جديد."
   },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "سيتوقف سيجنال Desktop عن دعم إصدار {OS} على حاسوبك قريبًا. للاستمرار في استخدام سيجنال، قُم بتحديث نظام تشغيل حاسوبك قبل {expirationDate}. <learnMoreLink>اعرف المزيد</learnMoreLink>"
+    "messageformat": "سيتوقف Noise Desktop عن دعم إصدار {OS} على حاسوبك قريبًا. للاستمرار في استخدام Noise، قُم بتحديث نظام تشغيل حاسوبك قبل {expirationDate}. <learnMoreLink>اعرف المزيد</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "لم يعُد تطبيق سيجنال يَعمل على هذا الحاسوب. لاستخدام تطبيق سيجنال Desktop مرّة أخرى، قُم بتحديث إصدار {OS} لحاسوبك. <learnMoreLink>اعرف المزيد</learnMoreLink>"
+    "messageformat": "لم يعُد تطبيق Noise يَعمل على هذا الحاسوب. لاستخدام تطبيق Noise Desktop مرّة أخرى، قُم بتحديث إصدار {OS} لحاسوبك. <learnMoreLink>اعرف المزيد</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "لم يعُد تطبيق سيجنال Desktop يَعمل على هذا الحاسوب. لاستخدام تطبيق سيجنال Desktop مرّة أخرى، قُم بتحديث إصدار {OS} لحاسوبك."
+    "messageformat": "لم يعُد تطبيق Noise Desktop يَعمل على هذا الحاسوب. لاستخدام تطبيق Noise Desktop مرّة أخرى، قُم بتحديث إصدار {OS} لحاسوبك."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "تمَّ التعديل"
@@ -9610,14 +9610,14 @@
     "messageformat": "هل ترغبُ بحذف جميع البيانات؟"
   },
   "icu:DeleteDataAndRelinkConfirmationDialog__body": {
-    "messageformat": "ستُحذف جميع البيانات الحالية في تطبيق سيجنال Desktop. يُمكنك بعد ذلك مسح رمز الـ QR ونقل سِجل رسائلك من هاتفك."
+    "messageformat": "ستُحذف جميع البيانات الحالية في تطبيق Noise Desktop. يُمكنك بعد ذلك مسح رمز الـ QR ونقل سِجل رسائلك من هاتفك."
   },
   "icu:WhatsNew__bugfixes": {
-    "messageformat": "يحتوي هذا الإصدار على عدد من التعديلات الصغيرة وإصلاحات الأخطاء للحفاظ على عمل سيجنال بسلاسة.",
+    "messageformat": "يحتوي هذا الإصدار على عدد من التعديلات الصغيرة وإصلاحات الأخطاء للحفاظ على عمل Noise بسلاسة.",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--1": {
-    "messageformat": "تعديلات صغيرة إضافية وإصلاحات للأخطاء وتحسينات في الأداء. شكرًا على استخدام تطبيق سيجنال!",
+    "messageformat": "تعديلات صغيرة إضافية وإصلاحات للأخطاء وتحسينات في الأداء. شكرًا على استخدام تطبيق Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--2": {
@@ -9637,7 +9637,7 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
-    "messageformat": "تعديلات صغيرة، وإصلاح أعطال، وتحسينات للأداء. شكرًا على استخدامك سيجنال!",
+    "messageformat": "تعديلات صغيرة، وإصلاح أعطال، وتحسينات للأداء. شكرًا على استخدامك Noise!",
     "ignoreUnused": true
   },
   "icu:WhatsNew__8.36--0": {
