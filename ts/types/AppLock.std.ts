@@ -28,7 +28,6 @@ export type AppLockStatus = Readonly<{
 export type AppLockOptions = Readonly<{
   autoLockMinutes?: number;
   lockOnScreenLock?: boolean;
-  wipeAfterAttempts?: number;
 }>;
 
 export type AppLockError =

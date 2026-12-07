@@ -39,6 +39,8 @@ import { sealProxyPassword } from './proxy.main.ts';
 import {
   decryptSettings,
   encryptSettings,
+  hasEncryptedSettings,
+  recoverEncryptedSettings,
   unlockSettings,
 } from './ephemeral_config.main.ts';
 
@@ -137,11 +139,16 @@ export class AppLock {
   // Unlock attempts run one at a time so concurrent calls can't each read
   // the same failedAttempts and lose increments
   readonly #unlockQueue = new PQueue({ concurrency: 1 });
+  // Same for settings calls, so parallel calls can't all get past the backoff
+  // or overwrite each other's config changes
+  readonly #settingsQueue = new PQueue({ concurrency: 1 });
   // Settings calls that check the current secret get their own backoff
   #settingsFailures = 0;
   #settingsRetryAt = 0;
   #autoLockTimer: NodeJS.Timeout | undefined;
   #isLocking = false;
+  // The screen was locked during a call; lock once it ends
+  #isLockAfterCall = false;
 
   constructor(deps: AppLockDependencies) {
     this.#deps = deps;
@@ -188,6 +195,11 @@ export class AppLock {
       (current, duress) => this.#setDuress(current, duress),
       { checksSecret: true }
     );
+    this.#handleFromMainWindow(
+      'app-lock:set-wipe-after',
+      (current, attempts) => this.#setWipeAfter(current, attempts),
+      { checksSecret: true }
+    );
     this.#handleFromMainWindow('app-lock:set-options', options =>
       this.#setOptions(options)
     );
@@ -202,6 +214,14 @@ export class AppLock {
       watchLinuxScreenLock(() => this.#onSystemLock('lock-screen'));
     }
     powerMonitor.on('suspend', () => this.#onSystemLock('suspend'));
+    // Relaunching only once the quit is certain: app.relaunch() can't be
+    // undone, so calling it up front would restart the app on some later
+    // quit if this one is canceled.
+    app.on('will-quit', () => {
+      if (this.#isLocking) {
+        this.#deps.relaunch();
+      }
+    });
   }
 
   /**
@@ -233,14 +253,45 @@ export class AppLock {
     return key;
   }
 
+  /**
+   * Finishes turning the lock off if that was interrupted after the lock
+   * config was removed but before the settings were moved back to
+   * ephemeral.json. They'd be ignored otherwise, the proxy included.
+   */
+  recoverSettings(): void {
+    if (userConfig.get(CONFIG_KEY) != null || !hasEncryptedSettings()) {
+      return;
+    }
+    try {
+      recoverEncryptedSettings(this.#deps.readStoredSQLKey());
+      log.info('Recovered settings left encrypted');
+    } catch (error) {
+      log.error('Could not recover settings', Errors.toLogFormat(error));
+    }
+  }
+
   lockNow(reason: string): void {
     if (this.#isLocking || !this.isEnabled()) {
       return;
     }
     this.#isLocking = true;
+    this.#isLockAfterCall = false;
     log.info(`Locking (${reason}), restarting to clear decrypted data`);
-    this.#deps.relaunch();
+    // Closing the notification on unload races the renderer's teardown, so
+    // it can stay in the desktop's notification history
+    this.#deps.getMainWindow()?.webContents.send('app-lock:locking');
     app.quit();
+  }
+
+  /**
+   * Called when the user cancels quitting, such as to stay in a call. Without
+   * this every later lock would be ignored for the rest of the session.
+   */
+  onQuitCanceled(): void {
+    if (this.#isLocking) {
+      log.info('Quit canceled, staying unlocked');
+      this.#isLocking = false;
+    }
   }
 
   startAutoLock(): void {
@@ -262,8 +313,15 @@ export class AppLock {
   }
 
   #checkIdle(): void {
+    if (this.#deps.isCallActive()) {
+      return;
+    }
+    if (this.#isLockAfterCall) {
+      this.lockNow('screen was locked during a call');
+      return;
+    }
     const config = this.#safeReadConfig();
-    if (!config || config.autoLockMinutes <= 0 || this.#deps.isCallActive()) {
+    if (!config || config.autoLockMinutes <= 0) {
       return;
     }
     const idleSeconds = powerMonitor.getSystemIdleTime();
@@ -277,9 +335,15 @@ export class AppLock {
       return;
     }
     const config = this.#safeReadConfig();
-    if (config?.lockOnScreenLock && !this.#deps.isCallActive()) {
-      this.lockNow(reason);
+    if (!config?.lockOnScreenLock) {
+      return;
     }
+    if (this.#deps.isCallActive()) {
+      log.info(`${reason} during a call, locking when it ends`);
+      this.#isLockAfterCall = true;
+      return;
+    }
+    this.lockNow(reason);
   }
 
   #handleFromMainWindow<Args extends Array<unknown>>(
@@ -292,32 +356,34 @@ export class AppLock {
         log.warn(`${channel}: ignoring request from unexpected sender`);
         return { ok: false, error: 'invalid' };
       }
-      const now = Date.now();
-      if (checksSecret && now < this.#settingsRetryAt) {
-        return {
-          ok: false,
-          error: 'rate-limited',
-          retryAfterMs: this.#settingsRetryAt - now,
-        };
-      }
-      try {
-        const result = await handler(...(args as Args));
-        if (checksSecret && 'ok' in result && result.ok) {
-          this.#settingsFailures = 0;
+      return this.#settingsQueue.add(async () => {
+        const now = Date.now();
+        if (checksSecret && now < this.#settingsRetryAt) {
+          return {
+            ok: false,
+            error: 'rate-limited',
+            retryAfterMs: this.#settingsRetryAt - now,
+          };
         }
-        return result;
-      } catch (error) {
-        if (error instanceof WrongSecretError) {
-          this.#settingsFailures += 1;
-          const retryAfterMs = getRetryDelay(this.#settingsFailures);
-          if (retryAfterMs != null) {
-            this.#settingsRetryAt = Date.now() + retryAfterMs;
+        try {
+          const result = await handler(...(args as Args));
+          if (checksSecret && 'ok' in result && result.ok) {
+            this.#settingsFailures = 0;
           }
-          return { ok: false, error: 'wrong-secret', retryAfterMs };
+          return result;
+        } catch (error) {
+          if (error instanceof WrongSecretError) {
+            this.#settingsFailures += 1;
+            const retryAfterMs = getRetryDelay(this.#settingsFailures);
+            if (retryAfterMs != null) {
+              this.#settingsRetryAt = Date.now() + retryAfterMs;
+            }
+            return { ok: false, error: 'wrong-secret', retryAfterMs };
+          }
+          log.error(`${channel} failed`, Errors.toLogFormat(error));
+          return { ok: false, error: 'failed' };
         }
-        log.error(`${channel} failed`, Errors.toLogFormat(error));
-        return { ok: false, error: 'failed' };
-      }
+      });
     });
   }
 
@@ -548,6 +614,10 @@ export class AppLock {
     // is recoverable (see above)
     this.#updatePayload(config, p => ({ ...p, next }));
     rekeyDatabase(dbPath, key, newKey);
+    // Move the settings to the new key before committing it: once `wrapped`
+    // is the new key, the old one is gone and settings still under it (such
+    // as the proxy) would be lost after a crash here.
+    unlockSettings([newKey, key]);
     config = readConfig() ?? config;
     this.#updatePayload(config, p => ({
       ...p,
@@ -684,13 +754,36 @@ export class AppLock {
     if (validateSecret(duress) !== 'ok') {
       return { ok: false, error: 'invalid' };
     }
-    if (duress === current) {
+    // The KDF normalizes, so compare the same way
+    if (duress.normalize('NFKC') === current.normalize('NFKC')) {
       return { ok: false, error: 'same-as-real' };
     }
 
     const verifier = await createVerifier(duress);
     this.#updatePayload(config, p => ({ ...p, duress: verifier }));
     log.info('Set duress secret');
+    return { ok: true };
+  }
+
+  // Needs the password like the duress secret, so someone at the unlocked
+  // app can't quietly turn it off
+  async #setWipeAfter(
+    current: unknown,
+    attempts: unknown
+  ): Promise<AppLockResult> {
+    const config = readConfig();
+    if (
+      typeof current !== 'string' ||
+      typeof attempts !== 'number' ||
+      !WIPE_AFTER_ATTEMPTS_OPTIONS.includes(attempts) ||
+      !config
+    ) {
+      return { ok: false, error: 'invalid' };
+    }
+    await unwrapKey(current, this.#readPayload(config).wrapped);
+
+    this.#updatePayload(config, p => ({ ...p, wipeAfterAttempts: attempts }));
+    log.info(`Set wipe after ${attempts} attempts`);
     return { ok: true };
   }
 
@@ -702,10 +795,6 @@ export class AppLock {
           .refine(value => AUTO_LOCK_MINUTES_OPTIONS.includes(value))
           .optional(),
         lockOnScreenLock: z.boolean().optional(),
-        wipeAfterAttempts: z
-          .number()
-          .refine(value => WIPE_AFTER_ATTEMPTS_OPTIONS.includes(value))
-          .optional(),
       })
       .safeParse(options);
     const config = readConfig();
@@ -713,13 +802,8 @@ export class AppLock {
       return { ok: false, error: 'invalid' };
     }
 
-    const { wipeAfterAttempts, ...plain }: AppLockOptions = parsed.data;
-    const next = { ...config, ...plain };
-    if (wipeAfterAttempts === undefined) {
-      writeConfig(next);
-    } else {
-      this.#updatePayload(next, p => ({ ...p, wipeAfterAttempts }));
-    }
+    const changes: AppLockOptions = parsed.data;
+    writeConfig({ ...config, ...changes });
     return { ok: true };
   }
 }

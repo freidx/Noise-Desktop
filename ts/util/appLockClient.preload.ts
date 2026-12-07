@@ -22,8 +22,13 @@ export const appLockClient = {
   /** Pass `null` to remove the duress secret. */
   setDuress: (current: string, duress: string | null): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-duress', current, duress),
+  setWipeAfter: (current: string, attempts: number): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:set-wipe-after', current, attempts),
   setOptions: (options: AppLockOptions): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-options', options),
   lockNow: (): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:lock-now'),
+  onLocking: (handler: () => void): void => {
+    ipcRenderer.on('app-lock:locking', handler);
+  },
 };

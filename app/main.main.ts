@@ -950,6 +950,7 @@ async function createWindow() {
     }
     if (!shouldClose) {
       updater.onRestartCanceled();
+      appLock.onQuitCanceled();
       return;
     }
 
@@ -1266,6 +1267,12 @@ ipc.on('prompt-os-auth', async (event, { reason, localeString }) => {
 let isReadyForUpdates = false;
 async function readyForUpdates() {
   if (isReadyForUpdates) {
+    return;
+  }
+
+  // Still waiting for the app lock password, which is what sets this up
+  if (settingsChannel === undefined) {
+    setTimeout(readyForUpdates, TEN_MINUTES);
     return;
   }
 
@@ -2416,6 +2423,7 @@ app.on('ready', async () => {
   ]);
 
   updateDefaultSession(session.defaultSession, log);
+  appLock.recoverSettings();
   await applyProxySetting(session.defaultSession);
 
   if (getEnvironment() !== Environment.Test) {
@@ -2458,7 +2466,7 @@ app.on('ready', async () => {
     relaunch: appRelaunch,
   });
 
-  // With the app lock enabled, wait for the password or PIN before anything
+  // With the app lock enabled, wait for the password before anything
   // else starts. Nothing can touch the database until then anyway.
   let unlockedKey: string | undefined;
   let appLockError: Error | undefined;
