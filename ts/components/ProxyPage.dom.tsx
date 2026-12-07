@@ -15,16 +15,17 @@ import {
   MAX_PROXY_FIELD_LENGTH,
   PROXY_PRESETS,
   getProxyEndpoint,
+  isStrictProxyHost,
   isValidProxyHost,
 } from '../types/Proxy.std.ts';
-import { tw } from '../../packages/axo/src/tw.dom.tsx';
-import { AxoButton } from '../../packages/axo/src/AxoButton.dom.tsx';
-import { AxoPasswordField } from '../../packages/axo/src/fields/AxoPasswordField.dom.tsx';
-import { AxoTextField } from '../../packages/axo/src/fields/AxoTextField.dom.tsx';
-import { AxoFieldList } from '../../packages/axo/src/items/AxoFieldList.dom.tsx';
-import { AxoList } from '../../packages/axo/src/items/AxoList.dom.tsx';
-import { AxoRadioGroupList } from '../../packages/axo/src/items/AxoRadioGroupList.dom.tsx';
-import { AxoSwitchItem } from '../../packages/axo/src/items/AxoSwitchItem.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoRadioGroupList } from '@signalapp/axo/AxoRadioGroupList';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
 import { PreferencesList } from './preferences/PreferencesList.dom.tsx';
 import { drop } from '../util/drop.std.ts';
 
@@ -149,6 +150,13 @@ export function ProxyPage({
       });
       return undefined;
     }
+    if (draft.strict && !isStrictProxyHost(draft.host)) {
+      setStatus({
+        kind: 'error',
+        message: i18n('icu:ProxyPage__error--strict-host'),
+      });
+      return undefined;
+    }
     return { ...draft, host: draft.host.trim(), port };
   };
 
@@ -204,7 +212,14 @@ export function ProxyPage({
         <AxoSwitchItem.Root
           label={i18n('icu:ProxyPage__enable')}
           checked={draft.enabled}
-          onCheckedChange={enabled => update({ enabled })}
+          onCheckedChange={enabled =>
+            // Turning the proxy on starts with strict mode on
+            update(
+              enabled && !savedSettings.enabled
+                ? { enabled, strict: true }
+                : { enabled }
+            )
+          }
         />
       </PreferencesList>
       {draft.enabled && (

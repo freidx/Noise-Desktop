@@ -10,7 +10,8 @@ const log = createLogger('socketGuard');
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
-type Target = Readonly<{ host: string; port: number } | { path: string }>;
+type Endpoint = Readonly<{ host: string; port: number }>;
+type Target = Endpoint | Readonly<{ path: string }>;
 
 function normalizeHost(host: string): string {
   return host.replace(/^\[|\]$/g, '').toLowerCase();
@@ -50,7 +51,7 @@ function getTarget(args: ReadonlyArray<unknown>): Target | undefined {
 
 export function isAllowedTarget(
   target: Target | undefined,
-  proxy: Readonly<{ host: string; port: number }>
+  proxy: Endpoint
 ): boolean {
   if (!target) {
     return false;
@@ -71,19 +72,20 @@ export function isAllowedTarget(
 }
 
 let installed = false;
+// The proxy in use, plus any being tested
+const allowedProxies = new Set<Endpoint>();
 
 /**
  * Makes every Node socket in this process fail unless it goes to the proxy.
  * TLS, HTTP and WebSocket clients all connect through Socket#connect, so
  * this covers them. Native code (libsignal, RingRTC) is not affected.
  */
-export function installSocketGuard(
-  proxy: Readonly<{ host: string; port: number }>
-): void {
+export function installSocketGuard(proxy: Endpoint): void {
   if (installed) {
     return;
   }
   installed = true;
+  allowedProxies.add(proxy);
 
   const { connect } = net.Socket.prototype;
   net.Socket.prototype.connect = function guardedConnect(
@@ -91,7 +93,8 @@ export function installSocketGuard(
     ...args: Array<unknown>
   ) {
     const target = getTarget(args);
-    if (isAllowedTarget(target, proxy)) {
+    const allowed = Array.from(allowedProxies);
+    if (allowed.some(endpoint => isAllowedTarget(target, endpoint))) {
       return Reflect.apply(connect, this, args);
     }
     const where =
@@ -109,4 +112,25 @@ export function installSocketGuard(
 /** True in strict proxy mode, once nothing may connect outside the proxy. */
 export function isSocketGuardInstalled(): boolean {
   return installed;
+}
+
+/**
+ * Lets connections to `proxies` through while `fn` runs, such as to test a
+ * proxy before switching to it.
+ */
+export async function withProxiesAllowed<T>(
+  proxies: ReadonlyArray<Endpoint>,
+  fn: () => Promise<T>
+): Promise<T> {
+  const entries = proxies.map(proxy => ({ ...proxy }));
+  for (const entry of entries) {
+    allowedProxies.add(entry);
+  }
+  try {
+    return await fn();
+  } finally {
+    for (const entry of entries) {
+      allowedProxies.delete(entry);
+    }
+  }
 }

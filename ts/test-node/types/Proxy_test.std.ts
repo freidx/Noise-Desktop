@@ -7,6 +7,7 @@ import { assert } from 'chai';
 import {
   DEFAULT_PROXY_SETTINGS,
   getProxyUrl,
+  isStrictProxyHost,
   isValidProxyHost,
 } from '../../types/Proxy.std.ts';
 
@@ -73,6 +74,20 @@ describe('Proxy', () => {
       assert.isFalse(isValidProxyHost(''));
       assert.isFalse(isValidProxyHost('a b'));
       assert.isFalse(isValidProxyHost('host/path'));
+    });
+  });
+
+  describe('isStrictProxyHost', () => {
+    it('accepts addresses and localhost', () => {
+      assert.isTrue(isStrictProxyHost('localhost'));
+      assert.isTrue(isStrictProxyHost('10.0.0.2'));
+      assert.isTrue(isStrictProxyHost('::1'));
+    });
+
+    it('rejects names and invalid addresses', () => {
+      assert.isFalse(isStrictProxyHost('proxy.example.com'));
+      assert.isFalse(isStrictProxyHost('256.0.0.1'));
+      assert.isFalse(isStrictProxyHost('10.0.0'));
     });
   });
 });

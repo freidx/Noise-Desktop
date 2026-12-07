@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import type { BrowserWindow, Session } from 'electron';
 import { app, ipcMain as ipc } from 'electron';
 import got from 'got';
@@ -14,11 +16,15 @@ import {
   DEFAULT_PROXY_SETTINGS,
   getProxyEndpoint,
   getProxyUrl,
+  isStrictProxyHost,
   isValidProxyHost,
   proxySettingsSchema,
 } from '../ts/types/Proxy.std.ts';
 import { createProxyAgent } from '../ts/util/createProxyAgent.node.ts';
-import { installSocketGuard } from '../ts/util/socketGuard.node.ts';
+import {
+  installSocketGuard,
+  withProxiesAllowed,
+} from '../ts/util/socketGuard.node.ts';
 import * as ephemeralConfig from './ephemeral_config.main.ts';
 
 const log = createLogger('proxy');
@@ -173,7 +179,14 @@ function validate(value: unknown): ProxySettings | undefined {
     return undefined;
   }
   const settings = result.data;
-  if (settings.preset === 'custom' && !isValidProxyHost(settings.host.trim())) {
+  if (settings.preset !== 'custom') {
+    return settings;
+  }
+  const host = settings.host.trim();
+  if (
+    !isValidProxyHost(host) ||
+    (settings.strict && !isStrictProxyHost(host))
+  ) {
     return undefined;
   }
   return settings;
@@ -188,14 +201,24 @@ async function testProxy(
   certificateAuthority: string
 ): Promise<ProxyResult> {
   try {
+    // In strict mode the socket guard only lets the proxy in use through, and
+    // the agent connects to the address the proxy's name resolves to
+    const { host, port } = getProxyEndpoint(settings);
+    const addresses = isIP(host)
+      ? []
+      : (await lookup(host, { all: true })).map(({ address }) => address);
     const agent = await createProxyAgent(getProxyUrl(settings));
-    await got(serverUrl, {
-      agent: { http: agent, https: agent },
-      https: { certificateAuthority },
-      throwHttpErrors: false,
-      retry: { limit: 0 },
-      timeout: { request: TEST_TIMEOUT },
-    });
+    await withProxiesAllowed(
+      [host, ...addresses].map(address => ({ host: address, port })),
+      () =>
+        got(serverUrl, {
+          agent: { http: agent, https: agent },
+          https: { certificateAuthority },
+          throwHttpErrors: false,
+          retry: { limit: 0 },
+          timeout: { request: TEST_TIMEOUT },
+        })
+    );
     return { ok: true };
   } catch (error) {
     log.warn('Test failed', Errors.toLogFormat(error));

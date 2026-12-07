@@ -38,7 +38,7 @@ export const DEFAULT_PROXY_SETTINGS: ProxySettings = {
   port: 1080,
   username: '',
   password: '',
-  strict: false,
+  strict: true,
 };
 
 export type ProxyResult =
@@ -67,6 +67,23 @@ export function isValidProxyHost(host: string): boolean {
   } catch {
     return false;
   }
+}
+
+const IPV4_PATTERN =
+  /^(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+
+/**
+ * Whether "Block connections outside the proxy" can work with this host. The
+ * proxy agent connects to the address a name resolves to, which the socket
+ * guard can't match back to the name, so only addresses and localhost work.
+ */
+export function isStrictProxyHost(host: string): boolean {
+  const hostname = host.trim().toLowerCase();
+  return (
+    hostname === 'localhost' ||
+    hostname.includes(':') ||
+    IPV4_PATTERN.test(hostname)
+  );
 }
 
 // Always socks5h so the proxy resolves hostnames; plain socks5 would look
