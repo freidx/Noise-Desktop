@@ -12,7 +12,11 @@ import * as Errors from '../types/errors.std.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { BUILTIN_PLUGINS } from './builtins.dom.ts';
-import { addBeforeSendHook, addMessageHook } from './hooks.std.ts';
+import {
+  addBeforeSendHook,
+  addCommand,
+  addMessageHook,
+} from './hooks.std.ts';
 import type {
   PluginAPI,
   PluginInfo,
@@ -200,6 +204,7 @@ function createPluginAPI(
       return track(() => style.remove());
     },
     onBeforeSend: hook => track(addBeforeSendHook(id, hook)),
+    addCommand: command => track(addCommand(id, command)),
     onMessage: hook => track(addMessageHook(id, hook)),
     observe(selector, callback) {
       const seen = new WeakSet<Element>();

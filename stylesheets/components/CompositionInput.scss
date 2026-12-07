@@ -384,6 +384,11 @@
         height: 40px;
       }
 
+      &--command {
+        height: 40px;
+        gap: 12px;
+      }
+
       &:focus-visible {
         outline: none;
       }
@@ -420,6 +425,15 @@
 
     &__title {
       padding-inline-start: 8px;
+      flex-shrink: 0;
+    }
+
+    &__description {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0.7;
     }
 
     & {

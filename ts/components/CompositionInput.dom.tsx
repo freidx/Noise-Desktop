@@ -37,6 +37,8 @@ import {
 import { MonospaceBlot } from '../quill/formatting/monospaceBlot.std.ts';
 import { SpoilerBlot } from '../quill/formatting/spoilerBlot.std.ts';
 import { EmojiBlot, EmojiCompletion } from '../quill/emoji/index.dom.tsx';
+import { CommandCompletion } from '../quill/commands/completion.dom.tsx';
+import type { CommandCompletionOptions } from '../quill/commands/completion.dom.tsx';
 import type {
   DraftBodyRanges,
   HydratedBodyRangesType,
@@ -108,6 +110,7 @@ Quill.register(
     'modules/autoSubstituteAsciiEmojis': AutoSubstituteAsciiEmojis,
     'modules/emojiCompletion': EmojiCompletion,
     'modules/mentionCompletion': MentionCompletion,
+    'modules/commandCompletion': CommandCompletion,
     'modules/formattingMenu': FormattingMenu,
     'modules/signalClipboard': SignalClipboard,
   },
@@ -240,7 +243,10 @@ export function CompositionInput(props: Props): ReactElement {
   const [mentionCompletionElement, setMentionCompletionElement] =
     useState<JSX.Element>();
 
+  const [commandCompletionElement, setCommandCompletionElement] =
+    useState<JSX.Element | null>(null);
   const emojiCompletionRef = useRef<EmojiCompletion>(undefined);
+  const commandCompletionRef = useRef<CommandCompletion>(undefined);
   const mentionCompletionRef = useRef<MentionCompletion>(undefined);
   const quillRef = useRef<Quill>(undefined);
 
@@ -513,6 +519,12 @@ export function CompositionInput(props: Props): ReactElement {
       return false;
     }
 
+    const commandCompletion = commandCompletionRef.current;
+    if (commandCompletion?.results.length) {
+      commandCompletion.completeCommand();
+      return false;
+    }
+
     if (emojiCompletion.results.length) {
       emojiCompletion.completeEmoji();
       return false;
@@ -545,6 +557,12 @@ export function CompositionInput(props: Props): ReactElement {
       return false;
     }
 
+    const commandCompletion = commandCompletionRef.current;
+    if (commandCompletion?.results.length) {
+      commandCompletion.completeCommand();
+      return false;
+    }
+
     if (emojiCompletion.results.length) {
       emojiCompletion.completeEmoji();
       return false;
@@ -567,6 +585,12 @@ export function CompositionInput(props: Props): ReactElement {
 
     const emojiCompletion = emojiCompletionRef.current;
     const mentionCompletion = mentionCompletionRef.current;
+
+    const commandCompletion = commandCompletionRef.current;
+    if (commandCompletion?.results.length) {
+      commandCompletion.clearResults();
+      return false;
+    }
 
     if (emojiCompletion) {
       if (emojiCompletion.results.length) {
@@ -784,6 +808,8 @@ export function CompositionInput(props: Props): ReactElement {
         emojiCompletion.destroy();
       }
 
+      commandCompletionRef.current?.destroy();
+
       if (mentionCompletion !== undefined) {
         mentionCompletion.destroy();
       }
@@ -930,6 +956,9 @@ export function CompositionInput(props: Props): ReactElement {
               i18n,
               theme,
             },
+            commandCompletion: {
+              setCommandPickerElement: setCommandCompletionElement,
+            } satisfies CommandCompletionOptions,
           }}
           formats={getQuillFormats()}
           placeholder={placeholder || i18n('icu:sendMessage')}
@@ -998,6 +1027,14 @@ export function CompositionInput(props: Props): ReactElement {
               );
             }
             mentionCompletionRef.current = mentionCompletion;
+
+            const commandCompletion = quill.getModule('commandCompletion');
+            if (!(commandCompletion instanceof CommandCompletion)) {
+              throw new Error(
+                'CompositionInput: commandCompletion module not properly initialized'
+              );
+            }
+            commandCompletionRef.current = commandCompletion;
           }}
         />
       );
@@ -1124,6 +1161,7 @@ export function CompositionInput(props: Props): ReactElement {
                 <>
                   {emojiCompletionElement}
                   {mentionCompletionElement}
+                  {commandCompletionElement}
                   {formattingChooserElement}
                 </>
               )}

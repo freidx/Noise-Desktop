@@ -9,6 +9,7 @@ import type { ConversationModel } from '../models/conversations.preload.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
 import type {
   BeforeSendHook,
+  CommandDefinition,
   MessageHook,
   PluginMessage,
   Unsubscribe,
@@ -20,6 +21,85 @@ type Registered<T> = { pluginId: string; hook: T };
 
 const beforeSendHooks = new Set<Registered<BeforeSendHook>>();
 const messageHooks = new Set<Registered<MessageHook>>();
+const commands = new Map<string, Registered<CommandDefinition>>();
+const commandListeners = new Set<() => void>();
+
+const COMMAND_NAME = /^[a-z0-9][a-z0-9_-]*$/;
+// `/name` at the very start of the message, optionally followed by arguments
+const COMMAND_INVOCATION = /^\/([a-z0-9][a-z0-9_-]*)(?:\s+([\s\S]*))?$/i;
+
+function notifyCommandListeners(): void {
+  for (const listener of commandListeners) {
+    listener();
+  }
+}
+
+export function addCommand(
+  pluginId: string,
+  command: CommandDefinition
+): Unsubscribe {
+  const name = command.name.toLowerCase();
+  if (!COMMAND_NAME.test(name)) {
+    throw new Error(`Invalid command name: ${command.name}`);
+  }
+  const existing = commands.get(name);
+  if (existing) {
+    throw new Error(`/${name} is already registered by ${existing.pluginId}`);
+  }
+  const entry = { pluginId, hook: { ...command, name } };
+  commands.set(name, entry);
+  notifyCommandListeners();
+  return () => {
+    if (commands.get(name) === entry) {
+      commands.delete(name);
+      notifyCommandListeners();
+    }
+  };
+}
+
+export function getCommands(): ReadonlyArray<CommandDefinition> {
+  return [...commands.values()]
+    .map(({ hook }) => hook)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function onCommandsChanged(listener: () => void): Unsubscribe {
+  commandListeners.add(listener);
+  return () => commandListeners.delete(listener);
+}
+
+/**
+ * If the text starts with a registered `/command`, returns what it expands
+ * to. Unknown commands are sent as typed.
+ */
+export async function runCommand(
+  conversationId: string,
+  text: string
+): Promise<string> {
+  const match = text.trim().match(COMMAND_INVOCATION);
+  if (!match) {
+    return text;
+  }
+  const [, name = '', args = ''] = match;
+  const entry = commands.get(name.toLowerCase());
+  if (!entry) {
+    return text;
+  }
+  try {
+    const result = await entry.hook.run({ conversationId, args: args.trim() });
+    return typeof result === 'string' ? result : text;
+  } catch (error) {
+    log.error(
+      `${entry.pluginId}: /${entry.hook.name} threw`,
+      Errors.toLogFormat(error)
+    );
+    return text;
+  }
+}
+
+export function hasCommands(): boolean {
+  return commands.size > 0;
+}
 
 export function addBeforeSendHook(
   pluginId: string,

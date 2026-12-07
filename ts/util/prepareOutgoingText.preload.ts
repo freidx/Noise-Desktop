@@ -10,7 +10,9 @@ import { getLinkPreviewsForSend } from '../services/LinkPreview.preload.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
 import {
   hasBeforeSendHooks,
+  hasCommands,
   runBeforeSendHooks,
+  runCommand,
 } from '../plugins/hooks.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import {
@@ -54,7 +56,7 @@ export function cleanOutgoingLinks(
 }
 
 /**
- * Runs Noise's outgoing text transforms (plugin hooks, tracking parameter
+ * Runs Noise's outgoing text transforms (plugin commands and hooks, tracking parameter
  * removal) and returns the text, body ranges and link previews to send.
  */
 export async function prepareOutgoingText(
@@ -70,6 +72,10 @@ export async function prepareOutgoingText(
   let preview = await getLinkPreviewsForSend(message);
   let text = message;
   let ranges = bodyRanges;
+
+  if (hasCommands() && !ranges?.length) {
+    text = await runCommand(conversationId, text);
+  }
 
   if (hasBeforeSendHooks()) {
     if (ranges?.length) {
