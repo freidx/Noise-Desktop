@@ -75,6 +75,10 @@ import {
 //   userData directory. (see requestSingleInstanceLock below)
 import * as userConfig from './user_config.main.ts';
 import { AppLock } from './appLock.main.ts';
+import {
+  clearKWinCaptureExclusion,
+  setKWinCaptureExclusion,
+} from './kwinCaptureExclusion.main.ts';
 import type { AppLockMode } from '../ts/types/AppLock.std.ts';
 
 // We generally want to pull in our own modules after this point, after the user
@@ -244,6 +248,7 @@ const FORCE_ENABLE_CRASH_REPORTS = process.argv.some(
 const DISABLE_SCREEN_SECURITY = process.argv.some(
   arg => arg === '--disable-screen-security'
 );
+let hasAppliedKWinCaptureExclusion = false;
 
 const CLI_LANG = cliOptions.lang as string | undefined;
 
@@ -604,6 +609,11 @@ async function handleCommonWindowEvents(window: BrowserWindow) {
     window.once('ready-to-show', async () => {
       window.setContentProtection(true);
     });
+    // The KWin script also covers windows opened later, so load it once
+    if (OS.isLinuxKDEWayland() && !hasAppliedKWinCaptureExclusion) {
+      hasAppliedKWinCaptureExclusion = true;
+      void setKWinCaptureExclusion(true);
+    }
   }
 
   await zoomFactorService.syncWindow(window);
@@ -2933,6 +2943,8 @@ app.on('will-quit', e => {
     hasEventBeenPrevented: e.defaultPrevented,
     ...getWindowDebugInfo(),
   });
+
+  void clearKWinCaptureExclusion();
 });
 
 app.on('quit', e => {
@@ -3334,6 +3346,11 @@ const onEphemeralSettingChanged = (name: string) => {
     if (typeof contentProtection === 'boolean') {
       window.setContentProtection(contentProtection);
     }
+  }
+
+  if (OS.isLinuxKDEWayland() && typeof contentProtection === 'boolean') {
+    hasAppliedKWinCaptureExclusion = contentProtection;
+    void setKWinCaptureExclusion(contentProtection);
   }
 };
 
