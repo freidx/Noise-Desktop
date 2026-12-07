@@ -52,6 +52,7 @@ import { renderClearingDataView } from '../../shims/renderClearingDataView.prelo
 import OS from '../../util/os/osPreload.preload.ts';
 import { applyCustomCss } from '../../util/applyCustomCss.dom.ts';
 import { SmartAppLockPage } from './AppLockPage.preload.tsx';
+import { SmartProxyPage } from './ProxyPage.preload.tsx';
 import { SmartPluginsPage } from './PluginsPage.preload.tsx';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
@@ -173,6 +174,10 @@ function renderPreferencesBlockedPage(
 
 function renderAppLockPage(): JSX.Element {
   return <SmartAppLockPage />;
+}
+
+function renderProxyPage(): JSX.Element {
+  return <SmartProxyPage />;
 }
 
 function renderPluginsPage(): JSX.Element {
@@ -1251,6 +1256,7 @@ export function SmartPreferences(): JSX.Element | null {
         renderUpdateDialog={renderUpdateDialog}
         renderPreferencesBlockedPage={renderPreferencesBlockedPage}
         renderAppLockPage={renderAppLockPage}
+        renderProxyPage={renderProxyPage}
         renderPluginsPage={renderPluginsPage}
         renderPreferencesChatFoldersPage={renderPreferencesChatFoldersPage}
         renderPreferencesEditChatFolderPage={

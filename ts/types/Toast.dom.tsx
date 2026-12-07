@@ -11,6 +11,7 @@ export enum ToastType {
   Blocked = 'Blocked',
   BlockedGroup = 'BlockedGroup',
   CallHistoryCleared = 'CallHistoryCleared',
+  CallsBlockedByProxy = 'CallsBlockedByProxy',
   CallQualitySurveyFailed = 'CallQualitySurveyFailed',
   CallQualitySurveySuccess = 'CallQualitySurveySuccess',
   CaptchaFailed = 'CaptchaFailed',
@@ -137,6 +138,7 @@ export type AnyToast =
   | { toastType: ToastType.Blocked }
   | { toastType: ToastType.BlockedGroup }
   | { toastType: ToastType.CallHistoryCleared }
+  | { toastType: ToastType.CallsBlockedByProxy }
   | {
       toastType: ToastType.CallQualitySurveyFailed;
       parameters: { canRetry: boolean };

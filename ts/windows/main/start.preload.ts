@@ -8,6 +8,8 @@ import { createLogger } from '../../logging/log.std.ts';
 import '../context.preload.ts';
 import '../clipboard.preload.ts';
 
+// Block connections outside the proxy before anything connects
+import './proxyGuard.preload.ts';
 // Connect websocket early
 import '../../textsecure/preconnect.preload.ts';
 

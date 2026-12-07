@@ -108,6 +108,7 @@ import { uuidToBytes, bytesToUuid } from '../util/uuidToBytes.std.ts';
 import { drop } from '../util/drop.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { getOwn } from '../util/getOwn.std.ts';
+import { ToastType } from '../types/Toast.dom.tsx';
 import * as durations from '../util/durations/index.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
 import { fetchMembershipProof, getMembershipList } from '../groups.preload.ts';
@@ -282,6 +283,18 @@ export type SetPresentingOptionsType = Readonly<{
 
 function getIncomingCallNotification(): boolean {
   return itemStorage.get('incoming-call-notification', true);
+}
+// RingRTC media can't go through a SOCKS proxy, so with "Block connections
+// outside the proxy" on, calls would reveal our IP and are turned off.
+function areCallsBlockedByProxy(logId: string): boolean {
+  if (!window.SignalContext.config.proxyStrict) {
+    return false;
+  }
+  log.warn(`${logId}: Calls are blocked outside the proxy`);
+  window.reduxActions.toast.showToast({
+    toastType: ToastType.CallsBlockedByProxy,
+  });
+  return true;
 }
 function getAlwaysRelayCalls(): boolean {
   return itemStorage.get('always-relay-calls', false);
@@ -734,6 +747,10 @@ class CallingClass {
     });
     log.info(logId);
 
+    if (areCallsBlockedByProxy(logId)) {
+      return;
+    }
+
     const callMode = getConversationCallMode(conversation);
     switch (callMode) {
       case null:
@@ -1170,6 +1187,10 @@ class CallingClass {
     const roomId = getRoomIdFromRootKey(callLinkRootKey);
     const logId = `startCallLinkLobby(roomId=${roomId})`;
     log.info(`${logId}: starting`);
+
+    if (areCallsBlockedByProxy(logId)) {
+      return;
+    }
 
     const hasLocalVideo = preferLocalVideo && (await checkCameraPermission());
 
@@ -1665,6 +1686,11 @@ class CallingClass {
     });
     log.info(logId);
 
+    // Also reached by accepting a ring, which skips the lobby
+    if (areCallsBlockedByProxy(logId)) {
+      return;
+    }
+
     const { groupId, publicParams, secretParams } = conversation.attributes;
     if (!groupId || !publicParams || !secretParams) {
       log.error(
@@ -2063,6 +2089,10 @@ class CallingClass {
   }): Promise<void> {
     const logId = `joinCallLinkCall(${roomId})`;
     log.info(logId);
+
+    if (areCallsBlockedByProxy(logId)) {
+      return;
+    }
 
     const haveMediaPermissions = await this.#requestPermissions(hasLocalVideo);
     if (!haveMediaPermissions) {
@@ -3390,6 +3420,13 @@ class CallingClass {
       log.info(`${logId}: Incoming calls are disabled, ignoring call offer.`);
       return;
     }
+    if (callingMessage.offer && window.SignalContext.config.proxyStrict) {
+      // Never hand the offer to RingRTC, which would connect directly
+      log.info(
+        `${logId}: Calls are blocked outside the proxy, ignoring offer.`
+      );
+      return;
+    }
 
     const remoteUserId = envelope.sourceServiceId;
     const remoteDeviceId = this.#parseDeviceId(envelope.sourceDevice);
@@ -3723,6 +3760,11 @@ class CallingClass {
         RingRTC.cancelGroupRing(groupIdBytes, ringId, null);
       } else if (this.#areAnyCallsActiveOrRinging()) {
         RingRTC.cancelGroupRing(groupIdBytes, ringId, RingCancelReason.Busy);
+      } else if (window.SignalContext.config.proxyStrict) {
+        // Accepting would hand RingRTC a direct connection to the SFU
+        log.info(
+          `${logId}: Calls are blocked outside the proxy. Ignoring ring request`
+        );
       } else if (
         conversation.isMuted() &&
         !getNotifyWhileMutedForConversation(conversation.attributes).calls

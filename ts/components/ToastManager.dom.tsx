@@ -145,6 +145,14 @@ function renderToast({
     );
   }
 
+  if (toastType === ToastType.CallsBlockedByProxy) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:ToastManager__CallsBlockedByProxy')}
+      </Toast>
+    );
+  }
+
   if (toastType === ToastType.CallQualitySurveyFailed) {
     const { canRetry } = toast.parameters;
 

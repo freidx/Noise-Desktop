@@ -7,6 +7,7 @@ import type {
   LookupAddress,
   lookup as nodeLookup,
 } from 'node:dns';
+import { isIP } from 'node:net';
 // oxlint-disable-next-line signal-desktop/enforce-file-suffix
 import * as electron from 'electron';
 import type { ResolvedHost, ResolvedEndpoint } from 'electron';
@@ -16,6 +17,7 @@ import { strictAssert } from './assert.std.ts';
 import { drop } from './drop.std.ts';
 import type { DNSFallbackType } from '../types/DNSFallback.std.ts';
 import { SECOND } from './durations/index.std.ts';
+import { isSocketGuardInstalled } from './socketGuard.node.ts';
 
 const LOOKUP_TIMEOUT_MS = 5 * SECOND;
 const fallbackAddrs = new Map<string, ReadonlyArray<ResolvedEndpoint>>();
@@ -45,6 +47,18 @@ function lookupAll(
   // Node.js support various signatures, but we only support one.
   strictAssert(typeof opts === 'object', 'missing options');
   strictAssert(typeof callback === 'function', 'missing callback');
+
+  // Noise: in strict proxy mode hostnames may only be resolved by the proxy.
+  // Electron's resolver ignores the session proxy and would ask the system
+  // resolver, telling the local network which servers we talk to.
+  if (isSocketGuardInstalled() && !isIP(hostname)) {
+    const error: NodeJS.ErrnoException = new Error(
+      'DNS lookup blocked: strict proxy mode'
+    );
+    error.code = 'ENOTFOUND';
+    process.nextTick(() => callback(error, []));
+    return;
+  }
 
   async function run() {
     let result: Pick<ResolvedHost, 'endpoints'>;
