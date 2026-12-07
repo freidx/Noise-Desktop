@@ -4,27 +4,29 @@
 
 import type { BuiltinPlugin } from './types.std.ts';
 
-const TEXT_SHORTCUTS: ReadonlyArray<[RegExp, string]> = [
-  [/(^|\s)\/shrug(?=\s|$)/g, '$1¯\\_(ツ)_/¯'],
-  [/(^|\s)\/tableflip(?=\s|$)/g, '$1(╯°□°)╯︵ ┻━┻'],
-  [/(^|\s)\/unflip(?=\s|$)/g, '$1┬─┬ノ( º _ ºノ)'],
-  [/(^|\s)\/lenny(?=\s|$)/g, '$1( ͡° ͜ʖ ͡°)'],
-  [/(^|\s)\/disapprove(?=\s|$)/g, '$1ಠ_ಠ'],
+const TEXT_SHORTCUTS: ReadonlyArray<[string, string]> = [
+  ['shrug', '¯\\_(ツ)_/¯'],
+  ['tableflip', '(╯°□°)╯︵ ┻━┻'],
+  ['unflip', '┬─┬ノ( º _ ºノ)'],
+  ['lenny', '( ͡° ͜ʖ ͡°)'],
+  ['disapprove', 'ಠ_ಠ'],
 ];
 
 const textShortcuts: BuiltinPlugin = {
   id: 'builtin:text-shortcuts',
   name: 'Text shortcuts',
   description:
-    'Replaces /shrug, /tableflip, /unflip, /lenny and /disapprove in sent messages.',
+    'Adds /shrug, /tableflip, /unflip, /lenny and /disapprove commands.',
   start(api) {
-    return api.onBeforeSend(({ text }) =>
-      TEXT_SHORTCUTS.reduce(
-        (result, [pattern, replacement]) =>
-          result.replace(pattern, replacement),
-        text
-      )
+    const removers = TEXT_SHORTCUTS.map(([name, face]) =>
+      api.addCommand({
+        name,
+        description: `Appends ${face} to your message`,
+        usage: '[message]',
+        run: ({ args }) => (args ? `${args} ${face}` : face),
+      })
     );
+    return () => removers.forEach(remove => remove());
   },
 };
 

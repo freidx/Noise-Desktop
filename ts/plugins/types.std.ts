@@ -46,6 +46,24 @@ export type BeforeSendHook = (
   context: BeforeSendContext
 ) => string | undefined | void | Promise<string | undefined | void>;
 
+export type CommandContext = Readonly<{
+  conversationId: string;
+  /** Everything typed after the command name, trimmed */
+  args: string;
+}>;
+
+export type CommandDefinition = Readonly<{
+  /** Lowercase letters, digits, `-` and `_`; typed as `/name` */
+  name: string;
+  description: string;
+  /** Shown after the name in the command list, e.g. `[text]` */
+  usage?: string;
+  /** Returns the text to send instead, or nothing to send it as typed. */
+  run: (
+    context: CommandContext
+  ) => string | undefined | void | Promise<string | undefined | void>;
+}>;
+
 export type MessageHook = (message: PluginMessage) => void;
 
 export type Unsubscribe = () => void;
@@ -61,6 +79,8 @@ export type PluginAPI = Readonly<{
   addStyle: (css: string) => Unsubscribe;
   /** Transform outgoing message text. Skipped for messages with mentions or formatting. */
   onBeforeSend: (hook: BeforeSendHook) => Unsubscribe;
+  /** Register a `/command` that shows up in the composer's command list. */
+  addCommand: (command: CommandDefinition) => Unsubscribe;
   /** Called after every new message (incoming or synced outgoing) is saved. */
   onMessage: (hook: MessageHook) => Unsubscribe;
   /** Calls `callback` for every current and future element matching `selector`. */
