@@ -27,7 +27,7 @@ import type { QueryStatsOptions } from './sql/main.main.ts';
 import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
 import type { SignalClipboardType } from './windows/clipboard.preload.ts';
 import type { PDFWindowPropsType } from './windows/pdf/types.std.ts';
-import type { AppLockMode, AppLockResult } from './types/AppLock.std.ts';
+import type { AppLockResult } from './types/AppLock.std.ts';
 
 export type IPCType = {
   addSetupMenuItems: () => void;
@@ -113,7 +113,6 @@ type PermissionsWindowPropsType = {
 };
 
 type UnlockWindowPropsType = {
-  mode: AppLockMode;
   unlock: (secret: string) => Promise<AppLockResult>;
   quit: () => void;
 };
