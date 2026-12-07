@@ -78,6 +78,7 @@ import {
   applyStrictToWindow,
   getProxyState,
   installProxyHandlers,
+  setProxyKeyring,
 } from './proxy.main.ts';
 import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
 import {
@@ -1945,6 +1946,15 @@ function isKeyringAvailable(): boolean {
   );
 }
 
+const keyring = {
+  isAvailable: isKeyringAvailable,
+  encrypt: (plaintext: string) =>
+    safeStorage.encryptString(plaintext).toString('hex'),
+  decrypt: (hex: string) => safeStorage.decryptString(Buffer.from(hex, 'hex')),
+};
+
+setProxyKeyring(keyring);
+
 const appLock = new AppLock({
   readStoredSQLKey: getSQLKey,
   storeSQLKey,
@@ -1952,11 +1962,7 @@ const appLock = new AppLock({
     userConfig.set('encryptedKey', undefined);
     userConfig.set('key', undefined);
   },
-  keyring: {
-    isAvailable: isKeyringAvailable,
-    encrypt: plaintext => safeStorage.encryptString(plaintext).toString('hex'),
-    decrypt: hex => safeStorage.decryptString(Buffer.from(hex, 'hex')),
-  },
+  keyring,
   getDatabasePath: () => join(app.getPath('userData'), 'sql', 'db.sqlite'),
   createUnlockWindow,
   getMainWindow,
