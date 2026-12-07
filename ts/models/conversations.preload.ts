@@ -283,7 +283,9 @@ import {
   waitThenRespondToGroupV2Migration,
 } from '../groups.preload.ts';
 import { safeSetTimeout } from '../util/timeout.std.ts';
-import { getTypingIndicatorSetting } from '../util/Settings.dom.ts';
+import { getTypingIndicatorSettingForConversation } from '../util/Settings.dom.ts';
+import type { ConversationPrivacyKey } from '../util/conversationPrivacy.std.ts';
+import { CONVERSATION_PRIVACY_FIELDS } from '../util/conversationPrivacy.std.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
@@ -1302,7 +1304,7 @@ export class ConversationModel {
 
   bumpTyping(): void {
     // We don't send typing messages if the setting is disabled
-    if (!getTypingIndicatorSetting()) {
+    if (!getTypingIndicatorSettingForConversation(this.attributes)) {
       return;
     }
 
@@ -6299,6 +6301,23 @@ export class ConversationModel {
 
     drop(DataWriter.updateConversation(this.attributes));
     this.captureChange('showUnreadReminders');
+  }
+
+  // Local only, so unlike the notification settings this isn't captured for
+  // storage service
+  setPrivacyOverride(
+    key: ConversationPrivacyKey,
+    newValue: boolean | undefined
+  ): void {
+    const attributeName = CONVERSATION_PRIVACY_FIELDS[key];
+
+    if (this.get(attributeName) === newValue) {
+      return;
+    }
+
+    this.set({ [attributeName]: newValue });
+
+    drop(DataWriter.updateConversation(this.attributes));
   }
 
   private static readonly RESETTABLE_NOTIFICATION_ITEMS = [

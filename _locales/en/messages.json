@@ -7302,6 +7302,30 @@
     "messageformat": "Notifications",
     "description": "This is the label for notifications in the conversation details screen"
   },
+  "icu:ConversationDetails--privacy": {
+    "messageformat": "Privacy",
+    "description": "Label for the per-chat privacy settings row in the conversation details screen, and title of that panel"
+  },
+  "icu:ConversationPrivacy__default--on": {
+    "messageformat": "Default (On)",
+    "description": "Option in a per-chat privacy setting to follow the global setting, which is currently on"
+  },
+  "icu:ConversationPrivacy__default--off": {
+    "messageformat": "Default (Off)",
+    "description": "Option in a per-chat privacy setting to follow the global setting, which is currently off"
+  },
+  "icu:ConversationPrivacy__read-receipts--description": {
+    "messageformat": "If off, you won't send or see read receipts in this chat.",
+    "description": "Description of the per-chat read receipts setting"
+  },
+  "icu:ConversationPrivacy__typing-indicators--description": {
+    "messageformat": "If off, you won't send or see typing indicators in this chat.",
+    "description": "Description of the per-chat typing indicators setting"
+  },
+  "icu:ConversationPrivacy__link-previews--description": {
+    "messageformat": "If off, links you send in this chat won't be fetched or previewed.",
+    "description": "Description of the per-chat link previews setting"
+  },
   "icu:ConversationDetails--group-info-label": {
     "messageformat": "Who can edit group info",
     "description": "This is the label for the 'who can edit the group' panel"

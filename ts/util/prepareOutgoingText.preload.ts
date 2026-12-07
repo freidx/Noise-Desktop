@@ -69,7 +69,7 @@ export async function prepareOutgoingText(
   preview: Array<LinkPreviewType>;
 }> {
   // Previews are matched against the text the user saw when they were fetched
-  let preview = await getLinkPreviewsForSend(message);
+  let preview = await getLinkPreviewsForSend(message, conversationId);
   let text = message;
   let ranges = bodyRanges;
 

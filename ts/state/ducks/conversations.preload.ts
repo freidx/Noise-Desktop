@@ -95,6 +95,7 @@ import {
 } from '../../groups/limits.std.ts';
 import { isMessageUnread } from '../../util/isMessageUnread.std.ts';
 import type { NotifyWhileMutedKey } from '../../util/notifyWhileMuted.std.ts';
+import type { ConversationPrivacyKey } from '../../util/conversationPrivacy.std.ts';
 import { toggleSelectedContactForGroupAddition } from '../../groups/toggleSelectedContactForGroupAddition.std.ts';
 import type { GroupNameCollisionsWithIdsByTitle } from '../../util/groupMemberNameCollisions.std.ts';
 import { writeProfile } from '../../services/writeProfile.preload.ts';
@@ -421,6 +422,9 @@ export type ConversationType = ReadonlyDeep<
     notifyForMentionsIfMuted?: boolean;
     notifyForRepliesIfMuted?: boolean;
     showUnreadReminders?: boolean;
+    noiseReadReceipts?: boolean;
+    noiseTypingIndicators?: boolean;
+    noiseLinkPreviews?: boolean;
     isMe: boolean;
     lastUpdated?: number;
     // This is used by the CompositionInput for @mentions
@@ -1270,6 +1274,7 @@ export const actions = {
   setMuteExpiration,
   setNotifyWhileMuted,
   setShowUnreadReminders,
+  setPrivacyOverride,
   setChatFolderMuteExpiration,
   setPinned,
   setPreJoinConversation,
@@ -1793,6 +1798,21 @@ function setShowUnreadReminders(
   conversation.setShowUnreadReminders(newValue);
 
   return noopAction('setShowUnreadReminders');
+}
+
+function setPrivacyOverride(
+  conversationId: string,
+  key: ConversationPrivacyKey,
+  newValue: boolean | undefined
+): NoopActionType {
+  const conversation = window.ConversationController.get(conversationId);
+  if (!conversation) {
+    throw new Error('setPrivacyOverride: No conversation found');
+  }
+
+  conversation.setPrivacyOverride(key, newValue);
+
+  return noopAction('setPrivacyOverride');
 }
 
 function setChatFolderMuteExpiration(
