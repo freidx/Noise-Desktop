@@ -23,7 +23,6 @@ createRoot(app).render(
   <AppProvider>
     <UnlockScreen
       i18n={i18n}
-      mode={UnlockWindowProps.mode}
       onUnlock={UnlockWindowProps.unlock}
       onQuit={UnlockWindowProps.quit}
     />

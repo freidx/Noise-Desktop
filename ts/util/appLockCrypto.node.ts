@@ -12,11 +12,9 @@ import {
 } from 'node:crypto';
 import { z } from 'zod';
 
-import type { AppLockMode } from '../types/AppLock.std.ts';
 import {
   MAX_SECRET_LENGTH,
   MIN_PASSWORD_LENGTH,
-  MIN_PIN_LENGTH,
 } from '../types/AppLock.std.ts';
 
 // Molly uses Argon2id, but Electron's BoringSSL doesn't provide it, so we use
@@ -33,6 +31,8 @@ const hexSchema = z.string().regex(/^[0-9a-f]*$/);
 
 export const wrappedKeySchema = z.object({
   version: z.literal(1),
+  // Part of the authenticated data. New keys are always 'password'; 'pin' is
+  // only read so locks set up before PINs were removed still open.
   mode: z.enum(['password', 'pin']),
   kdf: z.object({
     algorithm: z.literal('scrypt'),
@@ -67,17 +67,10 @@ export class WrongSecretError extends Error {
 }
 
 export function validateSecret(
-  mode: AppLockMode,
   secret: string
-): 'ok' | 'too-short' | 'too-long' | 'not-numeric' {
+): 'ok' | 'too-short' | 'too-long' {
   if (secret.length > MAX_SECRET_LENGTH) {
     return 'too-long';
-  }
-  if (mode === 'pin') {
-    if (!/^[0-9]*$/.test(secret)) {
-      return 'not-numeric';
-    }
-    return secret.length >= MIN_PIN_LENGTH ? 'ok' : 'too-short';
   }
   return secret.length >= MIN_PASSWORD_LENGTH ? 'ok' : 'too-short';
 }
@@ -120,12 +113,11 @@ function getAdditionalData(wrapped: Omit<WrappedKey, 'iv' | 'tag' | 'data'>) {
 
 export async function wrapKey(
   secret: string,
-  mode: AppLockMode,
   plaintextKey: string
 ): Promise<WrappedKey> {
   const header = {
     version: 1 as const,
-    mode,
+    mode: 'password' as const,
     kdf: newKdf(),
     cipher: 'aes-256-gcm' as const,
   };
@@ -166,7 +158,7 @@ export async function unwrapKey(
       decipher.final(),
     ]).toString('utf8');
   } catch {
-    throw new WrongSecretError('Wrong password or PIN');
+    throw new WrongSecretError('Wrong password');
   } finally {
     key.fill(0);
   }

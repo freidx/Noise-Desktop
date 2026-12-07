@@ -6,40 +6,30 @@ import { useId, useState } from 'react';
 import type { JSX } from 'react';
 
 import type { LocalizerType } from '../types/I18N.std.ts';
-import type {
-  AppLockMode,
-  AppLockResult,
-  AppLockStatus,
-} from '../types/AppLock.std.ts';
+import type { AppLockResult, AppLockStatus } from '../types/AppLock.std.ts';
 import {
   AUTO_LOCK_MINUTES_OPTIONS,
   MAX_SECRET_LENGTH,
   MIN_PASSWORD_LENGTH,
-  MIN_PIN_LENGTH,
   WIPE_AFTER_ATTEMPTS_OPTIONS,
 } from '../types/AppLock.std.ts';
 import type { AppLockOptions } from '../types/AppLock.std.ts';
-import { tw } from '../../packages/axo/src/tw.dom.tsx';
-import { AxoButton } from '../../packages/axo/src/AxoButton.dom.tsx';
-import { AxoPasswordField } from '../../packages/axo/src/fields/AxoPasswordField.dom.tsx';
-import { AxoClickableItem } from '../../packages/axo/src/items/AxoClickableItem.dom.tsx';
-import { AxoFieldList } from '../../packages/axo/src/items/AxoFieldList.dom.tsx';
-import { AxoList } from '../../packages/axo/src/items/AxoList.dom.tsx';
-import { AxoRadioGroupList } from '../../packages/axo/src/items/AxoRadioGroupList.dom.tsx';
-import { AxoSelectItem } from '../../packages/axo/src/items/AxoSelectItem.dom.tsx';
-import { AxoSwitchItem } from '../../packages/axo/src/items/AxoSwitchItem.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
 import { PreferencesList } from './preferences/PreferencesList.dom.tsx';
 import { drop } from '../util/drop.std.ts';
 
 export type PropsType = {
   i18n: LocalizerType;
   status: AppLockStatus | undefined;
-  onEnable: (mode: AppLockMode, secret: string) => Promise<AppLockResult>;
-  onChange: (
-    current: string,
-    mode: AppLockMode,
-    secret: string
-  ) => Promise<AppLockResult>;
+  onEnable: (secret: string) => Promise<AppLockResult>;
+  onChange: (current: string, secret: string) => Promise<AppLockResult>;
   onDisable: (current: string) => Promise<AppLockResult>;
   onSetDuress: (
     current: string,
@@ -59,17 +49,10 @@ type View =
 
 function getSecretProblem(
   i18n: LocalizerType,
-  mode: AppLockMode,
   secret: string,
   confirm: string
 ): string | undefined {
-  if (mode === 'pin' && !/^[0-9]*$/.test(secret)) {
-    return i18n('icu:AppLockPage__error--pin-digits');
-  }
-  if (mode === 'pin' && secret.length < MIN_PIN_LENGTH) {
-    return i18n('icu:AppLockPage__error--pin-short', { min: MIN_PIN_LENGTH });
-  }
-  if (mode === 'password' && secret.length < MIN_PASSWORD_LENGTH) {
+  if (secret.length < MIN_PASSWORD_LENGTH) {
     return i18n('icu:AppLockPage__error--password-short', {
       min: MIN_PASSWORD_LENGTH,
     });
@@ -103,13 +86,11 @@ function resultToError(
 
 function SecretInput({
   label,
-  mode,
   value,
   onChange,
   autoFocus,
 }: {
   label: string;
-  mode: AppLockMode;
   value: string;
   onChange: (value: string) => void;
   autoFocus?: boolean;
@@ -123,9 +104,7 @@ function SecretInput({
       <AxoPasswordField.Root
         id={id}
         value={value}
-        onValueChange={newValue =>
-          onChange(mode === 'pin' ? newValue.replace(/\D/g, '') : newValue)
-        }
+        onValueChange={onChange}
         maxGraphemes={MAX_SECRET_LENGTH}
         maxBytes={MAX_SECRET_LENGTH * 4}
       >
@@ -143,21 +122,17 @@ function SecretInput({
 function SecretForm({
   i18n,
   view,
-  status,
   onCancel,
   onSubmit,
 }: {
   i18n: LocalizerType;
   view: Exclude<View, 'overview'>;
-  status: AppLockStatus;
   onCancel: () => void;
   onSubmit: (values: {
     current: string;
-    mode: AppLockMode;
     secret: string;
   }) => Promise<string | undefined>;
 }): JSX.Element {
-  const [mode, setMode] = useState<AppLockMode>(status.mode ?? 'password');
   const [current, setCurrent] = useState('');
   const [secret, setSecret] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -166,13 +141,13 @@ function SecretForm({
 
   const needsCurrent = view !== 'setup';
   const needsNew = view !== 'disable' && view !== 'duress-remove';
-  const canChooseMode = view === 'setup' || view === 'change';
+  const willRestart = view === 'setup' || view === 'change';
   const isDuress = view === 'duress-set' || view === 'duress-remove';
   const isDestructive = view === 'disable' || view === 'duress-remove';
 
   const submit = async () => {
     if (needsNew) {
-      const problem = getSecretProblem(i18n, mode, secret, confirm);
+      const problem = getSecretProblem(i18n, secret, confirm);
       if (problem) {
         setError(problem);
         return;
@@ -182,7 +157,7 @@ function SecretForm({
     setError(undefined);
     let nextError: string | undefined;
     try {
-      nextError = await onSubmit({ current, mode, secret });
+      nextError = await onSubmit({ current, secret });
     } catch {
       nextError = i18n('icu:AppLockPage__error--failed');
     }
@@ -217,45 +192,12 @@ function SecretForm({
       {needsCurrent && (
         <AxoFieldList.Root>
           <SecretInput
-            label={i18n(
-              status.mode === 'pin'
-                ? 'icu:AppLockPage__current-pin'
-                : 'icu:AppLockPage__current-password'
-            )}
-            mode={status.mode ?? 'password'}
+            label={i18n('icu:AppLockPage__current-password')}
             value={current}
             onChange={setCurrent}
             autoFocus
           />
         </AxoFieldList.Root>
-      )}
-      {needsNew && canChooseMode && (
-        <AxoRadioGroupList.Root
-          title={i18n('icu:AppLockPage__type')}
-          value={mode}
-          onValueChange={value => {
-            setMode(value === 'pin' ? 'pin' : 'password');
-            setSecret('');
-            setConfirm('');
-          }}
-          help={
-            mode === 'pin' && !status.isKeyringAvailable
-              ? i18n('icu:AppLockPage__pin-without-keyring')
-              : undefined
-          }
-        >
-          {(['password', 'pin'] as const).map(value => (
-            <AxoRadioGroupList.Item key={value} value={value}>
-              <AxoRadioGroupList.Label>
-                {i18n(
-                  value === 'pin'
-                    ? 'icu:AppLockPage__type--pin'
-                    : 'icu:AppLockPage__type--password'
-                )}
-              </AxoRadioGroupList.Label>
-            </AxoRadioGroupList.Item>
-          ))}
-        </AxoRadioGroupList.Root>
       )}
       {needsNew && (
         <AxoFieldList.Root
@@ -265,25 +207,16 @@ function SecretForm({
         >
           <SecretInput
             label={i18n(
-              // oxlint-disable-next-line no-nested-ternary
               isDuress
                 ? 'icu:AppLockPage__duress-new'
-                : mode === 'pin'
-                  ? 'icu:AppLockPage__new-pin'
-                  : 'icu:AppLockPage__new-password'
+                : 'icu:AppLockPage__new-password'
             )}
-            mode={mode}
             value={secret}
             onChange={setSecret}
             autoFocus={!needsCurrent}
           />
           <SecretInput
-            label={i18n(
-              mode === 'pin'
-                ? 'icu:AppLockPage__confirm-pin'
-                : 'icu:AppLockPage__confirm-password'
-            )}
-            mode={mode}
+            label={i18n('icu:AppLockPage__confirm-password')}
             value={confirm}
             onChange={setConfirm}
           />
@@ -294,7 +227,7 @@ function SecretForm({
           {i18n('icu:AppLockPage__forget-warning')}
         </p>
       )}
-      {canChooseMode && (
+      {willRestart && (
         <p className={tw('type-body-small text-secondary')}>
           {i18n('icu:AppLockPage__restart-note')}
         </p>
@@ -352,14 +285,13 @@ export function AppLockPage({
       <SecretForm
         i18n={i18n}
         view={view}
-        status={status}
         onCancel={() => setView('overview')}
-        onSubmit={async ({ current, mode, secret }) => {
+        onSubmit={async ({ current, secret }) => {
           let result: AppLockResult;
           if (view === 'setup') {
-            result = await onEnable(mode, secret);
+            result = await onEnable(secret);
           } else if (view === 'change') {
-            result = await onChange(current, mode, secret);
+            result = await onChange(current, secret);
           } else if (view === 'duress-set') {
             result = await onSetDuress(current, secret);
           } else if (view === 'duress-remove') {

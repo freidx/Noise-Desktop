@@ -47,11 +47,9 @@ export function SmartAppLockPage(): JSX.Element | null {
     <AppLockPage
       i18n={i18n}
       status={status}
-      onEnable={(mode, secret) =>
-        withRefresh(appLockClient.enable(mode, secret))
-      }
-      onChange={(current, mode, secret) =>
-        withRefresh(appLockClient.change(current, mode, secret))
+      onEnable={secret => withRefresh(appLockClient.enable(secret))}
+      onChange={(current, secret) =>
+        withRefresh(appLockClient.change(current, secret))
       }
       onDisable={current => withRefresh(appLockClient.disable(current))}
       onSetDuress={(current, duress) =>

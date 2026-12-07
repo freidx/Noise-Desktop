@@ -25,7 +25,6 @@ import {
 } from '../ts/util/appLockCrypto.node.ts';
 import { isDatabaseKey, rekeyDatabase } from '../ts/sql/rekey.node.ts';
 import type {
-  AppLockMode,
   AppLockOptions,
   AppLockResult,
   AppLockStatus,
@@ -52,7 +51,7 @@ const RESTART_DELAY = 1500;
 
 // Everything an attacker could use is in the payload, which is sealed with the
 // OS keyring when one is available, so they need both the keyring and the
-// password/PIN. This also hides whether a duress secret or wipe is set up.
+// password. This also hides whether a duress secret or wipe is set up.
 const payloadSchema = z.object({
   wrapped: wrappedKeySchema,
   // Set while a database rekey is in progress: the new key, wrapped
@@ -65,7 +64,6 @@ const payloadSchema = z.object({
 type Payload = z.infer<typeof payloadSchema>;
 
 const storedConfigSchema = z.object({
-  mode: z.enum(['password', 'pin']),
   sealed: z.string().optional(),
   payload: payloadSchema.optional(),
   autoLockMinutes: z.number().int().min(0).default(0),
@@ -93,7 +91,7 @@ export type AppLockDependencies = Readonly<{
     decrypt: (hex: string) => string;
   }>;
   getDatabasePath: () => string;
-  createUnlockWindow: (mode: AppLockMode) => Promise<BrowserWindow>;
+  createUnlockWindow: () => Promise<BrowserWindow>;
   getMainWindow: () => BrowserWindow | undefined;
   isCallActive: () => boolean;
   relaunch: () => void;
@@ -128,10 +126,6 @@ function getRetryDelay(failedAttempts: number): number | undefined {
     MAX_RETRY_DELAY,
     1000 * 2 ** (failedAttempts - FREE_ATTEMPTS)
   );
-}
-
-function isMode(value: unknown): value is AppLockMode {
-  return value === 'password' || value === 'pin';
 }
 
 export class AppLock {
@@ -174,12 +168,12 @@ export class AppLock {
     );
 
     this.#handleFromMainWindow('app-lock:get-status', () => this.#getStatus());
-    this.#handleFromMainWindow('app-lock:enable', (mode, secret) =>
-      this.#enable(mode, secret)
+    this.#handleFromMainWindow('app-lock:enable', secret =>
+      this.#enable(secret)
     );
     this.#handleFromMainWindow(
       'app-lock:change',
-      (current, mode, secret) => this.#change(current, mode, secret),
+      (current, secret) => this.#change(current, secret),
       { checksSecret: true }
     );
     this.#handleFromMainWindow(
@@ -206,7 +200,7 @@ export class AppLock {
 
   /**
    * Shows the unlock window and resolves with the SQL key once the user enters
-   * the right password or PIN. Quits the app if the window is closed.
+   * the right password. Quits the app if the window is closed.
    */
   async promptForSQLKey(): Promise<string> {
     const config = readConfig();
@@ -217,7 +211,7 @@ export class AppLock {
     const { promise, resolve } = explodePromise<string>();
     this.#pendingUnlock = resolve;
 
-    const window = await this.#deps.createUnlockWindow(config.mode);
+    const window = await this.#deps.createUnlockWindow();
     this.#unlockWindow = window;
     window.on('closed', () => {
       this.#unlockWindow = undefined;
@@ -474,7 +468,7 @@ export class AppLock {
       failedAttempts,
       lockedUntil: retryAfterMs == null ? 0 : Date.now() + retryAfterMs,
     });
-    log.warn(`Wrong password or PIN (attempt ${failedAttempts})`);
+    log.warn(`Wrong password (attempt ${failedAttempts})`);
 
     const { wipeAfterAttempts } = payload;
     if (wipeAfterAttempts > 0 && failedAttempts >= wipeAfterAttempts) {
@@ -542,7 +536,7 @@ export class AppLock {
 
     log.info('Rekeying database');
     const newKey = randomBytes(32).toString('hex');
-    const next = await wrapKey(secret, config.mode, newKey);
+    const next = await wrapKey(secret, newKey);
 
     // Save the new key before touching the database, so a crash mid-rekey
     // is recoverable (see above)
@@ -566,7 +560,6 @@ export class AppLock {
     const payload = config ? this.#readPayload(config) : undefined;
     return {
       enabled: config != null,
-      mode: config?.mode,
       autoLockMinutes: config?.autoLockMinutes ?? 0,
       lockOnScreenLock: config?.lockOnScreenLock ?? true,
       wipeAfterAttempts: payload?.wipeAfterAttempts ?? 0,
@@ -580,23 +573,22 @@ export class AppLock {
     setTimeout(() => this.lockNow(reason), RESTART_DELAY);
   }
 
-  async #enable(mode: unknown, secret: unknown): Promise<AppLockResult> {
-    if (!isMode(mode) || typeof secret !== 'string') {
+  async #enable(secret: unknown): Promise<AppLockResult> {
+    if (typeof secret !== 'string') {
       return { ok: false, error: 'invalid' };
     }
-    if (validateSecret(mode, secret) !== 'ok' || readConfig()) {
+    if (validateSecret(secret) !== 'ok' || readConfig()) {
       return { ok: false, error: 'invalid' };
     }
 
     const sqlKey = this.#deps.readStoredSQLKey();
-    const wrapped = await wrapKey(secret, mode, sqlKey);
+    const wrapped = await wrapKey(secret, sqlKey);
     if ((await unwrapKey(secret, wrapped)) !== sqlKey) {
       throw new Error('appLock: wrapped key did not round-trip');
     }
 
     this.#writePayload(
       {
-        mode,
         autoLockMinutes: 5,
         lockOnScreenLock: true,
         failedAttempts: 0,
@@ -607,22 +599,17 @@ export class AppLock {
     );
     this.#deps.clearStoredSQLKey();
     encryptSettings(sqlKey);
-    log.info(`Enabled with ${mode}, restarting to rekey`);
+    log.info('Enabled, restarting to rekey');
 
     this.#restartSoon('rekey after enabling');
     return { ok: true, restarting: true };
   }
 
-  async #change(
-    current: unknown,
-    mode: unknown,
-    secret: unknown
-  ): Promise<AppLockResult> {
+  async #change(current: unknown, secret: unknown): Promise<AppLockResult> {
     if (
       typeof current !== 'string' ||
-      !isMode(mode) ||
       typeof secret !== 'string' ||
-      validateSecret(mode, secret) !== 'ok'
+      validateSecret(secret) !== 'ok'
     ) {
       return { ok: false, error: 'invalid' };
     }
@@ -637,16 +624,14 @@ export class AppLock {
       return { ok: false, error: 'same-as-duress' };
     }
 
-    const wrapped = await wrapKey(secret, mode, sqlKey);
-    this.#updatePayload({ ...config, mode }, p => ({
+    const wrapped = await wrapKey(secret, sqlKey);
+    this.#updatePayload(config, p => ({
       ...p,
       wrapped,
       next: undefined,
       rekeyPending: true,
-      // A duress PIN can't be typed into a password field and vice versa
-      duress: mode === config.mode ? p.duress : undefined,
     }));
-    log.info(`Changed to ${mode}, restarting to rekey`);
+    log.info('Changed, restarting to rekey');
 
     this.#restartSoon('rekey after change');
     return { ok: true, restarting: true };
@@ -688,7 +673,7 @@ export class AppLock {
       return { ok: true };
     }
 
-    if (validateSecret(config.mode, duress) !== 'ok') {
+    if (validateSecret(duress) !== 'ok') {
       return { ok: false, error: 'invalid' };
     }
     if (duress === current) {

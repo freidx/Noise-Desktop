@@ -86,7 +86,6 @@ import {
   clearKWinCaptureExclusion,
   setKWinCaptureExclusion,
 } from './kwinCaptureExclusion.main.ts';
-import type { AppLockMode } from '../ts/types/AppLock.std.ts';
 
 // We generally want to pull in our own modules after this point, after the user
 //   data directory has been set.
@@ -528,7 +527,6 @@ type PrepareUrlOptions = {
   forCalling?: boolean;
   forCamera?: boolean;
   sourceName?: string;
-  mode?: string;
 };
 
 function prepareFileUrl(
@@ -542,10 +540,9 @@ function prepareFileUrl(
 
 function prepareUrl(
   url: URL,
-  { forCalling, forCamera, sourceName, mode }: PrepareUrlOptions = {}
+  { forCalling, forCamera, sourceName }: PrepareUrlOptions = {}
 ): string {
-  return setUrlSearchParams(url, { forCalling, forCamera, sourceName, mode })
-    .href;
+  return setUrlSearchParams(url, { forCalling, forCamera, sourceName }).href;
 }
 
 async function handleUrl(rawTarget: string) {
@@ -2015,7 +2012,7 @@ async function wipeAllData(): Promise<void> {
   app.exit(0);
 }
 
-async function createUnlockWindow(mode: AppLockMode): Promise<BrowserWindow> {
+async function createUnlockWindow(): Promise<BrowserWindow> {
   const window = new BrowserWindow({
     width: 360,
     height: 420,
@@ -2042,7 +2039,7 @@ async function createUnlockWindow(mode: AppLockMode): Promise<BrowserWindow> {
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.once('ready-to-show', () => window.show());
 
-  await safeLoadURL(window, prepareFileUrl([rootDir, 'unlock.html'], { mode }));
+  await safeLoadURL(window, prepareFileUrl([rootDir, 'unlock.html']));
   // ready-to-show isn't reliable on Wayland
   if (!window.isDestroyed() && !window.isVisible()) {
     window.show();
