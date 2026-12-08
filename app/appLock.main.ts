@@ -4,6 +4,8 @@
 
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import { basename, isAbsolute } from 'node:path';
 import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
 import { app, ipcMain as ipc, powerMonitor } from 'electron';
 import PQueue from 'p-queue';
@@ -24,6 +26,7 @@ import {
   WrongSecretError,
 } from '../ts/util/appLockCrypto.node.ts';
 import { isDatabaseKey, rekeyDatabase } from '../ts/sql/rekey.node.ts';
+import { LOCAL_BACKUP_DIR_NAME } from '../ts/services/backups/util/localBackup.node.ts';
 import type {
   AppLockOptions,
   AppLockResult,
@@ -63,6 +66,10 @@ const payloadSchema = z.object({
   rekeyPending: z.boolean().default(false),
   duress: verifierSchema.optional(),
   wipeAfterAttempts: z.number().int().min(0).default(0),
+  wipeBackups: z.boolean().default(false),
+  // Kept here because the database (where the app keeps it) can't be read
+  // while locked
+  backupFolder: z.string().optional(),
 });
 
 type Payload = z.infer<typeof payloadSchema>;
@@ -115,6 +122,10 @@ function readConfig(): StoredConfig | undefined {
     throw new Error(`appLock: invalid ${CONFIG_KEY} in config.json`);
   }
   return parsed.data;
+}
+
+function isBackupFolder(folder: string): boolean {
+  return isAbsolute(folder) && basename(folder) === LOCAL_BACKUP_DIR_NAME;
 }
 
 function writeConfig(config: StoredConfig | undefined): void {
@@ -199,6 +210,14 @@ export class AppLock {
       'app-lock:set-wipe-after',
       (current, attempts) => this.#setWipeAfter(current, attempts),
       { checksSecret: true }
+    );
+    this.#handleFromMainWindow(
+      'app-lock:set-wipe-backups',
+      (current, enabled) => this.#setWipeBackups(current, enabled),
+      { checksSecret: true }
+    );
+    this.#handleFromMainWindow('app-lock:set-backup-folder', folder =>
+      this.#setBackupFolder(folder)
     );
     this.#handleFromMainWindow('app-lock:set-options', options =>
       this.#setOptions(options)
@@ -523,7 +542,7 @@ export class AppLock {
   ): Promise<AppLockResult> {
     if (payload.duress) {
       if (await checkVerifier(secret, payload.duress)) {
-        await this.#wipe('duress secret');
+        await this.#wipe('duress secret', payload);
         return { ok: false, error: 'failed' };
       }
     } else {
@@ -544,7 +563,7 @@ export class AppLock {
 
     const { wipeAfterAttempts } = payload;
     if (wipeAfterAttempts > 0 && failedAttempts >= wipeAfterAttempts) {
-      await this.#wipe(`${failedAttempts} failed attempts`);
+      await this.#wipe(`${failedAttempts} failed attempts`, payload);
       return { ok: false, error: 'failed' };
     }
 
@@ -557,9 +576,22 @@ export class AppLock {
     };
   }
 
-  async #wipe(reason: string): Promise<void> {
+  async #wipe(reason: string, payload: Payload): Promise<void> {
     log.warn(`Wiping all local data (${reason})`);
     this.#pendingUnlock = undefined;
+    const { wipeBackups, backupFolder } = payload;
+    if (wipeBackups && backupFolder && isBackupFolder(backupFolder)) {
+      try {
+        await rm(backupFolder, {
+          force: true,
+          recursive: true,
+          maxRetries: 10,
+        });
+        log.warn('Deleted local backups');
+      } catch (error) {
+        log.error('Failed to delete local backups', Errors.toLogFormat(error));
+      }
+    }
     await this.#deps.wipeAllData();
   }
 
@@ -640,6 +672,7 @@ export class AppLock {
       lockOnScreenLock: config?.lockOnScreenLock ?? true,
       wipeAfterAttempts: payload?.wipeAfterAttempts ?? 0,
       hasDuress: payload?.duress != null,
+      wipeBackups: payload?.wipeBackups ?? false,
       isKeyringSealed: config?.sealed != null,
       isKeyringAvailable: this.#deps.keyring.isAvailable(),
     };
@@ -670,7 +703,7 @@ export class AppLock {
         failedAttempts: 0,
         lockedUntil: 0,
       },
-      { wrapped, rekeyPending: true, wipeAfterAttempts: 0 },
+      { wrapped, rekeyPending: true, wipeAfterAttempts: 0, wipeBackups: false },
       this.#deps.keyring.isAvailable()
     );
     this.#deps.clearStoredSQLKey();
@@ -784,6 +817,44 @@ export class AppLock {
 
     this.#updatePayload(config, p => ({ ...p, wipeAfterAttempts: attempts }));
     log.info(`Set wipe after ${attempts} attempts`);
+    return { ok: true };
+  }
+
+  async #setWipeBackups(
+    current: unknown,
+    enabled: unknown
+  ): Promise<AppLockResult> {
+    const config = readConfig();
+    if (
+      typeof current !== 'string' ||
+      typeof enabled !== 'boolean' ||
+      !config
+    ) {
+      return { ok: false, error: 'invalid' };
+    }
+    await unwrapKey(current, this.#readPayload(config).wrapped);
+
+    this.#updatePayload(config, p => ({ ...p, wipeBackups: enabled }));
+    log.info(`Set wipe backups to ${enabled}`);
+    return { ok: true };
+  }
+
+  // No password: the main window reports the folder whenever it changes. Only
+  // folders local backups create can be stored, so this can't be pointed at
+  // anything else to delete.
+  async #setBackupFolder(folder: unknown): Promise<AppLockResult> {
+    const config = readConfig();
+    if (
+      (folder != null &&
+        (typeof folder !== 'string' || !isBackupFolder(folder))) ||
+      !config
+    ) {
+      return { ok: false, error: 'invalid' };
+    }
+    const backupFolder = folder ?? undefined;
+    if (this.#readPayload(config).backupFolder !== backupFolder) {
+      this.#updatePayload(config, p => ({ ...p, backupFolder }));
+    }
     return { ok: true };
   }
 
