@@ -53,8 +53,6 @@ export default defineConfig(args => {
           // Others
           'codemods/**/*.mts',
           'scripts/**/*.mts',
-          '.github/scripts/**/*.mts',
-          '!.github/scripts/min-os-version/**/*.mts',
         ],
         project: [
           // Production
@@ -75,12 +73,10 @@ export default defineConfig(args => {
           'ts/util/lint/**/*.{ts,tsx}',
           'test/**/*.mjs',
           'scripts/**/*.mts',
-          '.github/scripts/**/*.mts',
           'codemods/**/*.mts',
 
           // exclude workspaces
           '!danger/**/*.mts',
-          '!.github/scripts/min-os-version/**/*.mts',
         ],
         ignoreDependencies: [
           'buffer', // same name as builtin
@@ -121,10 +117,6 @@ export default defineConfig(args => {
           entry: ['dangerfile.mts'],
         },
         project: ['**/*.mts'],
-      },
-      '.github/scripts/min-os-version': {
-        entry: ['.pnpmfile.mjs'],
-        project: ['*.{mjs,mts}'],
       },
       'packages/axo': {
         project: [

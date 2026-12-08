@@ -8,8 +8,6 @@
     "build/intl-linter/**/*.ts",
     ".oxlint/**/*",
     "scripts/**/*",
-    ".github/scripts/**/*",
-    ".github/test-engine/**/*",
     "codemods/**/*",
     "test/test.mjs",
     ".prettierrc.mts",
@@ -17,11 +15,7 @@
     "knip.js",
     "vitest.config.mts"
   ],
-  "exclude": [
-    "**/node_modules",
-    // Has its own package.json and dependencies, like danger/
-    ".github/scripts/min-os-version/**"
-  ],
+  "exclude": ["**/node_modules"],
   "compilerOptions": {
     /*
      * Visit https://aka.ms/tsconfig to read more about this file
