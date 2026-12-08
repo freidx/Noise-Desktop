@@ -58,6 +58,11 @@ export type CommandDefinition = Readonly<{
   description: string;
   /** Shown after the name in the command list, e.g. `[text]` */
   usage?: string;
+  /**
+   * Put the result in the message box for the user to review instead of
+   * sending it.
+   */
+  replaceInput?: boolean;
   /** Returns the text to send instead, or nothing to send it as typed. */
   run: (
     context: CommandContext
