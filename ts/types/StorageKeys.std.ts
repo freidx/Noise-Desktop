@@ -92,6 +92,7 @@ export type StorageAccessType = {
   'sent-media-quality': SentMediaQualitySettingType;
   audioMessage: boolean;
   'noise-strip-tracking-params': boolean;
+  'noise-call-buttons-in-menu': boolean;
   'noise-enabled-plugins': ReadonlyArray<string>;
   /** SHA-256 of each enabled user plugin's code when the user enabled it */
   'noise-trusted-plugin-hashes': Readonly<Record<string, string>>;
@@ -390,6 +391,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'hide-menu-bar',
   'incoming-call-notification',
   'navTabsCollapsed',
+  'noise-call-buttons-in-menu',
   'noise-enabled-plugins',
   'noise-plugin-storage',
   'noise-strip-tracking-params',
@@ -672,6 +674,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'reaction-notification': true,
   audioMessage: false,
   'noise-strip-tracking-params': true,
+  'noise-call-buttons-in-menu': false,
   notifyForCallsIfMuted: undefined,
   notifyForMentionsIfMuted: undefined,
   notifyForRepliesIfMuted: undefined,

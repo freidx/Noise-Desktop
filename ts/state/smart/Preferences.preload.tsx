@@ -936,6 +936,10 @@ export function SmartPreferences(): JSX.Element | null {
         await keyTransparency.disable();
       }
     });
+  const [hasCallButtonsInMenu, onCallButtonsInMenuChange] = createItemsAccess(
+    'noise-call-buttons-in-menu',
+    STORAGE_KEY_DEFAULTS['noise-call-buttons-in-menu']
+  );
   const [hasTextFormatting, onTextFormattingChange] = createItemsAccess(
     'textFormatting',
     true
@@ -1148,6 +1152,7 @@ export function SmartPreferences(): JSX.Element | null {
         hasSpellCheck={hasSpellCheck}
         hasStoriesDisabled={hasStoriesDisabled}
         hasSvrPin={hasSvrPin}
+        hasCallButtonsInMenu={hasCallButtonsInMenu}
         hasTextFormatting={hasTextFormatting}
         hasTypingIndicators={hasTypingIndicators}
         hasUnreadReminders={hasUnreadReminders}
@@ -1224,6 +1229,7 @@ export function SmartPreferences(): JSX.Element | null {
         onSelectedSpeakerChange={onSelectedSpeakerChange}
         onSentMediaQualityChange={onSentMediaQualityChange}
         onSpellCheckChange={onSpellCheckChange}
+        onCallButtonsInMenuChange={onCallButtonsInMenuChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}
