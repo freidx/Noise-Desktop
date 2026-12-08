@@ -176,6 +176,7 @@ export type PropsDataType = {
   hasSpellCheck: boolean | undefined;
   hasStoriesDisabled: boolean;
   hasSvrPin: boolean;
+  hasCallButtonsInMenu: boolean;
   hasTextFormatting: boolean;
   hasTypingIndicators: boolean;
   hasUnreadReminders: boolean;
@@ -381,6 +382,7 @@ type PropsFunctionType = {
   onSelectedSpeakerChange: SelectChangeHandlerType<AudioDevicePref>;
   onSentMediaQualityChange: SelectChangeHandlerType<SentMediaQualityType>;
   onSpellCheckChange: CheckboxChangeHandlerType;
+  onCallButtonsInMenuChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
   onThemeChange: SelectChangeHandlerType<ThemeType>;
   onCustomCssChange: (value: string) => void;
@@ -516,6 +518,7 @@ export function Preferences({
   hasSpellCheck,
   hasStoriesDisabled,
   hasSvrPin,
+  hasCallButtonsInMenu,
   hasTextFormatting,
   hasTypingIndicators,
   hasUnreadReminders,
@@ -584,6 +587,7 @@ export function Preferences({
   onSelectedSpeakerChange,
   onSentMediaQualityChange,
   onSpellCheckChange,
+  onCallButtonsInMenuChange,
   onTextFormattingChange,
   onThemeChange,
   onCustomCssChange,
@@ -1302,6 +1306,14 @@ export function Preferences({
             )}
             checked={hasKeepMutedChatsArchived}
             onCheckedChange={onKeepMutedChatsArchivedChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__call-buttons-in-menu--title')}
+            description={i18n(
+              'icu:Preferences__call-buttons-in-menu--description'
+            )}
+            checked={hasCallButtonsInMenu}
+            onCheckedChange={onCallButtonsInMenuChange}
           />
         </PreferencesList>
         <PreferencesList
