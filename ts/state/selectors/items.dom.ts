@@ -212,6 +212,13 @@ export const getTextFormattingEnabled = createSelector(
   (state: ItemsStateType): boolean => state.textFormatting ?? true
 );
 
+export const getCallButtonsInMenu = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-call-buttons-in-menu'] ??
+    STORAGE_KEY_DEFAULTS['noise-call-buttons-in-menu']
+);
+
 export const getNavTabsCollapsed = createSelector(
   getItems,
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false

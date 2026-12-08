@@ -139,6 +139,7 @@ export type ReviewConversationNameCollission = () => void;
 export type PropsDataType = {
   addedByName: ContactNameData | null;
   badge?: BadgeType;
+  callButtonsInMenu?: boolean;
   cannotLeaveBecauseYouAreLastAdmin: boolean;
   conversation: MinimalConversation;
   conversationName: ContactNameData;
@@ -203,6 +204,7 @@ export type PropsType = PropsDataType &
 export const ConversationHeader = memo(function ConversationHeader({
   addedByName,
   badge,
+  callButtonsInMenu,
   cannotLeaveBecauseYouAreLastAdmin,
   conversation,
   conversationName,
@@ -268,6 +270,8 @@ export const ConversationHeader = memo(function ConversationHeader({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isTerminated = Boolean(conversation.terminated);
+  const canCall =
+    !isSmsOnlyOrUnregistered && !isReservedConversation && !isTerminated;
   const areWeMember =
     conversation.type === 'group' && !isTerminated && !conversation.left;
   const isMuted = isConversationMuted(conversation);
@@ -366,18 +370,20 @@ export const ConversationHeader = memo(function ConversationHeader({
               isSignalConversation={isSignalConversation ?? false}
             />
             <div className={tw(`flex flex-row gap-1 px-4 @min-[500px]:gap-3`)}>
-              {!isSmsOnlyOrUnregistered &&
-                !isReservedConversation &&
-                !isTerminated && (
-                  <OutgoingCallButtons
-                    conversation={conversation}
-                    hasActiveCall={hasActiveCall}
-                    i18n={i18n}
-                    onOutgoingAudioCall={onOutgoingAudioCall}
-                    onOutgoingVideoCall={onOutgoingVideoCall}
-                    outgoingCallButtonStyle={outgoingCallButtonStyle}
-                  />
-                )}
+              {canCall && (
+                <OutgoingCallButtons
+                  conversation={conversation}
+                  hasActiveCall={hasActiveCall}
+                  i18n={i18n}
+                  onOutgoingAudioCall={onOutgoingAudioCall}
+                  onOutgoingVideoCall={onOutgoingVideoCall}
+                  outgoingCallButtonStyle={
+                    callButtonsInMenu
+                      ? OutgoingCallButtonStyle.None
+                      : outgoingCallButtonStyle
+                  }
+                />
+              )}
               {isSignalConversation ? (
                 <AxoIconButton.Root
                   symbol={isMuted ? 'bell-slash' : 'bell'}
@@ -411,6 +417,11 @@ export const ConversationHeader = memo(function ConversationHeader({
                 </AxoDropdownMenu.Trigger>
                 <HeaderDropdownMenuContent
                   i18n={i18n}
+                  callButtonStyle={
+                    canCall && callButtonsInMenu
+                      ? outgoingCallButtonStyle
+                      : OutgoingCallButtonStyle.None
+                  }
                   conversation={conversation}
                   isTerminated={isTerminated}
                   isMissingMandatoryProfileSharing={
@@ -458,6 +469,8 @@ export const ConversationHeader = memo(function ConversationHeader({
                   }}
                   onShowMembers={onShowMembers}
                   onViewAllMedia={onViewAllMedia}
+                  onOutgoingAudioCall={onOutgoingAudioCall}
+                  onOutgoingVideoCall={onOutgoingVideoCall}
                   onViewConversationDetails={onViewConversationDetails}
                 />
               </AxoDropdownMenu.Root>
@@ -627,6 +640,7 @@ function HeaderContent({
 }
 
 function HeaderDropdownMenuContent({
+  callButtonStyle,
   conversation,
   i18n,
   isMissingMandatoryProfileSharing,
@@ -651,8 +665,11 @@ function HeaderDropdownMenuContent({
   onSetupCustomDisappearingTimeout,
   onShowMembers,
   onViewAllMedia,
+  onOutgoingAudioCall,
+  onOutgoingVideoCall,
   onViewConversationDetails,
 }: {
+  callButtonStyle: OutgoingCallButtonStyle;
   conversation: MinimalConversation;
   i18n: LocalizerType;
   isMissingMandatoryProfileSharing: boolean;
@@ -677,6 +694,8 @@ function HeaderDropdownMenuContent({
   onSetupCustomDisappearingTimeout: () => void;
   onShowMembers: () => void;
   onViewAllMedia: () => void;
+  onOutgoingAudioCall: () => void;
+  onOutgoingVideoCall: () => void;
   onViewConversationDetails: () => void;
 }) {
   const muteMenu = getConversationMuteMenu(conversation.muteExpiresAt, i18n);
@@ -788,8 +807,21 @@ function HeaderDropdownMenuContent({
     );
   }
 
+  const callItems = getCallMenuItems(
+    callButtonStyle,
+    i18n,
+    onOutgoingAudioCall,
+    onOutgoingVideoCall
+  );
+
   return (
     <AxoDropdownMenu.Content>
+      {callItems && (
+        <>
+          {callItems}
+          <AxoDropdownMenu.Separator />
+        </>
+      )}
       {!conversation.acceptedMessageRequest && (
         <>
           {!conversation.isBlocked && (
@@ -963,6 +995,46 @@ function HeaderDropdownMenuContent({
       )}
     </AxoDropdownMenu.Content>
   );
+}
+
+function getCallMenuItems(
+  callButtonStyle: OutgoingCallButtonStyle,
+  i18n: LocalizerType,
+  onOutgoingAudioCall: () => void,
+  onOutgoingVideoCall: () => void
+): JSX.Element | null {
+  const videoItem = (
+    <AxoDropdownMenu.Item symbol="videocamera" onSelect={onOutgoingVideoCall}>
+      {i18n('icu:makeOutgoingVideoCall')}
+    </AxoDropdownMenu.Item>
+  );
+
+  switch (callButtonStyle) {
+    case OutgoingCallButtonStyle.None:
+      return null;
+    case OutgoingCallButtonStyle.JustVideo:
+      return videoItem;
+    case OutgoingCallButtonStyle.Both:
+      return (
+        <>
+          {videoItem}
+          <AxoDropdownMenu.Item symbol="phone" onSelect={onOutgoingAudioCall}>
+            {i18n('icu:makeOutgoingCall')}
+          </AxoDropdownMenu.Item>
+        </>
+      );
+    case OutgoingCallButtonStyle.Join:
+      return (
+        <AxoDropdownMenu.Item
+          symbol="videocamera"
+          onSelect={onOutgoingVideoCall}
+        >
+          {i18n('icu:joinOngoingCall')}
+        </AxoDropdownMenu.Item>
+      );
+    default:
+      throw missingCaseError(callButtonStyle);
+  }
 }
 
 function OutgoingCallButtons({

@@ -231,6 +231,14 @@
     "messageformat": "Strip parameters like utm_source and fbclid from links before sending them.",
     "description": "Description of the setting that strips tracking parameters from links"
   },
+  "icu:Preferences__call-buttons-in-menu--title": {
+    "messageformat": "Move call buttons to menu",
+    "description": "Label of the setting that moves the voice and video call buttons from the chat header into its menu"
+  },
+  "icu:Preferences__call-buttons-in-menu--description": {
+    "messageformat": "Show voice and video call options in the chat menu instead of the header, so they're harder to press by accident.",
+    "description": "Description of the setting that moves the call buttons into the chat header menu"
+  },
   "icu:Preferences__button--plugins": {
     "messageformat": "Plugins",
     "description": "Settings sidebar entry and page title for plugins"

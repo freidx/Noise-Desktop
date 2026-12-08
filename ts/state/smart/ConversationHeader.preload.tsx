@@ -43,6 +43,7 @@ import {
   isMissingRequiredProfileSharing as getIsMissingRequiredProfileSharing,
   getSelectedMessageIds,
 } from '../selectors/conversations.dom.ts';
+import { getCallButtonsInMenu } from '../selectors/items.dom.ts';
 import { getHasPanelOpen } from '../selectors/nav.std.ts';
 import { getHasStoriesSelector } from '../selectors/stories2.dom.ts';
 import { getIntl, getTheme, getUserACI } from '../selectors/user.std.ts';
@@ -128,6 +129,7 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
   const hasPanelShowing = useSelector(getHasPanelOpen);
   const outgoingCallButtonStyle = useOutgoingCallButtonStyle(conversation);
   const theme = useSelector(getTheme);
+  const callButtonsInMenu = useSelector(getCallButtonsInMenu);
   const activeCall = useSelector(getActiveCallState);
   const hasActiveCall = Boolean(activeCall);
 
@@ -295,6 +297,7 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
     <ConversationHeader
       addedByName={addedByName}
       badge={badge}
+      callButtonsInMenu={callButtonsInMenu}
       cannotLeaveBecauseYouAreLastAdmin={cannotLeaveBecauseYouAreLastAdmin}
       conversation={minimalConversation}
       conversationName={conversationName}
