@@ -434,6 +434,25 @@ function getIrcLayoutCss(timeWidth: number): string {
       background-color: var(--axo-color-label-secondary);
       color: var(--axo-color-label-secondary);
     }
+    /* Read progress avatars get their own column at the end of every line,
+       so the status column stays lined up whether or not a line has any */
+    ${timeline} [data-message-id]:has(> .ReadProgress__slot) {
+      position: relative;
+    }
+    .module-timeline--read-progress .module-message {
+      padding-inline-end: calc(12px + 48px);
+    }
+    /* Above the avatar, since its start side is the status column */
+    ${timeline} .ReadProgress__typing {
+      inset-block-end: calc(100% + 2px);
+      inset-inline-end: 0;
+    }
+    ${timeline} [data-message-id] > .ReadProgress__slot {
+      position: absolute;
+      inset-block-end: 1px;
+      inset-inline-end: 12px;
+      margin: 0;
+    }
     ${timeline} .SystemMessage {
       align-items: flex-start;
       padding-block: 1px;

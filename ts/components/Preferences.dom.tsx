@@ -183,6 +183,7 @@ export type PropsDataType = {
   hasStoriesDisabled: boolean;
   hasSvrPin: boolean;
   hasCallButtonsInMenu: boolean;
+  hasReadProgress: boolean;
   hasTextFormatting: boolean;
   hasTypingIndicators: boolean;
   hasUnreadReminders: boolean;
@@ -393,6 +394,7 @@ type PropsFunctionType = {
   onSentMediaQualityChange: SelectChangeHandlerType<SentMediaQualityType>;
   onSpellCheckChange: CheckboxChangeHandlerType;
   onCallButtonsInMenuChange: CheckboxChangeHandlerType;
+  onReadProgressChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
   onThemeChange: SelectChangeHandlerType<ThemeType>;
   onCustomCssChange: (value: string) => void;
@@ -531,6 +533,7 @@ export function Preferences({
   hasStoriesDisabled,
   hasSvrPin,
   hasCallButtonsInMenu,
+  hasReadProgress,
   hasTextFormatting,
   hasTypingIndicators,
   hasUnreadReminders,
@@ -607,6 +610,7 @@ export function Preferences({
   onSentMediaQualityChange,
   onSpellCheckChange,
   onCallButtonsInMenuChange,
+  onReadProgressChange,
   onTextFormattingChange,
   onThemeChange,
   onCustomCssChange,
@@ -1333,6 +1337,12 @@ export function Preferences({
             )}
             checked={hasCallButtonsInMenu}
             onCheckedChange={onCallButtonsInMenuChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__read-progress--title')}
+            description={i18n('icu:Preferences__read-progress--description')}
+            checked={hasReadProgress}
+            onCheckedChange={onReadProgressChange}
           />
         </PreferencesList>
         <PreferencesList

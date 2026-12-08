@@ -1,0 +1,104 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Sizes are kept in sync with ts/components/conversation/ReadProgress.dom.tsx:
+// 16px avatars, each overlapping the next by 4px
+$avatar-size: 16px;
+$avatar-step: 12px;
+
+// The avatars replace the read ticks
+.module-timeline--read-progress {
+  .module-message__metadata__status-icon--read,
+  .module-message__metadata__status-icon--viewed {
+    display: none;
+  }
+}
+
+// Reserves room for the avatars on a line under the message, lined up with
+// the edge of outgoing bubbles. The IRC layout moves it to the end of the line.
+.ReadProgress__slot {
+  width: calc(
+    var(--read-progress-size) * #{$avatar-step} + #{$avatar-size - $avatar-step}
+  );
+  height: $avatar-size;
+  margin-block: 0 4px;
+  margin-inline: auto 16px;
+}
+
+.ReadProgress {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ReadProgress__reader {
+  position: absolute;
+  top: 0;
+  // Placed with a physical transform measured from the overlay's left edge
+  // stylelint-disable-next-line liberty/use-logical-spec
+  left: 0;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: 50%;
+  // Keeps overlapping avatars apart
+  box-shadow: 0 0 0 1.5px var(--axo-color-surface-primary);
+  pointer-events: auto;
+  animation: ReadProgress__appear 200ms ease-out;
+
+  &--moving {
+    transition: transform 450ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  &--overflow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    background-color: var(--axo-color-fill-secondary);
+    color: var(--axo-color-label-secondary);
+  }
+
+  @media (prefers-reduced-motion) {
+    animation: none;
+
+    &--moving {
+      transition: none;
+    }
+  }
+}
+
+// Avatar's smallest size is 20px
+.ReadProgress__avatar {
+  transform: scale(0.8);
+  transform-origin: top left;
+}
+
+// A small typing bubble on the avatar's start side
+.ReadProgress__typing {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: calc(100% - 4px);
+  display: flex;
+  align-items: center;
+  height: 12px;
+  padding-inline: 4px;
+  border-radius: 6px;
+  background-color: var(--axo-color-surface-message-incoming);
+  box-shadow: 0 0 0 1.5px var(--axo-color-surface-primary);
+
+  .module-typing-animation {
+    zoom: 0.5;
+  }
+}
+
+@keyframes ReadProgress__appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
