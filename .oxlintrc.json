@@ -1608,50 +1608,6 @@
     "packages/lame/wrapper.mjs"
   ],
   "overrides": [
-    {
-      // Runs in CI before (and while editing) node_modules is installed
-      "files": [".github/scripts/**"],
-      "rules": {
-        "eslint/no-restricted-imports": [
-          "error",
-          {
-            "patterns": [
-              {
-                "group": ["*", "!node:*", "!node:*/*", "!./*"],
-                "message": "Only import node: builtins and files in this folder, these scripts run without node_modules"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      // Has its own package.json and lockfile, installed before it runs in CI
-      "files": [".github/scripts/min-os-version/**"],
-      "rules": {
-        "eslint/no-restricted-imports": [
-          "error",
-          {
-            "patterns": [
-              {
-                "group": [
-                  "*",
-                  "!node:*",
-                  "!node:*/*",
-                  "!./*",
-                  "!fflate",
-                  "!js-yaml",
-                  "!semver",
-                  "!tar",
-                  "!../../../package.json"
-                ],
-                "message": "Only import node: builtins, files in this folder, and this folder's dependencies"
-              }
-            ]
-          }
-        ]
-      }
-    },
     // envs
     {
       "files": [
@@ -1689,7 +1645,6 @@
         "codemods/**",
         "danger/**",
         "scripts/**",
-        ".github/scripts/**",
         "test/test.m",
         ".pnpmfile.mjs",
         ".babelrc.mjs",
@@ -1712,8 +1667,7 @@
         "ts/test-electron/**",
         "ts/test-mock/**",
         "test/test.mjs",
-        "scripts/**/*_test.mjs",
-        ".github/scripts/**/*_test.mjs"
+        "scripts/**/*_test.mjs"
       ],
       "env": { "mocha": true }
     },
@@ -1722,7 +1676,6 @@
     {
       "files": [
         "scripts/**",
-        ".github/scripts/**",
         "danger/**",
         "ts/util/lint/**",
         "packages/mock-server/scripts/**"
@@ -2007,8 +1960,6 @@
         "packages/windows-ucv/**",
         "packages/mock-server/**",
         "scripts/**",
-        ".github/scripts/**",
-        ".github/test-engine/**",
         "test/test.mjs",
         ".pnpmfile.mjs",
         ".babelrc.mjs",

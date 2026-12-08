@@ -6,7 +6,6 @@
     "build/intl-linter/**/*.ts",
     ".oxlint/**/*",
     "scripts/**/*",
-    ".github/scripts/**/*",
     "codemods/**/*",
     "test/test.mjs",
     ".babelrc.mjs",
@@ -16,9 +15,7 @@
     "vitest.config.mts"
   ],
   "exclude": [
-    "**/node_modules",
-    // Has its own package.json and dependencies, like danger/
-    ".github/scripts/min-os-version/**"
+    "**/node_modules"
   ],
   "compilerOptions": {
     /*
