@@ -58,6 +58,9 @@ export function SmartAppLockPage(): JSX.Element | null {
       onSetWipeAfter={(current, attempts) =>
         withRefresh(appLockClient.setWipeAfter(current, attempts))
       }
+      onSetWipeBackups={(current, enabled) =>
+        withRefresh(appLockClient.setWipeBackups(current, enabled))
+      }
       onSetOptions={options => withRefresh(appLockClient.setOptions(options))}
       onLockNow={() => drop(appLockClient.lockNow())}
     />

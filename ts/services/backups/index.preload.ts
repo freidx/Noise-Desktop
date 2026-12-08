@@ -21,6 +21,7 @@ import { createLogger } from '../../logging/log.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
+import { appLockClient } from '../../util/appLockClient.preload.ts';
 import { TEMP_PATH } from '../../util/basePaths.preload.ts';
 import { getAbsoluteDownloadsPath } from '../../util/migrations.preload.ts';
 import { waitForAllBatchers } from '../../util/batcher.std.ts';
@@ -977,6 +978,7 @@ export class BackupsService {
 
     await itemStorage.put('localBackupFolder', localBackupsBaseDir);
     addSensitivePath(localBackupsBaseDir);
+    drop(appLockClient.setBackupFolder(localBackupsBaseDir));
     return localBackupsBaseDir;
   }
 
@@ -992,6 +994,7 @@ export class BackupsService {
       itemStorage.remove('localBackupFolder'),
       itemStorage.remove('backupKeyViewedHash'),
     ]);
+    drop(appLockClient.setBackupFolder(null));
 
     if (deleteExistingBackups) {
       if (!backupsBaseDir) {
@@ -1643,4 +1646,7 @@ itemStorage.onready(() => {
   if (localBackupFolder) {
     addSensitivePath(localBackupFolder);
   }
+  // Enabling the app lock restarts the app, so this catches a folder picked
+  // before it was on
+  drop(appLockClient.setBackupFolder(localBackupFolder ?? null));
 });

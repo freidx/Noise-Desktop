@@ -447,6 +447,22 @@
     "messageformat": "After {attempts, number} attempts",
     "description": "Option in the wipe-after-attempts select"
   },
+  "icu:AppLockPage__wipe-backups": {
+    "messageformat": "Also delete local backups",
+    "description": "Label of the switch that makes erasing data also delete the local backups folder"
+  },
+  "icu:AppLockPage__wipe-backups--description": {
+    "messageformat": "When the duress password or the attempt limit erases your data, the Desktop backups folder is deleted too.",
+    "description": "Description of the switch that makes erasing data also delete the local backups folder"
+  },
+  "icu:AppLockPage__wipe-backups--on": {
+    "messageformat": "Delete local backups when data is erased",
+    "description": "Shown when confirming with the password that erasing data will also delete local backups"
+  },
+  "icu:AppLockPage__wipe-backups--off": {
+    "messageformat": "Keep local backups when data is erased",
+    "description": "Shown when confirming with the password that erasing data will keep local backups"
+  },
   "icu:AppLockPage__duress-set": {
     "messageformat": "Set up duress password",
     "description": "Button and form title for setting a duress secret"
