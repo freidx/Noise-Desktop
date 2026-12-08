@@ -239,6 +239,22 @@
     "messageformat": "Show voice and video call options in the chat menu instead of the header, so they're harder to press by accident.",
     "description": "Description of the setting that moves the call buttons into the chat header menu"
   },
+  "icu:Preferences__read-progress--title": {
+    "messageformat": "Show read progress",
+    "description": "Label of the setting that replaces read receipt ticks with profile pictures showing how far each person has read"
+  },
+  "icu:Preferences__read-progress--description": {
+    "messageformat": "Replace read ticks with profile pictures that move down the chat as people read, and show dots while they're typing.",
+    "description": "Description of the setting that replaces read receipt ticks with profile pictures showing how far each person has read"
+  },
+  "icu:ReadProgress__read-by": {
+    "messageformat": "Read by {name}",
+    "description": "Tooltip on a profile picture under a message, showing who has read up to that message. {name} can be a list of names"
+  },
+  "icu:ReadProgress__typing": {
+    "messageformat": "{name} is typing",
+    "description": "Tooltip on a profile picture under a message while that person is typing"
+  },
   "icu:Preferences__content-protection-keep-on--label": {
     "messageformat": "Keep screen security on",
     "description": "Label of the setting that turns screen security back on if something outside Noise turns it off (KDE Plasma)"
