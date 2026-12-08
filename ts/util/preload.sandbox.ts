@@ -24,6 +24,8 @@ export type EphemeralSettings = {
   localeOverride: string | null;
   spellCheck: boolean;
   contentProtection: boolean;
+  contentProtectionKeepOn: boolean;
+  contentProtectionWarn: boolean;
   systemTraySetting: SystemTraySetting;
   themeSetting: ThemeType;
   customCss: string;

@@ -21,6 +21,8 @@ const EPHEMERAL_NAME_MAP = new Map([
   ['themeSetting', 'theme-setting'],
   ['localeOverride', 'localeOverride'],
   ['contentProtection', 'contentProtection'],
+  ['contentProtectionKeepOn', 'content-protection-keep-on'],
+  ['contentProtectionWarn', 'content-protection-warn'],
   ['customCss', 'custom-css'],
 ]);
 
@@ -50,6 +52,8 @@ export class SettingsChannel extends EventEmitter {
     this.#installEphemeralSetting('localeOverride');
     this.#installEphemeralSetting('spellCheck');
     this.#installEphemeralSetting('contentProtection');
+    this.#installEphemeralSetting('contentProtectionKeepOn');
+    this.#installEphemeralSetting('contentProtectionWarn');
     this.#installEphemeralSetting('customCss');
 
     installPermissionsHandler({ session: session.defaultSession, userConfig });

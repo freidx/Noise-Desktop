@@ -467,6 +467,10 @@ export function SmartPreferences(): JSX.Element | null {
   const [systemTraySettings, setSystemTraySettings] =
     useState<SystemTraySetting>();
   const [hasContentProtection, setContentProtection] = useState<boolean>();
+  const [hasContentProtectionKeepOn, setContentProtectionKeepOn] =
+    useState<boolean>();
+  const [hasContentProtectionWarn, setContentProtectionWarn] =
+    useState<boolean>();
   const [hasSpellCheck, setSpellCheck] = useState<boolean>();
   const [themeSetting, setThemeSetting] = useState<ThemeType>();
   const [customCss, setCustomCss] = useState<string>('');
@@ -506,6 +510,14 @@ export function SmartPreferences(): JSX.Element | null {
       setContentProtection(value);
     };
     drop(loadContentProtection());
+
+    const loadContentProtectionGuard = async () => {
+      setContentProtectionKeepOn(
+        await window.Events.getContentProtectionKeepOn()
+      );
+      setContentProtectionWarn(await window.Events.getContentProtectionWarn());
+    };
+    drop(loadContentProtectionGuard());
 
     const loadThemeSetting = async () => {
       const value = await window.Events.getThemeSetting();
@@ -559,6 +571,14 @@ export function SmartPreferences(): JSX.Element | null {
   const onContentProtectionChange = async (value: boolean) => {
     setContentProtection(value);
     await window.Events.setContentProtection(value);
+  };
+  const onContentProtectionKeepOnChange = async (value: boolean) => {
+    setContentProtectionKeepOn(value);
+    await window.Events.setContentProtectionKeepOn(value);
+  };
+  const onContentProtectionWarnChange = async (value: boolean) => {
+    setContentProtectionWarn(value);
+    await window.Events.setContentProtectionWarn(value);
   };
   const onThemeChange = (value: ThemeType) => {
     setThemeSetting(value);
@@ -679,6 +699,7 @@ export function SmartPreferences(): JSX.Element | null {
   const isContentProtectionSupported =
     Settings.isContentProtectionSupported(OS);
   const isContentProtectionNeeded = Settings.isContentProtectionNeeded(OS);
+  const isContentProtectionGuardSupported = OS.isLinuxKDEWayland();
 
   const backupFreeMediaDays = getMessageQueueTime(items.remoteConfig) / DAY;
 
@@ -1131,6 +1152,8 @@ export function SmartPreferences(): JSX.Element | null {
         hasKeepMutedChatsArchived={hasKeepMutedChatsArchived}
         hasCallRingtoneNotification={hasCallRingtoneNotification}
         hasContentProtection={hasContentProtection}
+        hasContentProtectionKeepOn={hasContentProtectionKeepOn}
+        hasContentProtectionWarn={hasContentProtectionWarn}
         hasCountMutedConversations={hasCountMutedConversations}
         hasFailedStorySends={hasFailedStorySends}
         hasHideMenuBar={hasHideMenuBar}
@@ -1164,6 +1187,7 @@ export function SmartPreferences(): JSX.Element | null {
         isAutoLaunchSupported={isAutoLaunchSupported}
         isContentProtectionNeeded={isContentProtectionNeeded}
         isContentProtectionSupported={isContentProtectionSupported}
+        isContentProtectionGuardSupported={isContentProtectionGuardSupported}
         isHideMenuBarSupported={isHideMenuBarSupported}
         isKeyTransparencyAvailable={isKeyTransparencyAvailable}
         isMinimizeToAndStartInSystemTraySupported={
@@ -1194,6 +1218,8 @@ export function SmartPreferences(): JSX.Element | null {
         onBackupKeyViewed={onBackupKeyViewed}
         onCallRingtoneNotificationChange={onCallRingtoneNotificationChange}
         onContentProtectionChange={onContentProtectionChange}
+        onContentProtectionKeepOnChange={onContentProtectionKeepOnChange}
+        onContentProtectionWarnChange={onContentProtectionWarnChange}
         onCountMutedConversationsChange={onCountMutedConversationsChange}
         onEmojiSkinToneDefaultChange={onEmojiSkinToneDefaultChange}
         onHasKeyTransparencyDisabledChanged={

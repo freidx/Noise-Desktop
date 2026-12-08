@@ -153,6 +153,8 @@ export type PropsDataType = {
   hasAutoLaunch: boolean | undefined;
   hasCallRingtoneNotification: boolean;
   hasContentProtection: boolean | undefined;
+  hasContentProtectionKeepOn: boolean | undefined;
+  hasContentProtectionWarn: boolean | undefined;
   hasCountMutedConversations: boolean;
   hasHideMenuBar?: boolean;
   hasIncomingCallNotifications: boolean;
@@ -220,6 +222,8 @@ export type PropsDataType = {
   isAutoLaunchSupported: boolean;
   isContentProtectionNeeded: boolean;
   isContentProtectionSupported: boolean;
+  /** Watching for screen security being turned off works on KDE Wayland only */
+  isContentProtectionGuardSupported: boolean;
   isHideMenuBarSupported: boolean;
   isKeyTransparencyAvailable: boolean;
   isNotificationAttentionSupported: boolean;
@@ -346,6 +350,8 @@ type PropsFunctionType = {
   onBackupKeyViewed: ({ backupKeyHash }: { backupKeyHash: string }) => void;
   onCallRingtoneNotificationChange: CheckboxChangeHandlerType;
   onContentProtectionChange: CheckboxChangeHandlerType;
+  onContentProtectionKeepOnChange: CheckboxChangeHandlerType;
+  onContentProtectionWarnChange: CheckboxChangeHandlerType;
   onCountMutedConversationsChange: CheckboxChangeHandlerType;
   onEmojiSkinToneDefaultChange: (emojiSkinTone: Emoji.SkinTone) => void;
   onHasKeyTransparencyDisabledChanged: SelectChangeHandlerType<boolean>;
@@ -494,6 +500,8 @@ export function Preferences({
   hasAutoLaunch,
   hasCallRingtoneNotification,
   hasContentProtection,
+  hasContentProtectionKeepOn,
+  hasContentProtectionWarn,
   hasCountMutedConversations,
   hasFailedStorySends,
   hasHideMenuBar,
@@ -529,6 +537,7 @@ export function Preferences({
   isAutoLaunchSupported,
   isContentProtectionNeeded,
   isContentProtectionSupported,
+  isContentProtectionGuardSupported,
   isHideMenuBarSupported,
   isKeyTransparencyAvailable,
   isNotificationAttentionSupported,
@@ -554,6 +563,8 @@ export function Preferences({
   onBackupKeyViewed,
   onCallRingtoneNotificationChange,
   onContentProtectionChange,
+  onContentProtectionKeepOnChange,
+  onContentProtectionWarnChange,
   onCountMutedConversationsChange,
   onEmojiSkinToneDefaultChange,
   onHasKeyTransparencyDisabledChanged,
@@ -1854,6 +1865,32 @@ export function Preferences({
               checked={hasContentProtection ?? false}
               onCheckedChange={handleContentProtectionChange}
             />
+            {isContentProtectionGuardSupported && hasContentProtection && (
+              <>
+                <AxoSwitchItem.Root
+                  label={i18n(
+                    'icu:Preferences__content-protection-keep-on--label'
+                  )}
+                  description={i18n(
+                    'icu:Preferences__content-protection-keep-on--description'
+                  )}
+                  disabled={hasContentProtectionKeepOn === undefined}
+                  checked={hasContentProtectionKeepOn ?? true}
+                  onCheckedChange={onContentProtectionKeepOnChange}
+                />
+                <AxoSwitchItem.Root
+                  label={i18n(
+                    'icu:Preferences__content-protection-warn--label'
+                  )}
+                  description={i18n(
+                    'icu:Preferences__content-protection-warn--description'
+                  )}
+                  disabled={hasContentProtectionWarn === undefined}
+                  checked={hasContentProtectionWarn ?? true}
+                  onCheckedChange={onContentProtectionWarnChange}
+                />
+              </>
+            )}
           </PreferencesList>
         )}
         {confirmContentProtection ? (

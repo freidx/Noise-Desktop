@@ -95,6 +95,8 @@ type ValuesWithGetters = Omit<
   | 'mediaCameraPermissions'
   | 'spellCheck'
   | 'contentProtection'
+  | 'contentProtectionKeepOn'
+  | 'contentProtectionWarn'
   | 'systemTraySetting'
   | 'themeSetting'
   | 'customCss'
@@ -130,6 +132,8 @@ export type IPCEventsGettersType = {
   getMediaCameraPermissions: () => Promise<boolean>;
   getSpellCheck: () => Promise<boolean>;
   getContentProtection: () => Promise<boolean>;
+  getContentProtectionKeepOn: () => Promise<boolean>;
+  getContentProtectionWarn: () => Promise<boolean>;
   getSystemTraySetting: () => Promise<SystemTraySetting>;
   getThemeSetting: () => Promise<ThemeType>;
   getCustomCss: () => Promise<string>;
@@ -221,6 +225,18 @@ export function createIPCEvents(
     },
     setContentProtection: async (value: boolean) => {
       await setEphemeralSetting('contentProtection', value);
+    },
+    getContentProtectionKeepOn: async () => {
+      return (await getEphemeralSetting('contentProtectionKeepOn')) ?? true;
+    },
+    setContentProtectionKeepOn: async (value: boolean) => {
+      await setEphemeralSetting('contentProtectionKeepOn', value);
+    },
+    getContentProtectionWarn: async () => {
+      return (await getEphemeralSetting('contentProtectionWarn')) ?? true;
+    },
+    setContentProtectionWarn: async (value: boolean) => {
+      await setEphemeralSetting('contentProtectionWarn', value);
     },
     getSpellCheck: async () => {
       return (await getEphemeralSetting('spellCheck')) ?? false;
