@@ -21,6 +21,7 @@ export type AppLockStatus = Readonly<{
   lockOnScreenLock: boolean;
   wipeAfterAttempts: number;
   hasDuress: boolean;
+  wipeBackups: boolean;
   isKeyringSealed: boolean;
   isKeyringAvailable: boolean;
 }>;

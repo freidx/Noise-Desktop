@@ -24,6 +24,11 @@ export const appLockClient = {
     ipcRenderer.invoke('app-lock:set-duress', current, duress),
   setWipeAfter: (current: string, attempts: number): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-wipe-after', current, attempts),
+  setWipeBackups: (current: string, enabled: boolean): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:set-wipe-backups', current, enabled),
+  /** Pass `null` when local backups are turned off. */
+  setBackupFolder: (folder: string | null): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:set-backup-folder', folder),
   setOptions: (options: AppLockOptions): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-options', options),
   lockNow: (): Promise<AppLockResult> =>

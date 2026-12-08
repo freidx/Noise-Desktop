@@ -36,6 +36,10 @@ export type PropsType = {
     duress: string | null
   ) => Promise<AppLockResult>;
   onSetWipeAfter: (current: string, attempts: number) => Promise<AppLockResult>;
+  onSetWipeBackups: (
+    current: string,
+    enabled: boolean
+  ) => Promise<AppLockResult>;
   onSetOptions: (options: AppLockOptions) => Promise<AppLockResult>;
   onLockNow: () => void;
 };
@@ -47,7 +51,8 @@ type View =
   | 'disable'
   | 'duress-set'
   | 'duress-remove'
-  | 'wipe-after';
+  | 'wipe-after'
+  | 'wipe-backups';
 
 function getSecretProblem(
   i18n: LocalizerType,
@@ -151,7 +156,10 @@ function SecretForm({
 
   const needsCurrent = view !== 'setup';
   const needsNew =
-    view !== 'disable' && view !== 'duress-remove' && view !== 'wipe-after';
+    view !== 'disable' &&
+    view !== 'duress-remove' &&
+    view !== 'wipe-after' &&
+    view !== 'wipe-backups';
   const willRestart = view === 'setup' || view === 'change';
   const isDuress = view === 'duress-set' || view === 'duress-remove';
   const isDestructive = view === 'disable' || view === 'duress-remove';
@@ -189,6 +197,8 @@ function SecretForm({
     title = i18n('icu:AppLockPage__duress-remove');
   } else if (view === 'wipe-after') {
     title = i18n('icu:AppLockPage__wipe-after');
+  } else if (view === 'wipe-backups') {
+    title = i18n('icu:AppLockPage__wipe-backups');
   } else {
     title = i18n('icu:AppLockPage__disable');
   }
@@ -279,12 +289,14 @@ export function AppLockPage({
   onDisable,
   onSetDuress,
   onSetWipeAfter,
+  onSetWipeBackups,
   onSetOptions,
   onLockNow,
 }: PropsType): JSX.Element | null {
   const [view, setView] = useState<View>('overview');
   // The choice waiting for the password
   const [wipeAfter, setWipeAfter] = useState(0);
+  const [wipeBackups, setWipeBackups] = useState(false);
   const [isRestarting, setIsRestarting] = useState(false);
 
   if (!status) {
@@ -299,14 +311,24 @@ export function AppLockPage({
     );
   }
 
+  function getDetail(): string | undefined {
+    if (view === 'wipe-after') {
+      return getWipeAfterLabel(i18n, wipeAfter);
+    }
+    if (view === 'wipe-backups') {
+      return wipeBackups
+        ? i18n('icu:AppLockPage__wipe-backups--on')
+        : i18n('icu:AppLockPage__wipe-backups--off');
+    }
+    return undefined;
+  }
+
   if (view !== 'overview') {
     return (
       <SecretForm
         i18n={i18n}
         view={view}
-        detail={
-          view === 'wipe-after' ? getWipeAfterLabel(i18n, wipeAfter) : undefined
-        }
+        detail={getDetail()}
         onCancel={() => setView('overview')}
         onSubmit={async ({ current, secret }) => {
           let result: AppLockResult;
@@ -320,6 +342,8 @@ export function AppLockPage({
             result = await onSetDuress(current, null);
           } else if (view === 'wipe-after') {
             result = await onSetWipeAfter(current, wipeAfter);
+          } else if (view === 'wipe-backups') {
+            result = await onSetWipeBackups(current, wipeBackups);
           } else {
             result = await onDisable(current);
           }
@@ -392,6 +416,15 @@ export function AppLockPage({
                 value: String(attempts),
                 label: getWipeAfterLabel(i18n, attempts),
               }))}
+            />
+            <AxoSwitchItem.Root
+              label={i18n('icu:AppLockPage__wipe-backups')}
+              description={i18n('icu:AppLockPage__wipe-backups--description')}
+              checked={status.wipeBackups}
+              onCheckedChange={value => {
+                setWipeBackups(value);
+                setView('wipe-backups');
+              }}
             />
             {status.hasDuress ? (
               <AxoClickableItem.Root
