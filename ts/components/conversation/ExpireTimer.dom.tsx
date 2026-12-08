@@ -34,7 +34,7 @@ export type Props = Readonly<{
 export function ExpireTimer({
   expirationLength,
   expirationTimestamp,
-}: Props): JSX.Element {
+}: Props): JSX.Element | null {
   const [, forceUpdate] = useReducer(() => ({}), {});
 
   useEffect(() => {
@@ -45,6 +45,17 @@ export function ExpireTimer({
       clearInterval(interval);
     };
   }, [expirationLength]);
+
+  // Noise: only show the timer once less than half the time is left, so it
+  // flags messages that are about to go instead of cluttering every one.
+  // It keeps re-rendering while hidden, so it appears when it crosses half.
+  if (
+    expirationTimestamp == null ||
+    // oxlint-disable-next-line react/purity
+    expirationTimestamp - Date.now() > expirationLength / 2
+  ) {
+    return null;
+  }
 
   const bucket = getTimerBucket(expirationTimestamp, expirationLength);
 
