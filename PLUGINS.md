@@ -16,6 +16,9 @@ the app; your own go in the plugins folder. Turn either kind on under
 | Blur media     | Blurs images, videos and stickers until you hover over them |
 | Privacy screen | Blurs the window while it isn't focused                     |
 | Confirm links  | Shows the full address and asks before opening a link       |
+| Encode and decode | `/rot13`, `/b64`, `/unb64`, `/hex`, `/unhex` commands that put the result in the message box instead of sending it |
+| IRC layout     | Plain IRC-style lines (`time <nick> message`) instead of bubbles; click a nick to open that person's profile |
+| IRC layout: status on the right | Lines up read receipts and timers at the right edge (needs IRC layout) |
 
 ## Writing a plugin
 
@@ -51,7 +54,7 @@ argument is `noise`, the plugin API. It can `return` a cleanup function. See
 | `noise.log.info/warn/error(...)`    | Write to the Noise debug log                                                                                                                                     |
 | `noise.addStyle(css)`               | Inject a stylesheet. Returns a function that removes it                                                                                                          |
 | `noise.onBeforeSend(hook)`          | `hook({ conversationId, text })` can return new text for an outgoing message. Skipped for messages with mentions or formatting                                   |
-| `noise.addCommand({ name, description, usage?, run })` | Registers `/name`. Typing `/` at the start of a message lists commands (Tab or Enter completes). On send, `run({ conversationId, args })` can return the text to send instead |
+| `noise.addCommand({ name, description, usage?, replaceInput?, run })` | Registers `/name`. Typing `/` at the start of a message lists commands (Tab or Enter completes). On send, `run({ conversationId, args })` can return the text to send instead. With `replaceInput: true`, the result replaces the message box contents and nothing is sent |
 | `noise.onMessage(hook)`             | `hook(message)` runs after each new message is saved. `message` has `id`, `conversationId`, `conversationTitle`, `isConversationMuted`, `type`, `body`, `sentAt` |
 | `noise.observe(selector, callback)` | Calls `callback(element)` for every current and future element matching `selector`                                                                               |
 | `noise.notify(title, body?)`        | Show a desktop notification                                                                                                                                      |
