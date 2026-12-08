@@ -239,6 +239,34 @@
     "messageformat": "Show voice and video call options in the chat menu instead of the header, so they're harder to press by accident.",
     "description": "Description of the setting that moves the call buttons into the chat header menu"
   },
+  "icu:Preferences__content-protection-keep-on--label": {
+    "messageformat": "Keep screen security on",
+    "description": "Label of the setting that turns screen security back on if something outside Noise turns it off (KDE Plasma)"
+  },
+  "icu:Preferences__content-protection-keep-on--description": {
+    "messageformat": "If something outside Noise, like the window menu or another KWin script, makes Noise visible to screenshots and screen recordings, hide it again right away.",
+    "description": "Description of the setting that keeps screen security on (KDE Plasma)"
+  },
+  "icu:Preferences__content-protection-warn--label": {
+    "messageformat": "Warn when screen security is turned off",
+    "description": "Label of the setting that shows a notification when something outside Noise turns screen security off (KDE Plasma)"
+  },
+  "icu:Preferences__content-protection-warn--description": {
+    "messageformat": "Show a notification when something outside Noise turns screen security off.",
+    "description": "Description of the setting that warns when screen security is turned off (KDE Plasma)"
+  },
+  "icu:Preferences__content-protection__alert--title": {
+    "messageformat": "Screen security was turned off",
+    "description": "Title of the notification shown when something outside Noise turns screen security off"
+  },
+  "icu:Preferences__content-protection__alert--restored": {
+    "messageformat": "Something outside Noise made it visible to screenshots and screen recordings. Screen security is on again.",
+    "description": "Body of the notification when screen security was turned off from outside Noise and Noise turned it back on"
+  },
+  "icu:Preferences__content-protection__alert--off": {
+    "messageformat": "Something outside Noise made it visible to screenshots and screen recordings.",
+    "description": "Body of the notification when screen security was turned off from outside Noise and stays off"
+  },
   "icu:Preferences__button--plugins": {
     "messageformat": "Plugins",
     "description": "Settings sidebar entry and page title for plugins"
