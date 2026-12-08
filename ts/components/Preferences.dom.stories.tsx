@@ -511,6 +511,8 @@ export default {
     hasAutoLaunch: true,
     hasCallRingtoneNotification: false,
     hasContentProtection: false,
+    hasContentProtectionKeepOn: true,
+    hasContentProtectionWarn: true,
     hasCountMutedConversations: false,
     hasFailedStorySends: false,
     hasHideMenuBar: false,
@@ -550,6 +552,7 @@ export default {
     isSystemTraySupported: true,
     isInternalUser: false,
     isContentProtectionSupported: true,
+    isContentProtectionGuardSupported: true,
     isContentProtectionNeeded: true,
     isMinimizeToAndStartInSystemTraySupported: true,
     lastLocalBackup: undefined,
@@ -655,6 +658,8 @@ export default {
       'onCallRingtoneNotificationChange'
     ),
     onContentProtectionChange: action('onContentProtectionChange'),
+    onContentProtectionKeepOnChange: action('onContentProtectionKeepOnChange'),
+    onContentProtectionWarnChange: action('onContentProtectionWarnChange'),
     onCountMutedConversationsChange: action('onCountMutedConversationsChange'),
     onEmojiSkinToneDefaultChange: action('onEmojiSkinToneDefaultChange'),
     onHasKeyTransparencyDisabledChanged: action(

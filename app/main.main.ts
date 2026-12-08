@@ -83,8 +83,10 @@ import {
 import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
 import {
   clearKWinCaptureExclusion,
+  onKWinCaptureAlert,
   setKWinCaptureExclusion,
 } from './kwinCaptureExclusion.main.ts';
+import type { CaptureAlert } from './kwinCaptureExclusion.main.ts';
 
 // We generally want to pull in our own modules after this point, after the user
 //   data directory has been set.
@@ -614,7 +616,7 @@ async function handleCommonWindowEvents(window: BrowserWindow) {
     // The KWin script also covers windows opened later, so load it once
     if (OS.isLinuxKDEWayland() && !hasAppliedKWinCaptureExclusion) {
       hasAppliedKWinCaptureExclusion = true;
-      void setKWinCaptureExclusion(true);
+      void setKWinCaptureExclusion(true, getCaptureGuardOptions());
     }
   }
 
@@ -3343,7 +3345,36 @@ const sendPreferencesChangedEventToWindows = () => {
 };
 ipc.on('preferences-changed', sendPreferencesChangedEventToWindows);
 
+// Both default to on: keep screen security on, and warn when it's turned off
+function getCaptureGuardOptions(): { keepOn: boolean } {
+  return {
+    keepOn: ephemeralConfig.get('content-protection-keep-on') !== false,
+  };
+}
+
+function showCaptureAlert(alert: CaptureAlert): void {
+  if (ephemeralConfig.get('content-protection-warn') === false) {
+    return;
+  }
+  const { i18n } = getResolvedMessagesLocale();
+  new Notification({
+    title: i18n('icu:Preferences__content-protection__alert--title'),
+    body:
+      alert === 'restored'
+        ? i18n('icu:Preferences__content-protection__alert--restored')
+        : i18n('icu:Preferences__content-protection__alert--off'),
+  }).show();
+}
+
+onKWinCaptureAlert(showCaptureAlert);
+
 const onEphemeralSettingChanged = (name: string) => {
+  if (name === 'contentProtectionKeepOn') {
+    if (OS.isLinuxKDEWayland() && hasAppliedKWinCaptureExclusion) {
+      void setKWinCaptureExclusion(true, getCaptureGuardOptions());
+    }
+    return;
+  }
   if (name !== 'contentProtection') {
     return;
   }
@@ -3358,7 +3389,7 @@ const onEphemeralSettingChanged = (name: string) => {
 
   if (OS.isLinuxKDEWayland() && typeof contentProtection === 'boolean') {
     hasAppliedKWinCaptureExclusion = contentProtection;
-    void setKWinCaptureExclusion(contentProtection);
+    void setKWinCaptureExclusion(contentProtection, getCaptureGuardOptions());
   }
 };
 
