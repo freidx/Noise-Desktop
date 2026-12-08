@@ -188,3 +188,12 @@ export const plaintextExportValidTransitions: {
   [PlaintextExportSteps.Complete]: new Set([]),
   [PlaintextExportSteps.Error]: new Set([]),
 };
+
+/** 0 means only when "Back up now" is clicked */
+export const LOCAL_BACKUP_INTERVAL_DAYS_OPTIONS: ReadonlyArray<number> = [
+  0, 1, 3, 7, 14, 30,
+];
+
+export const LOCAL_BACKUPS_TO_KEEP_OPTIONS: ReadonlyArray<number> = [
+  1, 2, 3, 5, 7, 10, 15, 30,
+];

@@ -63,6 +63,10 @@ export function PreferencesBackups({
   lastLocalBackup,
   locale,
   localBackupFolder,
+  localBackupIntervalDays,
+  localBackupsToKeep,
+  onLocalBackupIntervalDaysChange,
+  onLocalBackupsToKeepChange,
   onBackupKeyViewed,
   openFileInFolder,
   osName,
@@ -88,6 +92,10 @@ export function PreferencesBackups({
   backupTier: BackupLevel | null;
   cloudBackupStatus?: BackupStatusType;
   localBackupFolder: string | undefined;
+  localBackupIntervalDays: number;
+  localBackupsToKeep: number;
+  onLocalBackupIntervalDaysChange: (value: number) => void;
+  onLocalBackupsToKeepChange: (value: number) => void;
   i18n: LocalizerType;
   lastLocalBackup: LocalBackupExportMetadata | undefined;
   locale: string;
@@ -165,6 +173,10 @@ export function PreferencesBackups({
         i18n={i18n}
         lastLocalBackup={lastLocalBackup}
         localBackupFolder={localBackupFolder}
+        localBackupIntervalDays={localBackupIntervalDays}
+        localBackupsToKeep={localBackupsToKeep}
+        onLocalBackupIntervalDaysChange={onLocalBackupIntervalDaysChange}
+        onLocalBackupsToKeepChange={onLocalBackupsToKeepChange}
         onBackupKeyViewed={onBackupKeyViewed}
         openFileInFolder={openFileInFolder}
         osName={osName}

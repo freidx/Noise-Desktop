@@ -132,6 +132,10 @@ export type PropsDataType = {
   backupTier: BackupLevel | null;
   lastLocalBackup: LocalBackupExportMetadata | undefined;
   localBackupFolder: string | undefined;
+  localBackupIntervalDays: number;
+  localBackupsToKeep: number;
+  onLocalBackupIntervalDaysChange: (value: number) => void;
+  onLocalBackupsToKeepChange: (value: number) => void;
   currentChatFoldersCount: number;
   cloudBackupStatus?: BackupStatusType;
   backupSubscriptionStatus: BackupsSubscriptionType;
@@ -549,6 +553,10 @@ export function Preferences({
   lastLocalBackup,
   lastSyncTime,
   localBackupFolder,
+  localBackupIntervalDays,
+  localBackupsToKeep,
+  onLocalBackupIntervalDaysChange,
+  onLocalBackupsToKeepChange,
   makeSyncRequest,
   me,
   navTabsCollapsed,
@@ -2422,6 +2430,10 @@ export function Preferences({
         lastLocalBackup={lastLocalBackup}
         locale={resolvedLocale}
         localBackupFolder={localBackupFolder}
+        localBackupIntervalDays={localBackupIntervalDays}
+        localBackupsToKeep={localBackupsToKeep}
+        onLocalBackupIntervalDaysChange={onLocalBackupIntervalDaysChange}
+        onLocalBackupsToKeepChange={onLocalBackupsToKeepChange}
         onBackupKeyViewed={onBackupKeyViewed}
         openFileInFolder={openFileInFolder}
         osName={osName}
