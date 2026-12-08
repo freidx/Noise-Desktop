@@ -93,6 +93,8 @@ export type StorageAccessType = {
   audioMessage: boolean;
   'noise-strip-tracking-params': boolean;
   'noise-call-buttons-in-menu': boolean;
+  'noise-local-backup-interval-days': number;
+  'noise-local-backups-to-keep': number;
   'noise-enabled-plugins': ReadonlyArray<string>;
   /** SHA-256 of each enabled user plugin's code when the user enabled it */
   'noise-trusted-plugin-hashes': Readonly<Record<string, string>>;
@@ -394,6 +396,8 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'navTabsCollapsed',
   'noise-call-buttons-in-menu',
   'noise-enabled-plugins',
+  'noise-local-backup-interval-days',
+  'noise-local-backups-to-keep',
   'noise-plugin-storage',
   'noise-strip-tracking-params',
   'noise-trusted-plugin-hashes',
@@ -676,6 +680,8 @@ export const STORAGE_KEY_DEFAULTS = {
   audioMessage: false,
   'noise-strip-tracking-params': true,
   'noise-call-buttons-in-menu': false,
+  'noise-local-backup-interval-days': 0,
+  'noise-local-backups-to-keep': 2,
   notifyForCallsIfMuted: undefined,
   notifyForMentionsIfMuted: undefined,
   notifyForRepliesIfMuted: undefined,

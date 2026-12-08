@@ -51,6 +51,7 @@ import {
   update as updateExpiringMessagesService,
 } from './services/expiringMessagesDeletion.preload.ts';
 import { keyTransparency } from './services/keyTransparency.preload.ts';
+import { startAutomaticLocalBackups } from './services/backups/automaticLocalBackups.preload.ts';
 import {
   initialize as initializeNotificationProfilesService,
   fastUpdate as updateNotificationProfileService,
@@ -1525,6 +1526,7 @@ async function startApp(): Promise<void> {
     initializeExpiringMessageService();
     initializeNotificationProfilesService();
     await keyTransparency.start();
+    startAutomaticLocalBackups();
 
     log.info('Blocked uuids cleanup: starting...');
     const blockedUuids = itemStorage.get(BLOCKED_UUIDS_ID, []);

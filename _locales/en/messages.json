@@ -10064,6 +10064,46 @@
     "messageformat": "Backup folder",
     "description": "Label for current folder in which local on-device backups are stored."
   },
+  "icu:Preferences__local-backups-automatic": {
+    "messageformat": "Automatic backups",
+    "description": "Section header for automatic local backup settings"
+  },
+  "icu:Preferences__local-backups-interval": {
+    "messageformat": "Back up",
+    "description": "Label of the select for how often local backups are made automatically"
+  },
+  "icu:Preferences__local-backups-interval--description": {
+    "messageformat": "Runs in the background while Noise is open and unlocked. A backup missed while it was closed runs shortly after the next start.",
+    "description": "Description of the select for how often local backups are made automatically"
+  },
+  "icu:Preferences__local-backups-interval--manual": {
+    "messageformat": "Only manually",
+    "description": "Option for local backups: only when Back up now is clicked"
+  },
+  "icu:Preferences__local-backups-interval--daily": {
+    "messageformat": "Daily",
+    "description": "Option for local backups: every day"
+  },
+  "icu:Preferences__local-backups-interval--weekly": {
+    "messageformat": "Weekly",
+    "description": "Option for local backups: every week"
+  },
+  "icu:Preferences__local-backups-interval--days": {
+    "messageformat": "Every {days, number} days",
+    "description": "Option for local backups: every few days"
+  },
+  "icu:Preferences__local-backups-keep": {
+    "messageformat": "Backups to keep",
+    "description": "Label of the select for how many local backups are kept"
+  },
+  "icu:Preferences__local-backups-keep--description": {
+    "messageformat": "Older backups are deleted after the next backup. Attachments are shared between backups, so each extra one mostly adds the size of your messages.",
+    "description": "Description of the select for how many local backups are kept"
+  },
+  "icu:Preferences__local-backups-keep--count": {
+    "messageformat": "{count, plural, one {# backup} other {# backups}}",
+    "description": "Option in the select for how many local backups are kept"
+  },
   "icu:Preferences__local-backups-turn-off": {
     "messageformat": "Turn off backups",
     "description": "Label for settings row to disable local on-device backups."

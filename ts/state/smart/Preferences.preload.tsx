@@ -962,6 +962,15 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-call-buttons-in-menu',
     STORAGE_KEY_DEFAULTS['noise-call-buttons-in-menu']
   );
+  const [localBackupIntervalDays, onLocalBackupIntervalDaysChange] =
+    createItemsAccess(
+      'noise-local-backup-interval-days',
+      STORAGE_KEY_DEFAULTS['noise-local-backup-interval-days']
+    );
+  const [localBackupsToKeep, onLocalBackupsToKeepChange] = createItemsAccess(
+    'noise-local-backups-to-keep',
+    STORAGE_KEY_DEFAULTS['noise-local-backups-to-keep']
+  );
   const [hasTextFormatting, onTextFormattingChange] = createItemsAccess(
     'textFormatting',
     true
@@ -1201,6 +1210,10 @@ export function SmartPreferences(): JSX.Element | null {
         lastLocalBackup={lastLocalBackup}
         lastSyncTime={lastSyncTime}
         localBackupFolder={localBackupFolder}
+        localBackupIntervalDays={localBackupIntervalDays}
+        localBackupsToKeep={localBackupsToKeep}
+        onLocalBackupIntervalDaysChange={onLocalBackupIntervalDaysChange}
+        onLocalBackupsToKeepChange={onLocalBackupsToKeepChange}
         localeOverride={localeOverride}
         makeSyncRequest={makeSyncRequest}
         me={me}
