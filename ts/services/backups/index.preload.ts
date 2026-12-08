@@ -5,7 +5,15 @@ import { pipeline } from 'node:stream/promises';
 import { PassThrough } from 'node:stream';
 import type { Readable, Writable } from 'node:stream';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, rm, stat, unlink, writeFile } from 'node:fs/promises';
+import {
+  mkdir,
+  readdir,
+  rename,
+  rm,
+  stat,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import fsExtra from 'fs-extra';
 import { basename, join } from 'node:path';
 import { createGunzip } from 'node:zlib';
@@ -22,6 +30,8 @@ import * as Bytes from '../../Bytes.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { appLockClient } from '../../util/appLockClient.preload.ts';
+import PQueue from 'p-queue';
+import { STORAGE_KEY_DEFAULTS } from '../../types/StorageKeys.std.ts';
 import { TEMP_PATH } from '../../util/basePaths.preload.ts';
 import { getAbsoluteDownloadsPath } from '../../util/migrations.preload.ts';
 import { waitForAllBatchers } from '../../util/batcher.std.ts';
@@ -150,7 +160,6 @@ const IV_LENGTH = 16;
 const BACKUP_REFRESH_INTERVAL = 24 * HOUR;
 
 const MIMINUM_DISK_SPACE_FOR_LOCAL_EXPORT = 200 * MEBIBYTE;
-const LOCAL_BACKUP_SNAPSHOTS_TO_KEEP = 2;
 
 export type DownloadOptionsType = Readonly<{
   onProgress?: (
@@ -180,6 +189,35 @@ export type ValidationResultType = Readonly<
     }
 >;
 
+const PARTIAL_SNAPSHOT_PREFIX = '.partial-';
+
+// Local exports run one at a time, so any partial snapshot found before one
+// starts was left behind by an export that never finished
+async function removePartialSnapshots(backupsBaseDir: string): Promise<void> {
+  const entries = await readdir(backupsBaseDir, { withFileTypes: true });
+  await Promise.all(
+    entries
+      .filter(
+        entry =>
+          entry.isDirectory() && entry.name.startsWith(PARTIAL_SNAPSHOT_PREFIX)
+      )
+      .map(entry =>
+        rm(join(backupsBaseDir, entry.name), { recursive: true, force: true })
+      )
+  );
+}
+
+function getLocalBackupsToKeep(): number {
+  const count = itemStorage.get(
+    'noise-local-backups-to-keep',
+    STORAGE_KEY_DEFAULTS['noise-local-backups-to-keep']
+  );
+  // Pruning runs right after an export, so 0 would delete the new backup too
+  return Number.isInteger(count) && count >= 1
+    ? count
+    : STORAGE_KEY_DEFAULTS['noise-local-backups-to-keep'];
+}
+
 export class BackupsService {
   #isStarted = false;
   #isRunning: 'import' | 'export' | false = false;
@@ -191,6 +229,8 @@ export class BackupsService {
     | undefined;
 
   #localBackupSnapshotDir: string | undefined;
+  // Automatic and manual local backups can overlap; the second one waits
+  readonly #localExportQueue = new PQueue({ concurrency: 1 });
 
   public readonly credentials = new BackupCredentials();
   public readonly api = new BackupAPI(this.credentials);
@@ -300,6 +340,14 @@ export class BackupsService {
     abortSignal: AbortSignal;
     onProgress: OnProgressCallback;
   }): Promise<LocalBackupExportResultType> {
+    return this.#localExportQueue.add(() => this.#exportLocalBackup(options));
+  }
+
+  async #exportLocalBackup(options: {
+    backupsBaseDir: string;
+    abortSignal: AbortSignal;
+    onProgress: OnProgressCallback;
+  }): Promise<LocalBackupExportResultType> {
     const fnLog = log.child('exportLocalBackup');
     fnLog.info('starting...');
 
@@ -335,12 +383,20 @@ export class BackupsService {
       throw new Error('snapshotDir already exists');
     }
 
+    // Written under another name and renamed once complete, so an export cut
+    // short by quitting or locking the app never looks like a backup
+    const partialDir = join(
+      options.backupsBaseDir,
+      `${PARTIAL_SNAPSHOT_PREFIX}${basename(snapshotDir)}`
+    );
+    await removePartialSnapshots(options.backupsBaseDir);
+
     try {
-      await mkdir(snapshotDir, { recursive: true });
+      await mkdir(partialDir, { recursive: true });
 
       const exportResult = await this.#runExclusiveExport(() =>
         this.#exportEncryptedAndValidate({
-          path: join(snapshotDir, 'main'),
+          path: join(partialDir, 'main'),
           policy: getBackupContentPolicy({ type: 'local-encrypted' }),
           abortSignal: options.abortSignal,
           encoding: {
@@ -354,10 +410,10 @@ export class BackupsService {
 
       fnLog.info('writing local backup files list');
       const filesWritten = await writeLocalBackupFilesList({
-        snapshotDir,
+        snapshotDir: partialDir,
         mediaNames: exportResult.mediaNames,
       });
-      const filesRead = await readLocalBackupFilesList(snapshotDir);
+      const filesRead = await readLocalBackupFilesList(partialDir);
       strictAssert(
         isEqual(filesWritten, filesRead),
         'exportBackup: Local backup files proto must match files written'
@@ -365,7 +421,7 @@ export class BackupsService {
 
       fnLog.info('writing metadata');
       const metadataArgs = {
-        snapshotDir,
+        snapshotDir: partialDir,
         backupId: getBackupId(),
         metadataKey: getLocalBackupMetadataKey(),
       };
@@ -379,10 +435,12 @@ export class BackupsService {
         abortSignal: options.abortSignal,
       });
 
+      await rename(partialDir, snapshotDir);
+
       try {
         await pruneLocalBackups({
           backupsBaseDir: options.backupsBaseDir,
-          numSnapshotsToKeep: LOCAL_BACKUP_SNAPSHOTS_TO_KEEP,
+          numSnapshotsToKeep: getLocalBackupsToKeep(),
         });
       } catch (error) {
         fnLog.warn(
@@ -400,6 +458,7 @@ export class BackupsService {
       }
 
       fnLog.info('Deleting just-created snapshot directory');
+      await rm(partialDir, { recursive: true, force: true });
       await rm(snapshotDir, { recursive: true, force: true });
       fnLog.info('Deleted just-created directory');
 
@@ -407,7 +466,7 @@ export class BackupsService {
       try {
         await pruneLocalBackups({
           backupsBaseDir: options.backupsBaseDir,
-          numSnapshotsToKeep: LOCAL_BACKUP_SNAPSHOTS_TO_KEEP,
+          numSnapshotsToKeep: getLocalBackupsToKeep(),
         });
       } catch (error) {
         fnLog.warn(

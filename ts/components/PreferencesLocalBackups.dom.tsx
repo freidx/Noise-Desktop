@@ -29,6 +29,11 @@ import { SECOND } from '../util/durations/constants.std.ts';
 import { formatBackupKeyForDisplay } from '../util/formatBackupKeyForDisplay.std.ts';
 import { formatTimestamp } from '../util/formatTimestamp.dom.ts';
 import type { LocalBackupExportMetadata } from '../types/LocalExport.std.ts';
+import {
+  LOCAL_BACKUP_INTERVAL_DAYS_OPTIONS,
+  LOCAL_BACKUPS_TO_KEEP_OPTIONS,
+} from '../types/LocalExport.std.ts';
+import { AxoSelect } from '../axo/menus/AxoSelect.dom.tsx';
 import { tw } from '../axo/tw.dom.tsx';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
@@ -43,6 +48,19 @@ const log = createLogger('PreferencesLocalBackups');
 const SIGNAL_USER_SAFETY_LINK =
   'https://support.signal.org/hc/articles/9932566320410-Staying-Safe-from-Phishing-Scams-and-Impersonation';
 
+function getIntervalLabel(i18n: LocalizerType, days: number): string {
+  if (days === 0) {
+    return i18n('icu:Preferences__local-backups-interval--manual');
+  }
+  if (days === 1) {
+    return i18n('icu:Preferences__local-backups-interval--daily');
+  }
+  if (days === 7) {
+    return i18n('icu:Preferences__local-backups-interval--weekly');
+  }
+  return i18n('icu:Preferences__local-backups-interval--days', { days });
+}
+
 export function PreferencesLocalBackups({
   backupKey,
   backupKeyHash,
@@ -50,6 +68,10 @@ export function PreferencesLocalBackups({
   i18n,
   lastLocalBackup,
   localBackupFolder,
+  localBackupIntervalDays,
+  localBackupsToKeep,
+  onLocalBackupIntervalDaysChange,
+  onLocalBackupsToKeepChange,
   openFileInFolder,
   osName,
   onBackupKeyViewed,
@@ -71,6 +93,10 @@ export function PreferencesLocalBackups({
   i18n: LocalizerType;
   lastLocalBackup: LocalBackupExportMetadata | undefined;
   localBackupFolder: string | undefined;
+  localBackupIntervalDays: number;
+  localBackupsToKeep: number;
+  onLocalBackupIntervalDaysChange: (value: number) => void;
+  onLocalBackupsToKeepChange: (value: number) => void;
   onBackupKeyViewed: ({ backupKeyHash }: { backupKeyHash: string }) => void;
   openFileInFolder: (path: string) => void;
   osName: 'linux' | 'macos' | 'windows' | undefined;
@@ -315,6 +341,81 @@ export function PreferencesLocalBackups({
             >
               {i18n('icu:Preferences__local-backups-turn-off-action')}
             </AxoButton.Root>
+          </div>
+        </FlowingControl>
+      </SettingsRow>
+      <SettingsRow
+        className="Preferences--BackupsRow"
+        title={i18n('icu:Preferences__local-backups-automatic')}
+      >
+        <FlowingControl>
+          <div className="Preferences__two-thirds-flow">
+            <label>
+              {i18n('icu:Preferences__local-backups-interval')}
+              <div className="Preferences__description">
+                {i18n('icu:Preferences__local-backups-interval--description')}
+              </div>
+            </label>
+          </div>
+          <div
+            className={classNames(
+              'Preferences__flow-button',
+              'Preferences__one-third-flow',
+              'Preferences__one-third-flow--align-right'
+            )}
+          >
+            <AxoSelect.Root
+              value={String(localBackupIntervalDays)}
+              onValueChange={value =>
+                onLocalBackupIntervalDaysChange(Number(value))
+              }
+            >
+              <AxoSelect.Trigger placeholder="" />
+              <AxoSelect.Content>
+                {LOCAL_BACKUP_INTERVAL_DAYS_OPTIONS.map(days => (
+                  <AxoSelect.Item key={days} value={String(days)}>
+                    <AxoSelect.ItemText>
+                      {getIntervalLabel(i18n, days)}
+                    </AxoSelect.ItemText>
+                  </AxoSelect.Item>
+                ))}
+              </AxoSelect.Content>
+            </AxoSelect.Root>
+          </div>
+        </FlowingControl>
+        <FlowingControl>
+          <div className="Preferences__two-thirds-flow">
+            <label>
+              {i18n('icu:Preferences__local-backups-keep')}
+              <div className="Preferences__description">
+                {i18n('icu:Preferences__local-backups-keep--description')}
+              </div>
+            </label>
+          </div>
+          <div
+            className={classNames(
+              'Preferences__flow-button',
+              'Preferences__one-third-flow',
+              'Preferences__one-third-flow--align-right'
+            )}
+          >
+            <AxoSelect.Root
+              value={String(localBackupsToKeep)}
+              onValueChange={value => onLocalBackupsToKeepChange(Number(value))}
+            >
+              <AxoSelect.Trigger placeholder="" />
+              <AxoSelect.Content>
+                {LOCAL_BACKUPS_TO_KEEP_OPTIONS.map(count => (
+                  <AxoSelect.Item key={count} value={String(count)}>
+                    <AxoSelect.ItemText>
+                      {i18n('icu:Preferences__local-backups-keep--count', {
+                        count,
+                      })}
+                    </AxoSelect.ItemText>
+                  </AxoSelect.Item>
+                ))}
+              </AxoSelect.Content>
+            </AxoSelect.Root>
           </div>
         </FlowingControl>
       </SettingsRow>
