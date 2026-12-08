@@ -3,7 +3,14 @@
 
 import lodash from 'lodash';
 import classNames from 'classnames';
-import type { ReactNode, UIEvent, JSX, FocusEvent, KeyboardEvent } from 'react';
+import type {
+  CSSProperties,
+  ReactNode,
+  UIEvent,
+  JSX,
+  FocusEvent,
+  KeyboardEvent,
+} from 'react';
 import { Component, createRef } from 'react';
 
 import {
@@ -44,6 +51,9 @@ import {
 } from '../../hooks/useScrollLock.dom.tsx';
 import { MessageInteractivity } from './Message.dom.tsx';
 import type { RenderItemProps } from '../../state/smart/TimelineItem.preload.tsx';
+import type { ReadProgressReader } from './ReadProgress.dom.tsx';
+import type { ContactModalStateType } from '../../types/globalModals.std.ts';
+import { ReadProgress, getReadProgressSlotSize } from './ReadProgress.dom.tsx';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
 import { tw } from '../../axo/tw.dom.tsx';
 import { TargetedMessageSource } from '../../state/ducks/conversationsEnums.std.ts';
@@ -87,6 +97,8 @@ type PropsHousekeepingType = {
   isIncomingMessageRequest: boolean;
   isSomeoneTyping: boolean;
   isSignalConversation: boolean;
+  /** Set when the read progress setting is on */
+  readProgress?: ReadonlyArray<ReadProgressReader>;
   unreadCount?: number;
   unreadMentionsCount?: number;
   conversationType: 'direct' | 'group';
@@ -144,6 +156,7 @@ export type PropsActionsType = {
   ) => void;
   setIsNearBottom: (conversationId: string, isNearBottom: boolean) => void;
   scrollToOldestUnreadMention: (conversationId: string) => unknown;
+  showContactModal: (payload: ContactModalStateType) => void;
 };
 
 export type PropsType = PropsDataType &
@@ -1120,11 +1133,13 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
       items,
       messageLoadingState,
       oldestUnseenIndex,
+      readProgress,
       renderContactSpoofingReviewDialog,
       renderHeroRow,
       renderItem,
       renderTypingBubble,
       scrollToOldestUnreadMention,
+      showContactModal,
       theme,
       totalUnseen,
       unreadCount,
@@ -1190,6 +1205,14 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
       );
     }
 
+    let readerCounts: Map<string, number> | undefined;
+    if (readProgress) {
+      readerCounts = new Map();
+      for (const { messageId } of readProgress) {
+        readerCounts.set(messageId, (readerCounts.get(messageId) ?? 0) + 1);
+      }
+    }
+
     const messageNodes: Array<ReactNode> = [];
     for (let itemIndex = 0; itemIndex < items.length; itemIndex += 1) {
       const previousItemIndex = itemIndex - 1;
@@ -1251,6 +1274,18 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
               unreadIndicatorPlacement,
             })}
           </ErrorBoundary>
+          {readerCounts?.has(item.id) && (
+            <div
+              className="ReadProgress__slot"
+              style={
+                {
+                  '--read-progress-size': getReadProgressSlotSize(
+                    readerCounts.get(item.id) ?? 0
+                  ),
+                } as CSSProperties
+              }
+            />
+          )}
         </div>
       );
     }
@@ -1291,6 +1326,7 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
               className={classNames(
                 'module-timeline',
                 isGroupV1AndDisabled ? 'module-timeline--disabled' : null,
+                readProgress && 'module-timeline--read-progress',
                 WIDTH_BREAKPOINTS[widthBreakpoint]
               )}
               role="presentation"
@@ -1324,6 +1360,15 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
                   {haveOldest && renderHeroRow(id)}
 
                   {messageNodes}
+                  {readProgress && (
+                    <ReadProgress
+                      i18n={i18n}
+                      readers={readProgress}
+                      onShowContact={contactId =>
+                        showContactModal({ contactId, conversationId: id })
+                      }
+                    />
+                  )}
 
                   {this.props.isSignalConversation ? (
                     // Spacer at bottom of conversation to give space for the absolutely-positioned

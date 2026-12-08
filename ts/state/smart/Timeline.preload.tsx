@@ -8,8 +8,11 @@ import { isEqual } from 'lodash';
 import { Timeline } from '../../components/conversation/Timeline.dom.tsx';
 import { useCallingActions } from '../ducks/calling.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
+import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
 import {
+  getConversationByIdSelector,
+  getConversationByServiceIdSelector,
   getConversationMessagesSelector,
   getConversationSelector,
   getHasContactSpoofingReview,
@@ -18,7 +21,12 @@ import {
   getTargetedMessage,
 } from '../selectors/conversations.dom.ts';
 import { getSelectedConversationId } from '../selectors/nav.std.ts';
-import { getIntl, getTheme } from '../selectors/user.std.ts';
+import {
+  getIntl,
+  getTheme,
+  getUserConversationId,
+} from '../selectors/user.std.ts';
+import { getReadProgress } from '../selectors/items.dom.ts';
 import { SmartContactSpoofingReviewDialog } from './ContactSpoofingReviewDialog.preload.tsx';
 import { SmartHeroRow } from './HeroRow.preload.tsx';
 import { SmartTimelineItem } from './TimelineItem.preload.tsx';
@@ -35,6 +43,8 @@ import { mapItemsIntoCollapseSets } from '../../util/CollapseSet.std.ts';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
+import { getReadPositions } from '../../util/readProgress.std.ts';
+import type { ReadProgressReader } from '../../components/conversation/ReadProgress.dom.tsx';
 
 type ExternalProps = {
   id: string;
@@ -82,6 +92,12 @@ export const SmartTimeline = memo(function SmartTimeline({
   const callHistorySelector = useSelector(getCallHistorySelector);
   const activeCall = useSelector(getActiveCall);
   const callSelector = useSelector(getCallSelector);
+  const isReadProgressEnabled = useSelector(getReadProgress);
+  const ourConversationId = useSelector(getUserConversationId);
+  const conversationByIdSelector = useSelector(getConversationByIdSelector);
+  const conversationByServiceIdSelector = useSelector(
+    getConversationByServiceIdSelector
+  );
 
   const {
     clearInvitedServiceIdsForNewlyCreatedGroup,
@@ -98,6 +114,7 @@ export const SmartTimeline = memo(function SmartTimeline({
     targetMessage,
   } = useConversationsActions();
   const { maybePeekGroupCall } = useCallingActions();
+  const { showContactModal } = useGlobalModalActions();
 
   const getTimestampForMessage = useCallback(
     (messageId: string): undefined | number => {
@@ -183,6 +200,38 @@ export const SmartTimeline = memo(function SmartTimeline({
       scrollToIndex,
     ]);
 
+  const readProgress = useMemo(():
+    | ReadonlyArray<ReadProgressReader>
+    | undefined => {
+    if (!isReadProgressEnabled) {
+      return undefined;
+    }
+    const positions = getReadPositions({
+      getConversationIdForServiceId: serviceId =>
+        conversationByServiceIdSelector(serviceId)?.id,
+      haveNewest,
+      messageIds: items,
+      messages,
+      ourConversationId,
+      typingConversationIds: Object.keys(
+        conversation?.typingContactIdTimestamps ?? {}
+      ),
+    });
+    return positions.flatMap(({ conversationId, messageId, isTyping }) => {
+      const contact = conversationByIdSelector(conversationId);
+      return contact ? [{ contact, messageId, isTyping }] : [];
+    });
+  }, [
+    conversationByIdSelector,
+    conversationByServiceIdSelector,
+    haveNewest,
+    isReadProgressEnabled,
+    items,
+    messages,
+    ourConversationId,
+    conversation?.typingContactIdTimestamps,
+  ]);
+
   const isConversationSelected = selectedConversationId === id;
   const isIncomingMessageRequest =
     !acceptedMessageRequest && removalStage !== 'justNotification';
@@ -228,6 +277,7 @@ export const SmartTimeline = memo(function SmartTimeline({
         AttachmentDownloadManager.updateVisibleTimelineMessages
       }
       oldestUnseenIndex={updatedOldestLastSeenIndex}
+      readProgress={readProgress}
       renderContactSpoofingReviewDialog={renderContactSpoofingReviewDialog}
       renderHeroRow={renderHeroRow}
       renderItem={renderItem}
@@ -237,6 +287,7 @@ export const SmartTimeline = memo(function SmartTimeline({
       scrollToOldestUnreadMention={scrollToOldestUnreadMention}
       setCenterMessage={setCenterMessage}
       setIsNearBottom={setIsNearBottom}
+      showContactModal={showContactModal}
       targetedMessageId={targetedMessageId}
       targetMessage={targetMessage}
       theme={theme}

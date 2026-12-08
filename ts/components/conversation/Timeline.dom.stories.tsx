@@ -1,7 +1,7 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useContext, type JSX } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { v4 as uuid } from 'uuid';
 import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
@@ -507,6 +507,56 @@ export function OldestAndNewest(): JSX.Element {
   });
 
   return <Timeline {...props} />;
+}
+
+const READ_PROGRESS_STEPS: ReadonlyArray<
+  ReadonlyArray<[string, string, boolean]>
+> = [
+  [
+    ['id-10', 'Alice', false],
+    ['id-10', 'Bob', false],
+  ],
+  [
+    ['id-13', 'Alice', false],
+    ['id-10', 'Bob', false],
+  ],
+  [
+    ['id-19', 'Alice', true],
+    ['id-14', 'Bob', false],
+  ],
+  [
+    ['id-19', 'Alice', false],
+    ['id-19', 'Bob', false],
+  ],
+];
+const readProgressContacts = new Map(
+  ['Alice', 'Bob'].map(title => [
+    title,
+    getDefaultConversation({ id: title, title, avatarUrl: undefined }),
+  ])
+);
+
+export function WithReadProgress(): JSX.Element {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(
+      () => setStep(value => (value + 1) % READ_PROGRESS_STEPS.length),
+      2000
+    );
+    return () => clearInterval(interval);
+  }, []);
+  const props = useProps({ haveOldest: true, haveNewest: true });
+  const readers = READ_PROGRESS_STEPS[step]?.map(
+    ([messageId, title, isTyping]) => {
+      const contact = readProgressContacts.get(title);
+      if (!contact) {
+        throw new Error('Missing contact');
+      }
+      return { contact, messageId, isTyping };
+    }
+  );
+
+  return <Timeline {...props} readProgress={readers} />;
 }
 
 export function WithActiveMessageRequest(): JSX.Element {

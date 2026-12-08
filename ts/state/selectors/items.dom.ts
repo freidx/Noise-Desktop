@@ -240,6 +240,12 @@ export const getCallButtonsInMenu = createSelector(
     STORAGE_KEY_DEFAULTS['noise-call-buttons-in-menu']
 );
 
+export const getReadProgress = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-read-progress'] ?? STORAGE_KEY_DEFAULTS['noise-read-progress']
+);
+
 export const getNavTabsCollapsed = createSelector(
   getItems,
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false
