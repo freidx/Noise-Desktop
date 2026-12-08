@@ -1,13 +1,42 @@
 <!-- Copyright 2014 Signal Messenger, LLC -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 
-# Noise
+<div align="center">
+  <img src="build/icons/png/256x256.png" width="128" height="128" alt="Noise logo">
+  <h1>Noise</h1>
+  <p>Noise is an unofficial desktop messaging client that links with the Signal app on Android or iOS. It adds privacy and customization features on top of Signal Desktop.</p>
+</div>
 
-Noise is an unofficial desktop messaging client that links with the Signal app on Android or iOS. It adds a custom CSS editor (Settings → Appearance → Custom CSS) so you can restyle the app.
+## Features
+
+- **App lock.** Protect the app with a password. The database key is wrapped with scrypt and AES-GCM, and the database is rekeyed when you turn the lock on. It can lock automatically when your screen locks (including on Linux via D-Bus), and you can set a duress password and wipe after a number of failed attempts, optionally deleting your local backups too. You can also set phrases that lock or erase Noise when you send them to Note to Self from your phone; they wait until everything queued has arrived, so a phrase you delete before unlocking is ignored. Noise acts on them once it's running and unlocked.
+- **Tor / SOCKS5 proxy.** Route all traffic through Tor or any SOCKS5 proxy. Strict mode (the default) blocks direct connections and the calls that would leak your IP address, and there's a connection test. With the lock off, the proxy password is stored in the OS keyring.
+- **Per-chat privacy.** Override read receipts, typing indicators and link previews for individual chats. These settings stay on your device.
+- **Hidden phone numbers.** Phone numbers show as dots until you hover over them, including chats that don't have a name. Notifications show the dots too. On by default.
+- **Privacy screen, blurred media and link confirmation.** Optionally blur the window while it isn't focused, blur images and videos until you hover over them, and confirm the full address before a link opens, with lookalike domains shown in their real form.
+- **Random file names.** Optionally replace a file's name with a random ID before sending, keeping the extension, since names often include dates, places or device names.
+- **Chat export.** Export a chat to HTML, JSON or plain text from the chat menu, with or without attachments and disappearing messages. With the app lock on, it asks for your password first.
+- **Read progress.** Optionally replace read ticks with small profile pictures that slide down the chat as people read, with dots while they're typing. Works with the IRC layout too.
+- **Warnings for runnable files.** Saving a received launcher, script or package (`.desktop`, `.AppImage`, `.sh`, `.deb`, …) asks first, since these can run programs. Programs, scripts and launchers without a telling extension are recognised by their contents. Signal already blocks executables like `.exe` and `.jar`.
+- **Attachment metadata.** See the EXIF, XMP, PDF and other metadata an attachment carries before you send it, and whether it will be removed.
+- **Link tracking stripping.** Removes parameters like `utm_source` and `fbclid` from links before they are sent, including in forwards, story replies and text stories.
+- **Plugins and slash commands.** Load your own JavaScript plugins (see [PLUGINS.md](PLUGINS.md)) and run slash commands with completion in the composer. Built-in plugins include text shortcuts (`/shrug`, `/tableflip`, …), encode/decode commands (`/b64`, `/rot13`, …) and an IRC-style layout.
+- **Automatic local backups.** Signal's encrypted Desktop backups can run daily, weekly or every few days, and you choose how many to keep.
+- **Colour themes.** Pick from several colour themes, each with a light and dark variant (including a pure black AMOLED one), on Settings → Appearance → Theme. Chats can get a soft gradient background with doodles in the theme's colours.
+- **Custom CSS.** Restyle the app from Settings → Appearance → Custom CSS.
+- **Chat tweaks.** The composer names the chat you're typing into, long messages get a Show all button next to Read more, and the disappearing message timer only appears in its second half. Optionally, new voice messages in the open chat play by themselves while you're using Noise, and the call buttons can move into the chat menu so they're harder to press by accident.
+- **Screencast exclusion on KDE.** Hides Noise windows from screen sharing and recordings on KDE Wayland. If something outside Noise turns that off, Noise turns it back on and warns you (both optional).
+- **Linux build and install scripts.** See below.
+
+## About this fork
 
 Noise is a fork of [Signal Desktop](https://github.com/signalapp/Signal-Desktop) and is built from Signal's open source code under the GNU AGPLv3. It is not affiliated with, maintained by or endorsed by Signal Messenger, LLC or the Signal Technology Foundation. "Signal" and the Signal logo are trademarks of the Signal Technology Foundation.
 
-Please report problems with Noise in this repository's [issues](https://github.com/freidx/Signal-Desktop-CCSS/issues), not to Signal support.
+Noise is a personal project. I'm not a security professional, I just prefer a few things done differently from vanilla Signal Desktop. The real work, the protocol, the servers and the apps, is done by Signal, so if you'd like to support someone, please [donate to Signal](https://signal.org/donate/).
+
+Please report problems with Noise in this repository's [issues](https://github.com/freidx/Noise-Desktop/issues), not to Signal support.
+
+Much of the Noise-specific code was made possible by [Claude](https://claude.ai). I put a lot of effort into auditing it, both by hand and with Claude's security review, but neither is perfect and there will be mistakes. If you find a bug or a security concern, please let me know as soon as possible, and use Noise with that in mind.
 
 ## Building and installing on Linux
 
@@ -20,11 +49,13 @@ scripts/linux/install.sh --user        # or install to ~/.local without sudo
 scripts/linux/install.sh --uninstall   # remove it again (add --user if needed)
 ```
 
+If Noise is running, the install script quits it first (stopping it if it doesn't quit within about 25 seconds) and starts it again afterwards. The launcher it installs turns off core dumps, which would otherwise hold decrypted messages.
+
 `build.sh --target deb` or `--target appimage` builds those packages instead. Your messages and settings are stored in `~/.config/Noise` and are kept when you reinstall or uninstall.
 
 ## Updating
 
-Noise does not auto-update. Pull the latest changes and rerun the build and install scripts, or download a new version from the [releases page](https://github.com/freidx/Signal-Desktop-CCSS/releases).
+Noise does not auto-update and there are no prebuilt releases, so build and install it yourself with the scripts above. If you have some free time, have a look through the changes and feel free to tweak or improve them.
 
 ## Rebranding after an upstream merge
 
