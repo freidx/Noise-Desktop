@@ -68,6 +68,32 @@ export function onCommandsChanged(listener: () => void): Unsubscribe {
   return () => commandListeners.delete(listener);
 }
 
+async function runMatchingCommand(
+  conversationId: string,
+  text: string,
+  replaceInput: boolean
+): Promise<string | undefined> {
+  const match = text.trim().match(COMMAND_INVOCATION);
+  if (!match) {
+    return undefined;
+  }
+  const [, name = '', args = ''] = match;
+  const entry = commands.get(name.toLowerCase());
+  if (!entry || Boolean(entry.hook.replaceInput) !== replaceInput) {
+    return undefined;
+  }
+  try {
+    const result = await entry.hook.run({ conversationId, args: args.trim() });
+    return typeof result === 'string' ? result : undefined;
+  } catch (error) {
+    log.error(
+      `${entry.pluginId}: /${entry.hook.name} threw`,
+      Errors.toLogFormat(error)
+    );
+    return undefined;
+  }
+}
+
 /**
  * If the text starts with a registered `/command`, returns what it expands
  * to. Unknown commands are sent as typed.
@@ -76,25 +102,23 @@ export async function runCommand(
   conversationId: string,
   text: string
 ): Promise<string> {
-  const match = text.trim().match(COMMAND_INVOCATION);
-  if (!match) {
-    return text;
-  }
-  const [, name = '', args = ''] = match;
-  const entry = commands.get(name.toLowerCase());
-  if (!entry) {
-    return text;
-  }
-  try {
-    const result = await entry.hook.run({ conversationId, args: args.trim() });
-    return typeof result === 'string' ? result : text;
-  } catch (error) {
-    log.error(
-      `${entry.pluginId}: /${entry.hook.name} threw`,
-      Errors.toLogFormat(error)
-    );
-    return text;
-  }
+  return (await runMatchingCommand(conversationId, text, false)) ?? text;
+}
+
+/**
+ * If the text starts with a `replaceInput` command, returns the new message
+ * box contents. Returns nothing if the message should be sent as usual.
+ */
+export function runInputCommand(
+  conversationId: string,
+  text: string
+): Promise<string | undefined> {
+  return runMatchingCommand(conversationId, text, true);
+}
+
+export function isInputCommand(text: string): boolean {
+  const name = text.trim().match(COMMAND_INVOCATION)?.[1]?.toLowerCase();
+  return name != null && Boolean(commands.get(name)?.hook.replaceInput);
 }
 
 export function hasCommands(): boolean {

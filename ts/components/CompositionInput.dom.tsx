@@ -37,6 +37,7 @@ import { MonospaceBlot } from '../quill/formatting/monospaceBlot.std.ts';
 import { SpoilerBlot } from '../quill/formatting/spoilerBlot.std.ts';
 import { EmojiBlot, EmojiCompletion } from '../quill/emoji/index.dom.tsx';
 import { CommandCompletion } from '../quill/commands/completion.dom.tsx';
+import { isInputCommand, runInputCommand } from '../plugins/hooks.std.ts';
 import type { CommandCompletionOptions } from '../quill/commands/completion.dom.tsx';
 import type {
   DraftBodyRanges,
@@ -84,6 +85,7 @@ import {
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import type { AutoSubstituteAsciiEmojisOptions } from '../quill/auto-substitute-ascii-emojis/index.dom.tsx';
 import { AutoSubstituteAsciiEmojis } from '../quill/auto-substitute-ascii-emojis/index.dom.tsx';
+import { drop } from '../util/drop.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { SimpleQuillWrapper } from './SimpleQuillWrapper.dom.tsx';
 import { FUN_STATIC_EMOJI_CLASS } from './fun/FunEmoji.dom.tsx';
@@ -384,6 +386,21 @@ export function CompositionInput(props: Props): ReactElement {
     []
   );
 
+  // Plugin commands marked `replaceInput` fill the message box instead of sending
+  const replaceWithCommandResult = useCallback(
+    async (id: string, text: string) => {
+      try {
+        const result = await runInputCommand(id, text);
+        if (result != null) {
+          setContents(result, undefined, true);
+        }
+      } finally {
+        canSendRef.current = true;
+      }
+    },
+    [setContents]
+  );
+
   const submit = useCallback(() => {
     const timestamp = Date.now();
     const quill = quillRef.current;
@@ -399,6 +416,13 @@ export function CompositionInput(props: Props): ReactElement {
 
     const { text, bodyRanges } = getTextAndRanges();
 
+    const currentConversationId = propsRef.current.conversationId;
+    if (currentConversationId && !bodyRanges.length && isInputCommand(text)) {
+      canSendRef.current = false;
+      drop(replaceWithCommandResult(currentConversationId, text));
+      return;
+    }
+
     log.info(
       `Submitting message ${timestamp} with ${bodyRanges.length} ranges`
     );
@@ -408,7 +432,7 @@ export function CompositionInput(props: Props): ReactElement {
     if (!didSend) {
       canSendRef.current = true;
     }
-  }, [onSubmit]);
+  }, [onSubmit, replaceWithCommandResult]);
 
   const hasFocus = useCallback(() => {
     return quillRef.current?.hasFocus() ?? false;
