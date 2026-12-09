@@ -4782,6 +4782,10 @@
     "messageformat": "Read more",
     "description": "When a message is too long this is the affordance to expand the message"
   },
+  "icu:MessageBody--show-all": {
+    "messageformat": "Show all",
+    "description": "Next to Read more on a long message, expands the whole message at once instead of a bit more"
+  },
   "icu:MessageBody--message-too-long": {
     "messageformat": "Message too long to display more",
     "description": "When an incoming message is too long, and we refused to download it"

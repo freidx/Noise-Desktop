@@ -51,6 +51,7 @@ export type Props = {
   kickOffBodyDownload?: () => void;
   onExpandSpoiler?: (data: Record<number, boolean>) => unknown;
   onIncreaseTextLength?: () => unknown;
+  onShowAll?: () => unknown;
   prefix?: string;
   renderLocation: RenderLocation;
   showConversation?: ShowConversationType;
@@ -79,6 +80,7 @@ export function MessageBody({
   kickOffBodyDownload,
   onExpandSpoiler,
   onIncreaseTextLength,
+  onShowAll,
   prefix,
   renderLocation,
   showConversation,
@@ -115,6 +117,24 @@ export function MessageBody({
         {i18n('icu:MessageBody--read-more')}
       </button>
     );
+    // Noise: skip the 3000-character steps and expand the whole message
+    if (onShowAll) {
+      endNotification = (
+        <>
+          {endNotification}
+          <span className="MessageBody__read-more-separator">&middot;</span>
+          <button
+            className="MessageBody__read-more"
+            onClick={() => {
+              onShowAll();
+            }}
+            type="button"
+          >
+            {i18n('icu:MessageBody--show-all')}
+          </button>
+        </>
+      );
+    }
   } else if (textAttachment?.pending) {
     endNotification = (
       <span className="MessageBody__highlight"> {i18n('icu:downloading')}</span>
