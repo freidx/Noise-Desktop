@@ -94,6 +94,9 @@ export type StorageAccessType = {
   'noise-strip-tracking-params': boolean;
   'noise-random-file-names': boolean;
   'noise-hide-phone-numbers': boolean;
+  'noise-blur-media': boolean;
+  'noise-privacy-screen': boolean;
+  'noise-confirm-links': boolean;
   'noise-call-buttons-in-menu': boolean;
   'noise-read-progress': boolean;
   'noise-chat-background': boolean;
@@ -407,7 +410,10 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-enabled-plugins',
   'noise-local-backup-interval-days',
   'noise-local-backups-to-keep',
+  'noise-blur-media',
+  'noise-confirm-links',
   'noise-plugin-storage',
+  'noise-privacy-screen',
   'noise-random-file-names',
   'noise-strip-tracking-params',
   'noise-trusted-plugin-hashes',
@@ -691,6 +697,9 @@ export const STORAGE_KEY_DEFAULTS = {
   'noise-strip-tracking-params': true,
   'noise-random-file-names': false,
   'noise-hide-phone-numbers': true,
+  'noise-blur-media': false,
+  'noise-privacy-screen': false,
+  'noise-confirm-links': false,
   'noise-call-buttons-in-menu': false,
   'noise-read-progress': false,
   'noise-chat-background': true,

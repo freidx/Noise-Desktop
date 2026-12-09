@@ -866,6 +866,18 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-hide-phone-numbers',
     STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
   );
+  const [hasBlurMedia, onBlurMediaChange] = createItemsAccess(
+    'noise-blur-media',
+    STORAGE_KEY_DEFAULTS['noise-blur-media']
+  );
+  const [hasPrivacyScreen, onPrivacyScreenChange] = createItemsAccess(
+    'noise-privacy-screen',
+    STORAGE_KEY_DEFAULTS['noise-privacy-screen']
+  );
+  const [hasConfirmLinks, onConfirmLinksChange] = createItemsAccess(
+    'noise-confirm-links',
+    STORAGE_KEY_DEFAULTS['noise-confirm-links']
+  );
   const [hasMessageAudio, onMessageAudioChange] = createItemsAccess(
     'audioMessage',
     STORAGE_KEY_DEFAULTS.audioMessage
@@ -1323,6 +1335,9 @@ export function SmartPreferences(): JSX.Element | null {
         onStripTrackingParamsChange={onStripTrackingParamsChange}
         onRandomFileNamesChange={onRandomFileNamesChange}
         onHidePhoneNumbersChange={onHidePhoneNumbersChange}
+        onBlurMediaChange={onBlurMediaChange}
+        onPrivacyScreenChange={onPrivacyScreenChange}
+        onConfirmLinksChange={onConfirmLinksChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
         onUniversalExpireTimerChange={onUniversalExpireTimerChange}
@@ -1385,6 +1400,9 @@ export function SmartPreferences(): JSX.Element | null {
         hasStripTrackingParams={hasStripTrackingParams}
         hasRandomFileNames={hasRandomFileNames}
         hasHidePhoneNumbers={hasHidePhoneNumbers}
+        hasBlurMedia={hasBlurMedia}
+        hasPrivacyScreen={hasPrivacyScreen}
+        hasConfirmLinks={hasConfirmLinks}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}
         validateBackup={validateBackup}
