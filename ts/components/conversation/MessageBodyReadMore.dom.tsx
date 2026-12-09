@@ -68,6 +68,14 @@ export function MessageBodyReadMore({
       }
     : undefined;
 
+  // Noise: only offer "Show all" when one more step wouldn't reach the end
+  const onShowAll =
+    hasReadMore && text.length > maxLength + INCREMENT_COUNT + BUFFER
+      ? () => {
+          messageExpanded(id, text.length);
+        }
+      : undefined;
+
   return (
     <MessageBody
       bodyRanges={bodyRanges}
@@ -79,6 +87,7 @@ export function MessageBodyReadMore({
       kickOffBodyDownload={kickOffBodyDownload}
       onExpandSpoiler={onExpandSpoiler}
       onIncreaseTextLength={onIncreaseTextLength}
+      onShowAll={onShowAll}
       renderLocation={renderLocation}
       showConversation={showConversation}
       text={slicedText}
