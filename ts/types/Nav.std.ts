@@ -99,6 +99,7 @@ export enum SettingsPage {
   LocalBackupsKeyReference = 'LocalBackupsKeyReference',
   SignalPinAdvanced = 'SignalPINAdvanced',
   CustomCSS = 'CustomCSS',
+  Themes = 'Themes',
   AppLock = 'AppLock',
   Proxy = 'Proxy',
   Plugins = 'Plugins',

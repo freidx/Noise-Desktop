@@ -13,9 +13,11 @@ import { getSuggestedFilename } from '../../util/Attachment.std.ts';
 import { IMAGE_PNG, type MIMEType } from '../../types/MIME.std.ts';
 import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { SignalConversationBackground } from './SignalConversationBackground.dom.tsx';
+import { NoiseConversationBackground } from './NoiseConversationBackground.dom.tsx';
 
 export type PropsType = {
   conversationId: string;
+  hasChatBackground: boolean;
   hasOpenModal: boolean;
   hasOpenPanel: boolean;
   isSelectMode: boolean;
@@ -65,6 +67,7 @@ function getAsFile(item: DataTransferItem): File | null {
 
 export function ConversationView({
   conversationId,
+  hasChatBackground,
   hasOpenModal,
   hasOpenPanel,
   isSelectMode,
@@ -168,6 +171,9 @@ export function ConversationView({
         })}
       >
         {isSignalConvo ? <SignalConversationBackground /> : null}
+        {!isSignalConvo && hasChatBackground ? (
+          <NoiseConversationBackground />
+        ) : null}
         <div className="ConversationView__header">
           {renderConversationHeader(conversationId)}
         </div>

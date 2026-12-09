@@ -24,6 +24,7 @@ const EPHEMERAL_NAME_MAP = new Map([
   ['contentProtectionKeepOn', 'content-protection-keep-on'],
   ['contentProtectionWarn', 'content-protection-warn'],
   ['customCss', 'custom-css'],
+  ['noiseTheme', 'noise-theme'],
 ]);
 
 export class SettingsChannel extends EventEmitter {
@@ -55,6 +56,7 @@ export class SettingsChannel extends EventEmitter {
     this.#installEphemeralSetting('contentProtectionKeepOn');
     this.#installEphemeralSetting('contentProtectionWarn');
     this.#installEphemeralSetting('customCss');
+    this.#installEphemeralSetting('noiseTheme');
 
     installPermissionsHandler({ session: session.defaultSession, userConfig });
 

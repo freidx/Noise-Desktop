@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useLayoutEffect, useRef } from 'react';
 import classNames from 'classnames';
 import type { BubbleColorRenderData } from '../types/ChatStyle.std.ts';
+import { DEFAULT_BUBBLE_COLOR } from '../types/ChatStyle.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { formatTime } from '../util/formatTimestamp.dom.ts';
 import { getMessageMetadataStatusIconClassName } from './conversation/MessageMetadata.dom.tsx';
@@ -27,7 +28,12 @@ function SampleMessage(props: SampleMessageProps): ReactNode {
   const { i18n, bubbleColor, direction, text, timestampDeltaFromNow, status } =
     props;
 
-  const background = getBubbleColorRenderDataBackground(bubbleColor);
+  const signalBackground = getBubbleColorRenderDataBackground(bubbleColor);
+  // Noise: Signal's default colour gives way to the theme's, as in Message
+  const background =
+    bubbleColor.bubbleColorPreset === DEFAULT_BUBBLE_COLOR.bubbleColorPreset
+      ? `var(--noise-theme-outgoing, ${signalBackground})`
+      : signalBackground;
 
   return (
     <div

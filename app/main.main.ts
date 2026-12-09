@@ -3224,6 +3224,7 @@ function removeDarkOverlay() {
 ipc.on('get-config', async event => {
   const theme = await getResolvedThemeSetting();
   const customCss = ephemeralConfig.get('custom-css');
+  const noiseTheme = ephemeralConfig.get('noise-theme');
   const proxy = getProxyState();
 
   const parsed = safeParseLoose(rendererConfigSchema, {
@@ -3276,6 +3277,7 @@ ipc.on('get-config', async event => {
     backupServerPublicParams: config.get<string>('backupServerPublicParams'),
     theme,
     customCss: typeof customCss === 'string' ? customCss : undefined,
+    noiseTheme: typeof noiseTheme === 'string' ? noiseTheme : undefined,
     appStartInitialSpellcheckSetting,
 
     // paths

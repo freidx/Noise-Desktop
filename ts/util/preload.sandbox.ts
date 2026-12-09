@@ -7,6 +7,7 @@ import { strictAssert } from './assert.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import type { IPCEventsValuesType } from './createIPCEvents.preload.ts';
 import type { SystemTraySetting } from '../types/SystemTraySetting.std.ts';
+import type { NoiseThemeType } from '../types/NoiseTheme.std.ts';
 
 type SettingOptionsType = {
   getter?: boolean;
@@ -29,6 +30,7 @@ export type EphemeralSettings = {
   systemTraySetting: SystemTraySetting;
   themeSetting: ThemeType;
   customCss: string;
+  noiseTheme: NoiseThemeType;
 };
 
 export type SettingsValuesType = IPCEventsValuesType & EphemeralSettings;
