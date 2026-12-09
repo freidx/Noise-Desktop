@@ -1,0 +1,33 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.PrivatePhoneNumber__mask {
+  display: none;
+  user-select: none;
+}
+
+.noise-hide-phone-numbers .PrivatePhoneNumber:not(:hover, :focus-within) {
+  .PrivatePhoneNumber__mask {
+    display: inline;
+  }
+
+  .PrivatePhoneNumber__value {
+    display: none;
+  }
+}
+
+// The profile chip in Settings is covered by its own button, so the number
+// never gets the hover itself. Reveal it while the chip is hovered or focused.
+.noise-hide-phone-numbers
+  .Preferences__profile-chip:has(
+    .Preferences__profile-chip__button:is(:hover, :focus-visible)
+  )
+  .PrivatePhoneNumber {
+  .PrivatePhoneNumber__mask {
+    display: none;
+  }
+
+  .PrivatePhoneNumber__value {
+    display: inline;
+  }
+}

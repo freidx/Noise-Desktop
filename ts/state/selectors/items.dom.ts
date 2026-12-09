@@ -225,6 +225,13 @@ export const getReadProgress = createSelector(
     state['noise-read-progress'] ?? STORAGE_KEY_DEFAULTS['noise-read-progress']
 );
 
+export const getHidePhoneNumbers = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-hide-phone-numbers'] ??
+    STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
+);
+
 export const getNavTabsCollapsed = createSelector(
   getItems,
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false

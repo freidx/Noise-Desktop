@@ -27,6 +27,7 @@ import { ReactionSource } from '../reactions/ReactionSource.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.preload.ts';
 
 const log = createLogger('maybeNotify');
 
@@ -196,12 +197,15 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
     throw missingCaseError(args);
   }
 
-  const senderName = sender ? sender.getTitle() : i18n('icu:unknownContact');
+  // Noise: notifications can't be revealed on hover like the app can
+  const senderName = sender
+    ? hidePhoneNumberIfEnabled(sender.getTitle())
+    : i18n('icu:unknownContact');
   const senderTitle = isMessageInDirectConversation
     ? senderName
     : i18n('icu:notificationSenderInGroup', {
         sender: senderName,
-        group: conversation.getTitle(),
+        group: hidePhoneNumberIfEnabled(conversation.getTitle()),
       });
   const { url, tempPath } = await conversation.getAvatarOrIdenticon();
   const messageId = messageForNotification.id;

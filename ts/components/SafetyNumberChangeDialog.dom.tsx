@@ -18,6 +18,7 @@ import type { StoryDistributionIdString } from '../types/StoryDistributionId.std
 import { UserText } from './UserText.dom.tsx';
 import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { PrivatePhoneNumber } from './PrivatePhoneNumber.dom.tsx';
 import { SAFETY_NUMBER_VIEWER_DIALOG_BODY_MAX_HEIGHT } from './SafetyNumberViewer.dom.tsx';
 import { tw } from '@signalapp/axo/tw';
 import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
@@ -492,7 +493,7 @@ function ContactRow({
           <div className="module-SafetyNumberChangeDialog__row--subtitle">
             {shouldShowNumber && (
               <span className="module-SafetyNumberChangeDialog__rtl-span">
-                {contact.phoneNumber}
+                <PrivatePhoneNumber phoneNumber={contact.phoneNumber ?? ''} />
               </span>
             )}
             {shouldShowNumber && contact.isVerified && (

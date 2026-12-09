@@ -85,6 +85,7 @@ export default {
     i18n,
     isDisabled: false,
     isFormattingEnabled: true,
+    hidePhoneNumbers: true,
     isPollSend1to1Enabled: true,
     isShareContactEnabled: true,
     sendEditedMessage: action('sendEditedMessage'),

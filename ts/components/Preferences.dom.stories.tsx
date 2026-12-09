@@ -604,6 +604,7 @@ export default {
     zoomFactor: 1,
     customCss: '',
     hasStripTrackingParams: true,
+    hasHidePhoneNumbers: true,
 
     renderDonationsPane: ({
       contentsRef,
@@ -719,6 +720,7 @@ export default {
     onThemeChange: action('onThemeChange'),
     onCustomCssChange: action('onCustomCssChange'),
     onStripTrackingParamsChange: action('onStripTrackingParamsChange'),
+    onHidePhoneNumbersChange: action('onHidePhoneNumbersChange'),
     onToggleNavTabsCollapse: action('onToggleNavTabsCollapse'),
     onTypingIndicatorsChange: action('onTypingIndicatorsChange'),
     onUniversalExpireTimerChange: action('onUniversalExpireTimerChange'),

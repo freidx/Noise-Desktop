@@ -12,6 +12,7 @@ import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { ContactName } from './ContactName.dom.tsx';
 import { SharedGroupNames } from '../SharedGroupNames.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
+import { PrivatePhoneNumber } from '../PrivatePhoneNumber.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
 
 export type PropsType = Readonly<{
@@ -99,7 +100,9 @@ export function ContactSpoofingReviewDialogPerson({
         {conversation.phoneNumber ? (
           <div className="module-ContactSpoofingReviewDialogPerson__info__property">
             <i className="module-ContactSpoofingReviewDialogPerson__info__property__icon module-ContactSpoofingReviewDialogPerson__info__property__icon--phone" />
-            <div>{conversation.phoneNumber}</div>
+            <div>
+              <PrivatePhoneNumber phoneNumber={conversation.phoneNumber} />
+            </div>
           </div>
         ) : null}
         {isSignalConnection ? (
