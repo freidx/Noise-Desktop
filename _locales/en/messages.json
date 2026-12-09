@@ -263,6 +263,58 @@
     "messageformat": "Show phone numbers as dots until you hover over them, including chats that don't have a name.",
     "description": "Description of the setting that masks phone numbers with dots until you hover them"
   },
+  "icu:Preferences__theme--value": {
+    "messageformat": "{theme} · {mode}",
+    "description": "Value shown next to the Theme setting, for example 'Hearth · System'. {theme} is the colour theme, {mode} is System, Light or Dark"
+  },
+  "icu:ThemesPage__background": {
+    "messageformat": "Chat background",
+    "description": "Label of the switch on the Theme settings page that shows a patterned, gradient background behind chats"
+  },
+  "icu:ThemesPage__background--description": {
+    "messageformat": "Show a soft gradient with doodles in the theme's colours behind chats.",
+    "description": "Description of the chat background switch on the Theme settings page"
+  },
+  "icu:ThemesPage__theme": {
+    "messageformat": "Theme",
+    "description": "Heading above the colour theme cards on the Theme settings page"
+  },
+  "icu:ThemesPage__theme--signal": {
+    "messageformat": "Signal",
+    "description": "Name of the default colour theme, Signal's own look"
+  },
+  "icu:ThemesPage__theme--hearth": {
+    "messageformat": "Hearth",
+    "description": "Name of a warm colour theme with amber and copper tones"
+  },
+  "icu:ThemesPage__theme--tide": {
+    "messageformat": "Tide",
+    "description": "Name of a cool colour theme with deep teal tones"
+  },
+  "icu:ThemesPage__theme--moss": {
+    "messageformat": "Moss",
+    "description": "Name of a colour theme with soft sage and forest green tones"
+  },
+  "icu:ThemesPage__theme--dusk": {
+    "messageformat": "Dusk",
+    "description": "Name of a colour theme with lavender grey and muted plum tones"
+  },
+  "icu:ThemesPage__theme--rose": {
+    "messageformat": "Rose",
+    "description": "Name of a colour theme with blush and dusty rose tones"
+  },
+  "icu:ThemesPage__theme--ink": {
+    "messageformat": "Ink",
+    "description": "Name of a high-contrast colour theme: crisp white or near-black with indigo"
+  },
+  "icu:ThemesPage__theme--amoled": {
+    "messageformat": "AMOLED",
+    "description": "Name of a colour theme with pure black backgrounds in dark mode, for AMOLED screens"
+  },
+  "icu:ThemesPage__mode": {
+    "messageformat": "Mode",
+    "description": "Heading above the System, Light and Dark options on the Theme settings page"
+  },
   "icu:ReadProgress__read-by": {
     "messageformat": "Read by {name}",
     "description": "Tooltip on a profile picture under a message, showing who has read up to that message. {name} can be a list of names"

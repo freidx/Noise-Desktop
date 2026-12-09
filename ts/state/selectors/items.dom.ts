@@ -232,6 +232,13 @@ export const getHidePhoneNumbers = createSelector(
     STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
 );
 
+export const getChatBackground = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-chat-background'] ??
+    STORAGE_KEY_DEFAULTS['noise-chat-background']
+);
+
 export const getNavTabsCollapsed = createSelector(
   getItems,
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false

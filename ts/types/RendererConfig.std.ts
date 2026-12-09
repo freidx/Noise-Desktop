@@ -69,6 +69,7 @@ export const rendererConfigSchema = z.object({
   tempPath: configRequiredStringSchema,
   theme: themeSettingSchema,
   customCss: z.string().optional(),
+  noiseTheme: z.string().optional(),
   updatesUrl: configRequiredStringSchema,
   resourcesUrl: configRequiredStringSchema,
   userDataPath: configRequiredStringSchema,

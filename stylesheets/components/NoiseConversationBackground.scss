@@ -1,0 +1,111 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+
+@use 'sass:color';
+
+// Three soft colour spots over the theme's surface, and line doodles drawn in
+// the theme's text colour at low opacity so they work in light and dark.
+// The doodles for each theme are in NoiseConversationBackground.dom.tsx.
+
+@function -spot($c, $light, $dark) {
+  @return light-dark(
+    #{color.change($c, $alpha: $light)},
+    #{color.change($c, $alpha: $dark)}
+  );
+}
+
+@mixin -spots($a, $b, $c, $light: 0.26, $dark: 0.2) {
+  --noise-background-a: #{-spot($a, $light, $dark)};
+  --noise-background-b: #{-spot($b, $light, $dark)};
+  --noise-background-c: #{-spot($c, $light, $dark)};
+}
+
+body {
+  @include -spots(#2c6bed, #6f9cf7, #48b0c9);
+}
+
+body.noise-theme--hearth {
+  @include -spots(#e8a04a, #c8643c, #d98a6c);
+}
+
+body.noise-theme--tide {
+  @include -spots(#2a9d9f, #3a7bd5, #7fd1c7);
+}
+
+body.noise-theme--moss {
+  @include -spots(#5c9a5a, #a6c36f, #7d8a4a);
+}
+
+body.noise-theme--dusk {
+  @include -spots(#8e6bbf, #5a62c9, #c27bb3);
+}
+
+body.noise-theme--rose {
+  @include -spots(#e07a8f, #e8a87c, #c86b98);
+}
+
+body.noise-theme--ink {
+  @include -spots(#4f5bd5, #6b7a99, #7c5cd6);
+}
+
+// No colour spots, so the background stays pure black (or white)
+body.noise-theme--amoled {
+  --noise-background-a: transparent;
+  --noise-background-b: transparent;
+  --noise-background-c: transparent;
+}
+
+.NoiseConversationBackground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  // Physical corners on purpose: it's decoration, it doesn't need mirroring
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      var(--noise-background-a),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 35%,
+      var(--noise-background-b),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 25% 100%,
+      var(--noise-background-c),
+      transparent 55%
+    ),
+    var(--axo-color-surface-primary);
+}
+
+.NoiseConversationBackground__doodles {
+  display: block;
+  fill: none;
+  stroke: var(--axo-color-label-primary);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.09;
+
+  pattern > circle {
+    fill: var(--axo-color-label-primary);
+    stroke: none;
+  }
+}
+
+.NoiseConversationBackground__tile {
+  display: none;
+}
+
+body:not(.noise-theme) .NoiseConversationBackground__tile--signal,
+body.noise-theme--hearth .NoiseConversationBackground__tile--hearth,
+body.noise-theme--tide .NoiseConversationBackground__tile--tide,
+body.noise-theme--moss .NoiseConversationBackground__tile--moss,
+body.noise-theme--dusk .NoiseConversationBackground__tile--dusk,
+body.noise-theme--rose .NoiseConversationBackground__tile--rose,
+body.noise-theme--ink .NoiseConversationBackground__tile--ink,
+body.noise-theme--amoled .NoiseConversationBackground__tile--amoled {
+  display: inline;
+}

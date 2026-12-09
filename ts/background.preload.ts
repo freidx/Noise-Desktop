@@ -325,6 +325,7 @@ import { onConfigurationRequest } from './util/syncRequests/onConfigurationReque
 import { onKeysRequest } from './util/syncRequests/onKeysRequest.preload.ts';
 import { onBlockSyncRequest } from './util/syncRequests/onBlockSyncRequest.preload.ts';
 import { applyCustomCss } from './util/applyCustomCss.dom.ts';
+import { applyNoiseTheme } from './util/applyNoiseTheme.dom.ts';
 import { loadPlugins } from './plugins/loader.preload.ts';
 
 const { isNumber, throttle } = lodash;
@@ -362,6 +363,7 @@ async function startApp(): Promise<void> {
     document.body.classList.add('dark-theme');
   }
   applyCustomCss(window.SignalContext.config.customCss ?? '');
+  applyNoiseTheme(window.SignalContext.config.noiseTheme);
 
   const idleDetector = new IdleDetector();
 

@@ -95,6 +95,7 @@ export type StorageAccessType = {
   'noise-hide-phone-numbers': boolean;
   'noise-call-buttons-in-menu': boolean;
   'noise-read-progress': boolean;
+  'noise-chat-background': boolean;
   'noise-autoplay-voice-notes': boolean;
   'noise-local-backup-interval-days': number;
   'noise-local-backups-to-keep': number;
@@ -399,6 +400,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'navTabsCollapsed',
   'noise-call-buttons-in-menu',
   'noise-read-progress',
+  'noise-chat-background',
   'noise-hide-phone-numbers',
   'noise-autoplay-voice-notes',
   'noise-enabled-plugins',
@@ -688,6 +690,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'noise-hide-phone-numbers': true,
   'noise-call-buttons-in-menu': false,
   'noise-read-progress': false,
+  'noise-chat-background': true,
   'noise-autoplay-voice-notes': false,
   'noise-local-backup-interval-days': 0,
   'noise-local-backups-to-keep': 2,

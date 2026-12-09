@@ -52,6 +52,9 @@ import {
 import { renderClearingDataView } from '../../shims/renderClearingDataView.preload.tsx';
 import OS from '../../util/os/osPreload.dom.ts';
 import { applyCustomCss } from '../../util/applyCustomCss.dom.ts';
+import { applyNoiseTheme } from '../../util/applyNoiseTheme.dom.ts';
+import { DEFAULT_NOISE_THEME } from '../../types/NoiseTheme.std.ts';
+import type { NoiseThemeType } from '../../types/NoiseTheme.std.ts';
 import { SmartAppLockPage } from './AppLockPage.preload.tsx';
 import { SmartProxyPage } from './ProxyPage.preload.tsx';
 import { SmartPluginsPage } from './PluginsPage.preload.tsx';
@@ -474,6 +477,8 @@ export function SmartPreferences(): JSX.Element | null {
   const [hasSpellCheck, setSpellCheck] = useState<boolean>();
   const [themeSetting, setThemeSetting] = useState<ThemeType>();
   const [customCss, setCustomCss] = useState<string>('');
+  const [noiseTheme, setNoiseTheme] =
+    useState<NoiseThemeType>(DEFAULT_NOISE_THEME);
 
   useEffect(() => {
     let canceled = false;
@@ -537,6 +542,15 @@ export function SmartPreferences(): JSX.Element | null {
     };
     drop(loadCustomCss());
 
+    const loadNoiseTheme = async () => {
+      const value = await window.Events.getNoiseTheme();
+      if (canceled) {
+        return;
+      }
+      setNoiseTheme(value);
+    };
+    drop(loadNoiseTheme());
+
     return () => {
       canceled = true;
     };
@@ -595,6 +609,11 @@ export function SmartPreferences(): JSX.Element | null {
     setCustomCss(value);
     applyCustomCss(value);
     saveCustomCss(value);
+  };
+  const onNoiseThemeChange = (value: NoiseThemeType) => {
+    setNoiseTheme(value);
+    applyNoiseTheme(value);
+    drop(window.Events.setNoiseTheme(value));
   };
 
   // Async IPC for electron configuration, all can be modified
@@ -970,6 +989,10 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-read-progress',
     STORAGE_KEY_DEFAULTS['noise-read-progress']
   );
+  const [hasChatBackground, onChatBackgroundChange] = createItemsAccess(
+    'noise-chat-background',
+    STORAGE_KEY_DEFAULTS['noise-chat-background']
+  );
   const [hasAutoplayVoiceNotes, onAutoplayVoiceNotesChange] = createItemsAccess(
     'noise-autoplay-voice-notes',
     STORAGE_KEY_DEFAULTS['noise-autoplay-voice-notes']
@@ -1200,6 +1223,7 @@ export function SmartPreferences(): JSX.Element | null {
         hasSvrPin={hasSvrPin}
         hasCallButtonsInMenu={hasCallButtonsInMenu}
         hasReadProgress={hasReadProgress}
+        hasChatBackground={hasChatBackground}
         hasAutoplayVoiceNotes={hasAutoplayVoiceNotes}
         hasTextFormatting={hasTextFormatting}
         hasTypingIndicators={hasTypingIndicators}
@@ -1286,10 +1310,12 @@ export function SmartPreferences(): JSX.Element | null {
         onSpellCheckChange={onSpellCheckChange}
         onCallButtonsInMenuChange={onCallButtonsInMenuChange}
         onReadProgressChange={onReadProgressChange}
+        onChatBackgroundChange={onChatBackgroundChange}
         onAutoplayVoiceNotesChange={onAutoplayVoiceNotesChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}
+        onNoiseThemeChange={onNoiseThemeChange}
         onStripTrackingParamsChange={onStripTrackingParamsChange}
         onHidePhoneNumbersChange={onHidePhoneNumbersChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
@@ -1350,6 +1376,7 @@ export function SmartPreferences(): JSX.Element | null {
         theme={theme}
         themeSetting={themeSetting}
         customCss={customCss}
+        noiseTheme={noiseTheme}
         hasStripTrackingParams={hasStripTrackingParams}
         hasHidePhoneNumbers={hasHidePhoneNumbers}
         universalExpireTimer={universalExpireTimer}

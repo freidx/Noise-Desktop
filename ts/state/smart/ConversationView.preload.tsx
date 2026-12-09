@@ -13,6 +13,7 @@ import { getActivePanel, getIsPanelAnimating } from '../selectors/nav.std.ts';
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { isShowingAnyModal } from '../selectors/globalModals.std.ts';
+import { getChatBackground } from '../selectors/items.dom.ts';
 
 function renderCompositionArea(conversationId: string) {
   return <SmartCompositionArea id={conversationId} />;
@@ -44,6 +45,7 @@ export const SmartConversationView = memo(function SmartConversationView(
   const { processAttachments } = useComposerActions();
 
   const hasOpenModal = useSelector(isShowingAnyModal);
+  const hasChatBackground = useSelector(getChatBackground);
   const activePanel = useSelector(getActivePanel);
   const isPanelAnimating = useSelector(getIsPanelAnimating);
   const shouldHideConversationView = activePanel && !isPanelAnimating;
@@ -55,6 +57,7 @@ export const SmartConversationView = memo(function SmartConversationView(
   return (
     <ConversationView
       conversationId={props.selectedConversationId}
+      hasChatBackground={hasChatBackground}
       hasOpenModal={hasOpenModal}
       hasOpenPanel={activePanel != null}
       isSelectMode={isSelectMode}
