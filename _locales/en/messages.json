@@ -231,6 +231,14 @@
     "messageformat": "Strip parameters like utm_source and fbclid from links before sending them.",
     "description": "Description of the setting that strips tracking parameters from links"
   },
+  "icu:Preferences__random-file-names--title": {
+    "messageformat": "Send files with random names",
+    "description": "Label of the setting that replaces the names of sent files with a random ID"
+  },
+  "icu:Preferences__random-file-names--description": {
+    "messageformat": "Replace file names with a random ID before sending, keeping the extension. Names often include dates, places or device names.",
+    "description": "Description of the setting that replaces the names of sent files with a random ID"
+  },
   "icu:Preferences__call-buttons-in-menu--title": {
     "messageformat": "Move call buttons to menu",
     "description": "Label of the setting that moves the voice and video call buttons from the chat header into its menu"
