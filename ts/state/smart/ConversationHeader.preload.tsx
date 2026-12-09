@@ -58,6 +58,11 @@ import { SmartMiniPlayer } from './MiniPlayer.preload.tsx';
 import { SmartPinnedMessagesBar } from './PinnedMessagesBar.preload.tsx';
 import { getContactSpoofingWarningSelector } from '../selectors/timeline.preload.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
+import {
+  exportChatToChosenFolder,
+  isChatExportPasswordRequired,
+} from '../../services/chatExport.preload.ts';
+import type { ChatExportHandler } from '../../components/conversation/ChatExportDialog.dom.tsx';
 
 function renderCollidingAvatars(
   props: SmartCollidingAvatarsProps
@@ -256,6 +261,25 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
     setPinned(conversation.id, false);
   }, [setPinned, conversation.id]);
 
+  const onConversationExport = useCallback<ChatExportHandler>(
+    async (options, password, abortSignal, onProgress) => {
+      const result = await exportChatToChosenFolder(
+        conversation.id,
+        options,
+        password,
+        abortSignal,
+        onProgress
+      );
+      if (result.type !== 'denied') {
+        return result.type;
+      }
+      return !result.result.ok && result.result.error === 'rate-limited'
+        ? 'rate-limited'
+        : 'wrong-password';
+    },
+    [conversation.id]
+  );
+
   const onOutgoingAudioCall = useCallback(() => {
     void onOutgoingAudioCallInConversation(conversation.id);
   }, [onOutgoingAudioCallInConversation, conversation.id]);
@@ -329,6 +353,8 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
       onConversationPin={onConversationPin}
       onConversationReportSpam={onConversationReportSpam}
       onConversationUnarchive={onConversationUnarchive}
+      onConversationExport={onConversationExport}
+      getIsChatExportPasswordRequired={isChatExportPasswordRequired}
       onConversationUnpin={onConversationUnpin}
       onOutgoingAudioCall={onOutgoingAudioCall}
       onOutgoingVideoCall={onOutgoingVideoCall}
