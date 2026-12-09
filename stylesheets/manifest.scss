@@ -162,3 +162,6 @@ $is-storybook: false !default;
 @use 'components/UsernameLinkEditor.scss';
 @use 'components/UsernameMegaphone.scss';
 @use 'components/WhatsNew.scss';
+// Noise themes go last so their accent fixes win over the legacy blue
+@use 'components/NoiseThemes.scss';
+@use 'components/NoiseConversationBackground.scss';

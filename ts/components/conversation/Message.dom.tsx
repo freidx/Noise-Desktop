@@ -86,6 +86,7 @@ import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
 import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
 import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
+import { DEFAULT_BUBBLE_COLOR } from '../../types/ChatStyle.std.ts';
 import { createRefMerger } from '../../util/refMerger.std.ts';
 import { getBubbleColorRenderDataBackground } from '../../util/getCustomColorStyle.std.ts';
 import { DAY, HOUR, MINUTE, SECOND } from '../../util/durations/index.std.ts';
@@ -3331,9 +3332,14 @@ export class Message extends PureComponent<Props, State> {
       !(attachmentDroppedDueToSize && !text) &&
       direction === 'outgoing'
     ) {
+      const background = getBubbleColorRenderDataBackground(bubbleColor);
       Object.assign(containerStyles, {
+        // Noise: Signal's default colour gives way to the theme's, if any
         '--module-message__container-bg':
-          getBubbleColorRenderDataBackground(bubbleColor),
+          bubbleColor.bubbleColorPreset ===
+          DEFAULT_BUBBLE_COLOR.bubbleColorPreset
+            ? `var(--noise-theme-outgoing, ${background})`
+            : background,
       });
     }
 

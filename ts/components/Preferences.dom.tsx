@@ -16,6 +16,12 @@ import type { RowType } from '@signalapp/sqlcipher';
 import type { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
 import { ChatColorPicker } from './ChatColorPicker.dom.tsx';
 import { CustomCssPage } from './CustomCssPage.dom.tsx';
+import {
+  getNoiseThemeLabel,
+  getThemeSettingLabel,
+  ThemesPage,
+} from './ThemesPage.dom.tsx';
+import type { NoiseThemeType } from '../types/NoiseTheme.std.ts';
 import { WidthBreakpoint } from './_util.std.ts';
 import { DisappearingTimeDialog } from './DisappearingTimeDialog.dom.tsx';
 import { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.std.ts';
@@ -186,6 +192,7 @@ export type PropsDataType = {
   hasSvrPin: boolean;
   hasCallButtonsInMenu: boolean;
   hasReadProgress: boolean;
+  hasChatBackground: boolean;
   hasAutoplayVoiceNotes: boolean;
   hasTextFormatting: boolean;
   hasTypingIndicators: boolean;
@@ -200,6 +207,7 @@ export type PropsDataType = {
   sentMediaQualitySetting: SentMediaQualitySettingType;
   themeSetting: ThemeSettingType | undefined;
   customCss: string;
+  noiseTheme: NoiseThemeType;
   universalExpireTimer: DurationInSeconds;
   unreadCountBadgeType: UnreadCountBadgeType;
   whoCanFindMe: PhoneNumberDiscoverability;
@@ -399,10 +407,12 @@ type PropsFunctionType = {
   onSpellCheckChange: CheckboxChangeHandlerType;
   onCallButtonsInMenuChange: CheckboxChangeHandlerType;
   onReadProgressChange: CheckboxChangeHandlerType;
+  onChatBackgroundChange: CheckboxChangeHandlerType;
   onAutoplayVoiceNotesChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
   onThemeChange: SelectChangeHandlerType<ThemeType>;
   onCustomCssChange: (value: string) => void;
+  onNoiseThemeChange: (value: NoiseThemeType) => void;
   onToggleNavTabsCollapse: (navTabsCollapsed: boolean) => void;
   onTypingIndicatorsChange: CheckboxChangeHandlerType;
   onUniversalExpireTimerChange: SelectChangeHandlerType<number>;
@@ -540,6 +550,7 @@ export function Preferences({
   hasSvrPin,
   hasCallButtonsInMenu,
   hasReadProgress,
+  hasChatBackground,
   hasAutoplayVoiceNotes,
   hasTextFormatting,
   hasTypingIndicators,
@@ -619,10 +630,12 @@ export function Preferences({
   onSpellCheckChange,
   onCallButtonsInMenuChange,
   onReadProgressChange,
+  onChatBackgroundChange,
   onAutoplayVoiceNotesChange,
   onTextFormattingChange,
   onThemeChange,
   onCustomCssChange,
+  onNoiseThemeChange,
   onToggleNavTabsCollapse,
   onTypingIndicatorsChange,
   onUniversalExpireTimerChange,
@@ -676,6 +689,7 @@ export function Preferences({
   theme,
   themeSetting,
   customCss,
+  noiseTheme,
   universalExpireTimer,
   unreadCountBadgeType,
   validateBackup,
@@ -1221,29 +1235,18 @@ export function Preferences({
               onClose={handleCloseLanguageDialog}
             />
           )}
-          <AxoSelectItem.Root
+          {/* Noise: theme and light/dark mode share one page */}
+          <AxoClickableItem.Root
             symbol="contrast"
             label={i18n('icu:Preferences--theme')}
-            disabled={themeSetting === undefined}
-            value={themeSetting ?? 'system'}
-            placeholder=""
-            onValueChange={value => {
-              onThemeChange(value as ThemeType);
+            arrow="next"
+            value={i18n('icu:Preferences__theme--value', {
+              theme: getNoiseThemeLabel(i18n, noiseTheme),
+              mode: getThemeSettingLabel(i18n, themeSetting ?? 'system'),
+            })}
+            onClick={() => {
+              setSettingsLocation({ page: SettingsPage.Themes });
             }}
-            options={[
-              {
-                label: i18n('icu:themeSystem'),
-                value: 'system',
-              },
-              {
-                label: i18n('icu:themeLight'),
-                value: 'light',
-              },
-              {
-                label: i18n('icu:themeDark'),
-                value: 'dark',
-              },
-            ]}
           />
           <AxoClickableItem.Root
             symbol="pencil"
@@ -2204,6 +2207,36 @@ export function Preferences({
         title={i18n('icu:ChatColorPicker__menu-title')}
       />
     );
+  } else if (settingsLocation.page === SettingsPage.Themes) {
+    const backButton = (
+      <button
+        aria-label={i18n('icu:goBack')}
+        className="Preferences__back-icon"
+        onClick={() => setSettingsLocation({ page: SettingsPage.Appearance })}
+        type="button"
+      />
+    );
+    const pageContents = (
+      <ThemesPage
+        i18n={i18n}
+        noiseTheme={noiseTheme}
+        onNoiseThemeChange={onNoiseThemeChange}
+        hasChatBackground={hasChatBackground}
+        onChatBackgroundChange={onChatBackgroundChange}
+        themeSetting={themeSetting}
+        onThemeChange={value => {
+          onThemeChange(value as ThemeType);
+        }}
+      />
+    );
+    content = (
+      <PreferencesContent
+        backButton={backButton}
+        contents={pageContents}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:Preferences--theme')}
+      />
+    );
   } else if (settingsLocation.page === SettingsPage.CustomCSS) {
     const backButton = (
       <button
@@ -2856,7 +2889,8 @@ export function Preferences({
                 current={
                   settingsLocation.page === SettingsPage.Appearance ||
                   settingsLocation.page === SettingsPage.ChatColor ||
-                  settingsLocation.page === SettingsPage.CustomCSS
+                  settingsLocation.page === SettingsPage.CustomCSS ||
+                  settingsLocation.page === SettingsPage.Themes
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Appearance })

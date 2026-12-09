@@ -34,6 +34,8 @@ import type {
   ThemeType,
 } from './preload.preload.ts';
 import { SystemTraySetting } from '../types/SystemTraySetting.std.ts';
+import { parseNoiseTheme } from '../types/NoiseTheme.std.ts';
+import type { NoiseThemeType } from '../types/NoiseTheme.std.ts';
 import { putStickers } from '../textsecure/WebAPI.preload.ts';
 import type { PDFWindowPropsType } from '../windows/pdf/types.std.ts';
 import OS from './os/osPreload.preload.ts';
@@ -98,6 +100,7 @@ type ValuesWithGetters = Omit<
   | 'systemTraySetting'
   | 'themeSetting'
   | 'customCss'
+  | 'noiseTheme'
   | 'zoomFactor'
 >;
 
@@ -135,6 +138,7 @@ export type IPCEventsGettersType = {
   getSystemTraySetting: () => Promise<SystemTraySetting>;
   getThemeSetting: () => Promise<ThemeType>;
   getCustomCss: () => Promise<string>;
+  getNoiseTheme: () => Promise<NoiseThemeType>;
   getZoomFactor: () => Promise<ZoomFactorType>;
   // Events
   onZoomFactorChange: (callback: ZoomFactorChangeCallback) => void;
@@ -262,6 +266,12 @@ export function createIPCEvents(
     },
     setCustomCss: async (value: string) => {
       await setEphemeralSetting('customCss', value);
+    },
+    getNoiseTheme: async () => {
+      return parseNoiseTheme(await getEphemeralSetting('noiseTheme'));
+    },
+    setNoiseTheme: async (value: NoiseThemeType) => {
+      await setEphemeralSetting('noiseTheme', value);
     },
 
     // From IPCEventsCallbacksType

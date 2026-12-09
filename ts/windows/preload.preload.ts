@@ -11,3 +11,4 @@ installEphemeralSetting('spellCheck');
 installEphemeralSetting('systemTraySetting');
 installEphemeralSetting('themeSetting');
 installEphemeralSetting('customCss');
+installEphemeralSetting('noiseTheme');

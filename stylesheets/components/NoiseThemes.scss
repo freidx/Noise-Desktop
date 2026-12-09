@@ -1,0 +1,680 @@
+// Copyright 2026 freidx
+// SPDX-License-Identifier: AGPL-3.0-only
+
+@use 'sass:color';
+@use 'sass:map';
+@use '../variables';
+
+// Noise themes recolour Axo's tokens on <body>. Every value is a
+// light-dark() pair, so the System/Light/Dark setting keeps working and each
+// theme has a light and a dark variant. Text on accent fills and outgoing
+// bubbles stays white and is kept at 4.5:1 or better.
+//
+// --noise-theme-outgoing is picked up by messages that use Signal's default
+// chat colour (Message.dom.tsx, SampleMessageBubbles.dom.tsx); chat colours
+// you pick yourself still win.
+
+@function -alpha($c, $alpha) {
+  @return color.change($c, $alpha: $alpha);
+}
+
+@function -pressed($c, $towards) {
+  @return color.mix($towards, $c, 8%);
+}
+
+// $t:
+//   ink-*: text colour, used with Signal's label opacities
+//   fill-*: tint of the neutral fills, line-*: tint of the borders
+//   light, dark: surfaces
+//   accent: links, buttons, bubbles and selection
+@mixin -noise-theme($t) {
+  $l: map.get($t, light);
+  $d: map.get($t, dark);
+  $a: map.get($t, accent);
+  $ink-l: map.get($t, ink-light);
+  $ink-d: map.get($t, ink-dark);
+  $fill-l: map.get($t, fill-light);
+  $fill-d: map.get($t, fill-dark);
+  $line-l: map.get($t, line-light);
+  $line-d: map.get($t, line-dark);
+
+  --axo-color-brand-primary: #{map.get($a, brand)};
+
+  --axo-color-label-primary: light-dark(
+    #{-alpha($ink-l, 0.9)},
+    #{-alpha($ink-d, 0.9)}
+  );
+  --axo-color-label-secondary: light-dark(
+    #{-alpha($ink-l, 0.62)},
+    #{-alpha($ink-d, 0.62)}
+  );
+  --axo-color-label-placeholder: light-dark(
+    #{-alpha($ink-l, 0.38)},
+    #{-alpha($ink-d, 0.36)}
+  );
+  --axo-color-label-disabled: light-dark(
+    #{-alpha($ink-l, 0.26)},
+    #{-alpha($ink-d, 0.25)}
+  );
+  --axo-color-label-accent: light-dark(
+    #{map.get($a, label-light)},
+    #{map.get($a, label-dark)}
+  );
+  --axo-color-label-accent-disabled: light-dark(
+    #{-alpha(map.get($a, label-light), 0.25)},
+    #{-alpha(map.get($a, label-dark), 0.25)}
+  );
+
+  --axo-color-surface-primary: light-dark(
+    #{map.get($l, primary)},
+    #{map.get($d, primary)}
+  );
+  --axo-color-surface-secondary: light-dark(
+    #{map.get($l, secondary)},
+    #{map.get($d, secondary)}
+  );
+  --axo-color-surface-tertiary: light-dark(
+    #{map.get($l, tertiary)},
+    #{map.get($d, tertiary)}
+  );
+  --axo-color-surface-quaternary: light-dark(
+    #{map.get($l, quaternary)},
+    #{map.get($d, quaternary)}
+  );
+  --axo-color-surface-card: light-dark(
+    #{map.get($l, card)},
+    #{-alpha($fill-d, 0.08)}
+  );
+  --axo-color-surface-message-incoming: light-dark(
+    #{map.get($l, incoming)},
+    #{map.get($d, incoming)}
+  );
+  --axo-color-surface-message-outgoing: light-dark(
+    #{map.get($a, outgoing-light)},
+    #{map.get($a, outgoing-dark)}
+  );
+  --noise-theme-outgoing: light-dark(
+    #{map.get($a, outgoing-light)},
+    #{map.get($a, outgoing-dark)}
+  );
+
+  --axo-color-material-primary: light-dark(
+    #{-alpha(map.get($l, primary), 0.9)},
+    #{-alpha(map.get($d, primary), 0.9)}
+  );
+  --axo-color-material-secondary: light-dark(
+    #{-alpha(map.get($l, secondary), 0.9)},
+    #{-alpha(map.get($d, secondary), 0.9)}
+  );
+  --axo-color-material-tertiary: light-dark(
+    #{-alpha(map.get($l, tertiary), 0.9)},
+    #{-alpha(map.get($d, tertiary), 0.9)}
+  );
+  --axo-color-material-tertiary-pressed: light-dark(
+    #{-alpha(color.mix(map.get($l, tertiary), map.get($l, quaternary)), 0.9)},
+    #{-alpha(color.mix(map.get($d, tertiary), map.get($d, quaternary)), 0.9)}
+  );
+  --axo-color-material-quaternary: light-dark(
+    #{-alpha(map.get($l, quaternary), 0.9)},
+    #{-alpha(map.get($d, quaternary), 0.9)}
+  );
+  --axo-color-material-quaternary-pressed: light-dark(
+    #{-alpha(-pressed(map.get($l, quaternary), $ink-l), 0.9)},
+    #{-alpha(-pressed(map.get($d, quaternary), $ink-d), 0.9)}
+  );
+  --axo-color-material-dialog: light-dark(
+    #{-alpha(map.get($l, dialog), 0.92)},
+    #{-alpha(map.get($d, dialog), 0.92)}
+  );
+
+  --axo-color-fill-primary: light-dark(
+    #{-alpha($fill-l, 0.08)},
+    #{-alpha($fill-d, 0.11)}
+  );
+  --axo-color-fill-primary-pressed: light-dark(
+    #{-alpha($fill-l, 0.12)},
+    #{-alpha($fill-d, 0.15)}
+  );
+  --axo-color-fill-secondary: light-dark(
+    #{-alpha($fill-l, 0.16)},
+    #{-alpha($fill-d, 0.19)}
+  );
+  --axo-color-fill-secondary-pressed: light-dark(
+    #{-alpha($fill-l, 0.2)},
+    #{-alpha($fill-d, 0.23)}
+  );
+  --axo-color-fill-tertiary: light-dark(
+    #{-alpha($fill-l, 0.24)},
+    #{-alpha($fill-d, 0.27)}
+  );
+  --axo-color-fill-tertiary-pressed: light-dark(
+    #{-alpha($fill-l, 0.28)},
+    #{-alpha($fill-d, 0.31)}
+  );
+  --axo-color-fill-control: light-dark(
+    #{map.get($l, card)},
+    #{-alpha($fill-d, 0.11)}
+  );
+  --axo-color-fill-control-pressed: light-dark(
+    #{color.mix(map.get($l, card), map.get($l, secondary))},
+    #{-alpha($fill-d, 0.15)}
+  );
+  --axo-color-fill-accent: light-dark(
+    #{map.get($a, fill-light)},
+    #{map.get($a, fill-dark)}
+  );
+  --axo-color-fill-accent-pressed: light-dark(
+    #{-pressed(map.get($a, fill-light), #000)},
+    #{-pressed(map.get($a, fill-dark), #fff)}
+  );
+  --axo-color-fill-accent-bright: #{map.get($a, bright)};
+  --axo-color-fill-accent-bright-pressed: #{-pressed(map.get($a, bright), #000)};
+  --axo-color-fill-accent-tint: light-dark(
+    #{-alpha(map.get($a, fill-light), 0.09)},
+    #{-alpha(map.get($a, label-dark), 0.13)}
+  );
+  --axo-color-fill-accent-tint-pressed: light-dark(
+    #{-alpha(map.get($a, fill-light), 0.13)},
+    #{-alpha(map.get($a, label-dark), 0.17)}
+  );
+
+  --axo-color-border-primary: light-dark(
+    #{-alpha($line-l, 0.07)},
+    #{-alpha($line-d, 0.07)}
+  );
+  --axo-color-border-secondary: light-dark(
+    #{-alpha($line-l, 0.13)},
+    #{-alpha($line-d, 0.13)}
+  );
+  --axo-color-border-tertiary: light-dark(
+    #{-alpha($line-l, 0.25)},
+    #{-alpha($line-d, 0.24)}
+  );
+  --axo-color-border-selected: light-dark(
+    #{map.get($a, selected-light)},
+    #{map.get($a, selected-dark)}
+  );
+  --axo-color-border-focused-outer: light-dark(
+    #{map.get($a, focus-light)},
+    #{map.get($a, focus-dark)}
+  );
+
+  --axo-color-legacy-conversation-header-bg: light-dark(
+    #{map.get($l, header)},
+    #{map.get($d, header)}
+  );
+  --axo-color-legacy-signal-conversation-bg: light-dark(
+    #{map.get($l, signal-bg)},
+    #{map.get($d, signal-bg)}
+  );
+  --axo-color-legacy-official-chat-badge-bg: light-dark(
+    #{-alpha(map.get($a, fill-light), 0.12)},
+    #{-alpha(map.get($a, label-dark), 0.2)}
+  );
+  --axo-color-legacy-official-chat-badge-text: light-dark(
+    #{map.get($a, label-light)},
+    #{color.mix(#fff, map.get($a, label-dark), 40%)}
+  );
+  --axo-color-legacy-signal-chat-message-bg: light-dark(
+    #{map.get($l, signal-message)},
+    #{map.get($d, signal-message)}
+  );
+}
+
+// Warm paper and charcoal, copper and amber
+$hearth: (
+  ink-light: #20150a,
+  ink-dark: #fff3e4,
+  fill-light: #8f6c48,
+  fill-dark: #d6b088,
+  line-light: #402810,
+  line-dark: #ffe8cc,
+  light: (
+    primary: #fbf8f3,
+    secondary: #f4eee5,
+    tertiary: #ede5d9,
+    quaternary: #e3d8c8,
+    card: #fffdf9,
+    incoming: #efe6d9,
+    header: #fffcf7,
+    dialog: #fdfaf5,
+    signal-bg: #fbf1e4,
+    signal-message: #a8805a,
+  ),
+  dark: (
+    primary: #16130f,
+    secondary: #1c1814,
+    tertiary: #25201a,
+    quaternary: #312a22,
+    incoming: #29231d,
+    header: #14110e,
+    dialog: #2e2720,
+    signal-bg: #2e261d,
+    signal-message: #5c4632,
+  ),
+  accent: (
+    brand: #d9792b,
+    label-light: #9a4710,
+    label-dark: #f2b35e,
+    fill-light: #b5561b,
+    fill-dark: #b85d1c,
+    outgoing-light: #b5561b,
+    outgoing-dark: #9c4a17,
+    bright: #f3c48f,
+    selected-light: #b5561b,
+    selected-dark: #f2c48a,
+    focus-light: #9a7b5c,
+    focus-dark: #d8bfa3,
+  ),
+);
+
+// Cool slate, deep teal
+$tide: (
+  ink-light: #0a1a21,
+  ink-dark: #ecf7fa,
+  fill-light: #466e80,
+  fill-dark: #8cb8cc,
+  line-light: #0a2834,
+  line-dark: #d6eef7,
+  light: (
+    primary: #f6f9fa,
+    secondary: #edf3f5,
+    tertiary: #e4ecef,
+    quaternary: #d6e2e7,
+    card: #fbfdfe,
+    incoming: #e2ebee,
+    header: #fbfdfe,
+    dialog: #fafcfd,
+    signal-bg: #e9f4f6,
+    signal-message: #5d8996,
+  ),
+  dark: (
+    primary: #0f1519,
+    secondary: #131b20,
+    tertiary: #1a242b,
+    quaternary: #233039,
+    incoming: #1b262d,
+    header: #0d1316,
+    dialog: #212d35,
+    signal-bg: #1b2b32,
+    signal-message: #2f4a54,
+  ),
+  accent: (
+    brand: #1d8a9a,
+    label-light: #0c6270,
+    label-dark: #7cd3df,
+    fill-light: #11707e,
+    fill-dark: #1d7f8e,
+    outgoing-light: #11707e,
+    outgoing-dark: #136f7d,
+    bright: #a6e1ea,
+    selected-light: #11707e,
+    selected-dark: #9fe0ea,
+    focus-light: #5f8794,
+    focus-dark: #b4d4de,
+  ),
+);
+
+// Sage and lichen, forest green
+$moss: (
+  ink-light: #141f12,
+  ink-dark: #ecf5e8,
+  fill-light: #546e4c,
+  fill-dark: #a0c496,
+  line-light: #1e3218,
+  line-dark: #e0f0d8,
+  light: (
+    primary: #f7f9f4,
+    secondary: #eff3ea,
+    tertiary: #e6ece0,
+    quaternary: #d9e1d1,
+    card: #fcfdfa,
+    incoming: #e5ebdf,
+    header: #fcfdfa,
+    dialog: #fafcf8,
+    signal-bg: #eaf2e4,
+    signal-message: #6f8a66,
+  ),
+  dark: (
+    primary: #121612,
+    secondary: #171c17,
+    tertiary: #1f261f,
+    quaternary: #29322a,
+    incoming: #222a22,
+    header: #101410,
+    dialog: #253025,
+    signal-bg: #1f2b1f,
+    signal-message: #3b4d38,
+  ),
+  accent: (
+    brand: #4f8a59,
+    label-light: #2f5d37,
+    label-dark: #9fd3a4,
+    fill-light: #3d6b45,
+    fill-dark: #447a4e,
+    outgoing-light: #3d6b45,
+    outgoing-dark: #3a6b44,
+    bright: #b9e2bd,
+    selected-light: #3d6b45,
+    selected-dark: #b6e3ba,
+    focus-light: #6f8a66,
+    focus-dark: #bcd6b5,
+  ),
+);
+
+// Lavender grey, muted plum
+$dusk: (
+  ink-light: #1c1224,
+  ink-dark: #f5ecfa,
+  fill-light: #6e5882,
+  fill-dark: #bea5d6,
+  line-light: #2a1838,
+  line-dark: #f0e0fa,
+  light: (
+    primary: #f9f7fb,
+    secondary: #f2eef6,
+    tertiary: #eae4f0,
+    quaternary: #ddd5e6,
+    card: #fdfcfe,
+    incoming: #e9e3f0,
+    header: #fdfcfe,
+    dialog: #fbfafd,
+    signal-bg: #f1eaf7,
+    signal-message: #8a76a0,
+  ),
+  dark: (
+    primary: #151219,
+    secondary: #1a1620,
+    tertiary: #221d2a,
+    quaternary: #2c2636,
+    incoming: #241f2d,
+    header: #131017,
+    dialog: #2a2433,
+    signal-bg: #2a2235,
+    signal-message: #4a3d5a,
+  ),
+  accent: (
+    brand: #8a5aa0,
+    label-light: #6a3b7c,
+    label-dark: #d2b0e3,
+    fill-light: #7a4a8c,
+    fill-dark: #7d4f93,
+    outgoing-light: #7a4a8c,
+    outgoing-dark: #6c4380,
+    bright: #dcc3ea,
+    selected-light: #7a4a8c,
+    selected-dark: #dcc3ea,
+    focus-light: #86739a,
+    focus-dark: #cbb9dc,
+  ),
+);
+
+// Blush and clay, dusty rose
+$rose: (
+  ink-light: #241014,
+  ink-dark: #fcecee,
+  fill-light: #8c5a62,
+  fill-dark: #dcaab2,
+  line-light: #3a1820,
+  line-dark: #fae0e4,
+  light: (
+    primary: #fcf7f7,
+    secondary: #f6eeee,
+    tertiary: #efe4e5,
+    quaternary: #e5d6d8,
+    card: #fffbfb,
+    incoming: #f0e4e5,
+    header: #fffbfb,
+    dialog: #fefafa,
+    signal-bg: #f8ebed,
+    signal-message: #a07a80,
+  ),
+  dark: (
+    primary: #181213,
+    secondary: #1e1718,
+    tertiary: #271e20,
+    quaternary: #32272a,
+    incoming: #2a2023,
+    header: #151011,
+    dialog: #2f2528,
+    signal-bg: #2f2226,
+    signal-message: #5a4045,
+  ),
+  accent: (
+    brand: #b9566b,
+    label-light: #94384c,
+    label-dark: #f0a9b7,
+    fill-light: #a6455a,
+    fill-dark: #a34a5d,
+    outgoing-light: #a6455a,
+    outgoing-dark: #8f3e50,
+    bright: #f3c3cc,
+    selected-light: #a6455a,
+    selected-dark: #f3c3cc,
+    focus-light: #9c7a80,
+    focus-dark: #e0bcc2,
+  ),
+);
+
+// Crisp white and near-black, indigo
+$ink: (
+  ink-light: #0a0c14,
+  ink-dark: #eef0fa,
+  fill-light: #5a6078,
+  fill-dark: #a0a8c8,
+  line-light: #141a30,
+  line-dark: #e0e4f8,
+  light: (
+    primary: #ffffff,
+    secondary: #f6f7f9,
+    tertiary: #eef0f4,
+    quaternary: #e2e5eb,
+    card: #ffffff,
+    incoming: #eceef3,
+    header: #ffffff,
+    dialog: #ffffff,
+    signal-bg: #eef0fb,
+    signal-message: #7a80a0,
+  ),
+  dark: (
+    primary: #0b0c0f,
+    secondary: #101116,
+    tertiary: #171920,
+    quaternary: #20232c,
+    incoming: #1a1c24,
+    header: #08090b,
+    dialog: #1e212a,
+    signal-bg: #191c2a,
+    signal-message: #353a55,
+  ),
+  accent: (
+    brand: #4b58d6,
+    label-light: #2f3aa6,
+    label-dark: #a9b4ff,
+    fill-light: #3a46b8,
+    fill-dark: #4b58d6,
+    outgoing-light: #3a46b8,
+    outgoing-dark: #3a46b8,
+    bright: #c3caff,
+    selected-light: #3a46b8,
+    selected-dark: #c3caff,
+    focus-light: #7a80a0,
+    focus-dark: #bfc5e6,
+  ),
+);
+
+// Signal's look on pure black (pure white in light mode), with slightly
+// stronger borders so panels stay apart on black
+$amoled: (
+  ink-light: #000000,
+  ink-dark: #ffffff,
+  fill-light: #7d7d7d,
+  fill-dark: #969696,
+  line-light: #000000,
+  line-dark: #ffffff,
+  light: (
+    primary: #ffffff,
+    secondary: #ffffff,
+    tertiary: #f5f5f5,
+    quaternary: #ebebeb,
+    card: #ffffff,
+    incoming: #ededed,
+    header: #ffffff,
+    dialog: #ffffff,
+    signal-bg: #f6f7ff,
+    signal-message: #8889b4,
+  ),
+  dark: (
+    primary: #000000,
+    secondary: #000000,
+    tertiary: #0d0d0d,
+    quaternary: #1a1a1a,
+    incoming: #1c1c1c,
+    header: #000000,
+    dialog: #141414,
+    signal-bg: #0e0f1a,
+    signal-message: #2a2b40,
+  ),
+  accent: (
+    brand: #3b45fd,
+    label-light: #030ffc,
+    label-dark: #99a1ff,
+    fill-light: #4655ff,
+    fill-dark: #5563ff,
+    outgoing-light: #2c6bed,
+    outgoing-dark: #2c6bed,
+    bright: #b2b9ff,
+    selected-light: #4655ff,
+    selected-dark: #c9ceff,
+    focus-light: #808190,
+    focus-dark: #c9cbda,
+  ),
+);
+
+// The class goes on <body>, and on each swatch in the theme picker so the
+// swatch shows that theme's colours whatever the app is using
+.noise-theme--hearth {
+  @include -noise-theme($hearth);
+}
+
+.noise-theme--tide {
+  @include -noise-theme($tide);
+}
+
+.noise-theme--moss {
+  @include -noise-theme($moss);
+}
+
+.noise-theme--dusk {
+  @include -noise-theme($dusk);
+}
+
+.noise-theme--rose {
+  @include -noise-theme($rose);
+}
+
+.noise-theme--ink {
+  @include -noise-theme($ink);
+}
+
+.noise-theme--amoled {
+  @include -noise-theme($amoled);
+
+  // Black panels need a visible edge where Signal relies on a grey step
+  &.dark-theme {
+    --axo-color-border-primary: rgb(255 255 255 / 10%);
+    --axo-color-border-secondary: rgb(255 255 255 / 16%);
+  }
+}
+
+// Theme swatches reuse the chat colour picker's bubbles: the theme's
+// background split with its outgoing bubble colour
+.NoiseThemeSwatch {
+  --chat-color-picker-bg: linear-gradient(
+    135deg,
+    var(--axo-color-surface-secondary) 50%,
+    var(--noise-theme-outgoing) 50%
+  );
+
+  // The picker's ring is only for keyboard focus, so a click or the focus
+  // Settings moves here on open doesn't look like a selection
+  &:focus:not(:focus-visible) {
+    border-color: transparent;
+
+    &.ChatColorPicker__bubble--selected {
+      border-color: light-dark(
+        #{variables.$color-gray-75},
+        #{variables.$color-white}
+      );
+    }
+  }
+
+  // Signal's own look, even while another theme is active
+  &--signal {
+    --axo-color-surface-secondary: light-dark(#f5f5f5, #1e1e1e);
+    --noise-theme-outgoing: #2c6bed;
+  }
+}
+
+// Older Signal components hardcode their blue instead of using a token.
+// These are the ones you see in everyday use; focus rings are left alone.
+body.noise-theme {
+  .LeftPaneDialog,
+  .ScrollDownButton__badge,
+  .CallsList__ToggleFilterByMissed--pressed,
+  .module-conversation-list__item--contact-or-conversation__checkbox:checked,
+  .CompositionArea__edit-button--accept {
+    background: var(--axo-color-fill-accent);
+  }
+
+  .LeftPaneDialog__tooltip {
+    --tooltip-background-color: var(--axo-color-fill-accent);
+  }
+
+  .LeftPaneDialog--info {
+    background: var(--axo-color-material-dialog);
+  }
+
+  .module-message__wrapper--selected .module-message__select-checkbox {
+    background: var(--axo-color-fill-accent);
+    border-color: var(--axo-color-fill-accent);
+  }
+
+  .CircleCheckbox__checkbox input[type='checkbox']:checked:not([disabled]),
+  .CircleCheckbox__checkbox input[type='radio']:checked {
+    &::before {
+      border-color: var(--axo-color-fill-accent);
+    }
+  }
+
+  .CircleCheckbox__checkbox
+    input[type='checkbox']:checked:not([disabled])::before,
+  .CircleCheckbox__checkbox input[type='radio']:checked::after {
+    background: var(--axo-color-fill-accent);
+  }
+
+  .ProgressBar__fill {
+    background-color: var(--axo-color-fill-accent);
+  }
+
+  .module-Avatar--with-story--unread {
+    border-color: var(--axo-color-fill-accent);
+  }
+
+  .Input__container:focus-within,
+  .module-composition-input__input[data-focus-visible='true'] {
+    border-color: var(--axo-color-border-selected);
+  }
+
+  .module-composition-input__format-menu__item__icon--active,
+  .module-composition-input__format-menu__item:hover
+    .module-composition-input__format-menu__item__icon--active {
+    background-color: var(--axo-color-label-accent);
+  }
+
+  .LeftPaneDialog--info .LeftPaneDialog__action-text,
+  .module-TimelineWarning__text__link,
+  .About a {
+    color: var(--axo-color-label-accent);
+  }
+}

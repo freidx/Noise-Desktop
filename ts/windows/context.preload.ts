@@ -58,6 +58,7 @@ export type MinimalSignalContextType = {
   Settings: {
     themeSetting: SettingType<SettingsValuesType['themeSetting']>;
     customCss: SettingType<SettingsValuesType['customCss']>;
+    noiseTheme: SettingType<SettingsValuesType['noiseTheme']>;
     waitForChange: () => Promise<void>;
   };
   OS: {

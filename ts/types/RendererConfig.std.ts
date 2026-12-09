@@ -67,6 +67,7 @@ export const rendererConfigSchema = z.object({
   stripePublishableKey: configRequiredStringSchema,
   theme: themeSettingSchema,
   customCss: z.string().optional(),
+  noiseTheme: z.string().optional(),
   updatesUrl: configRequiredStringSchema,
   resourcesUrl: configRequiredStringSchema,
   userDataPath: configRequiredStringSchema,
