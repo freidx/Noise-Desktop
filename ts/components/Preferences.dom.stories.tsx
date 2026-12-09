@@ -599,6 +599,7 @@ export default {
     customCss: '',
     noiseTheme: 'signal',
     hasStripTrackingParams: true,
+    hasRandomFileNames: false,
     hasHidePhoneNumbers: true,
 
     renderDonationsPane: ({
@@ -717,6 +718,7 @@ export default {
     onCustomCssChange: action('onCustomCssChange'),
     onNoiseThemeChange: action('onNoiseThemeChange'),
     onStripTrackingParamsChange: action('onStripTrackingParamsChange'),
+    onRandomFileNamesChange: action('onRandomFileNamesChange'),
     onHidePhoneNumbersChange: action('onHidePhoneNumbersChange'),
     onToggleNavTabsCollapse: action('onToggleNavTabsCollapse'),
     onTypingIndicatorsChange: action('onTypingIndicatorsChange'),

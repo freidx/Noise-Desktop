@@ -857,6 +857,10 @@ export function SmartPreferences(): JSX.Element | null {
       'noise-strip-tracking-params',
       STORAGE_KEY_DEFAULTS['noise-strip-tracking-params']
     );
+  const [hasRandomFileNames, onRandomFileNamesChange] = createItemsAccess(
+    'noise-random-file-names',
+    STORAGE_KEY_DEFAULTS['noise-random-file-names']
+  );
   const [hasHidePhoneNumbers, onHidePhoneNumbersChange] = createItemsAccess(
     'noise-hide-phone-numbers',
     STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
@@ -1315,6 +1319,7 @@ export function SmartPreferences(): JSX.Element | null {
         onCustomCssChange={onCustomCssChange}
         onNoiseThemeChange={onNoiseThemeChange}
         onStripTrackingParamsChange={onStripTrackingParamsChange}
+        onRandomFileNamesChange={onRandomFileNamesChange}
         onHidePhoneNumbersChange={onHidePhoneNumbersChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
@@ -1376,6 +1381,7 @@ export function SmartPreferences(): JSX.Element | null {
         customCss={customCss}
         noiseTheme={noiseTheme}
         hasStripTrackingParams={hasStripTrackingParams}
+        hasRandomFileNames={hasRandomFileNames}
         hasHidePhoneNumbers={hasHidePhoneNumbers}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}

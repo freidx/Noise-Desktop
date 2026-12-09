@@ -92,6 +92,7 @@ export type StorageAccessType = {
   'sent-media-quality': SentMediaQualitySettingType;
   audioMessage: boolean;
   'noise-strip-tracking-params': boolean;
+  'noise-random-file-names': boolean;
   'noise-hide-phone-numbers': boolean;
   'noise-call-buttons-in-menu': boolean;
   'noise-read-progress': boolean;
@@ -406,6 +407,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-local-backup-interval-days',
   'noise-local-backups-to-keep',
   'noise-plugin-storage',
+  'noise-random-file-names',
   'noise-strip-tracking-params',
   'noise-trusted-plugin-hashes',
   'notification-draw-attention',
@@ -686,6 +688,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'reaction-notification': true,
   audioMessage: false,
   'noise-strip-tracking-params': true,
+  'noise-random-file-names': false,
   'noise-hide-phone-numbers': true,
   'noise-call-buttons-in-menu': false,
   'noise-read-progress': false,
