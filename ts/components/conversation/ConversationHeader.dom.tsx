@@ -41,6 +41,8 @@ import {
   InAnotherCallTooltip,
 } from './InAnotherCallTooltip.dom.tsx';
 import { DeleteMessagesConfirmationDialog } from '../DeleteMessagesConfirmationDialog.dom.tsx';
+import { ChatExportDialog } from './ChatExportDialog.dom.tsx';
+import type { ChatExportHandler } from './ChatExportDialog.dom.tsx';
 import { MuteNotificationsSubMenu } from '../MuteNotificationsMenu.dom.tsx';
 import { AxoDropdownMenu } from '../../axo/menus/AxoDropdownMenu.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -184,6 +186,8 @@ export type PropsActionsType = {
   onConversationUnpin: () => void;
   onConversationReportSpam: () => void;
   onConversationUnarchive: () => void;
+  onConversationExport: ChatExportHandler;
+  getIsChatExportPasswordRequired: () => Promise<boolean>;
   onOutgoingAudioCall: () => void;
   onOutgoingVideoCall: () => void;
   onSearchInConversation: () => void;
@@ -234,6 +238,8 @@ export const ConversationHeader = memo(function ConversationHeader({
   onConversationReportSpam,
   onConversationUnarchive,
   onConversationUnpin,
+  onConversationExport,
+  getIsChatExportPasswordRequired,
   onOutgoingAudioCall,
   onOutgoingVideoCall,
   onSearchInConversation,
@@ -264,6 +270,10 @@ export const ConversationHeader = memo(function ConversationHeader({
   ] = useState(false);
   const [hasDeleteMessagesConfirmation, setHasDeleteMessagesConfirmation] =
     useState(false);
+  // Set while the dialog is open; says whether it asks for the password
+  const [chatExportDialog, setChatExportDialog] = useState<
+    { isPasswordRequired: boolean } | undefined
+  >();
   const [hasLeaveGroupConfirmation, setHasLeaveGroupConfirmation] =
     useState(false);
   const [
@@ -316,6 +326,16 @@ export const ConversationHeader = memo(function ConversationHeader({
           onClose={() => {
             setHasCustomDisappearingTimeoutModal(false);
           }}
+        />
+      )}
+      {chatExportDialog && (
+        <ChatExportDialog
+          i18n={i18n}
+          isPasswordRequired={chatExportDialog.isPasswordRequired}
+          onClose={() => {
+            setChatExportDialog(undefined);
+          }}
+          onExport={onConversationExport}
         />
       )}
       {hasDeleteMessagesConfirmation && (
@@ -470,6 +490,11 @@ export const ConversationHeader = memo(function ConversationHeader({
                     setMessageRequestState(MessageRequestState.unblocking);
                   }}
                   onConversationUnpin={onConversationUnpin}
+                  onExportChat={async () => {
+                    const isPasswordRequired =
+                      await getIsChatExportPasswordRequired();
+                    setChatExportDialog({ isPasswordRequired });
+                  }}
                   onSelectModeEnter={onSelectModeEnter}
                   onSetupCustomDisappearingTimeout={() => {
                     setHasCustomDisappearingTimeoutModal(true);
@@ -671,6 +696,7 @@ function HeaderDropdownMenuContent({
   onConversationUnarchive,
   onConversationUnblock,
   onConversationUnpin,
+  onExportChat,
   onSelectModeEnter,
   onSetupCustomDisappearingTimeout,
   onShowMembers,
@@ -700,6 +726,7 @@ function HeaderDropdownMenuContent({
   onConversationUnarchive: () => void;
   onConversationUnblock: () => void;
   onConversationUnpin: () => void;
+  onExportChat: () => void;
   onSelectModeEnter: () => void;
   onSetupCustomDisappearingTimeout: () => void;
   onShowMembers: () => void;
@@ -935,6 +962,9 @@ function HeaderDropdownMenuContent({
             onSelect={onSelectModeEnter}
           >
             {i18n('icu:ConversationHeader__menu__selectMessages')}
+          </AxoDropdownMenu.Item>
+          <AxoDropdownMenu.Item symbol="download" onSelect={onExportChat}>
+            {i18n('icu:ChatExport__menu-item')}
           </AxoDropdownMenu.Item>
           <AxoDropdownMenu.Separator />
           {!conversation.markedUnread ? (

@@ -275,6 +275,114 @@
     "messageformat": "{theme} · {mode}",
     "description": "Value shown next to the Theme setting, for example 'Hearth · System'. {theme} is the colour theme, {mode} is System, Light or Dark"
   },
+  "icu:ChatExport__menu-item": {
+    "messageformat": "Export chat…",
+    "description": "Chat menu item that opens the dialog for exporting this chat to a file"
+  },
+  "icu:ChatExport__title": {
+    "messageformat": "Export chat",
+    "description": "Title of the dialog for exporting a chat to a file"
+  },
+  "icu:ChatExport__description": {
+    "messageformat": "Saves this chat to a folder you choose. The export isn't encrypted, so anyone who can open the folder can read it.",
+    "description": "Explanation at the top of the export chat dialog"
+  },
+  "icu:ChatExport__format": {
+    "messageformat": "Format",
+    "description": "Heading above the export format choices in the export chat dialog"
+  },
+  "icu:ChatExport__format--html": {
+    "messageformat": "Web page",
+    "description": "Export format option: an HTML file that can be opened in a browser"
+  },
+  "icu:ChatExport__format--html-description": {
+    "messageformat": "Looks like the chat, with photos and videos shown inline.",
+    "description": "Description of the HTML export format option"
+  },
+  "icu:ChatExport__format--json": {
+    "messageformat": "JSON",
+    "description": "Export format option: a JSON file for other programs"
+  },
+  "icu:ChatExport__format--json-description": {
+    "messageformat": "For reading with other programs or scripts.",
+    "description": "Description of the JSON export format option"
+  },
+  "icu:ChatExport__format--text": {
+    "messageformat": "Plain text",
+    "description": "Export format option: a .txt transcript"
+  },
+  "icu:ChatExport__format--text-description": {
+    "messageformat": "A simple transcript that opens anywhere.",
+    "description": "Description of the plain text export format option"
+  },
+  "icu:ChatExport__include-attachments": {
+    "messageformat": "Include attachments",
+    "description": "Switch in the export chat dialog that also saves photos, videos and files"
+  },
+  "icu:ChatExport__include-attachments--description": {
+    "messageformat": "Only files that have been downloaded are saved.",
+    "description": "Description of the include attachments switch in the export chat dialog"
+  },
+  "icu:ChatExport__include-disappearing": {
+    "messageformat": "Include disappearing messages",
+    "description": "Switch in the export chat dialog that also exports messages that have a disappearing timer"
+  },
+  "icu:ChatExport__include-disappearing--description": {
+    "messageformat": "The exported copy won't disappear.",
+    "description": "Description of the include disappearing messages switch in the export chat dialog"
+  },
+  "icu:ChatExport__password": {
+    "messageformat": "App lock password",
+    "description": "Placeholder and label of the password field in the export chat dialog, shown while the app lock is on"
+  },
+  "icu:ChatExport__password-description": {
+    "messageformat": "Exports aren't encrypted, so your app lock password is needed to make one.",
+    "description": "Explanation under the password field in the export chat dialog"
+  },
+  "icu:ChatExport__no-password": {
+    "messageformat": "Turn on the app lock to require a password before a chat can be exported.",
+    "description": "Hint in the export chat dialog while the app lock is off, since nothing then stops someone at the unlocked app from exporting"
+  },
+  "icu:ChatExport__error--wrong-password": {
+    "messageformat": "That's not the app lock password",
+    "description": "Error in the export chat dialog when the entered app lock password is wrong"
+  },
+  "icu:ChatExport__export": {
+    "messageformat": "Export",
+    "description": "Button in the export chat dialog that picks a folder and starts the export"
+  },
+  "icu:ChatExport__progress": {
+    "messageformat": "{count, plural, one {Exported # message…} other {Exported # messages…}}",
+    "description": "Progress shown in the export chat dialog while the export runs"
+  },
+  "icu:ChatExport__folder-dialog-title": {
+    "messageformat": "Choose where to save the export",
+    "description": "Title of the folder picker opened by the export chat dialog"
+  },
+  "icu:ChatExport__file-title": {
+    "messageformat": "Chat with {title}",
+    "description": "Heading at the top of an exported chat file. {title} is the contact or group name"
+  },
+  "icu:ChatExport__exported-at": {
+    "messageformat": "Exported from Noise on {date}",
+    "description": "Line under the heading of an exported chat file. {date} is the date and time of the export"
+  },
+  "icu:ChatExport__deleted": {
+    "messageformat": "This message was deleted.",
+    "description": "Shown in an exported chat in place of a message that was deleted for everyone"
+  },
+  "icu:ChatExport__view-once": {
+    "messageformat": "View-once media",
+    "description": "Shown in an exported chat in place of view-once media, which is never exported"
+  },
+  "icu:ChatExport__attachment-missing": {
+    "messageformat": "not included",
+    "description": "Shown in an exported chat next to an attachment that wasn't saved because it was never downloaded or attachments were left out"
+  },
+  "icu:ChatExport__reactions": {
+    "messageformat": "Reactions",
+    "description": "Label before the list of emoji reactions on a message in an exported plain text chat"
+  },
   "icu:ThemesPage__background": {
     "messageformat": "Chat background",
     "description": "Label of the switch on the Theme settings page that shows a patterned, gradient background behind chats"

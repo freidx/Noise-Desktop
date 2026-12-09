@@ -84,6 +84,8 @@ const commonProps: PropsType = {
   onConversationPin: action('onConversationPin'),
   onConversationReportSpam: action('onConversationReportSpam'),
   onConversationUnarchive: action('onConversationUnarchive'),
+  onConversationExport: async () => 'canceled',
+  getIsChatExportPasswordRequired: async () => false,
   onConversationUnpin: action('onConversationUnpin'),
   onOutgoingAudioCall: action('onOutgoingAudioCall'),
   onOutgoingVideoCall: action('onOutgoingVideoCall'),

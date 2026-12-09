@@ -31,6 +31,8 @@ export const appLockClient = {
     ipcRenderer.invoke('app-lock:set-backup-folder', folder),
   setOptions: (options: AppLockOptions): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-options', options),
+  verify: (current: string): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:verify', current),
   lockNow: (): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:lock-now'),
   onLocking: (handler: () => void): void => {

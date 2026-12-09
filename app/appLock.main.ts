@@ -216,6 +216,11 @@ export class AppLock {
       (current, enabled) => this.#setWipeBackups(current, enabled),
       { checksSecret: true }
     );
+    this.#handleFromMainWindow(
+      'app-lock:verify',
+      current => this.#verify(current),
+      { checksSecret: true }
+    );
     this.#handleFromMainWindow('app-lock:set-backup-folder', folder =>
       this.#setBackupFolder(folder)
     );
@@ -836,6 +841,17 @@ export class AppLock {
 
     this.#updatePayload(config, p => ({ ...p, wipeBackups: enabled }));
     log.info(`Set wipe backups to ${enabled}`);
+    return { ok: true };
+  }
+
+  // Only checks the password, for actions like exporting a chat that
+  // should need it while the app is unlocked
+  async #verify(current: unknown): Promise<AppLockResult> {
+    const config = readConfig();
+    if (typeof current !== 'string' || !config) {
+      return { ok: false, error: 'invalid' };
+    }
+    await unwrapKey(current, this.#readPayload(config).wrapped);
     return { ok: true };
   }
 
