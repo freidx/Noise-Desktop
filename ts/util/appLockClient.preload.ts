@@ -8,6 +8,7 @@ import type {
   AppLockOptions,
   AppLockResult,
   AppLockStatus,
+  RemotePhraseKind,
 } from '../types/AppLock.std.ts';
 
 export const appLockClient = {
@@ -26,6 +27,16 @@ export const appLockClient = {
     ipcRenderer.invoke('app-lock:set-wipe-after', current, attempts),
   setWipeBackups: (current: string, enabled: boolean): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-wipe-backups', current, enabled),
+  /** Pass `null` to remove the phrase. */
+  setRemotePhrase: (
+    current: string,
+    kind: RemotePhraseKind,
+    phrase: string | null
+  ): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:set-remote-phrase', current, kind, phrase),
+  /** Locks or wipes if `text` is a remote phrase. */
+  runRemotePhrase: (text: string): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:remote-phrase', text),
   /** Pass `null` when local backups are turned off. */
   setBackupFolder: (folder: string | null): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-backup-folder', folder),

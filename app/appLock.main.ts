@@ -31,9 +31,11 @@ import type {
   AppLockOptions,
   AppLockResult,
   AppLockStatus,
+  RemotePhraseKind,
 } from '../ts/types/AppLock.std.ts';
 import {
   AUTO_LOCK_MINUTES_OPTIONS,
+  normalizeRemotePhrase,
   WIPE_AFTER_ATTEMPTS_OPTIONS,
 } from '../ts/types/AppLock.std.ts';
 import * as userConfig from './user_config.main.ts';
@@ -65,6 +67,9 @@ const payloadSchema = z.object({
   next: wrappedKeySchema.optional(),
   rekeyPending: z.boolean().default(false),
   duress: verifierSchema.optional(),
+  // Phrases that lock or wipe when sent to Note to Self from another device
+  remoteLock: verifierSchema.optional(),
+  remoteWipe: verifierSchema.optional(),
   wipeAfterAttempts: z.number().int().min(0).default(0),
   wipeBackups: z.boolean().default(false),
   // Kept here because the database (where the app keeps it) can't be read
@@ -160,6 +165,8 @@ export class AppLock {
   #isLocking = false;
   // The screen was locked during a call; lock once it ends
   #isLockAfterCall = false;
+  // Locking from a Note to Self phrase, which nobody at the computer can cancel
+  #isForcedLock = false;
 
   constructor(deps: AppLockDependencies) {
     this.#deps = deps;
@@ -215,6 +222,14 @@ export class AppLock {
       'app-lock:set-wipe-backups',
       (current, enabled) => this.#setWipeBackups(current, enabled),
       { checksSecret: true }
+    );
+    this.#handleFromMainWindow(
+      'app-lock:set-remote-phrase',
+      (current, kind, phrase) => this.#setRemotePhrase(current, kind, phrase),
+      { checksSecret: true }
+    );
+    this.#handleFromMainWindow('app-lock:remote-phrase', text =>
+      this.#onRemotePhrase(text)
     );
     this.#handleFromMainWindow(
       'app-lock:verify',
@@ -294,17 +309,23 @@ export class AppLock {
     }
   }
 
-  lockNow(reason: string): void {
+  lockNow(reason: string, { force = false }: { force?: boolean } = {}): void {
     if (this.#isLocking || !this.isEnabled()) {
       return;
     }
     this.#isLocking = true;
+    this.#isForcedLock = force;
     this.#isLockAfterCall = false;
     log.info(`Locking (${reason}), restarting to clear decrypted data`);
     // Closing the notification on unload races the renderer's teardown, so
     // it can stay in the desktop's notification history
     this.#deps.getMainWindow()?.webContents.send('app-lock:locking');
     app.quit();
+  }
+
+  /** True when quitting to lock must not ask for confirmation, even in a call. */
+  isForcedLock(): boolean {
+    return this.#isLocking && this.#isForcedLock;
   }
 
   /**
@@ -677,6 +698,8 @@ export class AppLock {
       lockOnScreenLock: config?.lockOnScreenLock ?? true,
       wipeAfterAttempts: payload?.wipeAfterAttempts ?? 0,
       hasDuress: payload?.duress != null,
+      hasRemoteLock: payload?.remoteLock != null,
+      hasRemoteWipe: payload?.remoteWipe != null,
       wipeBackups: payload?.wipeBackups ?? false,
       isKeyringSealed: config?.sealed != null,
       isKeyringAvailable: this.#deps.keyring.isAvailable(),
@@ -736,6 +759,14 @@ export class AppLock {
 
     if (payload.duress && (await checkVerifier(secret, payload.duress))) {
       return { ok: false, error: 'same-as-duress' };
+    }
+    // Phrases are sent as messages, so the password can't be one of them
+    const asPhrase = normalizeRemotePhrase(secret);
+    for (const phrase of [payload.remoteLock, payload.remoteWipe]) {
+      // oxlint-disable-next-line no-await-in-loop
+      if (phrase && (await checkVerifier(asPhrase, phrase))) {
+        return { ok: false, error: 'same-as-phrase' };
+      }
     }
 
     const wrapped = await wrapKey(secret, sqlKey);
@@ -841,6 +872,86 @@ export class AppLock {
 
     this.#updatePayload(config, p => ({ ...p, wipeBackups: enabled }));
     log.info(`Set wipe backups to ${enabled}`);
+    return { ok: true };
+  }
+
+  async #setRemotePhrase(
+    current: unknown,
+    kind: unknown,
+    phrase: unknown
+  ): Promise<AppLockResult> {
+    const config = readConfig();
+    if (
+      typeof current !== 'string' ||
+      (kind !== 'lock' && kind !== 'wipe') ||
+      (phrase != null && typeof phrase !== 'string') ||
+      !config
+    ) {
+      return { ok: false, error: 'invalid' };
+    }
+    const payload = this.#readPayload(config);
+    await unwrapKey(current, payload.wrapped);
+    const field = kind === 'lock' ? 'remoteLock' : 'remoteWipe';
+
+    if (phrase == null) {
+      this.#updatePayload(config, p => ({ ...p, [field]: undefined }));
+      log.info(`Removed remote ${kind} phrase`);
+      return { ok: true };
+    }
+
+    const normalized = normalizeRemotePhrase(phrase);
+    if (validateSecret(normalized) !== 'ok') {
+      return { ok: false, error: 'invalid' };
+    }
+    // The phrase is sent as a message, so it must not give the password away
+    if (normalized === normalizeRemotePhrase(current)) {
+      return { ok: false, error: 'same-as-real' };
+    }
+    const other = kind === 'lock' ? payload.remoteWipe : payload.remoteLock;
+    if (other && (await checkVerifier(normalized, other))) {
+      return { ok: false, error: 'same-as-other-phrase' };
+    }
+
+    const verifier = await createVerifier(normalized);
+    this.#updatePayload(config, p => ({ ...p, [field]: verifier }));
+    log.info(`Set remote ${kind} phrase`);
+    return { ok: true };
+  }
+
+  // No password: the main window sends the text of Note to Self messages
+  // synced from another device, once it has checked they weren't deleted.
+  // Main still checks the text itself, so the renderer can't trigger a wipe
+  // without the phrase.
+  async #onRemotePhrase(text: unknown): Promise<AppLockResult> {
+    const config = readConfig();
+    if (typeof text !== 'string' || !config) {
+      return { ok: false, error: 'invalid' };
+    }
+    const normalized = normalizeRemotePhrase(text);
+    if (validateSecret(normalized) !== 'ok') {
+      return { ok: false, error: 'invalid' };
+    }
+    const payload = this.#readPayload(config);
+    let match: RemotePhraseKind | undefined;
+    if (
+      payload.remoteWipe &&
+      (await checkVerifier(normalized, payload.remoteWipe))
+    ) {
+      match = 'wipe';
+    } else if (
+      payload.remoteLock &&
+      (await checkVerifier(normalized, payload.remoteLock))
+    ) {
+      match = 'lock';
+    }
+
+    if (match === 'wipe') {
+      await this.#wipe('remote wipe phrase', payload);
+    } else if (match === 'lock') {
+      this.lockNow('remote lock phrase', { force: true });
+    } else {
+      return { ok: false, error: 'invalid' };
+    }
     return { ok: true };
   }
 
