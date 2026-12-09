@@ -184,6 +184,7 @@ export type PropsDataType = {
   hasSvrPin: boolean;
   hasCallButtonsInMenu: boolean;
   hasReadProgress: boolean;
+  hasAutoplayVoiceNotes: boolean;
   hasTextFormatting: boolean;
   hasTypingIndicators: boolean;
   hasUnreadReminders: boolean;
@@ -395,6 +396,7 @@ type PropsFunctionType = {
   onSpellCheckChange: CheckboxChangeHandlerType;
   onCallButtonsInMenuChange: CheckboxChangeHandlerType;
   onReadProgressChange: CheckboxChangeHandlerType;
+  onAutoplayVoiceNotesChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
   onThemeChange: SelectChangeHandlerType<ThemeType>;
   onCustomCssChange: (value: string) => void;
@@ -534,6 +536,7 @@ export function Preferences({
   hasSvrPin,
   hasCallButtonsInMenu,
   hasReadProgress,
+  hasAutoplayVoiceNotes,
   hasTextFormatting,
   hasTypingIndicators,
   hasUnreadReminders,
@@ -611,6 +614,7 @@ export function Preferences({
   onSpellCheckChange,
   onCallButtonsInMenuChange,
   onReadProgressChange,
+  onAutoplayVoiceNotesChange,
   onTextFormattingChange,
   onThemeChange,
   onCustomCssChange,
@@ -1343,6 +1347,14 @@ export function Preferences({
             description={i18n('icu:Preferences__read-progress--description')}
             checked={hasReadProgress}
             onCheckedChange={onReadProgressChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__autoplay-voice-notes--title')}
+            description={i18n(
+              'icu:Preferences__autoplay-voice-notes--description'
+            )}
+            checked={hasAutoplayVoiceNotes}
+            onCheckedChange={onAutoplayVoiceNotesChange}
           />
         </PreferencesList>
         <PreferencesList
