@@ -247,6 +247,14 @@
     "messageformat": "Replace read ticks with profile pictures that move down the chat as people read, and show dots while they're typing.",
     "description": "Description of the setting that replaces read receipt ticks with profile pictures showing how far each person has read"
   },
+  "icu:Preferences__autoplay-voice-notes--title": {
+    "messageformat": "Play new voice messages automatically",
+    "description": "Label of the setting that plays incoming voice messages in the open chat without clicking play"
+  },
+  "icu:Preferences__autoplay-voice-notes--description": {
+    "messageformat": "When a voice message arrives in the open chat while you're using Noise, play it right away.",
+    "description": "Description of the setting that plays incoming voice messages in the open chat without clicking play"
+  },
   "icu:ReadProgress__read-by": {
     "messageformat": "Read by {name}",
     "description": "Tooltip on a profile picture under a message, showing who has read up to that message. {name} can be a list of names"

@@ -965,6 +965,10 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-read-progress',
     STORAGE_KEY_DEFAULTS['noise-read-progress']
   );
+  const [hasAutoplayVoiceNotes, onAutoplayVoiceNotesChange] = createItemsAccess(
+    'noise-autoplay-voice-notes',
+    STORAGE_KEY_DEFAULTS['noise-autoplay-voice-notes']
+  );
   const [localBackupIntervalDays, onLocalBackupIntervalDaysChange] =
     createItemsAccess(
       'noise-local-backup-interval-days',
@@ -1190,6 +1194,7 @@ export function SmartPreferences(): JSX.Element | null {
         hasSvrPin={hasSvrPin}
         hasCallButtonsInMenu={hasCallButtonsInMenu}
         hasReadProgress={hasReadProgress}
+        hasAutoplayVoiceNotes={hasAutoplayVoiceNotes}
         hasTextFormatting={hasTextFormatting}
         hasTypingIndicators={hasTypingIndicators}
         hasUnreadReminders={hasUnreadReminders}
@@ -1275,6 +1280,7 @@ export function SmartPreferences(): JSX.Element | null {
         onSpellCheckChange={onSpellCheckChange}
         onCallButtonsInMenuChange={onCallButtonsInMenuChange}
         onReadProgressChange={onReadProgressChange}
+        onAutoplayVoiceNotesChange={onAutoplayVoiceNotesChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}
