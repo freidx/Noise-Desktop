@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { Readable } from 'node:stream';
+import { v4 as generateUuid } from 'uuid';
 
 import { createLogger } from '../logging/log.std.ts';
 import type { AttachmentDraftType } from '../types/Attachment.std.ts';
@@ -30,6 +31,9 @@ import {
   readAttachmentMetadata,
 } from './attachmentMetadata.std.ts';
 import type { AttachmentMetadataOutcome } from './attachmentMetadata.std.ts';
+import { randomizeFileName } from './randomFileName.std.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { STORAGE_KEY_DEFAULTS } from '../types/StorageKeys.std.ts';
 
 const log = createLogger('processAttachment');
 
@@ -105,7 +109,7 @@ export async function processAttachment(
       ...(await writeNewDraftStream(Readable.from(file.stream()), file.size)),
       clientUuid: options.clientUuid,
       contentType: fileType,
-      fileName: file.name,
+      fileName: getFileNameToSend(file.name),
       pending: false,
     };
   }
@@ -143,4 +147,13 @@ export async function processAttachment(
   }
 
   return attachment;
+}
+
+function getFileNameToSend(fileName: string): string {
+  return itemStorage.get(
+    'noise-random-file-names',
+    STORAGE_KEY_DEFAULTS['noise-random-file-names']
+  )
+    ? randomizeFileName(fileName, generateUuid())
+    : fileName;
 }

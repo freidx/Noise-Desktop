@@ -184,6 +184,7 @@ export type PropsDataType = {
   hasReactionNotifications: boolean;
   hasReadReceipts: boolean;
   hasStripTrackingParams: boolean;
+  hasRandomFileNames: boolean;
   hasHidePhoneNumbers: boolean;
   hasRegistrationLock: boolean | undefined;
   hasRelayCalls?: boolean;
@@ -378,6 +379,7 @@ type PropsFunctionType = {
   onLastSyncTimeChange: (time: number) => unknown;
   onLinkPreviewsChange: CheckboxChangeHandlerType;
   onStripTrackingParamsChange: CheckboxChangeHandlerType;
+  onRandomFileNamesChange: CheckboxChangeHandlerType;
   onHidePhoneNumbersChange: CheckboxChangeHandlerType;
   onLocaleChange: (locale: string | null | undefined) => void;
   onMediaCameraPermissionsChange: CheckboxChangeHandlerType;
@@ -541,6 +543,7 @@ export function Preferences({
   hasReactionNotifications,
   hasReadReceipts,
   hasStripTrackingParams,
+  hasRandomFileNames,
   hasHidePhoneNumbers,
   hasRegistrationLock,
   hasRelayCalls,
@@ -604,6 +607,7 @@ export function Preferences({
   onLastSyncTimeChange,
   onLinkPreviewsChange,
   onStripTrackingParamsChange,
+  onRandomFileNamesChange,
   onHidePhoneNumbersChange,
   onLocaleChange,
   onMediaCameraPermissionsChange,
@@ -1846,6 +1850,14 @@ export function Preferences({
             )}
             checked={hasStripTrackingParams}
             onCheckedChange={onStripTrackingParamsChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__random-file-names--title')}
+            description={i18n(
+              'icu:Preferences__random-file-names--description'
+            )}
+            checked={hasRandomFileNames}
+            onCheckedChange={onRandomFileNamesChange}
           />
           <AxoSwitchItem.Root
             label={i18n('icu:Preferences__hide-phone-numbers--title')}
