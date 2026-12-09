@@ -25,6 +25,7 @@ type PropsType = {
   theme: ThemeType;
   isMaximized: boolean;
   isFullScreen: boolean;
+  hidePhoneNumbers: boolean;
   osClassName: string;
 
   scrollToMessage: (conversationId: string, messageId: string) => unknown;
@@ -37,6 +38,7 @@ export function App({
   hasSelectedStoryData,
   isFullScreen,
   isMaximized,
+  hidePhoneNumbers,
   osClassName,
   renderCallManager,
   renderEntryPoint,
@@ -103,6 +105,14 @@ export function App({
     // oxlint-disable-next-line signal-desktop/enforce-class-name-has-styles
     document.body.classList.toggle('maximized', isMaximized);
   }, [isFullScreen, isMaximized]);
+
+  // Noise: on the body so modals and other portals are covered too
+  useEffect(() => {
+    document.body.classList.toggle(
+      'noise-hide-phone-numbers',
+      hidePhoneNumbers
+    );
+  }, [hidePhoneNumbers]);
 
   const isPageVisible = usePageVisibility();
   useEffect(() => {

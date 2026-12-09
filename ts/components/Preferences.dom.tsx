@@ -110,6 +110,7 @@ import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
 import { AxoSelectItem } from '../axo/items/AxoSelectItem.dom.tsx';
 import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
 import { AxoTextItem } from '../axo/items/AxoTextItem.dom.tsx';
+import { PrivatePhoneNumber } from './PrivatePhoneNumber.dom.tsx';
 import { AxoPanel } from '../axo/AxoPanel.dom.tsx';
 import { PinLearnMoreLink } from './standaloneRegistration/util/StepComponents.dom.tsx';
 import { CallingDeviceSelectionItems } from './CallingDeviceSelectionItems.dom.tsx';
@@ -177,6 +178,7 @@ export type PropsDataType = {
   hasReactionNotifications: boolean;
   hasReadReceipts: boolean;
   hasStripTrackingParams: boolean;
+  hasHidePhoneNumbers: boolean;
   hasRegistrationLock: boolean | undefined;
   hasRelayCalls?: boolean;
   hasSpellCheck: boolean | undefined;
@@ -368,6 +370,7 @@ type PropsFunctionType = {
   onLastSyncTimeChange: (time: number) => unknown;
   onLinkPreviewsChange: CheckboxChangeHandlerType;
   onStripTrackingParamsChange: CheckboxChangeHandlerType;
+  onHidePhoneNumbersChange: CheckboxChangeHandlerType;
   onLocaleChange: (locale: string | null | undefined) => void;
   onMediaCameraPermissionsChange: CheckboxChangeHandlerType;
   onMediaPermissionsChange: CheckboxChangeHandlerType;
@@ -528,6 +531,7 @@ export function Preferences({
   hasReactionNotifications,
   hasReadReceipts,
   hasStripTrackingParams,
+  hasHidePhoneNumbers,
   hasRegistrationLock,
   hasRelayCalls,
   hasSealedSenderIndicators,
@@ -589,6 +593,7 @@ export function Preferences({
   onLastSyncTimeChange,
   onLinkPreviewsChange,
   onStripTrackingParamsChange,
+  onHidePhoneNumbersChange,
   onLocaleChange,
   onMediaCameraPermissionsChange,
   onMediaPermissionsChange,
@@ -924,7 +929,7 @@ export function Preferences({
           {phoneNumber && (
             <AxoTextItem.Root
               label={i18n('icu:Preferences--phone-number')}
-              value={phoneNumber}
+              value={<PrivatePhoneNumber phoneNumber={phoneNumber} />}
             />
           )}
           <AxoTextItem.Root
@@ -1838,6 +1843,14 @@ export function Preferences({
             )}
             checked={hasStripTrackingParams}
             onCheckedChange={onStripTrackingParamsChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__hide-phone-numbers--title')}
+            description={i18n(
+              'icu:Preferences__hide-phone-numbers--description'
+            )}
+            checked={hasHidePhoneNumbers}
+            onCheckedChange={onHidePhoneNumbersChange}
           />
         </PreferencesList>
         {showDisappearingTimerDialog && (
@@ -2754,7 +2767,7 @@ export function Preferences({
                   </div>
                   {me.phoneNumber && (
                     <div className="Preferences__profile-chip__number">
-                      {me.phoneNumber}
+                      <PrivatePhoneNumber phoneNumber={me.phoneNumber} />
                     </div>
                   )}
                   {me.username && (

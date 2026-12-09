@@ -15,6 +15,7 @@ import type { ConversationType } from '../../state/ducks/conversations.preload.t
 import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
 import type { FunStaticEmojiSize } from '../fun/FunEmoji.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
+import { UserTextOrPhoneNumber } from '../PrivatePhoneNumber.dom.tsx';
 import { OfficialChatInlineBadge } from './OfficialChatInlineBadge.dom.tsx';
 import { Emoji } from '../../axo/emoji.std.ts';
 import { AxoTokens } from '../../axo/AxoTokens.std.ts';
@@ -99,7 +100,7 @@ export function ContactName({
         }
       }}
     >
-      <UserText text={text} />
+      <UserTextOrPhoneNumber text={text} />
 
       {(isSignalConversation || isMe) && (
         <>

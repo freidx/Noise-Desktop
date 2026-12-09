@@ -44,6 +44,7 @@ import {
   getEmojiSkinToneDefault,
   getItems,
   getTextFormattingEnabled,
+  getHidePhoneNumbers,
 } from '../selectors/items.dom.ts';
 import { canForward, getPropsForQuote } from '../selectors/message.preload.ts';
 import {
@@ -104,6 +105,7 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
   const selectedMessageIds = useSelector(getSelectedMessageIds);
   const messageLookup = useSelector(getMessages);
   const isFormattingEnabled = useSelector(getTextFormattingEnabled);
+  const hidePhoneNumbers = useSelector(getHidePhoneNumbers);
   const items = useSelector(getItems);
   const version = useSelector(getVersion);
   const lastEditableMessageId = useSelector(getLastEditableMessageId);
@@ -312,6 +314,7 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
       i18n={i18n}
       isDisabled={isDisabled}
       isFormattingEnabled={isFormattingEnabled}
+      hidePhoneNumbers={hidePhoneNumbers}
       isPollSend1to1Enabled={isFeaturedEnabledSelector({
         betaKey: 'desktop.pollSend1to1.beta',
         prodKey: 'desktop.pollSend1to1.prod',
