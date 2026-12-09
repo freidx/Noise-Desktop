@@ -21,10 +21,22 @@ export type AppLockStatus = Readonly<{
   lockOnScreenLock: boolean;
   wipeAfterAttempts: number;
   hasDuress: boolean;
+  hasRemoteLock: boolean;
+  hasRemoteWipe: boolean;
   wipeBackups: boolean;
   isKeyringSealed: boolean;
   isKeyringAvailable: boolean;
 }>;
+
+export type RemotePhraseKind = 'lock' | 'wipe';
+
+/**
+ * Phrases sent to Note to Self from a phone, where keyboards capitalize and
+ * add spaces on their own, so case and spacing are ignored.
+ */
+export function normalizeRemotePhrase(text: string): string {
+  return text.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+}
 
 export type AppLockOptions = Readonly<{
   autoLockMinutes?: number;
@@ -36,6 +48,8 @@ export type AppLockError =
   | 'rate-limited'
   | 'same-as-duress'
   | 'same-as-real'
+  | 'same-as-other-phrase'
+  | 'same-as-phrase'
   | 'invalid'
   | 'failed';
 

@@ -652,7 +652,7 @@
     "description": "Label of the switch that makes erasing data also delete the local backups folder"
   },
   "icu:AppLockPage__wipe-backups--description": {
-    "messageformat": "When the duress password or the attempt limit erases your data, the Desktop backups folder is deleted too.",
+    "messageformat": "When the duress password, the attempt limit or the erase phrase erases your data, the Desktop backups folder is deleted too.",
     "description": "Description of the switch that makes erasing data also delete the local backups folder"
   },
   "icu:AppLockPage__wipe-backups--on": {
@@ -690,6 +690,66 @@
   "icu:AppLockPage__error--same-as-real": {
     "messageformat": "The duress password must be different from your real one",
     "description": "Error when the duress secret matches the real secret"
+  },
+  "icu:AppLockPage__disable--clears": {
+    "messageformat": "Turning the lock off also removes your duress password, attempt limit and Note to Self phrases. If you turn it back on, you’ll need to set them up again.",
+    "description": "Warning in the form for turning off the app lock, shown when any emergency setting is set up"
+  },
+  "icu:AppLockPage__remote": {
+    "messageformat": "Note to Self phrases",
+    "description": "Heading of the app lock settings for phrases that lock or erase Noise when sent to Note to Self"
+  },
+  "icu:AppLockPage__remote--footer": {
+    "messageformat": "Send a phrase to Note to Self from your phone to lock or erase Noise on this computer. It only works while Noise is open and unlocked; a phrase sent while it’s locked or closed runs the next time it’s unlocked, unless you delete it first. Capitals and extra spaces don’t matter.",
+    "description": "Explanation below the Note to Self phrase settings"
+  },
+  "icu:AppLockPage__remote-lock-set": {
+    "messageformat": "Set up lock phrase",
+    "description": "Button and form title for setting the phrase that locks Noise when sent to Note to Self"
+  },
+  "icu:AppLockPage__remote-lock-remove": {
+    "messageformat": "Remove lock phrase",
+    "description": "Button and form title for removing the Note to Self lock phrase"
+  },
+  "icu:AppLockPage__remote-wipe-set": {
+    "messageformat": "Set up erase phrase",
+    "description": "Button and form title for setting the phrase that erases Noise data when sent to Note to Self"
+  },
+  "icu:AppLockPage__remote-wipe-remove": {
+    "messageformat": "Remove erase phrase",
+    "description": "Button and form title for removing the Note to Self erase phrase"
+  },
+  "icu:AppLockPage__remote-lock-explanation": {
+    "messageformat": "Sending this to Note to Self from another device locks Noise on this computer. It must be different from your password, since it’s sent as a message.",
+    "description": "Explanation in the form for setting the Note to Self lock phrase"
+  },
+  "icu:AppLockPage__remote-wipe-explanation": {
+    "messageformat": "Sending this to Note to Self from another device erases all Noise data on this computer and every other computer where you set the same phrase. It must be different from your password, since it’s sent as a message.",
+    "description": "Explanation in the form for setting the Note to Self erase phrase"
+  },
+  "icu:AppLockPage__remote-new": {
+    "messageformat": "Phrase",
+    "description": "Field label in the form for setting a Note to Self lock or erase phrase"
+  },
+  "icu:AppLockPage__error--phrase-short": {
+    "messageformat": "The phrase must be at least {min, number} characters",
+    "description": "Error when a Note to Self lock or erase phrase is too short"
+  },
+  "icu:AppLockPage__error--phrase-same-as-real": {
+    "messageformat": "The phrase must be different from your password",
+    "description": "Error when a Note to Self lock or erase phrase matches the app lock password"
+  },
+  "icu:AppLockPage__confirm-phrase": {
+    "messageformat": "Confirm phrase",
+    "description": "Second field in the form for setting a Note to Self lock or erase phrase"
+  },
+  "icu:AppLockPage__error--same-as-phrase": {
+    "messageformat": "This is one of your Note to Self phrases. Choose a different password.",
+    "description": "Error when a new app lock password matches a Note to Self lock or erase phrase"
+  },
+  "icu:AppLockPage__error--same-as-other-phrase": {
+    "messageformat": "The lock and erase phrases must be different",
+    "description": "Error when the Note to Self lock phrase and erase phrase are the same"
   },
   "icu:AppLockPage__error--rate-limited": {
     "messageformat": "Too many wrong attempts. Wait a moment and try again.",
