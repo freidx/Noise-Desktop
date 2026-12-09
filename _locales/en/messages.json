@@ -1988,6 +1988,10 @@
     "messageformat": "Received",
     "description": "Label for the time a message was received"
   },
+  "icu:CompositionArea__placeholder": {
+    "messageformat": "Message {name}",
+    "description": "Placeholder text in the message entry field, naming the chat the message goes to"
+  },
   "icu:sendMessage": {
     "messageformat": "Message",
     "description": "Placeholder text in the message entry field"

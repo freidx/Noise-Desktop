@@ -381,6 +381,21 @@ export const CompositionArea = memo(function CompositionArea({
   // DraftGifMessageSendModal
   toggleDraftGifMessageSendModal,
 }: Props): JSX.Element | null {
+  // Noise: name the recipient in the composer so it's harder to type into
+  // the wrong chat
+  const getPlaceholder = (): string | undefined => {
+    if (conversationName == null) {
+      return undefined;
+    }
+    const name = conversationName.isMe
+      ? i18n('icu:noteToSelf')
+      : conversationName.title;
+    if (!name) {
+      return undefined;
+    }
+    return i18n('icu:CompositionArea__placeholder', { name });
+  };
+
   const [dirty, setDirty] = useState(false);
   const [large, setLarge] = useState(false);
   const [attachmentToEdit, setAttachmentToEdit] = useState<
@@ -1411,6 +1426,7 @@ export const CompositionArea = memo(function CompositionArea({
         <div className="CompositionArea__input">
           <CompositionInput
             conversationId={conversationId}
+            placeholder={getPlaceholder()}
             disabled={isDisabled}
             draftBodyRanges={draftBodyRanges}
             draftText={draftText}
