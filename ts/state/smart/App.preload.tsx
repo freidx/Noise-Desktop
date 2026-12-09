@@ -14,7 +14,12 @@ import {
   getIsMainWindowFullScreen,
   getTheme,
 } from '../selectors/user.std.ts';
-import { getHidePhoneNumbers } from '../selectors/items.dom.ts';
+import {
+  getBlurMedia,
+  getConfirmLinks,
+  getHidePhoneNumbers,
+  getPrivacyScreen,
+} from '../selectors/items.dom.ts';
 import { MuteUntilDialogProvider } from '../../components/MuteNotificationsMenu.dom.tsx';
 import { hasSelectedStoryData as getHasSelectedStoryData } from '../selectors/stories.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
@@ -80,6 +85,9 @@ export const SmartApp = memo(function SmartApp() {
   const hasSelectedStoryData = useSelector(getHasSelectedStoryData);
   const theme = useSelector(getTheme);
   const hidePhoneNumbers = useSelector(getHidePhoneNumbers);
+  const blurMedia = useSelector(getBlurMedia);
+  const privacyScreen = useSelector(getPrivacyScreen);
+  const confirmLinks = useSelector(getConfirmLinks);
 
   const { scrollToMessage } = useConversationsActions();
   const { viewStory } = useStoriesActions();
@@ -94,6 +102,9 @@ export const SmartApp = memo(function SmartApp() {
           isMaximized={isMaximized}
           isFullScreen={isFullScreen}
           hidePhoneNumbers={hidePhoneNumbers}
+          blurMedia={blurMedia}
+          privacyScreen={privacyScreen}
+          confirmLinks={confirmLinks}
           osClassName={osClassName}
           renderCallManager={renderCallManager}
           renderEntryPoint={renderEntryPoint}

@@ -37,94 +37,6 @@ const textShortcuts: BuiltinPlugin = {
   },
 };
 
-const blurMedia: BuiltinPlugin = {
-  id: 'builtin:blur-media',
-  name: 'Blur media',
-  description:
-    'Blurs images, videos and stickers in conversations until you hover over them.',
-  start(api) {
-    return api.addStyle(`
-      .module-message .module-image__image,
-      .module-message video {
-        filter: blur(24px);
-        transition: filter 150ms ease-out;
-      }
-      .module-message .module-image:hover .module-image__image,
-      .module-message video:hover {
-        filter: none;
-      }
-    `);
-  },
-};
-
-// Styled by the plugin's own stylesheet, not manifest.css
-// oxlint-disable-next-line signal-desktop/enforce-class-name-has-styles
-const PRIVACY_SCREEN_CLASS = 'noise-privacy-screen--blurred';
-
-const privacyScreen: BuiltinPlugin = {
-  id: 'builtin:privacy-screen',
-  name: 'Privacy screen',
-  description:
-    'Blurs the whole window while it is not focused, so passers-by can’t read your chats.',
-  start(api) {
-    const removeStyle = api.addStyle(`
-      body.${PRIVACY_SCREEN_CLASS} > * {
-        filter: blur(16px);
-      }
-    `);
-    const onBlur = () => document.body.classList.add(PRIVACY_SCREEN_CLASS);
-    const onFocus = () => document.body.classList.remove(PRIVACY_SCREEN_CLASS);
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', onFocus);
-    if (!document.hasFocus()) {
-      onBlur();
-    }
-    return () => {
-      removeStyle();
-      onFocus();
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', onFocus);
-    };
-  },
-};
-
-const confirmLinks: BuiltinPlugin = {
-  id: 'builtin:confirm-links',
-  name: 'Confirm links',
-  description:
-    'Shows the full address and asks for confirmation before opening a link in your browser.',
-  start() {
-    let bypass: Element | undefined;
-    const onClick = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) {
-        return;
-      }
-      const anchor = event.target.closest('a[href]');
-      if (!(anchor instanceof HTMLAnchorElement) || anchor === bypass) {
-        return;
-      }
-      if (anchor.protocol !== 'http:' && anchor.protocol !== 'https:') {
-        return;
-      }
-
-      event.preventDefault();
-      event.stopPropagation();
-
-      // oxlint-disable-next-line no-alert
-      if (window.confirm(`Open this link in your browser?\n\n${anchor.href}`)) {
-        bypass = anchor;
-        try {
-          anchor.click();
-        } finally {
-          bypass = undefined;
-        }
-      }
-    };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
-  },
-};
-
 function rot13(text: string): string {
   return text.replace(/[a-z]/gi, letter => {
     const base = letter <= 'Z' ? 65 : 97;
@@ -663,9 +575,6 @@ const ircRightStatus: BuiltinPlugin = {
 
 export const BUILTIN_PLUGINS: ReadonlyArray<BuiltinPlugin> = [
   textShortcuts,
-  blurMedia,
-  privacyScreen,
-  confirmLinks,
   encoding,
   ircLayout,
   ircRightStatus,

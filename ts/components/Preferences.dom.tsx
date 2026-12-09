@@ -186,6 +186,9 @@ export type PropsDataType = {
   hasStripTrackingParams: boolean;
   hasRandomFileNames: boolean;
   hasHidePhoneNumbers: boolean;
+  hasBlurMedia: boolean;
+  hasPrivacyScreen: boolean;
+  hasConfirmLinks: boolean;
   hasRegistrationLock: boolean | undefined;
   hasRelayCalls?: boolean;
   hasSpellCheck: boolean | undefined;
@@ -381,6 +384,9 @@ type PropsFunctionType = {
   onStripTrackingParamsChange: CheckboxChangeHandlerType;
   onRandomFileNamesChange: CheckboxChangeHandlerType;
   onHidePhoneNumbersChange: CheckboxChangeHandlerType;
+  onBlurMediaChange: CheckboxChangeHandlerType;
+  onPrivacyScreenChange: CheckboxChangeHandlerType;
+  onConfirmLinksChange: CheckboxChangeHandlerType;
   onLocaleChange: (locale: string | null | undefined) => void;
   onMediaCameraPermissionsChange: CheckboxChangeHandlerType;
   onMediaPermissionsChange: CheckboxChangeHandlerType;
@@ -545,6 +551,9 @@ export function Preferences({
   hasStripTrackingParams,
   hasRandomFileNames,
   hasHidePhoneNumbers,
+  hasBlurMedia,
+  hasPrivacyScreen,
+  hasConfirmLinks,
   hasRegistrationLock,
   hasRelayCalls,
   hasSealedSenderIndicators,
@@ -609,6 +618,9 @@ export function Preferences({
   onStripTrackingParamsChange,
   onRandomFileNamesChange,
   onHidePhoneNumbersChange,
+  onBlurMediaChange,
+  onPrivacyScreenChange,
+  onConfirmLinksChange,
   onLocaleChange,
   onMediaCameraPermissionsChange,
   onMediaPermissionsChange,
@@ -1866,6 +1878,24 @@ export function Preferences({
             )}
             checked={hasHidePhoneNumbers}
             onCheckedChange={onHidePhoneNumbersChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__blur-media--title')}
+            description={i18n('icu:Preferences__blur-media--description')}
+            checked={hasBlurMedia}
+            onCheckedChange={onBlurMediaChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__privacy-screen--title')}
+            description={i18n('icu:Preferences__privacy-screen--description')}
+            checked={hasPrivacyScreen}
+            onCheckedChange={onPrivacyScreenChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__confirm-links--title')}
+            description={i18n('icu:Preferences__confirm-links--description')}
+            checked={hasConfirmLinks}
+            onCheckedChange={onConfirmLinksChange}
           />
         </PreferencesList>
         {showDisappearingTimerDialog && (

@@ -13,9 +13,6 @@ the app; your own go in the plugins folder. Turn either kind on under
 | Plugin         | What it does                                                |
 | -------------- | ----------------------------------------------------------- |
 | Text shortcuts | `/shrug`, `/tableflip`, `/unflip`, `/lenny`, `/disapprove` commands |
-| Blur media     | Blurs images, videos and stickers until you hover over them |
-| Privacy screen | Blurs the window while it isn't focused                     |
-| Confirm links  | Shows the full address and asks before opening a link       |
 | Encode and decode | `/rot13`, `/b64`, `/unb64`, `/hex`, `/unhex` commands that put the result in the message box instead of sending it |
 | IRC layout     | Plain IRC-style lines (`time <nick> message`) instead of bubbles; click a nick to open that person's profile |
 | IRC layout: status on the right | Lines up read receipts and timers at the right edge (needs IRC layout) |
