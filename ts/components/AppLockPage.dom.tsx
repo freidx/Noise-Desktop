@@ -6,11 +6,16 @@ import { useId, useState } from 'react';
 import type { JSX } from 'react';
 
 import type { LocalizerType } from '../types/I18N.std.ts';
-import type { AppLockResult, AppLockStatus } from '../types/AppLock.std.ts';
+import type {
+  AppLockResult,
+  AppLockStatus,
+  RemotePhraseKind,
+} from '../types/AppLock.std.ts';
 import {
   AUTO_LOCK_MINUTES_OPTIONS,
   MAX_SECRET_LENGTH,
   MIN_PASSWORD_LENGTH,
+  normalizeRemotePhrase,
   WIPE_AFTER_ATTEMPTS_OPTIONS,
 } from '../types/AppLock.std.ts';
 import type { AppLockOptions } from '../types/AppLock.std.ts';
@@ -40,6 +45,11 @@ export type PropsType = {
     current: string,
     enabled: boolean
   ) => Promise<AppLockResult>;
+  onSetRemotePhrase: (
+    current: string,
+    kind: RemotePhraseKind,
+    phrase: string | null
+  ) => Promise<AppLockResult>;
   onSetOptions: (options: AppLockOptions) => Promise<AppLockResult>;
   onLockNow: () => void;
 };
@@ -52,17 +62,32 @@ type View =
   | 'duress-set'
   | 'duress-remove'
   | 'wipe-after'
-  | 'wipe-backups';
+  | 'wipe-backups'
+  | 'remote-lock-set'
+  | 'remote-lock-remove'
+  | 'remote-wipe-set'
+  | 'remote-wipe-remove';
+
+function isRemoteView(view: View): boolean {
+  return view.startsWith('remote-');
+}
 
 function getSecretProblem(
   i18n: LocalizerType,
   secret: string,
-  confirm: string
+  confirm: string,
+  isPhrase: boolean
 ): string | undefined {
-  if (secret.length < MIN_PASSWORD_LENGTH) {
-    return i18n('icu:AppLockPage__error--password-short', {
-      min: MIN_PASSWORD_LENGTH,
-    });
+  const length = isPhrase
+    ? normalizeRemotePhrase(secret).length
+    : secret.length;
+  if (length < MIN_PASSWORD_LENGTH) {
+    return i18n(
+      isPhrase
+        ? 'icu:AppLockPage__error--phrase-short'
+        : 'icu:AppLockPage__error--password-short',
+      { min: MIN_PASSWORD_LENGTH }
+    );
   }
   if (secret !== confirm) {
     return i18n('icu:AppLockPage__error--mismatch');
@@ -78,7 +103,8 @@ function getWipeAfterLabel(i18n: LocalizerType, attempts: number): string {
 
 function resultToError(
   i18n: LocalizerType,
-  result: AppLockResult
+  result: AppLockResult,
+  view: View
 ): string | undefined {
   if (result.ok) {
     return undefined;
@@ -89,7 +115,13 @@ function resultToError(
     case 'same-as-duress':
       return i18n('icu:AppLockPage__error--same-as-duress');
     case 'same-as-real':
-      return i18n('icu:AppLockPage__error--same-as-real');
+      return isRemoteView(view)
+        ? i18n('icu:AppLockPage__error--phrase-same-as-real')
+        : i18n('icu:AppLockPage__error--same-as-real');
+    case 'same-as-phrase':
+      return i18n('icu:AppLockPage__error--same-as-phrase');
+    case 'same-as-other-phrase':
+      return i18n('icu:AppLockPage__error--same-as-other-phrase');
     case 'rate-limited':
       return i18n('icu:AppLockPage__error--rate-limited');
     default:
@@ -159,14 +191,36 @@ function SecretForm({
     view !== 'disable' &&
     view !== 'duress-remove' &&
     view !== 'wipe-after' &&
-    view !== 'wipe-backups';
+    view !== 'wipe-backups' &&
+    view !== 'remote-lock-remove' &&
+    view !== 'remote-wipe-remove';
   const willRestart = view === 'setup' || view === 'change';
   const isDuress = view === 'duress-set' || view === 'duress-remove';
-  const isDestructive = view === 'disable' || view === 'duress-remove';
+  const isPhrase = isRemoteView(view);
+  const isDestructive =
+    view === 'disable' ||
+    view === 'duress-remove' ||
+    view === 'remote-lock-remove' ||
+    view === 'remote-wipe-remove';
+
+  let newExplanation: string | undefined;
+  let newLabel: string;
+  if (isDuress) {
+    newExplanation = i18n('icu:AppLockPage__duress-explanation');
+    newLabel = i18n('icu:AppLockPage__duress-new');
+  } else if (view === 'remote-lock-set') {
+    newExplanation = i18n('icu:AppLockPage__remote-lock-explanation');
+    newLabel = i18n('icu:AppLockPage__remote-new');
+  } else if (view === 'remote-wipe-set') {
+    newExplanation = i18n('icu:AppLockPage__remote-wipe-explanation');
+    newLabel = i18n('icu:AppLockPage__remote-new');
+  } else {
+    newLabel = i18n('icu:AppLockPage__new-password');
+  }
 
   const submit = async () => {
     if (needsNew) {
-      const problem = getSecretProblem(i18n, secret, confirm);
+      const problem = getSecretProblem(i18n, secret, confirm, isPhrase);
       if (problem) {
         setError(problem);
         return;
@@ -199,6 +253,14 @@ function SecretForm({
     title = i18n('icu:AppLockPage__wipe-after');
   } else if (view === 'wipe-backups') {
     title = i18n('icu:AppLockPage__wipe-backups');
+  } else if (view === 'remote-lock-set') {
+    title = i18n('icu:AppLockPage__remote-lock-set');
+  } else if (view === 'remote-lock-remove') {
+    title = i18n('icu:AppLockPage__remote-lock-remove');
+  } else if (view === 'remote-wipe-set') {
+    title = i18n('icu:AppLockPage__remote-wipe-set');
+  } else if (view === 'remote-wipe-remove') {
+    title = i18n('icu:AppLockPage__remote-wipe-remove');
   } else {
     title = i18n('icu:AppLockPage__disable');
   }
@@ -226,23 +288,19 @@ function SecretForm({
         </AxoFieldList.Root>
       )}
       {needsNew && (
-        <AxoFieldList.Root
-          footerDescription={
-            isDuress ? i18n('icu:AppLockPage__duress-explanation') : undefined
-          }
-        >
+        <AxoFieldList.Root footerDescription={newExplanation}>
           <SecretInput
-            label={i18n(
-              isDuress
-                ? 'icu:AppLockPage__duress-new'
-                : 'icu:AppLockPage__new-password'
-            )}
+            label={newLabel}
             value={secret}
             onChange={setSecret}
             autoFocus={!needsCurrent}
           />
           <SecretInput
-            label={i18n('icu:AppLockPage__confirm-password')}
+            label={i18n(
+              isPhrase
+                ? 'icu:AppLockPage__confirm-phrase'
+                : 'icu:AppLockPage__confirm-password'
+            )}
             value={confirm}
             onChange={setConfirm}
           />
@@ -290,6 +348,7 @@ export function AppLockPage({
   onSetDuress,
   onSetWipeAfter,
   onSetWipeBackups,
+  onSetRemotePhrase,
   onSetOptions,
   onLockNow,
 }: PropsType): JSX.Element | null {
@@ -311,9 +370,19 @@ export function AppLockPage({
     );
   }
 
+  // All kept in the lock's sealed settings, so turning it off removes them
+  const hasEmergencySettings =
+    status.hasDuress ||
+    status.wipeAfterAttempts > 0 ||
+    status.hasRemoteLock ||
+    status.hasRemoteWipe;
+
   function getDetail(): string | undefined {
     if (view === 'wipe-after') {
       return getWipeAfterLabel(i18n, wipeAfter);
+    }
+    if (view === 'disable' && hasEmergencySettings) {
+      return i18n('icu:AppLockPage__disable--clears');
     }
     if (view === 'wipe-backups') {
       return wipeBackups
@@ -344,6 +413,14 @@ export function AppLockPage({
             result = await onSetWipeAfter(current, wipeAfter);
           } else if (view === 'wipe-backups') {
             result = await onSetWipeBackups(current, wipeBackups);
+          } else if (view === 'remote-lock-set') {
+            result = await onSetRemotePhrase(current, 'lock', secret);
+          } else if (view === 'remote-lock-remove') {
+            result = await onSetRemotePhrase(current, 'lock', null);
+          } else if (view === 'remote-wipe-set') {
+            result = await onSetRemotePhrase(current, 'wipe', secret);
+          } else if (view === 'remote-wipe-remove') {
+            result = await onSetRemotePhrase(current, 'wipe', null);
           } else {
             result = await onDisable(current);
           }
@@ -351,7 +428,7 @@ export function AppLockPage({
             setView('overview');
             setIsRestarting(result.restarting ?? false);
           }
-          return resultToError(i18n, result);
+          return resultToError(i18n, result, view);
         }}
       />
     );
@@ -441,6 +518,43 @@ export function AppLockPage({
                 description={i18n('icu:AppLockPage__duress-description')}
                 arrow="next"
                 onClick={() => setView('duress-set')}
+              />
+            )}
+          </PreferencesList>
+          <PreferencesList
+            label={i18n('icu:AppLockPage__remote')}
+            footerDescription={i18n('icu:AppLockPage__remote--footer')}
+          >
+            {status.hasRemoteLock ? (
+              <AxoClickableItem.Root
+                variant="destructive"
+                symbol="lock"
+                label={i18n('icu:AppLockPage__remote-lock-remove')}
+                arrow="next"
+                onClick={() => setView('remote-lock-remove')}
+              />
+            ) : (
+              <AxoClickableItem.Root
+                symbol="lock"
+                label={i18n('icu:AppLockPage__remote-lock-set')}
+                arrow="next"
+                onClick={() => setView('remote-lock-set')}
+              />
+            )}
+            {status.hasRemoteWipe ? (
+              <AxoClickableItem.Root
+                variant="destructive"
+                symbol="trash"
+                label={i18n('icu:AppLockPage__remote-wipe-remove')}
+                arrow="next"
+                onClick={() => setView('remote-wipe-remove')}
+              />
+            ) : (
+              <AxoClickableItem.Root
+                symbol="trash"
+                label={i18n('icu:AppLockPage__remote-wipe-set')}
+                arrow="next"
+                onClick={() => setView('remote-wipe-set')}
               />
             )}
           </PreferencesList>

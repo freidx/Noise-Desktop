@@ -953,7 +953,8 @@ async function createWindow() {
     // which includes shutdown, clicking X on MacOS or closing to tray.
     let shouldClose = true;
     try {
-      shouldClose = await maybeRequestCloseConfirmation();
+      shouldClose =
+        appLock.isForcedLock() || (await maybeRequestCloseConfirmation());
     } catch (error) {
       log.warn(
         'Error while requesting close confirmation.',
@@ -1997,6 +1998,20 @@ const appLock = new AppLock({
 async function wipeAllData(): Promise<void> {
   for (const window of BrowserWindow.getAllWindows()) {
     window.destroy();
+  }
+
+  // A remote wipe runs while unlocked, so stop the database writing behind
+  // the deletion. Throws when it was never opened (wiping from the unlock
+  // window); the timeout keeps a stuck worker from blocking the wipe.
+  try {
+    await Promise.race([
+      sql.close().catch(() => {
+        // Not open
+      }),
+      new Promise(resolve => setTimeout(resolve, 5000)),
+    ]);
+  } catch {
+    // Not open
   }
 
   // Deleting config.json destroys the only copy of the wrapped database key,

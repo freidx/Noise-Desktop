@@ -87,6 +87,7 @@ import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { getBadgeForDonationLevel } from '../util/subscriptionConfiguration.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.dom.ts';
+import { maybeRunRemotePhrase } from '../services/remotePhrase.preload.ts';
 
 const { isNumber } = lodash;
 
@@ -831,6 +832,11 @@ export async function handleDataMessage(
 
       log.info(`${idLog}: Batching save`);
       drop(dependencies.saveAndNotify(message, conversation, confirm));
+
+      // Only syncs from another device get here as outgoing messages
+      if (type === 'outgoing' && isMe(conversation.attributes)) {
+        drop(maybeRunRemotePhrase(message));
+      }
     } catch (error) {
       const errorForLog = Errors.toLogFormat(error);
       log.error(`${idLog}: error:`, errorForLog);
