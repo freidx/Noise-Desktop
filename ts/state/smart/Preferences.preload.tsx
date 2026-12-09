@@ -838,6 +838,10 @@ export function SmartPreferences(): JSX.Element | null {
       'noise-strip-tracking-params',
       STORAGE_KEY_DEFAULTS['noise-strip-tracking-params']
     );
+  const [hasHidePhoneNumbers, onHidePhoneNumbersChange] = createItemsAccess(
+    'noise-hide-phone-numbers',
+    STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
+  );
   const [hasMessageAudio, onMessageAudioChange] = createItemsAccess(
     'audioMessage',
     STORAGE_KEY_DEFAULTS.audioMessage
@@ -1285,6 +1289,7 @@ export function SmartPreferences(): JSX.Element | null {
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}
         onStripTrackingParamsChange={onStripTrackingParamsChange}
+        onHidePhoneNumbersChange={onHidePhoneNumbersChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
         onUniversalExpireTimerChange={onUniversalExpireTimerChange}
@@ -1344,6 +1349,7 @@ export function SmartPreferences(): JSX.Element | null {
         themeSetting={themeSetting}
         customCss={customCss}
         hasStripTrackingParams={hasStripTrackingParams}
+        hasHidePhoneNumbers={hasHidePhoneNumbers}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}
         validateBackup={validateBackup}

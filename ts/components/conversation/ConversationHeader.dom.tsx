@@ -29,6 +29,7 @@ import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { DisappearingTimeDialog } from '../DisappearingTimeDialog.dom.tsx';
 import { InContactsIcon } from '../InContactsIcon.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
+import { UserTextOrPhoneNumber } from '../PrivatePhoneNumber.dom.tsx';
 import type { ContactNameData } from './ContactName.dom.tsx';
 import {
   MessageRequestActionsConfirmation,
@@ -105,7 +106,7 @@ function HeaderInfoTitle({
 
   return (
     <div className="module-ConversationHeader__header__info__title">
-      <UserText text={title} />
+      <UserTextOrPhoneNumber text={title} />
       {isInSystemContacts({ name: name ?? undefined, type }) ? (
         <InContactsIcon
           className="module-ConversationHeader__header__info__title__in-contacts-icon"

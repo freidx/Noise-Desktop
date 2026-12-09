@@ -5,6 +5,10 @@ import { type ReactNode, useCallback, useMemo, type JSX } from 'react';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import { Avatar, AvatarBlur, AvatarSize } from '../Avatar.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
+import {
+  PrivatePhoneNumber,
+  UserTextOrPhoneNumber,
+} from '../PrivatePhoneNumber.dom.tsx';
 import { SharedGroupNames } from '../SharedGroupNames.dom.tsx';
 import { About } from './About.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
@@ -163,7 +167,7 @@ export function AboutContactModal({
                 }
                 delay={0}
               >
-                <UserText text={contact.titleNoNickname} />
+                <UserTextOrPhoneNumber text={contact.titleNoNickname} />
               </Tooltip>
             ),
             muted,
@@ -171,7 +175,7 @@ export function AboutContactModal({
         />
       </span>
     ) : (
-      <UserText text={contact.title} />
+      <UserTextOrPhoneNumber text={contact.title} />
     );
 
   return (
@@ -327,7 +331,9 @@ export function AboutContactModal({
                   {!isMe && contact.phoneNumber && (
                     <AxoTextItem.Root
                       symbol="phone"
-                      label={<UserText text={contact.phoneNumber} />}
+                      label={
+                        <PrivatePhoneNumber phoneNumber={contact.phoneNumber} />
+                      }
                     />
                   )}
 

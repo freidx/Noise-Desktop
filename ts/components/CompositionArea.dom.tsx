@@ -89,6 +89,7 @@ import { hasDraft } from '../util/hasDraft.std.ts';
 import type { ContactNameColorType } from '../types/ContactNameColor.std.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
 import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { isPhoneNumberLike } from '../util/isPhoneNumberLike.std.ts';
 import type { StickerReferenceType } from '../types/Stickers.preload.ts';
 
 export type OwnProps = Readonly<{
@@ -130,6 +131,7 @@ export type OwnProps = Readonly<{
   isDisabled: boolean;
   isFetchingUUID: boolean | null;
   isFormattingEnabled: boolean;
+  hidePhoneNumbers: boolean;
   isGroupV1AndDisabled: boolean | null;
   isMissingMandatoryProfileSharing: boolean | null;
   isPollSend1to1Enabled: boolean;
@@ -320,6 +322,7 @@ export const CompositionArea = memo(function CompositionArea({
   draftText,
   getPreferredBadge,
   isFormattingEnabled,
+  hidePhoneNumbers,
   onEditorStateChange,
   onTextTooLong,
   ourConversationId,
@@ -384,7 +387,8 @@ export const CompositionArea = memo(function CompositionArea({
     const name = conversationName.isMe
       ? i18n('icu:noteToSelf')
       : conversationName.title;
-    if (!name) {
+    // A placeholder can't be revealed on hover, so a hidden number stays out
+    if (!name || (hidePhoneNumbers && isPhoneNumberLike(name))) {
       return undefined;
     }
     return i18n('icu:CompositionArea__placeholder', { name });

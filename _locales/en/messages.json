@@ -255,6 +255,14 @@
     "messageformat": "When a voice message arrives in the open chat while you're using Noise, play it right away.",
     "description": "Description of the setting that plays incoming voice messages in the open chat without clicking play"
   },
+  "icu:Preferences__hide-phone-numbers--title": {
+    "messageformat": "Hide phone numbers",
+    "description": "Label of the setting that masks phone numbers with dots until you hover them"
+  },
+  "icu:Preferences__hide-phone-numbers--description": {
+    "messageformat": "Show phone numbers as dots until you hover over them, including chats that don't have a name.",
+    "description": "Description of the setting that masks phone numbers with dots until you hover them"
+  },
   "icu:ReadProgress__read-by": {
     "messageformat": "Read by {name}",
     "description": "Tooltip on a profile picture under a message, showing who has read up to that message. {name} can be a list of names"

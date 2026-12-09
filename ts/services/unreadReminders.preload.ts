@@ -12,6 +12,7 @@ import { NotificationType } from '../types/notifications.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
 import { drop } from '../util/drop.std.ts';
 import { getTitle } from '../util/getTitle.preload.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.preload.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
 import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.preload.ts';
 import * as Registration from '../util/registration.preload.ts';
@@ -231,7 +232,7 @@ class UnreadReminderService {
 
     return {
       conversationId: conversation.id,
-      conversationTitle: conversation.getTitle(),
+      conversationTitle: hidePhoneNumberIfEnabled(conversation.getTitle()),
       unreadMessageCount: data.unreadMessageCount,
       mentionCount: notifyWhileMuted.mentions ? data.mentionCount : 0,
       replyCount: notifyWhileMuted.replies ? data.replyCount : 0,
@@ -251,7 +252,9 @@ class UnreadReminderService {
     return {
       title:
         conversation != null
-          ? getTitle(conversation.attributes, { isShort: true })
+          ? hidePhoneNumberIfEnabled(
+              getTitle(conversation.attributes, { isShort: true })
+            )
           : window.SignalContext.i18n('icu:unknownContact'),
     };
   }
