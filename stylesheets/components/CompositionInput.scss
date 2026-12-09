@@ -23,6 +23,10 @@
       &.ql-blank::before {
         inset-inline: 0;
         font-style: normal;
+        // Noise: the placeholder names the chat, which can be long
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
   }

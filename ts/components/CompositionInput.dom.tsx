@@ -513,6 +513,15 @@ export function CompositionInput(props: Props): ReactElement {
     [showRecoveryKeyPasteWarning]
   );
 
+  // Noise: the editor is created once and outlives chat switches, so a
+  // placeholder that names the chat has to be updated by hand
+  useEffect(() => {
+    quillRef.current?.root.setAttribute(
+      'data-placeholder',
+      placeholder || i18n('icu:sendMessage')
+    );
+  }, [i18n, placeholder]);
+
   useEffect(() => {
     const signalClipboard = quillRef.current?.getModule('signalClipboard');
     if (!signalClipboard) {
