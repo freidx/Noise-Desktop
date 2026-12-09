@@ -1620,6 +1620,18 @@
     "messageformat": "Attachment type not allowed for security reasons",
     "description": "Shown in toast when user attempts to send .exe file, for example"
   },
+  "icu:RunnableFileWarning__title": {
+    "messageformat": "Save this file?",
+    "description": "Title of the warning shown before saving a launcher, script or package, such as a .desktop, .sh or .AppImage file"
+  },
+  "icu:RunnableFileWarning__description": {
+    "messageformat": "{fileName} can run programs on your computer. Only save it if you trust the sender and expected this file.",
+    "description": "Body of the warning shown before saving a launcher, script or package. {fileName} is the file's name"
+  },
+  "icu:RunnableFileWarning__description--multiple": {
+    "messageformat": "Some of these files can run programs on your computer. Only save them if you trust the sender and expected these files.",
+    "description": "Body of the warning shown before saving several attachments when at least one is a launcher, script or package"
+  },
   "icu:loadingPreview": {
     "messageformat": "Loading Preview...",
     "description": "Shown while Signal Desktop is fetching metadata for a url in composition area"

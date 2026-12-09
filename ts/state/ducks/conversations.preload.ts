@@ -28,10 +28,19 @@ import {
 import type { DurationInSeconds } from '../../util/durations/index.std.ts';
 import * as universalExpireTimer from '../../util/universalExpireTimer.preload.ts';
 import * as Attachment from '../../util/Attachment.std.ts';
-import { saveAttachment as doSaveAttachment } from '../../util/attachments.preload.ts';
+import {
+  readAttachmentStart,
+  saveAttachment as doSaveAttachment,
+} from '../../util/attachments.preload.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
 import { isFileDangerous } from '../../util/isFileDangerous.std.ts';
+import {
+  isContentRunnable,
+  isFileRunnable,
+  RUNNABLE_SNIFF_LENGTH,
+} from '../../util/isFileRunnable.std.ts';
+import { showConfirmationDialog } from '../../util/showConfirmationDialog.dom.tsx';
 import { getLocalAttachmentUrl } from '../../util/getLocalAttachmentUrl.std.ts';
 import { instance as libphonenumberInstance } from '../../util/libphonenumberInstance.std.ts';
 import {
@@ -4170,6 +4179,43 @@ function initiateMigrationToGroupV2(conversationId: string): NoopActionType {
   return noopAction('initiateMigrationToGroupV2');
 }
 
+async function isAttachmentRunnable(
+  attachment: AttachmentType,
+  fileName: string
+): Promise<boolean> {
+  if (isFileRunnable(fileName)) {
+    return true;
+  }
+  if (attachment.path == null || attachment.localKey == null) {
+    return false;
+  }
+  try {
+    return isContentRunnable(
+      await readAttachmentStart(attachment, RUNNABLE_SNIFF_LENGTH)
+    );
+  } catch (error) {
+    // Saving decrypts it again and reports the problem
+    log.warn('Could not check attachment contents', Errors.toLogFormat(error));
+    return false;
+  }
+}
+
+function confirmRunnableFileSave(
+  i18n: LocalizerType,
+  description: string
+): Promise<boolean> {
+  return new Promise(resolve => {
+    showConfirmationDialog({
+      title: i18n('icu:RunnableFileWarning__title'),
+      description,
+      okText: i18n('icu:save'),
+      confirmStyle: 'strong-destructive',
+      reject: () => resolve(false),
+      resolve: () => resolve(true),
+    });
+  });
+}
+
 export type SaveAttachmentActionCreatorType = ReadonlyDeep<
   (attachment: AttachmentType, timestamp?: number, index?: number) => unknown
 >;
@@ -4179,16 +4225,16 @@ function saveAttachment(
   timestamp = Date.now(),
   index = 0
 ): AsyncStateThunk<ShowToastActionType> {
-  return async dispatch => {
+  return async (dispatch, getState) => {
     const { fileName = '' } = attachment;
-
-    const isDangerous = isFileDangerous(
+    const suggestedName =
       fileName ||
-        Attachment.getSuggestedFilename({
-          attachment,
-          scenario: 'saving-locally',
-        })
-    );
+      Attachment.getSuggestedFilename({
+        attachment,
+        scenario: 'saving-locally',
+      });
+
+    const isDangerous = isFileDangerous(suggestedName);
 
     if (isDangerous) {
       dispatch({
@@ -4198,6 +4244,19 @@ function saveAttachment(
         },
       });
       return;
+    }
+
+    if (await isAttachmentRunnable(attachment, suggestedName)) {
+      const i18n = getIntl(getState());
+      const confirmed = await confirmRunnableFileSave(
+        i18n,
+        i18n('icu:RunnableFileWarning__description', {
+          fileName: suggestedName,
+        })
+      );
+      if (!confirmed) {
+        return;
+      }
     }
 
     const fullPath = await doSaveAttachment({
@@ -4247,16 +4306,17 @@ function saveAttachments(
 ): AsyncStateThunk<ShowToastActionType> {
   return async (dispatch, getState) => {
     // check if any of the attachments could be dangerous
+    let hasRunnable = false;
     for (const attachment of attachments) {
       const { fileName = '' } = attachment;
-
-      const isDangerous = isFileDangerous(
+      const suggestedName =
         fileName ||
-          Attachment.getSuggestedFilename({
-            attachment,
-            scenario: 'saving-locally',
-          })
-      );
+        Attachment.getSuggestedFilename({
+          attachment,
+          scenario: 'saving-locally',
+        });
+
+      const isDangerous = isFileDangerous(suggestedName);
       if (isDangerous) {
         dispatch({
           type: SHOW_TOAST,
@@ -4264,6 +4324,19 @@ function saveAttachments(
             toastType: ToastType.DangerousFileType,
           },
         });
+        return;
+      }
+      // oxlint-disable-next-line no-await-in-loop
+      hasRunnable ||= await isAttachmentRunnable(attachment, suggestedName);
+    }
+
+    if (hasRunnable) {
+      const i18n = getIntl(getState());
+      const confirmed = await confirmRunnableFileSave(
+        i18n,
+        i18n('icu:RunnableFileWarning__description--multiple')
+      );
+      if (!confirmed) {
         return;
       }
     }
