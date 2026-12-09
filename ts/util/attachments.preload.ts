@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { blobToArrayBuffer } from 'blob-util';
-import { PassThrough } from 'node:stream';
+import { PassThrough, Writable } from 'node:stream';
 
 import { createLogger } from '../logging/log.std.ts';
 import { scaleImageToLevel } from './scaleImageToLevel.dom.ts';
@@ -127,6 +127,52 @@ export function copyCdnFields(
     plaintextHash: uploaded.plaintextHash,
     uploadTimestamp: toNumber(uploaded.uploadTimestamp) ?? undefined,
   };
+}
+
+/**
+ * Decrypts only the first `length` bytes of a local attachment. Stopping is
+ * reported as an AbortError, which the decryption doesn't log.
+ */
+export async function readAttachmentStart(
+  attachment: AttachmentType,
+  length: number
+): Promise<Uint8Array<ArrayBuffer>> {
+  strictAssert(attachment.path != null, 'Attachment must be on disk');
+  strictAssert(attachment.localKey != null, 'Attachment must be encrypted');
+
+  const chunks: Array<Uint8Array<ArrayBuffer>> = [];
+  let received = 0;
+  const sink = new Writable({
+    write(chunk: Uint8Array<ArrayBuffer>, _encoding, callback) {
+      chunks.push(chunk);
+      received += chunk.byteLength;
+      if (received < length) {
+        callback();
+        return;
+      }
+      const done = new Error('Read enough');
+      done.name = 'AbortError';
+      callback(done);
+    },
+  });
+
+  try {
+    await decryptAttachmentV2ToSink(
+      {
+        idForLogging: `Attachment.readStart(${attachment.clientUuid})`,
+        size: attachment.size,
+        ciphertextPath: getAbsoluteAttachmentPath(attachment.path),
+        type: 'local',
+        keysBase64: attachment.localKey,
+      },
+      sink
+    );
+  } catch (error) {
+    if (received < length) {
+      throw error;
+    }
+  }
+  return Bytes.concatenate(chunks).subarray(0, length);
 }
 
 export async function saveAttachment({
