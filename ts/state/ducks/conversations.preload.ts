@@ -108,7 +108,9 @@ import {
   getPendingAvatarDownloadSelector,
   getAllConversations,
 } from '../selectors/conversations.dom.ts';
-import { getIntl } from '../selectors/user.std.ts';
+import { getIntl, getUserConversationId } from '../selectors/user.std.ts';
+import { extractVoiceNoteForPlayback } from '../selectors/audioPlayer.preload.ts';
+import type { SetMessageAudioAction } from './audioPlayer.preload.ts';
 import { getDefaultAvatars } from '../../types/Avatar.std.ts';
 import { getAvatarData } from '../../util/getAvatarData.dom.ts';
 import { isSameAvatarData } from '../../util/isSameAvatarData.std.ts';
@@ -3352,7 +3354,7 @@ function messagesAdded({
   isJustSent: boolean;
   isNewMessage: boolean;
   messages: ReadonlyArray<ReadonlyMessageAttributesType>;
-}): SyncStateThunk<MessagesAddedActionType> {
+}): SyncStateThunk<MessagesAddedActionType | SetMessageAudioAction> {
   return (dispatch, getState) => {
     const state = getState();
     const { nav } = state;
@@ -3386,6 +3388,47 @@ function messagesAdded({
         messages,
       },
     });
+
+    // Noise: play a new voice message in the open chat without a click, as
+    // long as nothing else is loaded in the player (a paused note counts).
+    // If a note is playing, consecutive playback reaches this one anyway.
+    // Only while someone is using the window, the same test that marks
+    // messages read, so it doesn't play to an empty room and report it played.
+    if (
+      isNewMessage &&
+      !isJustSent &&
+      state.items['noise-autoplay-voice-notes'] &&
+      conversationId === selectedConversationId &&
+      state.audioPlayer.active == null &&
+      window.SignalContext.activeWindowService.isActive()
+    ) {
+      const message = messages.find(item => {
+        const attachment = item.attachments?.[0];
+        return (
+          isIncoming(item) &&
+          attachment != null &&
+          Attachment.isVoiceMessage(attachment)
+        );
+      });
+      const voiceNote =
+        message &&
+        extractVoiceNoteForPlayback(message, getUserConversationId(state));
+      if (voiceNote && !voiceNote.isPlayed) {
+        dispatch({
+          type: 'audioPlayer/SET_MESSAGE_AUDIO',
+          payload: {
+            conversationId,
+            context: 'conversation/TimelineItem',
+            current: voiceNote,
+            isConsecutive: false,
+            startPosition: 0,
+            playbackRate:
+              state.conversations.conversationLookup[conversationId]
+                ?.voiceNotePlaybackRate ?? 1,
+          },
+        });
+      }
+    }
   };
 }
 
