@@ -8,6 +8,7 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { usePageVisibility } from '../hooks/usePageVisibility.dom.ts';
 import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
+import { installLinkConfirmation } from '../util/linkConfirmation.dom.tsx';
 
 import type { ViewStoryActionCreatorType } from '../state/ducks/stories.preload.ts';
 import type { AppStateType } from '../state/ducks/app.preload.ts';
@@ -26,6 +27,9 @@ type PropsType = {
   isMaximized: boolean;
   isFullScreen: boolean;
   hidePhoneNumbers: boolean;
+  blurMedia: boolean;
+  privacyScreen: boolean;
+  confirmLinks: boolean;
   osClassName: string;
 
   scrollToMessage: (conversationId: string, messageId: string) => unknown;
@@ -39,6 +43,9 @@ export function App({
   isFullScreen,
   isMaximized,
   hidePhoneNumbers,
+  blurMedia,
+  privacyScreen,
+  confirmLinks,
   osClassName,
   renderCallManager,
   renderEntryPoint,
@@ -113,6 +120,34 @@ export function App({
       hidePhoneNumbers
     );
   }, [hidePhoneNumbers]);
+
+  useEffect(() => {
+    document.body.classList.toggle('noise-blur-media', blurMedia);
+  }, [blurMedia]);
+
+  useEffect(() => {
+    if (!privacyScreen) {
+      return;
+    }
+    const update = () =>
+      document.body.classList.toggle(
+        'noise-privacy-screen--blurred',
+        !document.hasFocus()
+      );
+    update();
+    window.addEventListener('blur', update);
+    window.addEventListener('focus', update);
+    return () => {
+      window.removeEventListener('blur', update);
+      window.removeEventListener('focus', update);
+      document.body.classList.remove('noise-privacy-screen--blurred');
+    };
+  }, [privacyScreen]);
+
+  useEffect(
+    () => (confirmLinks ? installLinkConfirmation() : undefined),
+    [confirmLinks]
+  );
 
   const isPageVisible = usePageVisibility();
   useEffect(() => {

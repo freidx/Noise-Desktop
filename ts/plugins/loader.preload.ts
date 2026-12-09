@@ -12,11 +12,7 @@ import * as Errors from '../types/errors.std.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { BUILTIN_PLUGINS } from './builtins.dom.ts';
-import {
-  addBeforeSendHook,
-  addCommand,
-  addMessageHook,
-} from './hooks.std.ts';
+import { addBeforeSendHook, addCommand, addMessageHook } from './hooks.std.ts';
 import type {
   PluginAPI,
   PluginInfo,
@@ -280,10 +276,39 @@ export function getPluginIdsEnabledAtLoad(): ReadonlySet<string> {
   return enabledAtLoad ?? new Set(getEnabledPluginIds());
 }
 
+// Built-in plugins that became settings, with the setting each one turns on
+const MOVED_TO_SETTINGS: ReadonlyMap<
+  string,
+  'noise-blur-media' | 'noise-privacy-screen' | 'noise-confirm-links'
+> = new Map([
+  ['builtin:blur-media', 'noise-blur-media'],
+  ['builtin:privacy-screen', 'noise-privacy-screen'],
+  ['builtin:confirm-links', 'noise-confirm-links'],
+]);
+
+async function migrateMovedPlugins(): Promise<void> {
+  const enabled = getEnabledPluginIds();
+  if (!enabled.some(id => MOVED_TO_SETTINGS.has(id))) {
+    return;
+  }
+  for (const id of enabled) {
+    const setting = MOVED_TO_SETTINGS.get(id);
+    if (setting) {
+      // oxlint-disable-next-line no-await-in-loop
+      await itemStorage.put(setting, true);
+    }
+  }
+  await itemStorage.put(
+    'noise-enabled-plugins',
+    enabled.filter(id => !MOVED_TO_SETTINGS.has(id))
+  );
+}
+
 export async function loadPlugins(): Promise<void> {
   if (enabledAtLoad) {
     return;
   }
+  await migrateMovedPlugins();
   enabledAtLoad = new Set(getEnabledPluginIds());
 
   if (process.env.NOISE_DISABLE_PLUGINS) {

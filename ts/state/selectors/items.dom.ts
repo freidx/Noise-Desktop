@@ -253,6 +253,25 @@ export const getHidePhoneNumbers = createSelector(
     STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
 );
 
+export const getBlurMedia = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-blur-media'] ?? STORAGE_KEY_DEFAULTS['noise-blur-media']
+);
+
+export const getPrivacyScreen = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-privacy-screen'] ??
+    STORAGE_KEY_DEFAULTS['noise-privacy-screen']
+);
+
+export const getConfirmLinks = createSelector(
+  getItems,
+  (state: ItemsStateType): boolean =>
+    state['noise-confirm-links'] ?? STORAGE_KEY_DEFAULTS['noise-confirm-links']
+);
+
 export const getChatBackground = createSelector(
   getItems,
   (state: ItemsStateType): boolean =>

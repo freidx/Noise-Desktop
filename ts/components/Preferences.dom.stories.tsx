@@ -601,6 +601,9 @@ export default {
     hasStripTrackingParams: true,
     hasRandomFileNames: false,
     hasHidePhoneNumbers: true,
+    hasBlurMedia: false,
+    hasPrivacyScreen: false,
+    hasConfirmLinks: false,
 
     renderDonationsPane: ({
       contentsRef,
@@ -720,6 +723,9 @@ export default {
     onStripTrackingParamsChange: action('onStripTrackingParamsChange'),
     onRandomFileNamesChange: action('onRandomFileNamesChange'),
     onHidePhoneNumbersChange: action('onHidePhoneNumbersChange'),
+    onBlurMediaChange: action('onBlurMediaChange'),
+    onPrivacyScreenChange: action('onPrivacyScreenChange'),
+    onConfirmLinksChange: action('onConfirmLinksChange'),
     onToggleNavTabsCollapse: action('onToggleNavTabsCollapse'),
     onTypingIndicatorsChange: action('onTypingIndicatorsChange'),
     onUniversalExpireTimerChange: action('onUniversalExpireTimerChange'),

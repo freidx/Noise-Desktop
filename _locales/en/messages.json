@@ -271,6 +271,38 @@
     "messageformat": "Show phone numbers as dots until you hover over them, including chats that don't have a name.",
     "description": "Description of the setting that masks phone numbers with dots until you hover them"
   },
+  "icu:Preferences__blur-media--title": {
+    "messageformat": "Blur media",
+    "description": "Label of the setting that blurs images and videos in chats until hovered"
+  },
+  "icu:Preferences__blur-media--description": {
+    "messageformat": "Blur images, videos and stickers in chats until you hover over them.",
+    "description": "Description of the setting that blurs images and videos in chats until hovered"
+  },
+  "icu:Preferences__privacy-screen--title": {
+    "messageformat": "Privacy screen",
+    "description": "Label of the setting that blurs the window while it isn't focused"
+  },
+  "icu:Preferences__privacy-screen--description": {
+    "messageformat": "Blur the window while it isn't focused, so people nearby can't read your chats.",
+    "description": "Description of the setting that blurs the window while it isn't focused"
+  },
+  "icu:Preferences__confirm-links--title": {
+    "messageformat": "Confirm links",
+    "description": "Label of the setting that asks before opening links in the browser"
+  },
+  "icu:Preferences__confirm-links--description": {
+    "messageformat": "Show the full address and ask before opening a link in your browser. Lookalike addresses show up in their real form.",
+    "description": "Description of the setting that asks before opening links. Lookalike addresses means internationalized domains shown as punycode"
+  },
+  "icu:LinkConfirmation__title": {
+    "messageformat": "Open link to {host}?",
+    "description": "Title of the dialog shown before opening a link in the browser. {host} is the site's address, such as example.com"
+  },
+  "icu:LinkConfirmation__open": {
+    "messageformat": "Open",
+    "description": "Button in the link confirmation dialog that opens the link in the browser"
+  },
   "icu:Preferences__theme--value": {
     "messageformat": "{theme} · {mode}",
     "description": "Value shown next to the Theme setting, for example 'Hearth · System'. {theme} is the colour theme, {mode} is System, Light or Dark"
