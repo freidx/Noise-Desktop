@@ -190,6 +190,16 @@ run cp -a "$FROM" "$APP_DIR.new"
 run rm -rf "$APP_DIR"
 run mv "$APP_DIR.new" "$APP_DIR"
 
+# Whether Chromium can sandbox with unprivileged user namespaces. Checked as
+# the desktop user, since sudo's root can always create them.
+userns_works() {
+  local as_user=()
+  if [[ $EUID -eq 0 && -n ${SUDO_USER:-} ]]; then
+    as_user=(sudo -u "$SUDO_USER")
+  fi
+  "${as_user[@]}" unshare --user --map-root-user true 2>/dev/null
+}
+
 # Chromium's setuid sandbox helper only works when owned by root. Per-user
 # installs rely on unprivileged user namespaces instead.
 if [[ $MODE == system ]]; then
@@ -199,8 +209,14 @@ if [[ $MODE == system ]]; then
   # Some build files are only owner/group readable (e.g. the native .node
   # modules), which breaks once root owns them
   run chmod -R u+rwX,go+rX,go-w "$APP_DIR"
-  run chmod 4755 "$APP_DIR/chrome-sandbox"
-elif [[ $(cat /proc/sys/kernel/unprivileged_userns_clone 2>/dev/null || echo 1) == 0 ]]; then
+  # A setuid root helper is attack surface, so only fall back to it where
+  # user namespaces are unavailable (e.g. disabled by sysctl or AppArmor)
+  if userns_works; then
+    run chmod 0755 "$APP_DIR/chrome-sandbox"
+  else
+    run chmod 4755 "$APP_DIR/chrome-sandbox"
+  fi
+elif ! userns_works; then
   echo "warning: unprivileged user namespaces are disabled, so the sandbox may fail to start;" >&2
   echo "         use a system install instead" >&2
 fi
