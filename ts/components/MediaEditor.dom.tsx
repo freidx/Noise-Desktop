@@ -31,6 +31,7 @@ import { MediaEditorFabricAnalogTimeSticker } from '../mediaEditor/MediaEditorFa
 import { MediaEditorFabricCropRect } from '../mediaEditor/MediaEditorFabricCropRect.dom.ts';
 import { MediaEditorFabricDigitalTimeSticker } from '../mediaEditor/MediaEditorFabricDigitalTimeSticker.dom.ts';
 import { MediaEditorFabricIText } from '../mediaEditor/MediaEditorFabricIText.dom.ts';
+import { MediaEditorFabricPath } from '../mediaEditor/MediaEditorFabricPath.dom.ts';
 import { MediaEditorFabricPencilBrush } from '../mediaEditor/MediaEditorFabricPencilBrush.dom.ts';
 import { MediaEditorFabricRedaction } from '../mediaEditor/MediaEditorFabricRedaction.dom.ts';
 import { MediaEditorFabricSticker } from '../mediaEditor/MediaEditorFabricSticker.dom.ts';
@@ -1479,6 +1480,25 @@ export function MediaEditor({
                   return;
                 }
 
+                // Noise: mirror everything on top too, like rotating does,
+                // so redactions stay over what they cover
+                fabricCanvas.getObjects().forEach(obj => {
+                  if (obj instanceof MediaEditorFabricCropRect) {
+                    return;
+                  }
+
+                  const center = obj.getCenterPoint();
+
+                  mirrorFabricObject(obj, 'x');
+
+                  obj.setPositionByOrigin(
+                    new fabric.Point(imageState.width - center.x, center.y),
+                    'center',
+                    'center'
+                  );
+                  obj.setCoords();
+                });
+
                 const newImageState = {
                   ...imageState,
                   ...(imageState.angle % 180
@@ -1811,33 +1831,50 @@ function getNewImageStateFromCrop(
   state: Readonly<ImageStateType>,
   { left, height, top, width }: Readonly<PendingCropType>
 ): ImageStateType {
-  let cropX: number;
-  let cropY: number;
+  // Where the crop sits in the image's own (unrotated) frame
+  let x: number;
+  let y: number;
   switch (state.angle) {
     case 0:
-      cropX = state.cropX + left;
-      cropY = state.cropY + top;
+      x = left;
+      y = top;
       break;
     case 90:
-      cropX = state.cropX + top;
-      cropY = state.cropY + (state.width - (left + width));
+      x = top;
+      y = state.width - (left + width);
       break;
     case 180:
-      cropX = state.cropX + (state.width - (left + width));
-      cropY = state.cropY + (state.height - (top + height));
+      x = state.width - (left + width);
+      y = state.height - (top + height);
       break;
     case 270:
-      cropX = state.cropX + (state.height - (top + height));
-      cropY = state.cropY + left;
+      x = state.height - (top + height);
+      y = left;
       break;
     default:
       throw new Error('Unexpected angle');
   }
 
+  // Noise: Fabric crops the unflipped image and mirrors the result, so a crop
+  // of a flipped image has to be mirrored back, or it shows the wrong area
+  const isSideways = state.angle % 180 !== 0;
+  const [localWidth, localHeight] = isSideways
+    ? [state.height, state.width]
+    : [state.width, state.height];
+  const [cropWidth, cropHeight] = isSideways
+    ? [height, width]
+    : [width, height];
+  if (state.flipX) {
+    x = localWidth - (x + cropWidth);
+  }
+  if (state.flipY) {
+    y = localHeight - (y + cropHeight);
+  }
+
   return {
     ...state,
-    cropX,
-    cropY,
+    cropX: state.cropX + x,
+    cropY: state.cropY + y,
     height,
     width,
   };
@@ -1899,13 +1936,27 @@ function moveFabricObjectsForReset(
         throw new Error('Unexpected angle');
     }
 
-    // Next, reset position changes caused by crop:
-    newCenterX += oldImageState.cropX;
-    newCenterY += oldImageState.cropY;
-
     // It's important to set the angle *before* setting the position, because
     //   Fabric's positioning is affected by object angle.
     obj.set('angle', (obj.angle || 0) - oldImageState.angle);
+
+    // Noise: then flips, which apply in the image's own frame
+    const [localWidth, localHeight] =
+      oldImageState.angle % 180
+        ? [oldImageState.height, oldImageState.width]
+        : [oldImageState.width, oldImageState.height];
+    if (oldImageState.flipX) {
+      mirrorFabricObject(obj, 'x');
+      newCenterX = localWidth - newCenterX;
+    }
+    if (oldImageState.flipY) {
+      mirrorFabricObject(obj, 'y');
+      newCenterY = localHeight - newCenterY;
+    }
+
+    // Next, reset position changes caused by crop:
+    newCenterX += oldImageState.cropX;
+    newCenterY += oldImageState.cropY;
     obj.setPositionByOrigin(
       new fabric.Point(newCenterX, newCenterY),
       'center',
@@ -1914,6 +1965,32 @@ function moveFabricObjectsForReset(
 
     obj.setCoords();
   });
+}
+
+// Noise: mirrors an object across a vertical ('x') or horizontal ('y') line.
+// Drawings and redactions are mirrored with the image; text and stickers only
+// move, so they stay readable.
+function mirrorFabricObject(obj: fabric.Object, axis: 'x' | 'y'): void {
+  const angle = obj.angle ?? 0;
+  if (mirrorsContent(obj)) {
+    obj.set({
+      flipX: !obj.flipX,
+      angle: normalizeAngle(axis === 'x' ? -angle : 180 - angle),
+    });
+  } else {
+    obj.set('angle', normalizeAngle(-angle));
+  }
+}
+
+function mirrorsContent(obj: fabric.Object): boolean {
+  return (
+    obj instanceof MediaEditorFabricPath ||
+    obj instanceof MediaEditorFabricRedaction
+  );
+}
+
+function normalizeAngle(angle: number): number {
+  return ((angle % 360) + 360) % 360;
 }
 
 function drawFabricBackgroundImage({
