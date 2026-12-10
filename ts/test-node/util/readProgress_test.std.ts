@@ -37,11 +37,12 @@ describe('getReadPositions', () => {
 
   function run(
     list: ReadonlyArray<MessageType>,
-    typingConversationIds: ReadonlyArray<string> = []
+    typingConversationIds: ReadonlyArray<string> = [],
+    haveNewest = true
   ) {
     return getReadPositions({
       getConversationIdForServiceId,
-      haveNewest: true,
+      haveNewest,
       messageIds: list.map(message => message.id),
       messages: Object.fromEntries(list.map(message => [message.id, message])),
       ourConversationId: 'me',
@@ -86,5 +87,17 @@ describe('getReadPositions', () => {
     assert.deepEqual(positions, [
       { conversationId: 'alice', messageId: '2', isTyping: true },
     ]);
+  });
+
+  it('places nobody until the newest messages are loaded', () => {
+    const positions = run(
+      [
+        outgoing('1', { alice: SendStatus.Read }),
+        incoming('2', ALICE_SERVICE_ID),
+      ],
+      ['alice'],
+      false
+    );
+    assert.deepEqual(positions, []);
   });
 });
