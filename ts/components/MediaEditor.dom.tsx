@@ -32,6 +32,7 @@ import { MediaEditorFabricCropRect } from '../mediaEditor/MediaEditorFabricCropR
 import { MediaEditorFabricDigitalTimeSticker } from '../mediaEditor/MediaEditorFabricDigitalTimeSticker.dom.ts';
 import { MediaEditorFabricIText } from '../mediaEditor/MediaEditorFabricIText.dom.ts';
 import { MediaEditorFabricPencilBrush } from '../mediaEditor/MediaEditorFabricPencilBrush.dom.ts';
+import { MediaEditorFabricRedaction } from '../mediaEditor/MediaEditorFabricRedaction.dom.ts';
 import { MediaEditorFabricSticker } from '../mediaEditor/MediaEditorFabricSticker.dom.ts';
 import { fabricEffectListener } from '../mediaEditor/fabricEffectListener.std.ts';
 import { getRGBA, getHSL } from '../mediaEditor/util/color.std.ts';
@@ -68,6 +69,7 @@ import type { FunTimeStickerStyle } from './fun/constants.dom.tsx';
 import * as Errors from '../types/errors.std.ts';
 import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
 import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
 import type { StickerReferenceType } from '../types/Stickers.preload.ts';
 
 const { get, has, noop } = lodash;
@@ -130,6 +132,7 @@ const INITIAL_IMAGE_STATE: ImageStateType = {
 enum EditMode {
   Crop = 'Crop',
   Draw = 'Draw',
+  Redact = 'Redact',
   Text = 'Text',
 }
 
@@ -144,6 +147,15 @@ enum DrawTool {
   Pen = 'Pen',
   Highlighter = 'Highlighter',
 }
+
+// Only tools that cover pixels completely; see MediaEditorFabricRedaction
+enum RedactTool {
+  Box = 'Box',
+  Oval = 'Oval',
+  Marker = 'Marker',
+}
+
+const REDACT_MARKER_WIDTH = 48;
 
 enum CropPreset {
   Freeform = 'Freeform',
@@ -659,6 +671,7 @@ export function MediaEditor({
   const [cropAspectRatioLock, setCropAspectRatioLock] = useState(false);
   const [drawTool, setDrawTool] = useState<DrawTool>(DrawTool.Pen);
   const [drawWidth, setDrawWidth] = useState<DrawWidth>(DrawWidth.Regular);
+  const [redactTool, setRedactTool] = useState<RedactTool>(RedactTool.Box);
   const [sliderValue, setSliderValue] = useState<number>(0);
   const [textStyle, setTextStyle] = useState<TextStyle>(TextStyle.Regular);
 
@@ -714,7 +727,9 @@ export function MediaEditor({
       return;
     }
 
-    if (editMode !== EditMode.Draw) {
+    const isRedactMarker =
+      editMode === EditMode.Redact && redactTool === RedactTool.Marker;
+    if (editMode !== EditMode.Draw && !isRedactMarker) {
       // oxlint-disable-next-line react/immutability
       fabricCanvas.isDrawingMode = false;
       return;
@@ -724,7 +739,13 @@ export function MediaEditor({
     fabricCanvas.isDrawingMode = true;
 
     const freeDrawingBrush = new MediaEditorFabricPencilBrush(fabricCanvas);
-    if (drawTool === DrawTool.Highlighter) {
+    if (isRedactMarker) {
+      // Solid black, never translucent
+      freeDrawingBrush.color = '#000';
+      freeDrawingBrush.strokeLineCap = 'round';
+      freeDrawingBrush.strokeLineJoin = 'round';
+      freeDrawingBrush.width = REDACT_MARKER_WIDTH / zoom;
+    } else if (drawTool === DrawTool.Highlighter) {
       freeDrawingBrush.color = getRGBA(sliderValue, 0.5);
       freeDrawingBrush.strokeLineCap = 'square';
       freeDrawingBrush.strokeLineJoin = 'miter';
@@ -738,7 +759,109 @@ export function MediaEditor({
     fabricCanvas.freeDrawingBrush = freeDrawingBrush;
 
     fabricCanvas.requestRenderAll();
-  }, [drawTool, drawWidth, editMode, fabricCanvas, sliderValue, zoom]);
+  }, [
+    drawTool,
+    drawWidth,
+    editMode,
+    fabricCanvas,
+    redactTool,
+    sliderValue,
+    zoom,
+  ]);
+
+  // Drag out a redaction box or oval
+  useEffect(() => {
+    if (
+      !fabricCanvas ||
+      editMode !== EditMode.Redact ||
+      redactTool === RedactTool.Marker
+    ) {
+      return;
+    }
+
+    const redactionShape = redactTool === RedactTool.Oval ? 'oval' : 'box';
+    let start: { x: number; y: number } | undefined;
+    let preview: MediaEditorFabricRedaction | undefined;
+
+    const removePreview = () => {
+      if (preview) {
+        fabricCanvas.remove(preview);
+      }
+      start = undefined;
+      preview = undefined;
+    };
+
+    const cleanupDown = fabricEffectListener(
+      fabricCanvas,
+      ['mouse:down'],
+      ({ target, e }) => {
+        // Clicking an existing object selects or moves it instead
+        if (target) {
+          return;
+        }
+        start = fabricCanvas.getPointer(e);
+        preview = new MediaEditorFabricRedaction({
+          left: start.x,
+          top: start.y,
+          width: 0,
+          height: 0,
+          redactionShape,
+          evented: false,
+          selectable: false,
+        });
+        // Kept out of the undo history until the drag ends
+        preview.excludeFromExport = true;
+        fabricCanvas.add(preview);
+      }
+    );
+    const cleanupMove = fabricEffectListener(
+      fabricCanvas,
+      ['mouse:move'],
+      ({ e }) => {
+        if (!start || !preview) {
+          return;
+        }
+        const point = fabricCanvas.getPointer(e);
+        preview.set({
+          left: Math.min(start.x, point.x),
+          top: Math.min(start.y, point.y),
+          width: Math.abs(point.x - start.x),
+          height: Math.abs(point.y - start.y),
+        });
+        preview.setCoords();
+        fabricCanvas.requestRenderAll();
+      }
+    );
+    const cleanupUp = fabricEffectListener(fabricCanvas, ['mouse:up'], () => {
+      if (!preview) {
+        return;
+      }
+      const { left, top, width = 0, height = 0 } = preview;
+      removePreview();
+
+      const minSize = 4 / zoom;
+      if (width < minSize || height < minSize) {
+        return;
+      }
+      const redaction = new MediaEditorFabricRedaction({
+        left,
+        top,
+        width,
+        height,
+        redactionShape,
+      });
+      fabricCanvas.add(redaction);
+      fabricCanvas.setActiveObject(redaction);
+      fabricCanvas.requestRenderAll();
+    });
+
+    return () => {
+      cleanupDown();
+      cleanupMove();
+      cleanupUp();
+      removePreview();
+    };
+  }, [editMode, fabricCanvas, redactTool, zoom]);
 
   // Change text style
   useEffect(() => {
@@ -998,6 +1121,16 @@ export function MediaEditor({
     [DrawWidth.Medium]: i18n('icu:MediaEditor__draw--medium'),
     [DrawWidth.Heavy]: i18n('icu:MediaEditor__draw--heavy'),
   };
+  const redactToolLabels: Record<RedactTool, string> = {
+    [RedactTool.Box]: i18n('icu:MediaEditor__redact--box'),
+    [RedactTool.Oval]: i18n('icu:MediaEditor__redact--oval'),
+    [RedactTool.Marker]: i18n('icu:MediaEditor__redact--marker'),
+  };
+  const redactToolSymbols: Record<RedactTool, AxoSymbol.Name> = {
+    [RedactTool.Box]: 'square-fill',
+    [RedactTool.Oval]: 'circle-fill',
+    [RedactTool.Marker]: 'brushsize-heavy',
+  };
   const textStyleLabel = textStyleLabels[textStyle];
   const drawToolLabel = drawToolLabels[drawTool];
   const drawWidthLabel = drawWidthLabels[drawWidth];
@@ -1188,6 +1321,43 @@ export function MediaEditor({
                 </AxoDropdownMenu.RadioGroup>
               </AxoDropdownMenu.Content>
             </AxoDropdownMenu.Root>
+          </div>
+          <Button
+            onClick={() => setEditMode(undefined)}
+            theme={Theme.Dark}
+            variant={ButtonVariant.Secondary}
+          >
+            {i18n('icu:done')}
+          </Button>
+        </div>
+      </>
+    );
+  } else if (editMode === EditMode.Redact) {
+    toolElement = (
+      <>
+        <div className="MediaEditor__tools-row-1" />
+        <div className="MediaEditor__tools-row-2">
+          <div className="MediaEditor__toolbar">
+            {Object.values(RedactTool).map(tool => (
+              <button
+                key={tool}
+                aria-label={redactToolLabels[tool]}
+                aria-pressed={redactTool === tool}
+                className={classNames({
+                  MediaEditor__control: true,
+                  'MediaEditor__control--symbol': true,
+                  'MediaEditor__control--selected': redactTool === tool,
+                })}
+                onClick={() => setRedactTool(tool)}
+                type="button"
+              >
+                <AxoSymbol.Icon
+                  size={20}
+                  symbol={redactToolSymbols[tool]}
+                  label={null}
+                />
+              </button>
+            ))}
           </div>
           <Button
             onClick={() => setEditMode(undefined)}
@@ -1478,6 +1648,23 @@ export function MediaEditor({
                   }}
                   type="button"
                 />
+                <button
+                  aria-label={i18n('icu:MediaEditor__control--redact')}
+                  className={classNames({
+                    MediaEditor__control: true,
+                    'MediaEditor__control--symbol': true,
+                    'MediaEditor__control--selected':
+                      editMode === EditMode.Redact,
+                  })}
+                  onClick={() => {
+                    setEditMode(
+                      editMode === EditMode.Redact ? undefined : EditMode.Redact
+                    );
+                  }}
+                  type="button"
+                >
+                  <AxoSymbol.Icon size={20} symbol="square-fill" label={null} />
+                </button>
                 <button
                   aria-label={i18n('icu:MediaEditor__control--crop')}
                   className={classNames({

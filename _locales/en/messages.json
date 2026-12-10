@@ -11502,6 +11502,22 @@
     "messageformat": "Undo",
     "description": "Label for the undo button in the media editor"
   },
+  "icu:MediaEditor__control--redact": {
+    "messageformat": "Redact",
+    "description": "Label of the media editor button that opens tools for covering parts of an image with solid black"
+  },
+  "icu:MediaEditor__redact--box": {
+    "messageformat": "Box",
+    "description": "Media editor redact tool that covers a rectangle with solid black"
+  },
+  "icu:MediaEditor__redact--oval": {
+    "messageformat": "Oval",
+    "description": "Media editor redact tool that covers an oval area, such as a face, with solid black"
+  },
+  "icu:MediaEditor__redact--marker": {
+    "messageformat": "Marker",
+    "description": "Media editor redact tool: a thick solid black brush for covering irregular areas"
+  },
   "icu:MediaEditor__control--redo": {
     "messageformat": "Redo",
     "description": "Label for the redo button in the media editor"
