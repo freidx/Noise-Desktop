@@ -11,6 +11,7 @@ import { MediaEditorFabricAnalogTimeSticker } from './MediaEditorFabricAnalogTim
 import { MediaEditorFabricDigitalTimeSticker } from './MediaEditorFabricDigitalTimeSticker.dom.ts';
 import { MediaEditorFabricIText } from './MediaEditorFabricIText.dom.ts';
 import { MediaEditorFabricPath } from './MediaEditorFabricPath.dom.ts';
+import { MediaEditorFabricRedaction } from './MediaEditorFabricRedaction.dom.ts';
 import { MediaEditorFabricSticker } from './MediaEditorFabricSticker.dom.ts';
 import { fabricEffectListener } from './fabricEffectListener.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
@@ -160,6 +161,7 @@ export function useFabricHistory({
       MediaEditorFabricDigitalTimeSticker,
       MediaEditorFabricIText,
       MediaEditorFabricPath,
+      MediaEditorFabricRedaction,
       MediaEditorFabricSticker,
     });
   }, []);

@@ -78,6 +78,23 @@
       );
     }
 
+    // Uses an AxoSymbol instead of a mask image
+    &--symbol {
+      color: variables.$color-white;
+
+      &::after {
+        display: none;
+      }
+
+      &.MediaEditor__control--selected {
+        color: variables.$color-black;
+      }
+
+      &.MediaEditor__control--selected:hover {
+        color: variables.$color-white;
+      }
+    }
+
     &--redo {
       &::after {
         @include mixins.color-svg(
