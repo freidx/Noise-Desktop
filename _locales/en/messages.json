@@ -251,6 +251,138 @@
     "messageformat": "Also warn about email addresses and phone numbers",
     "description": "Label of the setting that extends the secret warning to email addresses and phone numbers in outgoing messages"
   },
+  "icu:DeviceCheck__title": {
+    "messageformat": "Device check",
+    "description": "Title of the settings page that checks whether this computer keeps decrypted messages safe"
+  },
+  "icu:DeviceCheck__row--description": {
+    "messageformat": "See whether this computer could leak your decrypted messages to disk",
+    "description": "Description of the settings row that opens the device check page"
+  },
+  "icu:DeviceCheck__description": {
+    "messageformat": "The app lock protects your messages, but while Noise is unlocked they're decrypted in memory and can end up on disk in places Noise can't control. These checks look at how this computer is set up.",
+    "description": "Introduction at the top of the device check page"
+  },
+  "icu:DeviceCheck__footer": {
+    "messageformat": "Noise only reads system settings for these checks. Nothing is changed or sent anywhere.",
+    "description": "Footer under the list of device checks"
+  },
+  "icu:DeviceCheck__refresh": {
+    "messageformat": "Check again",
+    "description": "Button that runs the device checks again"
+  },
+  "icu:DeviceCheck__unsupported": {
+    "messageformat": "The device check is only available on Linux.",
+    "description": "Shown on the device check page on other operating systems"
+  },
+  "icu:DeviceCheck__unknown": {
+    "messageformat": "Noise couldn't check this on your system.",
+    "description": "Shown under a device check whose result couldn't be determined"
+  },
+  "icu:DeviceCheck__status--ok": {
+    "messageformat": "OK",
+    "description": "Result of a device check that passed"
+  },
+  "icu:DeviceCheck__status--warning": {
+    "messageformat": "Check this",
+    "description": "Result of a device check that found a problem"
+  },
+  "icu:DeviceCheck__status--unknown": {
+    "messageformat": "Couldn't check",
+    "description": "Result of a device check that couldn't be determined"
+  },
+  "icu:DeviceCheck__appLock": {
+    "messageformat": "App lock",
+    "description": "Name of the device check for whether the app lock is on"
+  },
+  "icu:DeviceCheck__appLock--on": {
+    "messageformat": "On. Your messages can only be opened with your password.",
+    "description": "Device check result: the app lock is on"
+  },
+  "icu:DeviceCheck__appLock--off": {
+    "messageformat": "Off. Anyone who can use your account on this computer can read your messages. Turn it on under Privacy > App lock.",
+    "description": "Device check result: the app lock is off"
+  },
+  "icu:DeviceCheck__keyring": {
+    "messageformat": "Keyring",
+    "description": "Name of the device check for whether a system keyring (like KWallet or GNOME Keyring) is available"
+  },
+  "icu:DeviceCheck__keyring--available": {
+    "messageformat": "Noise's keys are sealed with your system keyring.",
+    "description": "Device check result: a system keyring is available"
+  },
+  "icu:DeviceCheck__keyring--missing": {
+    "messageformat": "No system keyring was found, so the database key sits in Noise's settings file, protected only by the app lock password if you set one, which can be guessed offline. Use a keyring like KWallet or GNOME Keyring.",
+    "description": "Device check result: no system keyring is available"
+  },
+  "icu:DeviceCheck__diskEncryption": {
+    "messageformat": "Disk encryption",
+    "description": "Name of the device check for whether the disk holding Noise's data is encrypted"
+  },
+  "icu:DeviceCheck__diskEncryption--encrypted": {
+    "messageformat": "The disk holding your Noise data is encrypted.",
+    "description": "Device check result: the disk is encrypted"
+  },
+  "icu:DeviceCheck__diskEncryption--ram": {
+    "messageformat": "Your Noise data is kept in memory only, so it never reaches the disk.",
+    "description": "Device check result: Noise's data folder is on a memory-only filesystem"
+  },
+  "icu:DeviceCheck__diskEncryption--unencrypted": {
+    "messageformat": "The disk holding your Noise data isn't encrypted, so logs, caches and attachments on it can be read if this computer is lost or stolen. Use full-disk encryption. If your drive encrypts itself in hardware, you can ignore this.",
+    "description": "Device check result: the disk isn't encrypted"
+  },
+  "icu:DeviceCheck__swap": {
+    "messageformat": "Swap",
+    "description": "Name of the device check for whether swap space is encrypted"
+  },
+  "icu:DeviceCheck__swap--none": {
+    "messageformat": "There's no swap, so memory is never written to disk.",
+    "description": "Device check result: no swap"
+  },
+  "icu:DeviceCheck__swap--zram": {
+    "messageformat": "Swap is compressed memory (zram), so nothing is written to disk.",
+    "description": "Device check result: swap is zram"
+  },
+  "icu:DeviceCheck__swap--encrypted": {
+    "messageformat": "Swap is encrypted.",
+    "description": "Device check result: swap is encrypted"
+  },
+  "icu:DeviceCheck__swap--unencrypted": {
+    "messageformat": "Swap isn't encrypted, so decrypted messages in memory could be written to disk and stay there. Use zram, or put swap on your encrypted disk.",
+    "description": "Device check result: swap isn't encrypted"
+  },
+  "icu:DeviceCheck__hibernation": {
+    "messageformat": "Hibernation",
+    "description": "Name of the device check for whether hibernating would write memory to an unencrypted disk"
+  },
+  "icu:DeviceCheck__hibernation--unavailable": {
+    "messageformat": "Hibernation isn't available, so memory isn't saved to disk.",
+    "description": "Device check result: hibernation isn't available"
+  },
+  "icu:DeviceCheck__hibernation--no-swap": {
+    "messageformat": "There's no swap on disk to hibernate to.",
+    "description": "Device check result: no disk swap to hibernate to"
+  },
+  "icu:DeviceCheck__hibernation--encrypted": {
+    "messageformat": "Hibernating saves memory to encrypted swap.",
+    "description": "Device check result: hibernation goes to encrypted swap"
+  },
+  "icu:DeviceCheck__hibernation--unencrypted": {
+    "messageformat": "Hibernating saves everything in memory, including unlocked Noise, to unencrypted swap. Encrypt your swap, or quit Noise before hibernating.",
+    "description": "Device check result: hibernation goes to unencrypted swap"
+  },
+  "icu:DeviceCheck__coreDumps": {
+    "messageformat": "Core dumps",
+    "description": "Name of the device check for whether a crash could write Noise's memory to disk"
+  },
+  "icu:DeviceCheck__coreDumps--off": {
+    "messageformat": "Core dumps are off, so a crash won't write Noise's memory to disk.",
+    "description": "Device check result: core dumps are off"
+  },
+  "icu:DeviceCheck__coreDumps--on": {
+    "messageformat": "Core dumps are on, so a crash could write decrypted messages to disk. Start Noise with the launcher from the install script, which turns them off.",
+    "description": "Device check result: core dumps are on"
+  },
   "icu:SecretWarning__title": {
     "messageformat": "Send this message?",
     "description": "Title of the warning shown before sending a message that looks like it contains a secret"

@@ -102,6 +102,7 @@ export enum SettingsPage {
   Themes = 'Themes',
   AppLock = 'AppLock',
   Proxy = 'Proxy',
+  DeviceCheck = 'DeviceCheck',
   Plugins = 'Plugins',
 }
 

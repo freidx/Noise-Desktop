@@ -56,6 +56,7 @@ import { DEFAULT_NOISE_THEME } from '../../types/NoiseTheme.std.ts';
 import type { NoiseThemeType } from '../../types/NoiseTheme.std.ts';
 import { SmartAppLockPage } from './AppLockPage.preload.tsx';
 import { SmartProxyPage } from './ProxyPage.preload.tsx';
+import { SmartDeviceCheckPage } from './DeviceCheckPage.preload.tsx';
 import { SmartPluginsPage } from './PluginsPage.preload.tsx';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
@@ -181,6 +182,10 @@ function renderAppLockPage(): JSX.Element {
 
 function renderProxyPage(): JSX.Element {
   return <SmartProxyPage />;
+}
+
+function renderDeviceCheckPage(): JSX.Element {
+  return <SmartDeviceCheckPage />;
 }
 
 function renderPluginsPage(): JSX.Element {
@@ -718,6 +723,7 @@ export function SmartPreferences(): JSX.Element | null {
     Settings.isContentProtectionSupported(OS);
   const isContentProtectionNeeded = Settings.isContentProtectionNeeded(OS);
   const isContentProtectionGuardSupported = OS.isLinuxKDEWayland();
+  const isDeviceCheckSupported = OS.isLinux();
 
   const backupFreeMediaDays = getMessageQueueTime(items.remoteConfig) / DAY;
 
@@ -1258,6 +1264,7 @@ export function SmartPreferences(): JSX.Element | null {
         isContentProtectionNeeded={isContentProtectionNeeded}
         isContentProtectionSupported={isContentProtectionSupported}
         isContentProtectionGuardSupported={isContentProtectionGuardSupported}
+        isDeviceCheckSupported={isDeviceCheckSupported}
         isHideMenuBarSupported={isHideMenuBarSupported}
         isKeyTransparencyAvailable={isKeyTransparencyAvailable}
         isMinimizeToAndStartInSystemTraySupported={
@@ -1376,6 +1383,7 @@ export function SmartPreferences(): JSX.Element | null {
         renderPreferencesBlockedPage={renderPreferencesBlockedPage}
         renderAppLockPage={renderAppLockPage}
         renderProxyPage={renderProxyPage}
+        renderDeviceCheckPage={renderDeviceCheckPage}
         renderPluginsPage={renderPluginsPage}
         renderPreferencesChatFoldersPage={renderPreferencesChatFoldersPage}
         renderPreferencesEditChatFolderPage={

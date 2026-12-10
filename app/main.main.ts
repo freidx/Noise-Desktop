@@ -80,6 +80,7 @@ import {
   installProxyHandlers,
   setProxyKeyring,
 } from './proxy.main.ts';
+import { installDeviceCheckHandler } from './deviceCheck.main.ts';
 import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
 import {
   clearKWinCaptureExclusion,
@@ -2481,6 +2482,13 @@ app.on('ready', async () => {
     getServerUrl: () => config.get<string>('serverUrl'),
     getCertificateAuthority: () => config.get<string>('certificateAuthority'),
     relaunch: appRelaunch,
+  });
+
+  installDeviceCheckHandler({
+    getMainWindow,
+    isAppLockEnabled: () => appLock.isEnabled(),
+    isKeyringAvailable,
+    userDataPath: app.getPath('userData'),
   });
 
   // With the app lock enabled, wait for the password before anything
