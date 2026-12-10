@@ -246,6 +246,7 @@ export type PropsDataType = {
   isContentProtectionSupported: boolean;
   /** Watching for screen security being turned off works on KDE Wayland only */
   isContentProtectionGuardSupported: boolean;
+  isDeviceCheckSupported: boolean;
   isHideMenuBarSupported: boolean;
   isKeyTransparencyAvailable: boolean;
   isNotificationAttentionSupported: boolean;
@@ -295,6 +296,7 @@ type PropsFunctionType = {
   ) => JSX.Element;
   renderAppLockPage: () => JSX.Element;
   renderProxyPage: () => JSX.Element;
+  renderDeviceCheckPage: () => JSX.Element;
   renderPluginsPage: () => JSX.Element;
   renderPreferencesChatFoldersPage: (
     props: SmartPreferencesChatFoldersPageProps
@@ -581,6 +583,7 @@ export function Preferences({
   isContentProtectionNeeded,
   isContentProtectionSupported,
   isContentProtectionGuardSupported,
+  isDeviceCheckSupported,
   isHideMenuBarSupported,
   isKeyTransparencyAvailable,
   isNotificationAttentionSupported,
@@ -686,6 +689,7 @@ export function Preferences({
   renderPreferencesBlockedPage,
   renderAppLockPage,
   renderProxyPage,
+  renderDeviceCheckPage,
   renderPluginsPage,
   renderPreferencesChatFoldersPage,
   renderPreferencesEditChatFolderPage,
@@ -1832,6 +1836,17 @@ export function Preferences({
             arrow="next"
             onClick={() => setSettingsLocation({ page: SettingsPage.Proxy })}
           />
+          {isDeviceCheckSupported && (
+            <AxoClickableItem.Root
+              symbol="shield-check"
+              label={i18n('icu:DeviceCheck__title')}
+              description={i18n('icu:DeviceCheck__row--description')}
+              arrow="next"
+              onClick={() =>
+                setSettingsLocation({ page: SettingsPage.DeviceCheck })
+              }
+            />
+          )}
         </PreferencesList>
         <PreferencesList>
           <AxoClickableItem.Root
@@ -2355,6 +2370,23 @@ export function Preferences({
         contents={renderProxyPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:Preferences__proxy')}
+      />
+    );
+  } else if (settingsLocation.page === SettingsPage.DeviceCheck) {
+    const backButton = (
+      <button
+        aria-label={i18n('icu:goBack')}
+        className="Preferences__back-icon"
+        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
+        type="button"
+      />
+    );
+    content = (
+      <PreferencesContent
+        backButton={backButton}
+        contents={renderDeviceCheckPage()}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:DeviceCheck__title')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.Plugins) {
@@ -2993,7 +3025,8 @@ export function Preferences({
                   settingsLocation.page === SettingsPage.PNP ||
                   settingsLocation.page === SettingsPage.Blocked ||
                   settingsLocation.page === SettingsPage.AppLock ||
-                  settingsLocation.page === SettingsPage.Proxy
+                  settingsLocation.page === SettingsPage.Proxy ||
+                  settingsLocation.page === SettingsPage.DeviceCheck
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Privacy })
