@@ -607,6 +607,8 @@ export default {
     noiseTheme: 'signal',
     hasStripTrackingParams: true,
     hasRandomFileNames: false,
+    hasSecretWarning: true,
+    hasSecretWarningContactInfo: false,
     hasHidePhoneNumbers: true,
     hasBlurMedia: false,
     hasPrivacyScreen: false,
@@ -729,6 +731,10 @@ export default {
     onNoiseThemeChange: action('onNoiseThemeChange'),
     onStripTrackingParamsChange: action('onStripTrackingParamsChange'),
     onRandomFileNamesChange: action('onRandomFileNamesChange'),
+    onSecretWarningChange: action('onSecretWarningChange'),
+    onSecretWarningContactInfoChange: action(
+      'onSecretWarningContactInfoChange'
+    ),
     onHidePhoneNumbersChange: action('onHidePhoneNumbersChange'),
     onBlurMediaChange: action('onBlurMediaChange'),
     onPrivacyScreenChange: action('onPrivacyScreenChange'),

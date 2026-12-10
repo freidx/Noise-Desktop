@@ -185,6 +185,8 @@ export type PropsDataType = {
   hasReadReceipts: boolean;
   hasStripTrackingParams: boolean;
   hasRandomFileNames: boolean;
+  hasSecretWarning: boolean;
+  hasSecretWarningContactInfo: boolean;
   hasHidePhoneNumbers: boolean;
   hasBlurMedia: boolean;
   hasPrivacyScreen: boolean;
@@ -383,6 +385,8 @@ type PropsFunctionType = {
   onLinkPreviewsChange: CheckboxChangeHandlerType;
   onStripTrackingParamsChange: CheckboxChangeHandlerType;
   onRandomFileNamesChange: CheckboxChangeHandlerType;
+  onSecretWarningChange: CheckboxChangeHandlerType;
+  onSecretWarningContactInfoChange: CheckboxChangeHandlerType;
   onHidePhoneNumbersChange: CheckboxChangeHandlerType;
   onBlurMediaChange: CheckboxChangeHandlerType;
   onPrivacyScreenChange: CheckboxChangeHandlerType;
@@ -550,6 +554,8 @@ export function Preferences({
   hasReadReceipts,
   hasStripTrackingParams,
   hasRandomFileNames,
+  hasSecretWarning,
+  hasSecretWarningContactInfo,
   hasHidePhoneNumbers,
   hasBlurMedia,
   hasPrivacyScreen,
@@ -617,6 +623,8 @@ export function Preferences({
   onLinkPreviewsChange,
   onStripTrackingParamsChange,
   onRandomFileNamesChange,
+  onSecretWarningChange,
+  onSecretWarningContactInfoChange,
   onHidePhoneNumbersChange,
   onBlurMediaChange,
   onPrivacyScreenChange,
@@ -1870,6 +1878,18 @@ export function Preferences({
             )}
             checked={hasRandomFileNames}
             onCheckedChange={onRandomFileNamesChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__secret-warning--title')}
+            description={i18n('icu:Preferences__secret-warning--description')}
+            checked={hasSecretWarning}
+            onCheckedChange={onSecretWarningChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__secret-warning-contact-info--title')}
+            disabled={!hasSecretWarning}
+            checked={hasSecretWarning && hasSecretWarningContactInfo}
+            onCheckedChange={onSecretWarningContactInfoChange}
           />
           <AxoSwitchItem.Root
             label={i18n('icu:Preferences__hide-phone-numbers--title')}

@@ -288,9 +288,17 @@ export function StoryViewsNRepliesModal({
               }}
               onSelectEmoji={onSelectEmoji}
               onSubmit={(...args) => {
-                inputApiRef.current?.reset();
-                shouldScrollToBottomRef.current = true;
-                onReply(...args);
+                // Noise: the secret warning can cancel the reply, so the text
+                // is only cleared once it's going out
+                drop(
+                  (async () => {
+                    if ((await onReply(...args)) === false) {
+                      return;
+                    }
+                    inputApiRef.current?.reset();
+                    shouldScrollToBottomRef.current = true;
+                  })()
+                );
               }}
               onTextTooLong={onTextTooLong}
               ourConversationId={ourConversationId}

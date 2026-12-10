@@ -29,6 +29,7 @@ import {
 } from '../types/ForwardDraft.std.ts';
 import { canForward } from '../state/selectors/message.preload.ts';
 import { cleanOutgoingLinks } from './prepareOutgoingText.preload.ts';
+import { confirmSecretSend } from './confirmSecretSend.preload.ts';
 
 const log = createLogger('maybeForwardMessages');
 
@@ -77,6 +78,11 @@ export async function maybeForwardMessages(
     SafetyNumberChangeSource.MessageSend
   );
   if (!canSend) {
+    return false;
+  }
+
+  const bodies = messages.map(({ draft }) => draft.messageBody).filter(Boolean);
+  if (!(await confirmSecretSend(bodies.join('\n'), conversationIds))) {
     return false;
   }
 
