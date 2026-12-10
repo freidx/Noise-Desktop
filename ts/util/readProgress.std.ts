@@ -16,6 +16,11 @@ export type ReadPosition = Readonly<{
 // our messages they sent a read receipt for, or their own newest message,
 // since sending one means they've seen the chat. Someone who is typing has
 // the chat open, so they sit on the newest message while they type.
+//
+// Without the newest messages loaded (opened at an unread marker, jumped to a
+// quote, …) someone may have read further than what's loaded, so nobody is
+// placed until scrolling reaches the bottom; otherwise avatars would sit on a
+// stale message and jump along as newer pages load.
 export function getReadPositions({
   getConversationIdForServiceId,
   haveNewest,
@@ -43,7 +48,11 @@ export function getReadPositions({
     }
   };
 
-  const newestMessageId = haveNewest ? messageIds.at(-1) : undefined;
+  if (!haveNewest) {
+    return [];
+  }
+
+  const newestMessageId = messageIds.at(-1);
   if (newestMessageId) {
     typingConversationIds.forEach(id => setPosition(id, newestMessageId));
   }
