@@ -48,6 +48,7 @@ import { deleteGroupStoryReplyForEveryone as doDeleteGroupStoryReplyForEveryone 
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { cleanOutgoingLinks } from '../../util/prepareOutgoingText.preload.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
 import { markOnboardingStoryAsRead } from '../../util/markOnboardingStoryAsRead.preload.ts';
 import { markViewed } from '../../services/MessageUpdater.preload.ts';
 import { queueAttachmentDownloads } from '../../util/queueAttachmentDownloads.preload.ts';
@@ -668,6 +669,17 @@ function sendStoryMessage(
 
     if (!result) {
       log.info('sendStoryMessage: failed to verify untrusted; stopping send');
+      dispatch({
+        type: SET_STORY_SENDING,
+        payload: false,
+      });
+      return;
+    }
+
+    if (
+      draftAttachment.type === 'text' &&
+      !(await confirmSecretSend(draftAttachment.attachment.text, []))
+    ) {
       dispatch({
         type: SET_STORY_SENDING,
         payload: false,
