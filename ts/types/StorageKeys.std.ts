@@ -93,6 +93,8 @@ export type StorageAccessType = {
   audioMessage: boolean;
   'noise-strip-tracking-params': boolean;
   'noise-random-file-names': boolean;
+  'noise-secret-warning': boolean;
+  'noise-secret-warning-contact-info': boolean;
   'noise-hide-phone-numbers': boolean;
   'noise-blur-media': boolean;
   'noise-privacy-screen': boolean;
@@ -414,6 +416,8 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-plugin-storage',
   'noise-privacy-screen',
   'noise-random-file-names',
+  'noise-secret-warning',
+  'noise-secret-warning-contact-info',
   'noise-strip-tracking-params',
   'noise-trusted-plugin-hashes',
   'notification-draw-attention',
@@ -695,6 +699,8 @@ export const STORAGE_KEY_DEFAULTS = {
   audioMessage: false,
   'noise-strip-tracking-params': true,
   'noise-random-file-names': false,
+  'noise-secret-warning': true,
+  'noise-secret-warning-contact-info': false,
   'noise-hide-phone-numbers': true,
   'noise-blur-media': false,
   'noise-privacy-screen': false,

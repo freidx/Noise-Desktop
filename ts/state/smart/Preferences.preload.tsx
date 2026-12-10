@@ -861,6 +861,15 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-random-file-names',
     STORAGE_KEY_DEFAULTS['noise-random-file-names']
   );
+  const [hasSecretWarning, onSecretWarningChange] = createItemsAccess(
+    'noise-secret-warning',
+    STORAGE_KEY_DEFAULTS['noise-secret-warning']
+  );
+  const [hasSecretWarningContactInfo, onSecretWarningContactInfoChange] =
+    createItemsAccess(
+      'noise-secret-warning-contact-info',
+      STORAGE_KEY_DEFAULTS['noise-secret-warning-contact-info']
+    );
   const [hasHidePhoneNumbers, onHidePhoneNumbersChange] = createItemsAccess(
     'noise-hide-phone-numbers',
     STORAGE_KEY_DEFAULTS['noise-hide-phone-numbers']
@@ -1332,6 +1341,8 @@ export function SmartPreferences(): JSX.Element | null {
         onNoiseThemeChange={onNoiseThemeChange}
         onStripTrackingParamsChange={onStripTrackingParamsChange}
         onRandomFileNamesChange={onRandomFileNamesChange}
+        onSecretWarningChange={onSecretWarningChange}
+        onSecretWarningContactInfoChange={onSecretWarningContactInfoChange}
         onHidePhoneNumbersChange={onHidePhoneNumbersChange}
         onBlurMediaChange={onBlurMediaChange}
         onPrivacyScreenChange={onPrivacyScreenChange}
@@ -1397,6 +1408,8 @@ export function SmartPreferences(): JSX.Element | null {
         noiseTheme={noiseTheme}
         hasStripTrackingParams={hasStripTrackingParams}
         hasRandomFileNames={hasRandomFileNames}
+        hasSecretWarning={hasSecretWarning}
+        hasSecretWarningContactInfo={hasSecretWarningContactInfo}
         hasHidePhoneNumbers={hasHidePhoneNumbers}
         hasBlurMedia={hasBlurMedia}
         hasPrivacyScreen={hasPrivacyScreen}

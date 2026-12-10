@@ -988,12 +988,22 @@ export function StoryViewer({
               }
               setReactionEmoji(emoji);
             }}
-            onReply={(message, replyBodyRanges, replyTimestamp) => {
+            onReply={async (message, replyBodyRanges, replyTimestamp) => {
+              // Noise: false when cancelled at the secret warning
+              const sent = await onReplyToStory(
+                message,
+                replyBodyRanges,
+                replyTimestamp,
+                story
+              );
+              if (sent === false) {
+                return false;
+              }
               if (!isGroupStory) {
                 setCurrentViewTarget(null);
                 showToast({ toastType: ToastType.StoryReply });
               }
-              onReplyToStory(message, replyBodyRanges, replyTimestamp, story);
+              return true;
             }}
             onTextTooLong={onTextTooLong}
             onSelectEmoji={onSelectEmoji}

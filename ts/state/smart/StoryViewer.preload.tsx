@@ -39,6 +39,7 @@ import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
 import type { StoryViewType } from '../../types/Stories.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
 
 export const SmartStoryViewer = memo(function SmartStoryViewer() {
   const {
@@ -107,15 +108,19 @@ export const SmartStoryViewer = memo(function SmartStoryViewer() {
     [reactToStory]
   );
   const handleReplyToStory = useCallback(
-    (
+    async (
       message: string,
       bodyRanges: DraftBodyRanges,
       timestamp: number,
       story: StoryViewType
-    ) => {
+    ): Promise<boolean> => {
       const conversationId = storyInfo?.conversationStory?.conversationId;
       strictAssert(conversationId != null, 'conversationId is required');
+      if (!(await confirmSecretSend(message, [conversationId]))) {
+        return false;
+      }
       void replyToStory(conversationId, message, bodyRanges, timestamp, story);
+      return true;
     },
     [storyInfo, replyToStory]
   );

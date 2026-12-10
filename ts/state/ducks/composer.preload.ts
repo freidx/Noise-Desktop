@@ -122,6 +122,7 @@ import {
 import { isPoll } from '../../messages/helpers.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 import { isFeaturedEnabledNoRedux } from '../../util/isFeatureEnabled.dom.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
 
 const { debounce, isEqual } = lodash;
 
@@ -576,6 +577,10 @@ async function withPreSendChecks(
       }) &&
       !voiceNoteAttachment
     ) {
+      return;
+    }
+
+    if (!(await confirmSecretSend(message, [conversationId]))) {
       return;
     }
 

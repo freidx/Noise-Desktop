@@ -239,6 +239,62 @@
     "messageformat": "Replace file names with a random ID before sending, keeping the extension. Names often include dates, places or device names.",
     "description": "Description of the setting that replaces the names of sent files with a random ID"
   },
+  "icu:Preferences__secret-warning--title": {
+    "messageformat": "Warn before sending secrets",
+    "description": "Label of the setting that asks before sending a message that looks like it contains a password, key or similar secret"
+  },
+  "icu:Preferences__secret-warning--description": {
+    "messageformat": "Ask before sending something that looks like a private key, access token, recovery phrase, card number, password or login link. Note to Self is not checked.",
+    "description": "Description of the setting that asks before sending a message that looks like it contains a secret"
+  },
+  "icu:Preferences__secret-warning-contact-info--title": {
+    "messageformat": "Also warn about email addresses and phone numbers",
+    "description": "Label of the setting that extends the secret warning to email addresses and phone numbers in outgoing messages"
+  },
+  "icu:SecretWarning__title": {
+    "messageformat": "Send this message?",
+    "description": "Title of the warning shown before sending a message that looks like it contains a secret"
+  },
+  "icu:SecretWarning__description": {
+    "messageformat": "It looks like it contains {kinds}. Everyone in this chat will see it, and it stays on their devices until they delete it.",
+    "description": "Body of the warning shown before sending a message that looks like it contains a secret. {kinds} is a list such as 'a password and a card number'"
+  },
+  "icu:SecretWarning__send": {
+    "messageformat": "Send anyway",
+    "description": "Button that sends a message despite the warning that it looks like it contains a secret"
+  },
+  "icu:SecretWarning__kind--private-key": {
+    "messageformat": "a private key",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret"
+  },
+  "icu:SecretWarning__kind--access-token": {
+    "messageformat": "an access token",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret. An API token such as a GitHub or AWS key"
+  },
+  "icu:SecretWarning__kind--recovery-phrase": {
+    "messageformat": "a wallet recovery phrase",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret. The 12 or 24 words that restore a cryptocurrency wallet"
+  },
+  "icu:SecretWarning__kind--card-number": {
+    "messageformat": "a card number",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret. A credit or debit card number"
+  },
+  "icu:SecretWarning__kind--password": {
+    "messageformat": "a password",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret"
+  },
+  "icu:SecretWarning__kind--email-address": {
+    "messageformat": "an email address",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret or contact details"
+  },
+  "icu:SecretWarning__kind--phone-number": {
+    "messageformat": "a phone number",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret or contact details"
+  },
+  "icu:SecretWarning__kind--secret-link": {
+    "messageformat": "a link with a login token or password",
+    "description": "Part of the list in the warning before sending a message that looks like it contains a secret. A link that would let someone sign in or act as the sender"
+  },
   "icu:Preferences__call-buttons-in-menu--title": {
     "messageformat": "Move call buttons to menu",
     "description": "Label of the setting that moves the voice and video call buttons from the chat header into its menu"
