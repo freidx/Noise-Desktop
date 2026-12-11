@@ -313,6 +313,7 @@ import { onBlockSyncRequest } from './util/syncRequests/onBlockSyncRequest.prelo
 import { applyCustomCss } from './util/applyCustomCss.dom.ts';
 import { applyNoiseTheme } from './util/applyNoiseTheme.dom.ts';
 import { loadPlugins } from './plugins/loader.preload.ts';
+import { initializeSlashCommands } from './services/slashCommands.preload.ts';
 
 const { isNumber, throttle } = lodash;
 
@@ -1637,6 +1638,8 @@ async function startApp(): Promise<void> {
     const appContainer = document.getElementById('app-container');
     strictAssert(appContainer != null, 'No #app-container');
     createRoot(appContainer).render(createAppRoot(window.reduxStore));
+    // Before plugins, so they can't take the native command names
+    initializeSlashCommands();
     drop(loadPlugins());
     const hideMenuBar = itemStorage.get('hide-menu-bar', false);
     window.IPC.setAutoHideMenuBar(hideMenuBar);

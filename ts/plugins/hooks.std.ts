@@ -7,9 +7,12 @@ import * as Errors from '../types/errors.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
+import { BodyRange } from '../types/BodyRange.std.ts';
 import type {
   BeforeSendHook,
   CommandDefinition,
+  CommandResult,
+  CommandStyle,
   MessageHook,
   PluginMessage,
   Unsubscribe,
@@ -23,6 +26,12 @@ const beforeSendHooks = new Set<Registered<BeforeSendHook>>();
 const messageHooks = new Set<Registered<MessageHook>>();
 const commands = new Map<string, Registered<CommandDefinition>>();
 const commandListeners = new Set<() => void>();
+
+// Noise's own commands, behind the slash commands setting. Their names stay
+// reserved while the setting is off, so plugins can't stand in for them.
+const NATIVE_COMMANDS_ID = 'noise';
+const nativeCommands = new Map<string, Registered<CommandDefinition>>();
+let areNativeCommandsEnabled = (): boolean => false;
 
 const COMMAND_NAME = /^[a-z0-9][a-z0-9_-]*$/;
 // `/name` at the very start of the message, optionally followed by arguments
@@ -42,7 +51,7 @@ export function addCommand(
   if (!COMMAND_NAME.test(name)) {
     throw new Error(`Invalid command name: ${command.name}`);
   }
-  const existing = commands.get(name);
+  const existing = commands.get(name) ?? nativeCommands.get(name);
   if (existing) {
     throw new Error(`/${name} is already registered by ${existing.pluginId}`);
   }
@@ -57,8 +66,39 @@ export function addCommand(
   };
 }
 
+/** Registers Noise's own commands. They only count while `isEnabled()`. */
+export function setNativeCommands(
+  definitions: ReadonlyArray<CommandDefinition>,
+  isEnabled: () => boolean
+): void {
+  nativeCommands.clear();
+  for (const command of definitions) {
+    const name = command.name.toLowerCase();
+    if (!COMMAND_NAME.test(name) || nativeCommands.has(name)) {
+      throw new Error(`Invalid or duplicate command name: ${command.name}`);
+    }
+    nativeCommands.set(name, {
+      pluginId: NATIVE_COMMANDS_ID,
+      hook: { ...command, name },
+    });
+  }
+  areNativeCommandsEnabled = isEnabled;
+  notifyCommandListeners();
+}
+
+function getCommandEntry(
+  name: string
+): Registered<CommandDefinition> | undefined {
+  const native = nativeCommands.get(name);
+  if (native) {
+    return areNativeCommandsEnabled() ? native : undefined;
+  }
+  return commands.get(name);
+}
+
 export function getCommands(): ReadonlyArray<CommandDefinition> {
-  return [...commands.values()]
+  const native = areNativeCommandsEnabled() ? [...nativeCommands.values()] : [];
+  return [...native, ...commands.values()]
     .map(({ hook }) => hook)
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -68,61 +108,88 @@ export function onCommandsChanged(listener: () => void): Unsubscribe {
   return () => commandListeners.delete(listener);
 }
 
-async function runMatchingCommand(
-  conversationId: string,
-  text: string,
-  replaceInput: boolean
-): Promise<string | undefined> {
-  const match = text.trim().match(COMMAND_INVOCATION);
+type CommandOutput = Readonly<{
+  text: string;
+  bodyRanges?: ReadonlyArray<BodyRange<BodyRange.Formatting>>;
+}>;
+
+const COMMAND_STYLES: Record<CommandStyle, BodyRange.Style> = {
+  bold: BodyRange.Style.BOLD,
+  italic: BodyRange.Style.ITALIC,
+  spoiler: BodyRange.Style.SPOILER,
+  strikethrough: BodyRange.Style.STRIKETHROUGH,
+  monospace: BodyRange.Style.MONOSPACE,
+};
+
+function toCommandOutput(result: string | CommandResult): CommandOutput {
+  if (typeof result === 'string') {
+    return { text: result };
+  }
+  const { text, styles = [] } = result;
+  // Plugins can hand back anything, so ranges outside the text are dropped
+  const bodyRanges = styles.flatMap(({ start, length, style }) =>
+    Number.isInteger(start) &&
+    Number.isInteger(length) &&
+    start >= 0 &&
+    length > 0 &&
+    start + length <= text.length &&
+    Object.hasOwn(COMMAND_STYLES, style)
+      ? [{ start, length, style: COMMAND_STYLES[style] }]
+      : []
+  );
+  return bodyRanges.length ? { text, bodyRanges } : { text };
+}
+
+export type CommandMatch = Readonly<{
+  name: string;
+  args: string;
+  /** Unset when no turned-on command has this name */
+  command?: CommandDefinition;
+}>;
+
+/**
+ * Matches `/name` at the very start of the text. Callers check that the
+ * typed text had no leading whitespace, so ` / ` can still be sent as a word.
+ */
+export function matchCommand(text: string): CommandMatch | undefined {
+  const match = text.trimEnd().match(COMMAND_INVOCATION);
   if (!match) {
     return undefined;
   }
-  const [, name = '', args = ''] = match;
-  const entry = commands.get(name.toLowerCase());
-  if (!entry || Boolean(entry.hook.replaceInput) !== replaceInput) {
-    return undefined;
+  const [, typed = '', args = ''] = match;
+  const name = typed.toLowerCase();
+  return { name, args: args.trim(), command: getCommandEntry(name)?.hook };
+}
+
+type CommandRun =
+  | Readonly<{ ok: true; output?: CommandOutput }>
+  | Readonly<{ ok: false }>;
+
+/**
+ * Runs a matched command. `output` is what it expands to, unset if it
+ * returned nothing. Not ok if it threw, so nothing should be sent.
+ */
+export async function runCommand(
+  conversationId: string,
+  { name, args }: CommandMatch
+): Promise<CommandRun> {
+  const entry = getCommandEntry(name);
+  if (!entry) {
+    return { ok: false };
   }
   try {
-    const result = await entry.hook.run({ conversationId, args: args.trim() });
-    return typeof result === 'string' ? result : undefined;
+    const result = await entry.hook.run({ conversationId, args });
+    return typeof result === 'string' ||
+      (typeof result === 'object' && typeof result.text === 'string')
+      ? { ok: true, output: toCommandOutput(result) }
+      : { ok: true };
   } catch (error) {
     log.error(
       `${entry.pluginId}: /${entry.hook.name} threw`,
       Errors.toLogFormat(error)
     );
-    return undefined;
+    return { ok: false };
   }
-}
-
-/**
- * If the text starts with a registered `/command`, returns what it expands
- * to. Unknown commands are sent as typed.
- */
-export async function runCommand(
-  conversationId: string,
-  text: string
-): Promise<string> {
-  return (await runMatchingCommand(conversationId, text, false)) ?? text;
-}
-
-/**
- * If the text starts with a `replaceInput` command, returns the new message
- * box contents. Returns nothing if the message should be sent as usual.
- */
-export function runInputCommand(
-  conversationId: string,
-  text: string
-): Promise<string | undefined> {
-  return runMatchingCommand(conversationId, text, true);
-}
-
-export function isInputCommand(text: string): boolean {
-  const name = text.trim().match(COMMAND_INVOCATION)?.[1]?.toLowerCase();
-  return name != null && Boolean(commands.get(name)?.hook.replaceInput);
-}
-
-export function hasCommands(): boolean {
-  return commands.size > 0;
 }
 
 export function addBeforeSendHook(

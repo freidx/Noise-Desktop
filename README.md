@@ -23,7 +23,8 @@
 - **Device check.** On Linux, Settings → Privacy → Device check looks at whether this computer could leak decrypted messages to disk: disk and swap encryption, hibernation, core dumps, the OS keyring and the app lock. It only reads system settings and changes nothing.
 - **Attachment metadata.** See the EXIF, XMP, PDF and other metadata an attachment carries before you send it, and whether it will be removed.
 - **Link tracking stripping.** Removes parameters like `utm_source` and `fbclid` from links before they are sent, including in forwards, story replies and text stories.
-- **Plugins and slash commands.** Load your own JavaScript plugins (see [PLUGINS.md](PLUGINS.md)) and run slash commands with completion in the composer. Built-in plugins include text shortcuts (`/shrug`, `/tableflip`, …), encode/decode commands (`/b64`, `/rot13`, …) and an IRC-style layout.
+- **Slash commands.** Type `/` in the message box for commands with completion: `/me` and `/spoiler`, text shortcuts (`/shrug`, `/tableflip`, …), encode/decode and fun text (`/b64`, `/morse`, `/sha256`, `/upside`, …) and chat actions (`/lock`, `/search`, `/mute`, `/timer`). A mistyped command asks before sending.
+- **Plugins.** Load your own JavaScript plugins (see [PLUGINS.md](PLUGINS.md)), which can add their own commands. Built-in plugins include an IRC-style layout.
 - **Automatic local backups.** Signal's encrypted Desktop backups can run daily, weekly or every few days, and you choose how many to keep.
 - **Colour themes.** Pick from several colour themes, each with a light and dark variant (including a pure black AMOLED one), on Settings → Appearance → Theme. Chats can get a soft gradient background with doodles in the theme's colours.
 - **Custom CSS.** Restyle the app from Settings → Appearance → Custom CSS.
