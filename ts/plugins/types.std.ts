@@ -52,6 +52,21 @@ export type CommandContext = Readonly<{
   args: string;
 }>;
 
+export type CommandStyle =
+  | 'bold'
+  | 'italic'
+  | 'spoiler'
+  | 'strikethrough'
+  | 'monospace';
+
+/** Text with formatting, in UTF-16 offsets like `String.prototype.slice`. */
+export type CommandResult = Readonly<{
+  text: string;
+  styles?: ReadonlyArray<
+    Readonly<{ start: number; length: number; style: CommandStyle }>
+  >;
+}>;
+
 export type CommandDefinition = Readonly<{
   /** Lowercase letters, digits, `-` and `_`; typed as `/name` */
   name: string;
@@ -66,7 +81,12 @@ export type CommandDefinition = Readonly<{
   /** Returns the text to send instead, or nothing to send it as typed. */
   run: (
     context: CommandContext
-  ) => string | undefined | void | Promise<string | undefined | void>;
+  ) =>
+    | string
+    | CommandResult
+    | undefined
+    | void
+    | Promise<string | CommandResult | undefined | void>;
 }>;
 
 export type MessageHook = (message: PluginMessage) => void;

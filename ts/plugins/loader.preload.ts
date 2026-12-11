@@ -279,11 +279,16 @@ export function getPluginIdsEnabledAtLoad(): ReadonlySet<string> {
 // Built-in plugins that became settings, with the setting each one turns on
 const MOVED_TO_SETTINGS: ReadonlyMap<
   string,
-  'noise-blur-media' | 'noise-privacy-screen' | 'noise-confirm-links'
+  | 'noise-blur-media'
+  | 'noise-privacy-screen'
+  | 'noise-confirm-links'
+  | 'noise-slash-commands'
 > = new Map([
   ['builtin:blur-media', 'noise-blur-media'],
   ['builtin:privacy-screen', 'noise-privacy-screen'],
   ['builtin:confirm-links', 'noise-confirm-links'],
+  ['builtin:text-shortcuts', 'noise-slash-commands'],
+  ['builtin:encoding', 'noise-slash-commands'],
 ]);
 
 async function migrateMovedPlugins(): Promise<void> {

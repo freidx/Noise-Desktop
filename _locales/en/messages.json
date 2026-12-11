@@ -383,6 +383,18 @@
     "messageformat": "Core dumps are on, so a crash could write decrypted messages to disk. Start Noise with the launcher from the install script, which turns them off.",
     "description": "Device check result: core dumps are on"
   },
+  "icu:UnknownCommand__title": {
+    "messageformat": "{command} isn't a command",
+    "description": "Title of the prompt shown when a message starts with a slash command that doesn't exist or that's turned off. {command} is what was typed, such as '/serch'"
+  },
+  "icu:UnknownCommand__description": {
+    "messageformat": "Send it as a message instead? To send a message that starts with a slash without being asked, start it with a space.",
+    "description": "Body of the prompt shown when a message starts with a slash command that doesn't exist or that's turned off"
+  },
+  "icu:UnknownCommand__send": {
+    "messageformat": "Send as message",
+    "description": "Button that sends a message starting with an unknown slash command as normal text"
+  },
   "icu:SecretWarning__title": {
     "messageformat": "Send this message?",
     "description": "Title of the warning shown before sending a message that looks like it contains a secret"
@@ -434,6 +446,14 @@
   "icu:Preferences__call-buttons-in-menu--description": {
     "messageformat": "Show voice and video call options in the chat menu instead of the header, so they're harder to press by accident.",
     "description": "Description of the setting that moves the call buttons into the chat header menu"
+  },
+  "icu:Preferences__slash-commands--title": {
+    "messageformat": "Slash commands",
+    "description": "Label of the setting that turns on Noise's built-in slash commands such as /shrug, /me and /lock in the message box"
+  },
+  "icu:Preferences__slash-commands--description": {
+    "messageformat": "Type / at the start of a message for commands like /me, /spoiler, /shrug, /morse, /mute and /lock. Most only act on this device; /timer changes the timer for everyone in the chat.",
+    "description": "Description of the setting that turns on Noise's built-in slash commands"
   },
   "icu:Preferences__read-progress--title": {
     "messageformat": "Show read progress",

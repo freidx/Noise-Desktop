@@ -1020,6 +1020,10 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-read-progress',
     STORAGE_KEY_DEFAULTS['noise-read-progress']
   );
+  const [hasSlashCommands, onSlashCommandsChange] = createItemsAccess(
+    'noise-slash-commands',
+    STORAGE_KEY_DEFAULTS['noise-slash-commands']
+  );
   const [hasChatBackground, onChatBackgroundChange] = createItemsAccess(
     'noise-chat-background',
     STORAGE_KEY_DEFAULTS['noise-chat-background']
@@ -1254,6 +1258,7 @@ export function SmartPreferences(): JSX.Element | null {
         hasSvrPin={hasSvrPin}
         hasCallButtonsInMenu={hasCallButtonsInMenu}
         hasReadProgress={hasReadProgress}
+        hasSlashCommands={hasSlashCommands}
         hasChatBackground={hasChatBackground}
         hasAutoplayVoiceNotes={hasAutoplayVoiceNotes}
         hasTextFormatting={hasTextFormatting}
@@ -1342,6 +1347,7 @@ export function SmartPreferences(): JSX.Element | null {
         onSpellCheckChange={onSpellCheckChange}
         onCallButtonsInMenuChange={onCallButtonsInMenuChange}
         onReadProgressChange={onReadProgressChange}
+        onSlashCommandsChange={onSlashCommandsChange}
         onChatBackgroundChange={onChatBackgroundChange}
         onAutoplayVoiceNotesChange={onAutoplayVoiceNotesChange}
         onTextFormattingChange={onTextFormattingChange}

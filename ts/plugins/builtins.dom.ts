@@ -11,106 +11,6 @@ import {
 import { getUserConversationId } from '../state/selectors/user.std.ts';
 import type { BuiltinPlugin } from './types.std.ts';
 
-const TEXT_SHORTCUTS: ReadonlyArray<[string, string]> = [
-  ['shrug', '¯\\_(ツ)_/¯'],
-  ['tableflip', '(╯°□°)╯︵ ┻━┻'],
-  ['unflip', '┬─┬ノ( º _ ºノ)'],
-  ['lenny', '( ͡° ͜ʖ ͡°)'],
-  ['disapprove', 'ಠ_ಠ'],
-];
-
-const textShortcuts: BuiltinPlugin = {
-  id: 'builtin:text-shortcuts',
-  name: 'Text shortcuts',
-  description:
-    'Adds /shrug, /tableflip, /unflip, /lenny and /disapprove commands.',
-  start(api) {
-    const removers = TEXT_SHORTCUTS.map(([name, face]) =>
-      api.addCommand({
-        name,
-        description: `Appends ${face} to your message`,
-        usage: '[message]',
-        run: ({ args }) => (args ? `${args} ${face}` : face),
-      })
-    );
-    return () => removers.forEach(remove => remove());
-  },
-};
-
-function rot13(text: string): string {
-  return text.replace(/[a-z]/gi, letter => {
-    const base = letter <= 'Z' ? 65 : 97;
-    return String.fromCharCode(
-      ((letter.charCodeAt(0) - base + 13) % 26) + base
-    );
-  });
-}
-
-function decodeUtf8(bytes: Uint8Array<ArrayBuffer>): string {
-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-}
-
-function toBase64(text: string): string {
-  const bytes = new TextEncoder().encode(text);
-  return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
-}
-
-function fromBase64(text: string): string {
-  // Also accepts the URL-safe alphabet and missing padding
-  const normalized = text
-    .replace(/\s+/g, '')
-    .replace(/-/g, '+')
-    .replace(/_/g, '/');
-  const binary = atob(
-    normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')
-  );
-  return decodeUtf8(Uint8Array.from(binary, char => char.charCodeAt(0)));
-}
-
-function toHex(text: string): string {
-  return Array.from(new TextEncoder().encode(text), byte =>
-    byte.toString(16).padStart(2, '0')
-  ).join('');
-}
-
-function fromHex(text: string): string {
-  const hex = text.replace(/\s+|0x/gi, '');
-  if (!/^(?:[0-9a-f]{2})*$/i.test(hex)) {
-    throw new Error('Not a hex string');
-  }
-  const pairs = hex.match(/../g) ?? [];
-  return decodeUtf8(Uint8Array.from(pairs, pair => parseInt(pair, 16)));
-}
-
-const ENCODINGS: ReadonlyArray<
-  [name: string, description: string, convert: (text: string) => string]
-> = [
-  ['rot13', 'Encodes or decodes ROT13', rot13],
-  ['b64', 'Encodes as Base64', toBase64],
-  ['unb64', 'Decodes Base64', fromBase64],
-  ['hex', 'Encodes as hex', toHex],
-  ['unhex', 'Decodes hex', fromHex],
-];
-
-const encoding: BuiltinPlugin = {
-  id: 'builtin:encoding',
-  name: 'Encode and decode',
-  description:
-    'Adds /rot13, /b64, /unb64, /hex and /unhex commands. The result goes into the message box instead of being sent.',
-  start(api) {
-    const removers = ENCODINGS.map(([name, description, convert]) =>
-      api.addCommand({
-        name,
-        description,
-        usage: '<text>',
-        replaceInput: true,
-        run: ({ args }) => (args ? convert(args) : undefined),
-      })
-    );
-    return () => removers.forEach(remove => remove());
-  },
-};
-
 const IRC_NICK_LENGTH = 16;
 const IRC_DIRECT_NICK_COLOR = '120';
 // Styled by the plugin's own stylesheet, not manifest.css
@@ -574,8 +474,6 @@ const ircRightStatus: BuiltinPlugin = {
 };
 
 export const BUILTIN_PLUGINS: ReadonlyArray<BuiltinPlugin> = [
-  textShortcuts,
-  encoding,
   ircLayout,
   ircRightStatus,
 ];
