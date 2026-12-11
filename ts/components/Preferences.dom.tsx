@@ -198,6 +198,7 @@ export type PropsDataType = {
   hasSvrPin: boolean;
   hasCallButtonsInMenu: boolean;
   hasReadProgress: boolean;
+  hasSlashCommands: boolean;
   hasChatBackground: boolean;
   hasAutoplayVoiceNotes: boolean;
   hasTextFormatting: boolean;
@@ -421,6 +422,7 @@ type PropsFunctionType = {
   onSpellCheckChange: CheckboxChangeHandlerType;
   onCallButtonsInMenuChange: CheckboxChangeHandlerType;
   onReadProgressChange: CheckboxChangeHandlerType;
+  onSlashCommandsChange: CheckboxChangeHandlerType;
   onChatBackgroundChange: CheckboxChangeHandlerType;
   onAutoplayVoiceNotesChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
@@ -570,6 +572,7 @@ export function Preferences({
   hasSvrPin,
   hasCallButtonsInMenu,
   hasReadProgress,
+  hasSlashCommands,
   hasChatBackground,
   hasAutoplayVoiceNotes,
   hasTextFormatting,
@@ -657,6 +660,7 @@ export function Preferences({
   onSpellCheckChange,
   onCallButtonsInMenuChange,
   onReadProgressChange,
+  onSlashCommandsChange,
   onChatBackgroundChange,
   onAutoplayVoiceNotesChange,
   onTextFormattingChange,
@@ -1407,6 +1411,12 @@ export function Preferences({
             label={i18n('icu:textFormattingDescription')}
             checked={hasTextFormatting}
             onCheckedChange={onTextFormattingChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__slash-commands--title')}
+            description={i18n('icu:Preferences__slash-commands--description')}
+            checked={hasSlashCommands}
+            onCheckedChange={onSlashCommandsChange}
           />
           <AxoSwitchItem.Root
             label={i18n('icu:Preferences__link-previews--title')}

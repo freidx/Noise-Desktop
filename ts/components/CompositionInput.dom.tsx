@@ -37,7 +37,9 @@ import { MonospaceBlot } from '../quill/formatting/monospaceBlot.std.ts';
 import { SpoilerBlot } from '../quill/formatting/spoilerBlot.std.ts';
 import { EmojiBlot, EmojiCompletion } from '../quill/emoji/index.dom.tsx';
 import { CommandCompletion } from '../quill/commands/completion.dom.tsx';
-import { isInputCommand, runInputCommand } from '../plugins/hooks.std.ts';
+import { matchCommand, runCommand } from '../plugins/hooks.std.ts';
+import type { CommandMatch } from '../plugins/hooks.std.ts';
+import { showConfirmationDialog } from '../util/showConfirmationDialog.dom.tsx';
 import type { CommandCompletionOptions } from '../quill/commands/completion.dom.tsx';
 import type {
   DraftBodyRanges,
@@ -386,19 +388,77 @@ export function CompositionInput(props: Props): ReactElement {
     []
   );
 
-  // Plugin commands marked `replaceInput` fill the message box instead of sending
-  const replaceWithCommandResult = useCallback(
-    async (id: string, text: string) => {
-      try {
-        const result = await runInputCommand(id, text);
-        if (result != null) {
-          setContents(result, undefined, true);
-        }
-      } finally {
+  const submitText = useCallback(
+    (text: string, bodyRanges: DraftBodyRanges, timestamp: number) => {
+      log.info(
+        `Submitting message ${timestamp} with ${bodyRanges.length} ranges`
+      );
+      canSendRef.current = false;
+      const didSend = onSubmit(text, bodyRanges, timestamp);
+
+      if (!didSend) {
         canSendRef.current = true;
       }
     },
-    [setContents]
+    [onSubmit]
+  );
+
+  // Asks before sending `/name` when no command has that name, so a typo in
+  // a command that would have run locally doesn't reach the chat
+  const confirmUnknownCommand = useCallback(
+    (name: string) =>
+      new Promise<boolean>(resolve => {
+        showConfirmationDialog({
+          title: i18n('icu:UnknownCommand__title', { command: `/${name}` }),
+          description: i18n('icu:UnknownCommand__description'),
+          okText: i18n('icu:UnknownCommand__send'),
+          reject: () => resolve(false),
+          resolve: () => resolve(true),
+        });
+      }),
+    [i18n]
+  );
+
+  const submitCommand = useCallback(
+    async (id: string, match: CommandMatch, text: string) => {
+      const { command } = match;
+      let submitted = false;
+      try {
+        if (!command) {
+          if (await confirmUnknownCommand(match.name)) {
+            submitted = true;
+            // Taken now, since the timestamp becomes the message's sent time
+            submitText(text, [], Date.now());
+          }
+          return;
+        }
+        // A command that threw leaves the message box as it is
+        const run = await runCommand(id, match);
+        if (!run.ok) {
+          return;
+        }
+        const { output } = run;
+        // `replaceInput` commands fill the message box instead of sending
+        if (command.replaceInput) {
+          if (output != null) {
+            setContents(output.text, output.bodyRanges, true);
+          }
+          return;
+        }
+        // A command that returns nothing sends the text as typed
+        submitted = true;
+        submitText(
+          output?.text ?? text,
+          output?.bodyRanges ? [...output.bodyRanges] : [],
+          Date.now()
+        );
+      } finally {
+        if (!submitted) {
+          canSendRef.current = true;
+        }
+      }
+    },
+    [confirmUnknownCommand, setContents, submitText]
   );
 
   const submit = useCallback(() => {
@@ -416,23 +476,24 @@ export function CompositionInput(props: Props): ReactElement {
 
     const { text, bodyRanges } = getTextAndRanges();
 
+    // The extracted text lost any leading whitespace, so the raw text decides
+    // whether this is a command. Arguments come from the extracted text,
+    // which keeps emoji the raw text leaves out.
     const currentConversationId = propsRef.current.conversationId;
-    if (currentConversationId && !bodyRanges.length && isInputCommand(text)) {
+    const match =
+      currentConversationId &&
+      !bodyRanges.length &&
+      quill.getText().startsWith('/')
+        ? matchCommand(text)
+        : undefined;
+    if (currentConversationId && match) {
       canSendRef.current = false;
-      drop(replaceWithCommandResult(currentConversationId, text));
+      drop(submitCommand(currentConversationId, match, text));
       return;
     }
 
-    log.info(
-      `Submitting message ${timestamp} with ${bodyRanges.length} ranges`
-    );
-    canSendRef.current = false;
-    const didSend = onSubmit(text, bodyRanges, timestamp);
-
-    if (!didSend) {
-      canSendRef.current = true;
-    }
-  }, [onSubmit, replaceWithCommandResult]);
+    submitText(text, bodyRanges, timestamp);
+  }, [submitCommand, submitText]);
 
   const hasFocus = useCallback(() => {
     return quillRef.current?.hasFocus() ?? false;
