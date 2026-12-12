@@ -326,7 +326,7 @@ import { onKeysRequest } from './util/syncRequests/onKeysRequest.preload.ts';
 import { onBlockSyncRequest } from './util/syncRequests/onBlockSyncRequest.preload.ts';
 import { applyCustomCss } from './util/applyCustomCss.dom.ts';
 import { applyNoiseTheme } from './util/applyNoiseTheme.dom.ts';
-import { loadPlugins } from './plugins/loader.preload.ts';
+import { loadPlugins } from './plugins/loader.dom.ts';
 import { initializeSlashCommands } from './services/slashCommands.preload.ts';
 
 const { isNumber, throttle } = lodash;

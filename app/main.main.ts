@@ -83,6 +83,7 @@ import {
   setProxyKeyring,
 } from './proxy.main.ts';
 import { installDeviceCheckHandler } from './deviceCheck.main.ts';
+import { installPluginHandlers } from './plugins.main.ts';
 import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
 import {
   clearKWinCaptureExclusion,
@@ -167,7 +168,7 @@ import { trackHeapSize } from '../ts/util/oomNotifier.node.ts';
 import { sendDummyKeystroke } from './WindowsNotifications.main.ts';
 import { maybeMigrateSafeStorageBackend } from '../ts/util/linuxPasswordStoreMigration.main.ts';
 
-const { chmod, mkdir, realpath, writeFile } = fsExtra;
+const { chmod, realpath, writeFile } = fsExtra;
 const { get, pick, isNumber, isBoolean, some, debounce, noop } = lodash;
 
 const log = createLogger('app/main');
@@ -2505,6 +2506,11 @@ app.on('ready', async () => {
     userDataPath: app.getPath('userData'),
   });
 
+  installPluginHandlers({
+    getMainWindow,
+    userDataPath: app.getPath('userData'),
+  });
+
   // With the app lock enabled, wait for the password before anything
   // else starts. Nothing can touch the database until then anyway.
   let unlockedKey: string | undefined;
@@ -3625,15 +3631,6 @@ ipc.handle('set-auto-launch', async (_event, value) => {
 
 ipc.on('show-message-box', (_event, { type, message }) => {
   drop(dialog.showMessageBox({ type, message }));
-});
-
-ipc.on('open-plugins-folder', async () => {
-  const dir = join(app.getPath('userData'), 'plugins');
-  await mkdir(dir, { recursive: true });
-  const error = await shell.openPath(dir);
-  if (error) {
-    log.warn(`open-plugins-folder: ${error}`);
-  }
 });
 
 ipc.on('show-item-in-folder', (_event, folder) => {

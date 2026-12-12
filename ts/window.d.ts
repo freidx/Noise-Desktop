@@ -40,6 +40,8 @@ import type * as sqlChannels from './sql/channels.sandbox.ts';
 import type { Unsubscribe } from './services/expiring/createExpiringEntityCleanupService.std.ts';
 import type { MenuOptionsType } from './types/menu.std.ts';
 import type { AppLockResult } from './types/AppLock.std.ts';
+import type { UserPluginFiles } from './plugins/types.std.ts';
+import type { runPluginInIsolatedWorld } from './plugins/isolatedWorld.sandbox.ts';
 
 export type IPCType = {
   addSetupMenuItems: () => void;
@@ -166,6 +168,11 @@ export type IPCType = {
       sources: ReadonlyArray<DesktopCapturerSource>
     ) => Promise<DesktopCapturerSource | undefined>
   ) => void;
+  plugins: Readonly<{
+    readUserFiles: () => Promise<UserPluginFiles>;
+    openFolder: () => void;
+    runInIsolatedWorld: typeof runPluginInIsolatedWorld;
+  }>;
 };
 
 export type FeatureFlagType = {

@@ -832,8 +832,48 @@
     "description": "Section header for user-installed plugins"
   },
   "icu:PluginsPage__user--warning": {
-    "messageformat": "Plugins are JavaScript files in your plugins folder. They run inside Noise with full access to your messages, so only install plugins you trust.",
+    "messageformat": "Plugins are JavaScript files in your plugins folder. They can’t read your files or connect to the internet, but they can see everything shown in Noise, including your messages, and with permission change what you send. Only install plugins you have read and trust.",
     "description": "Warning under the user plugins section"
+  },
+  "icu:PluginsPage__grants": {
+    "messageformat": "Can also: {permissions}",
+    "description": "Shown for a user plugin that asks for extra permissions. permissions is a list such as 'read new messages, change messages you send'"
+  },
+  "icu:PluginsPage__grant--messages": {
+    "messageformat": "read new messages as they arrive",
+    "description": "Plugin permission: get each new message"
+  },
+  "icu:PluginsPage__grant--send": {
+    "messageformat": "change messages you send and add slash commands",
+    "description": "Plugin permission: change outgoing messages"
+  },
+  "icu:PluginsPage__grant--state": {
+    "messageformat": "read all of Noise’s loaded data, including chats that aren’t open",
+    "description": "Plugin permission: read the app state"
+  },
+  "icu:PluginsPage__confirm--title": {
+    "messageformat": "Turn on {name}?",
+    "description": "Title of the dialog shown before turning on a user plugin"
+  },
+  "icu:PluginsPage__confirm--body": {
+    "messageformat": "This plugin will see everything shown in Noise, including your messages. It can’t read your files or connect to the internet.",
+    "description": "First paragraph of the dialog shown before turning on a user plugin"
+  },
+  "icu:PluginsPage__confirm--grants": {
+    "messageformat": "It also asks to:",
+    "description": "Introduces the list of permissions in the dialog shown before turning on a user plugin"
+  },
+  "icu:PluginsPage__confirm--send-warning": {
+    "messageformat": "A plugin that can change what you send could hide your data in messages to other people.",
+    "description": "Extra warning in the plugin dialog when the plugin asks to change outgoing messages"
+  },
+  "icu:PluginsPage__confirm--trust": {
+    "messageformat": "Only turn it on if you have read its code and trust it.",
+    "description": "Last paragraph of the dialog shown before turning on a user plugin"
+  },
+  "icu:PluginsPage__confirm--action": {
+    "messageformat": "Turn on",
+    "description": "Confirm button in the dialog shown before turning on a user plugin"
   },
   "icu:PluginsPage__open-folder": {
     "messageformat": "Open plugins folder",

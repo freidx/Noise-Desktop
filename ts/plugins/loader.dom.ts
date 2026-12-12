@@ -2,34 +2,28 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
-import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-// Plugins run with full preload privileges by design (see PLUGINS.md)
-// oxlint-disable-next-line signal-desktop/enforce-file-suffix
-import vm from 'node:vm';
-
+import { toHex } from '../Bytes.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { drop } from '../util/drop.std.ts';
 import { BUILTIN_PLUGINS } from './builtins.dom.ts';
 import { addBeforeSendHook, addCommand, addMessageHook } from './hooks.std.ts';
+import { PLUGIN_GRANTS } from './types.std.ts';
 import type {
   PluginAPI,
+  PluginBridge,
+  PluginGrant,
   PluginInfo,
   PluginManifest,
   Unsubscribe,
+  UserPluginFiles,
 } from './types.std.ts';
 
 const log = createLogger('plugins');
 
 const HEADER_START = '==NoisePlugin==';
 const HEADER_END = '==/NoisePlugin==';
-
-export function getPluginsDirectory(): string {
-  return join(window.SignalContext.config.userDataPath, 'plugins');
-}
 
 export function getEnabledPluginIds(): ReadonlyArray<string> {
   return itemStorage.get('noise-enabled-plugins', []);
@@ -39,8 +33,12 @@ function getTrustedHashes(): Readonly<Record<string, string>> {
   return itemStorage.get('noise-trusted-plugin-hashes', {});
 }
 
-function hashCode(code: string): string {
-  return createHash('sha256').update(code, 'utf8').digest('hex');
+async function hashCode(code: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(code)
+  );
+  return toHex(new Uint8Array(digest));
 }
 
 /**
@@ -76,69 +74,82 @@ export async function setPluginEnabled(
  *   // @description Notify on keywords
  *   // ==/NoisePlugin==
  */
-export function parsePluginHeader(
-  source: string
-): Partial<Record<string, string>> {
+function parsePluginHeader(source: string): {
+  fields: Partial<Record<string, string>>;
+  grants: Array<string>;
+} {
+  const fields: Partial<Record<string, string>> = {};
+  const grants: Array<string> = [];
   const start = source.indexOf(HEADER_START);
   const end = source.indexOf(HEADER_END);
   if (start === -1 || end === -1 || end < start) {
-    return {};
+    return { fields, grants };
   }
 
-  const result: Partial<Record<string, string>> = {};
   for (const line of source
     .slice(start + HEADER_START.length, end)
     .split('\n')) {
     const match = line.match(/^\s*\/\/\s*@(\w+)\s+(.+?)\s*$/);
     if (match?.[1] && match[2]) {
-      result[match[1]] = match[2];
+      // `@grant` can repeat and list several, e.g. `@grant messages send`
+      if (match[1] === 'grant') {
+        grants.push(...match[2].split(/[\s,]+/).filter(Boolean));
+      } else {
+        fields[match[1]] = match[2];
+      }
     }
   }
-  return result;
+  return { fields, grants };
 }
+
+function isPluginGrant(value: string): value is PluginGrant {
+  return (PLUGIN_GRANTS as ReadonlyArray<string>).includes(value);
+}
+
+const ALL_GRANTS: ReadonlySet<PluginGrant> = new Set(PLUGIN_GRANTS);
 
 type UserPlugin = PluginInfo & { source: 'user'; path: string; code?: string };
 
-async function discoverUserPlugins(): Promise<Array<UserPlugin>> {
-  const dir = getPluginsDirectory();
-  await mkdir(dir, { recursive: true });
+async function discoverUserPlugins(): Promise<{
+  disabled: boolean;
+  plugins: Array<UserPlugin>;
+}> {
+  const { disabled, files }: UserPluginFiles =
+    await window.IPC.plugins.readUserFiles();
 
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = entries
-    .filter(entry => entry.isFile() && entry.name.endsWith('.js'))
-    .map(entry => entry.name)
-    .sort();
-
-  return Promise.all(
-    files.map(async (file): Promise<UserPlugin> => {
-      const path = join(dir, file);
+  const plugins = await Promise.all(
+    files.map(async ({ file, path, code, error }): Promise<UserPlugin> => {
       const id = `user:${file.slice(0, -'.js'.length)}`;
-      try {
-        const code = await readFile(path, 'utf8');
-        const header = parsePluginHeader(code);
-        return {
-          id,
-          source: 'user',
-          path,
-          code,
-          sha256: hashCode(code),
-          name: header.name ?? file,
-          description: header.description ?? '',
-          author: header.author,
-          version: header.version,
-        };
-      } catch (error) {
+      if (code == null) {
         return {
           id,
           source: 'user',
           path,
           name: file,
           description: '',
-          error: Errors.toLogFormat(error),
+          error,
         };
       }
+      const { fields, grants } = parsePluginHeader(code);
+      const unknownGrants = grants.filter(grant => !isPluginGrant(grant));
+      return {
+        id,
+        source: 'user',
+        path,
+        code,
+        sha256: await hashCode(code),
+        name: fields.name ?? file,
+        description: fields.description ?? '',
+        author: fields.author,
+        version: fields.version,
+        grants: [...new Set(grants.filter(isPluginGrant))],
+        error: unknownGrants.length
+          ? `Unknown @grant: ${unknownGrants.join(', ')}`
+          : undefined,
+      };
     })
   );
+  return { disabled, plugins };
 }
 
 export async function listPlugins(): Promise<Array<PluginInfo>> {
@@ -150,7 +161,8 @@ export async function listPlugins(): Promise<Array<PluginInfo>> {
   const hashes = getTrustedHashes();
   let user: Array<PluginInfo> = [];
   try {
-    user = (await discoverUserPlugins()).map(({ code: _code, ...info }) => ({
+    const { plugins } = await discoverUserPlugins();
+    user = plugins.map(({ code: _code, ...info }) => ({
       ...info,
       changed:
         enabled.has(info.id) &&
@@ -164,15 +176,26 @@ export async function listPlugins(): Promise<Array<PluginInfo>> {
   return [...builtins, ...user];
 }
 
-function createPluginAPI(
+/**
+ * Everything except page access. User plugins get only this, across the
+ * context bridge.
+ */
+function createPluginBridge(
   manifest: PluginManifest,
-  disposers: Array<Unsubscribe>
-): PluginAPI {
+  disposers: Array<Unsubscribe>,
+  grants: ReadonlySet<PluginGrant>
+): PluginBridge {
   const { id } = manifest;
   const prefix = `[${id}]`;
   const track = (dispose: Unsubscribe): Unsubscribe => {
     disposers.push(dispose);
     return dispose;
+  };
+  // Checked here, outside the plugin's reach
+  const requireGrant = (grant: PluginGrant): void => {
+    if (!grants.has(grant)) {
+      throw new Error(`${id} needs "// @grant ${grant}" in its header`);
+    }
   };
   // Kept in the encrypted database, not localStorage, so it's covered by
   // SQLCipher and the app lock
@@ -194,6 +217,60 @@ function createPluginAPI(
       warn: (...args) => log.warn(prefix, ...args),
       error: (...args) => log.error(prefix, ...args),
     },
+    onBeforeSend: hook => {
+      requireGrant('send');
+      return track(addBeforeSendHook(id, hook));
+    },
+    addCommand: command => {
+      requireGrant('send');
+      return track(addCommand(id, command));
+    },
+    onMessage: hook => {
+      requireGrant('messages');
+      return track(addMessageHook(id, hook));
+    },
+    notify(title, body) {
+      new Notification(title, { body, silent: false });
+    },
+    storage: {
+      get<T>(key: string): T | undefined {
+        return getOwnStorage()[key] as T | undefined;
+      },
+      set(key, value) {
+        // Round-trip through JSON so stored values match what comes back
+        // after a restart
+        putOwnStorage({
+          ...getOwnStorage(),
+          [key]: JSON.parse(JSON.stringify(value ?? null)),
+        });
+      },
+      remove(key) {
+        const rest = { ...getOwnStorage() };
+        delete rest[key];
+        putOwnStorage(rest);
+      },
+    },
+    getReduxState: () => {
+      requireGrant('state');
+      return window.reduxStore?.getState();
+    },
+  };
+}
+
+/** The full API, for built-in plugins that run alongside Noise's own code. */
+function createPluginAPI(
+  manifest: PluginManifest,
+  disposers: Array<Unsubscribe>
+): PluginAPI {
+  const { id } = manifest;
+  const prefix = `[${id}]`;
+  const track = (dispose: Unsubscribe): Unsubscribe => {
+    disposers.push(dispose);
+    return dispose;
+  };
+
+  return {
+    ...createPluginBridge(manifest, disposers, ALL_GRANTS),
     addStyle(css) {
       const style = document.createElement('style');
       style.dataset.noisePlugin = id;
@@ -201,9 +278,6 @@ function createPluginAPI(
       document.head.appendChild(style);
       return track(() => style.remove());
     },
-    onBeforeSend: hook => track(addBeforeSendHook(id, hook)),
-    addCommand: command => track(addCommand(id, command)),
-    onMessage: hook => track(addMessageHook(id, hook)),
     observe(selector, callback) {
       const seen = new WeakSet<Element>();
       const scan = () => {
@@ -227,28 +301,6 @@ function createPluginAPI(
       scan();
       return track(() => observer.disconnect());
     },
-    notify(title, body) {
-      new Notification(title, { body, silent: false });
-    },
-    storage: {
-      get<T>(key: string): T | undefined {
-        return getOwnStorage()[key] as T | undefined;
-      },
-      set(key, value) {
-        // Round-trip through JSON so stored values match what comes back
-        // after a restart
-        putOwnStorage({
-          ...getOwnStorage(),
-          [key]: JSON.parse(JSON.stringify(value ?? null)),
-        });
-      },
-      remove(key) {
-        const rest = { ...getOwnStorage() };
-        delete rest[key];
-        putOwnStorage(rest);
-      },
-    },
-    getReduxState: () => window.reduxStore?.getState(),
   };
 }
 
@@ -311,6 +363,32 @@ async function migrateMovedPlugins(): Promise<void> {
   );
 }
 
+function startUserPlugin(plugin: UserPlugin, code: string): void {
+  const disposers: Array<Unsubscribe> = [];
+  const cleanUp = () => {
+    for (const dispose of disposers) {
+      dispose();
+    }
+  };
+
+  drop(
+    (async () => {
+      try {
+        await window.IPC.plugins.runInIsolatedWorld({
+          id: plugin.id,
+          path: plugin.path,
+          code,
+          bridge: createPluginBridge(plugin, disposers, new Set(plugin.grants)),
+        });
+        log.info(`Started ${plugin.id}`);
+      } catch (error) {
+        log.error(`Failed to start ${plugin.id}`, Errors.toLogFormat(error));
+        cleanUp();
+      }
+    })()
+  );
+}
+
 export async function loadPlugins(): Promise<void> {
   if (enabledAtLoad) {
     return;
@@ -318,13 +396,20 @@ export async function loadPlugins(): Promise<void> {
   await migrateMovedPlugins();
   enabledAtLoad = new Set(getEnabledPluginIds());
 
-  if (process.env.NOISE_DISABLE_PLUGINS) {
-    log.warn('NOISE_DISABLE_PLUGINS is set, not loading any plugins');
+  const enabled = enabledAtLoad;
+  if (!enabled.size) {
     return;
   }
 
-  const enabled = enabledAtLoad;
-  if (!enabled.size) {
+  let userPlugins: Array<UserPlugin> = [];
+  let disabled = false;
+  try {
+    ({ disabled, plugins: userPlugins } = await discoverUserPlugins());
+  } catch (error) {
+    log.error('Failed to read plugins directory', Errors.toLogFormat(error));
+  }
+  if (disabled) {
+    log.warn('NOISE_DISABLE_PLUGINS is set, not loading any plugins');
     return;
   }
 
@@ -334,34 +419,20 @@ export async function loadPlugins(): Promise<void> {
     }
   }
 
-  let userPlugins: Array<UserPlugin> = [];
-  try {
-    userPlugins = await discoverUserPlugins();
-  } catch (error) {
-    log.error('Failed to read plugins directory', Errors.toLogFormat(error));
-  }
-
   const hashes = getTrustedHashes();
   for (const plugin of userPlugins) {
     const { code } = plugin;
-    if (!enabled.has(plugin.id) || code == null) {
+    if (!enabled.has(plugin.id) || code == null || plugin.error != null) {
       continue;
     }
     // Hash the exact string we're about to run
-    if (hashes[plugin.id] !== hashCode(code)) {
+    // oxlint-disable-next-line no-await-in-loop
+    if (hashes[plugin.id] !== (await hashCode(code))) {
       log.warn(
         `Not starting ${plugin.id}: its code changed since it was enabled`
       );
       continue;
     }
-    startPlugin(plugin, api => {
-      // Compiled with node:vm so the page's Content-Security-Policy doesn't
-      // block it. The plugin gets `noise` (the plugin API) as its only argument.
-      const fn = vm.runInThisContext(
-        `(function (noise) {"use strict";\n${code}\n})`,
-        { filename: plugin.path }
-      ) as (api: PluginAPI) => unknown;
-      return fn(api);
-    });
+    startUserPlugin(plugin, code);
   }
 }
