@@ -8,6 +8,7 @@ import type {
 import { createLogger } from '../logging/log.std.ts';
 import { SECOND } from '../util/durations/index.std.ts';
 import { electronLookup } from '../util/dns.node.ts';
+import { isSocketGuardInstalled } from '../util/socketGuard.node.ts';
 import { drop } from '../util/drop.std.ts';
 import { SocketStatus } from '../types/SocketStatus.std.ts';
 import type {
@@ -91,7 +92,7 @@ export function initializeNetworkObserver(
     }
     // Noise: the check is a DNS lookup outside the proxy, which strict mode
     // blocks anyway
-    if (window.SignalContext.config.proxyStrict) {
+    if (isSocketGuardInstalled()) {
       return;
     }
 

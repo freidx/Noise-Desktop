@@ -12,7 +12,7 @@ import { NotificationType } from '../types/notifications.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
 import { drop } from '../util/drop.std.ts';
 import { getTitle } from '../util/getTitle.dom.ts';
-import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.preload.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.dom.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
 import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.dom.ts';
 import * as Registration from '../util/registration.dom.ts';

@@ -134,7 +134,7 @@ import {
 import { isPoll } from '../../messages/helpers.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 import { isFeaturedEnabledNoRedux } from '../../util/isFeatureEnabled.dom.ts';
-import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.dom.ts';
 
 const { debounce, isEqual } = lodash;
 

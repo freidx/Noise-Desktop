@@ -39,7 +39,7 @@ import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
 import type { StoryViewType } from '../../types/Stories.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
-import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.dom.ts';
 
 export const SmartStoryViewer = memo(function SmartStoryViewer() {
   const {

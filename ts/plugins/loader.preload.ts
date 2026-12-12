@@ -5,6 +5,8 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+// Plugins run with full preload privileges by design (see PLUGINS.md)
+// oxlint-disable-next-line signal-desktop/enforce-file-suffix
 import vm from 'node:vm';
 
 import { createLogger } from '../logging/log.std.ts';
