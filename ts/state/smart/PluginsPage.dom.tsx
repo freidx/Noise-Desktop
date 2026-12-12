@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
-// TODO: Move these IPC calls into phase0-sandbox.sandbox.ts like upstream's
-// oxlint-disable signal-desktop/enforce-file-suffix
-import { ipcRenderer } from 'electron';
 import { useCallback, useEffect, useState } from 'react';
 import type { JSX } from 'react';
 import { useSelector } from 'react-redux';
@@ -16,7 +13,7 @@ import {
   getPluginIdsEnabledAtLoad,
   listPlugins,
   setPluginEnabled,
-} from '../../plugins/loader.preload.ts';
+} from '../../plugins/loader.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import { getIntl } from '../selectors/user.std.ts';
 
@@ -79,7 +76,7 @@ export function SmartPluginsPage(): JSX.Element {
           })()
         );
       }}
-      onOpenFolder={() => ipcRenderer.send('open-plugins-folder')}
+      onOpenFolder={window.IPC.plugins.openFolder}
       onReload={() => drop(reload())}
       onRestart={() => window.SignalContext.restartApp()}
     />

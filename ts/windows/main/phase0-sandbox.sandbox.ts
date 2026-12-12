@@ -13,6 +13,11 @@ import type { IPCType } from '../../window.d.ts';
 import { startUpdate, forceCheck } from '../../shims/updateIpc.sandbox.ts';
 import type { IpcResponseType as DesktopCapturerResponseType } from '../../util/desktopCapturer.preload.ts';
 import { promptOSAuth } from '../../util/promptOSAuth.sandbox.ts';
+import {
+  openPluginsFolder,
+  readUserPluginFiles,
+  runPluginInIsolatedWorld,
+} from '../../plugins/isolatedWorld.sandbox.ts';
 import { isProduction } from '../../util/version.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
@@ -252,6 +257,11 @@ const IPC: IPCType = {
         drop(handler(returnToken));
       });
     },
+  },
+  plugins: {
+    readUserFiles: readUserPluginFiles,
+    openFolder: openPluginsFolder,
+    runInIsolatedWorld: runPluginInIsolatedWorld,
   },
   CI:
     window.SignalContext.config.ciMode !== false ||

@@ -58,7 +58,7 @@ import type { NoiseThemeType } from '../../types/NoiseTheme.std.ts';
 import { SmartAppLockPage } from './AppLockPage.preload.tsx';
 import { SmartProxyPage } from './ProxyPage.preload.tsx';
 import { SmartDeviceCheckPage } from './DeviceCheckPage.preload.tsx';
-import { SmartPluginsPage } from './PluginsPage.preload.tsx';
+import { SmartPluginsPage } from './PluginsPage.dom.tsx';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
 import * as universalExpireTimerUtil from '../../util/universalExpireTimer.dom.ts';

@@ -13,6 +13,14 @@ export type PluginManifest = Readonly<{
 
 export type PluginSource = 'builtin' | 'user';
 
+/**
+ * Permissions a user plugin asks for with `// @grant name` in its header:
+ * `messages` for `onMessage`, `send` for `onBeforeSend` and `addCommand`, and
+ * `state` for `getReduxState`. Built-in plugins have all of them.
+ */
+export const PLUGIN_GRANTS = ['messages', 'send', 'state'] as const;
+export type PluginGrant = (typeof PLUGIN_GRANTS)[number];
+
 export type PluginInfo = PluginManifest &
   Readonly<{
     source: PluginSource;
@@ -24,6 +32,8 @@ export type PluginInfo = PluginManifest &
     sha256?: string;
     /** The user plugin's code differs from what the user enabled */
     changed?: boolean;
+    /** Permissions a user plugin asks for */
+    grants?: ReadonlyArray<PluginGrant>;
   }>;
 
 export type PluginMessage = Readonly<{
@@ -123,6 +133,26 @@ export type PluginAPI = Readonly<{
   }>;
   /** Read-only snapshot of the app's redux state. Shape may change between versions. */
   getReduxState: () => unknown;
+}>;
+
+/**
+ * What crosses into a user plugin's isolated world. `addStyle` and `observe`
+ * work on the page directly, so they're defined inside the world instead.
+ */
+export type PluginBridge = Omit<PluginAPI, 'addStyle' | 'observe'>;
+
+/** A `.js` file from the plugins folder, read by the main process. */
+export type UserPluginFile = Readonly<{
+  file: string;
+  path: string;
+  code?: string;
+  error?: string;
+}>;
+
+export type UserPluginFiles = Readonly<{
+  /** `NOISE_DISABLE_PLUGINS` is set */
+  disabled: boolean;
+  files: ReadonlyArray<UserPluginFile>;
 }>;
 
 export type BuiltinPlugin = PluginManifest &

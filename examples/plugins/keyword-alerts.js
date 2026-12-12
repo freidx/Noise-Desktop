@@ -2,7 +2,8 @@
 // @name        Keyword alerts
 // @description Shows a notification when an incoming message mentions one of your keywords, even in muted chats.
 // @author      Noise
-// @version     1.0
+// @version     1.1
+// @grant       messages
 // ==/NoisePlugin==
 
 // Edit this list, then restart Noise
