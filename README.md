@@ -55,7 +55,7 @@ scripts/linux/install.sh --uninstall   # remove it again (add --user if needed)
 
 If Noise is running, the install script quits it first (stopping it if it doesn't quit within about 25 seconds) and starts it again afterwards. The launcher it installs turns off core dumps, which would otherwise hold decrypted messages.
 
-`build.sh --target deb` or `--target appimage` builds those packages instead. Your messages and settings are stored in `~/.config/Noise` and are kept when you reinstall or uninstall.
+`build.sh --target deb` or `--target appimage` builds those packages instead. It builds for the machine it runs on, x64 or arm64 (`--arch` picks the other one). Signal doesn't publish arm64 Linux builds, but all the native parts Noise needs ship for arm64. I haven't tested it on an arm64 machine yet. Your messages and settings are stored in `~/.config/Noise` and are kept when you reinstall or uninstall.
 
 ## Updating
 
