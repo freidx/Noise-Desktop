@@ -27,7 +27,7 @@ import { ReactionSource } from '../reactions/ReactionSource.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.preload.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.dom.ts';
 
 const log = createLogger('maybeNotify');
 

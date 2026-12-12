@@ -48,7 +48,7 @@ import { deleteGroupStoryReplyForEveryone as doDeleteGroupStoryReplyForEveryone 
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { cleanOutgoingLinks } from '../../util/prepareOutgoingText.preload.ts';
-import { confirmSecretSend } from '../../util/confirmSecretSend.preload.ts';
+import { confirmSecretSend } from '../../util/confirmSecretSend.dom.ts';
 import { markOnboardingStoryAsRead } from '../../util/markOnboardingStoryAsRead.preload.ts';
 import { markViewed } from '../../services/MessageUpdater.preload.ts';
 import { queueAttachmentDownloads } from '../../util/queueAttachmentDownloads.preload.ts';

@@ -4,6 +4,8 @@
 
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
+// TODO: Move these IPC calls into phase0-sandbox.sandbox.ts like upstream's
+// oxlint-disable signal-desktop/enforce-file-suffix
 import { ipcRenderer } from 'electron';
 
 import { DataReader } from '../sql/Client.dom.ts';
@@ -24,7 +26,7 @@ import { ToastType } from '../types/Toast.std.ts';
 import type { AppLockResult } from '../types/AppLock.std.ts';
 import { appLockClient } from '../util/appLockClient.preload.ts';
 import { promptOSAuth } from '../util/promptOSAuth.sandbox.ts';
-import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.preload.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.dom.ts';
 import {
   getChatExportFileName,
   getSafeFolderName,

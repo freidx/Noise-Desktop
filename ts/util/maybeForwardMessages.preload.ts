@@ -29,7 +29,7 @@ import {
 } from '../types/ForwardDraft.std.ts';
 import { canForward } from '../state/selectors/message.preload.ts';
 import { cleanOutgoingLinks } from './prepareOutgoingText.preload.ts';
-import { confirmSecretSend } from './confirmSecretSend.preload.ts';
+import { confirmSecretSend } from './confirmSecretSend.dom.ts';
 
 const log = createLogger('maybeForwardMessages');
 
