@@ -9,7 +9,7 @@
 
 ## Features
 
-- **App lock.** Protect the app with a password. The database key is wrapped with scrypt and AES-GCM, and the database is rekeyed when you turn the lock on. It can lock automatically when your screen locks (including on Linux via D-Bus), and you can set a duress password and wipe after a number of failed attempts, optionally deleting your local backups too. You can also set phrases that lock or erase Noise when you send them to Note to Self from your phone; they wait until everything queued has arrived, so a phrase you delete before unlocking is ignored. Noise acts on them once it's running and unlocked.
+- **App lock.** Protect the app with a password. The database key is wrapped with scrypt and AES-GCM, and the database is rekeyed when you turn the lock on. It can lock automatically after a set time of inactivity or when your screen locks (including on Linux via D-Bus), and you can set a duress password and wipe after a number of failed attempts, optionally deleting your local backups too. You can also set phrases that lock or erase Noise when you send them to Note to Self from your phone; they wait until everything queued has arrived, so a phrase you delete before unlocking is ignored. Noise acts on them once it's running and unlocked.
 - **Tor / SOCKS5 proxy.** Route all traffic through Tor or any SOCKS5 proxy. Strict mode (the default) blocks direct connections and the calls that would leak your IP address, and there's a connection test. With the lock off, the proxy password is stored in the OS keyring.
 - **Per-chat privacy.** Override read receipts, typing indicators and link previews for individual chats. These settings stay on your device.
 - **Hidden phone numbers.** Phone numbers show as dots until you hover over them, including chats that don't have a name. Notifications show the dots too. On by default.
@@ -24,7 +24,7 @@
 - **Attachment metadata.** See the EXIF, XMP, PDF and other metadata an attachment carries before you send it, and whether it will be removed.
 - **Link tracking stripping.** Removes parameters like `utm_source` and `fbclid` from links before they are sent, including in forwards, story replies and text stories.
 - **Slash commands.** Type `/` in the message box for commands with completion: `/me` and `/spoiler`, text shortcuts (`/shrug`, `/tableflip`, …), encode/decode and fun text (`/b64`, `/morse`, `/sha256`, `/upside`, …) and chat actions (`/lock`, `/search`, `/mute`, `/timer`). A mistyped command asks before sending.
-- **Plugins.** Load your own JavaScript plugins (see [PLUGINS.md](PLUGINS.md)), which can add their own commands. Built-in plugins include an IRC-style layout.
+- **Plugins.** Load your own JavaScript plugins (see [PLUGINS.md](PLUGINS.md)), which can add their own commands. Each one runs isolated from Noise's code with no network or file access, and has to ask for permission to read messages, change what you send or read app data. Built-in plugins include an IRC-style layout.
 - **Automatic local backups.** Signal's encrypted Desktop backups can run daily, weekly or every few days, and you choose how many to keep.
 - **Colour themes.** Pick from several colour themes, each with a light and dark variant (including a pure black AMOLED one), on Settings → Appearance → Theme. Chats can get a soft gradient background with doodles in the theme's colours.
 - **Custom CSS.** Restyle the app from Settings → Appearance → Custom CSS.
@@ -61,9 +61,11 @@ If Noise is running, the install script quits it first (stopping it if it doesn'
 
 Noise does not auto-update and there are no prebuilt releases, so build and install it yourself with the scripts above. If you have some free time, have a look through the changes and feel free to tweak or improve them.
 
-## Rebranding after an upstream merge
+## Moving to a new Signal release
 
-New upstream strings and assets can reintroduce Signal branding. After merging, review new strings that name the app and add them to `scripts/brand/rebrand_locales.py`, then run:
+Noise is a set of commits on top of a Signal Desktop release. [UPSTREAM.md](UPSTREAM.md) explains how to move them onto a new one with `scripts/upstream/update.sh` and which conflicts come up.
+
+New upstream strings and assets can reintroduce Signal branding. After updating, review new strings that name the app and add them to `scripts/brand/rebrand_locales.py`, then run:
 
 ```sh
 python3 scripts/brand/rebrand_locales.py
