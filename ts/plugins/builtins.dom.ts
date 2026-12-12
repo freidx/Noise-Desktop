@@ -254,6 +254,10 @@ function getIrcLayoutCss(timeWidth: number): string {
     .module-timeline--read-progress .module-message {
       padding-inline-end: calc(12px + 48px);
     }
+    /* Hover buttons sit before the avatar column instead of on top of it */
+    ${timeline}.module-timeline--read-progress .module-message .module-message__buttons {
+      inset-inline-end: calc(12px + 48px);
+    }
     /* Above the avatar, since its start side is the status column */
     ${timeline} .ReadProgress__typing {
       inset-block-end: calc(100% + 2px);
