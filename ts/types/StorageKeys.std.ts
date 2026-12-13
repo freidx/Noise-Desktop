@@ -104,6 +104,9 @@ export type StorageAccessType = {
   'noise-slash-commands': boolean;
   'noise-chat-background': boolean;
   'noise-autoplay-voice-notes': boolean;
+  'noise-linked-device-alerts': boolean;
+  /** Linked devices the user confirmed, as `${id}.${registrationId}` */
+  'noise-known-devices': ReadonlyArray<string>;
   'noise-local-backup-interval-days': number;
   'noise-local-backups-to-keep': number;
   'noise-enabled-plugins': ReadonlyArray<string>;
@@ -411,6 +414,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-chat-background',
   'noise-hide-phone-numbers',
   'noise-autoplay-voice-notes',
+  'noise-linked-device-alerts',
   'noise-enabled-plugins',
   'noise-local-backup-interval-days',
   'noise-local-backups-to-keep',
@@ -528,6 +532,7 @@ export const STORAGE_KEYS_TO_PRESERVE_WHEN_PRIMARY = [
 ] as const satisfies ReadonlyArray<keyof StorageAccessType>;
 
 const STORAGE_KEYS_TO_REMOVE_AFTER_UNLINK = [
+  'noise-known-devices',
   'unreadRemindersEnabledAt',
   'lastCallQualitySurveyTime',
   'lastCallQualityFailureSurveyTime',
@@ -713,6 +718,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'noise-slash-commands': true,
   'noise-chat-background': true,
   'noise-autoplay-voice-notes': false,
+  'noise-linked-device-alerts': true,
   'noise-local-backup-interval-days': 0,
   'noise-local-backups-to-keep': 2,
   notifyForCallsIfMuted: undefined,

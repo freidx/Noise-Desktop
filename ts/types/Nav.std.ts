@@ -103,6 +103,7 @@ export enum SettingsPage {
   AppLock = 'AppLock',
   Proxy = 'Proxy',
   DeviceCheck = 'DeviceCheck',
+  LinkedDeviceWatch = 'LinkedDeviceWatch',
   Plugins = 'Plugins',
 }
 

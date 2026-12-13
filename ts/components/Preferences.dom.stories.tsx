@@ -651,6 +651,7 @@ export default {
     renderAppLockPage: () => <div>App lock</div>,
     renderProxyPage: () => <div>Proxy</div>,
     renderDeviceCheckPage: () => <div>Device check</div>,
+    renderLinkedDeviceWatchPage: () => <div>Linked devices</div>,
     renderPluginsPage: () => <div>Plugins</div>,
     renderPreferencesChatFoldersPage,
     renderPreferencesEditChatFolderPage,

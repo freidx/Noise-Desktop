@@ -259,6 +259,90 @@
     "messageformat": "See whether this computer could leak your decrypted messages to disk",
     "description": "Description of the settings row that opens the device check page"
   },
+  "icu:LinkedDeviceWatch__title": {
+    "messageformat": "{count, plural, one {New device linked to your account} other {New devices linked to your account}}",
+    "description": "Title of the alert shown when a device Noise hasn't seen before is linked to the account"
+  },
+  "icu:LinkedDeviceWatch__description": {
+    "messageformat": "{names} {count, plural, one {was} other {were}} linked to your Signal account. A linked device gets a copy of every new message you send and receive. If you didn't link it, open Signal on your phone, go to Settings › Linked devices and unlink it.",
+    "description": "Body of the new linked device alert. {names} is a list of device names"
+  },
+  "icu:LinkedDeviceWatch__review-title": {
+    "messageformat": "Check your linked devices",
+    "description": "Title of the one-time alert listing every device linked to the account when Noise starts watching for new ones"
+  },
+  "icu:LinkedDeviceWatch__review-description": {
+    "messageformat": "These devices are linked to your Signal account: {names}. Each one gets a copy of every new message. Noise will warn you when a new one is linked. If you don't recognize one, open Signal on your phone, go to Settings › Linked devices and unlink it.",
+    "description": "Body of the one-time linked device review. {names} is a list of device names"
+  },
+  "icu:LinkedDeviceWatch__confirm": {
+    "messageformat": "They're all mine",
+    "description": "Button in the linked device alert that marks the listed devices as known"
+  },
+  "icu:LinkedDeviceWatch__later": {
+    "messageformat": "Remind me later",
+    "description": "Button in the linked device alert that closes it; it shows again at the next check"
+  },
+  "icu:LinkedDeviceWatch__unnamed": {
+    "messageformat": "Unnamed device {id}",
+    "description": "Label for a linked device without a name. {id} is its device number"
+  },
+  "icu:LinkedDeviceWatch__phone": {
+    "messageformat": "your phone ({name})",
+    "description": "Label for the account's primary device in the linked device list. {name} is its name"
+  },
+  "icu:LinkedDeviceWatch__this-device": {
+    "messageformat": "this computer ({name})",
+    "description": "Label for the device Noise runs on in the linked device list. {name} is its name"
+  },
+  "icu:LinkedDeviceWatch__row--description": {
+    "messageformat": "See every device that gets your messages and get warned when one is added",
+    "description": "Description of the settings row that opens the linked devices page"
+  },
+  "icu:LinkedDeviceWatch__page-title": {
+    "messageformat": "Linked devices",
+    "description": "Title of the settings page listing the devices linked to the account"
+  },
+  "icu:LinkedDeviceWatch__page-description": {
+    "messageformat": "Every device here gets a copy of every new message you send and receive. Only your phone can unlink devices: open Signal on your phone and go to Settings › Linked devices.",
+    "description": "Explanation at the top of the linked devices page"
+  },
+  "icu:LinkedDeviceWatch__alerts": {
+    "messageformat": "Warn about new devices",
+    "description": "Label of the setting that shows an alert when a new device is linked"
+  },
+  "icu:LinkedDeviceWatch__alerts--description": {
+    "messageformat": "Checks when Noise connects, every few hours and when an unknown device sends a sync message",
+    "description": "Description of the setting that warns about newly linked devices"
+  },
+  "icu:LinkedDeviceWatch__badge--phone": {
+    "messageformat": "Phone",
+    "description": "Tag on the primary device in the linked device list"
+  },
+  "icu:LinkedDeviceWatch__badge--this-device": {
+    "messageformat": "This computer",
+    "description": "Tag on the device Noise runs on in the linked device list"
+  },
+  "icu:LinkedDeviceWatch__badge--new": {
+    "messageformat": "New",
+    "description": "Tag on a linked device the user hasn't confirmed yet"
+  },
+  "icu:LinkedDeviceWatch__mark-known": {
+    "messageformat": "They're all mine",
+    "description": "Button on the linked devices page that marks every listed device as known"
+  },
+  "icu:LinkedDeviceWatch__refresh": {
+    "messageformat": "Refresh",
+    "description": "Button that fetches the linked device list again"
+  },
+  "icu:LinkedDeviceWatch__error": {
+    "messageformat": "Couldn't load the device list. Check your connection and try again.",
+    "description": "Shown when fetching the linked device list fails"
+  },
+  "icu:LinkedDeviceWatch__footer": {
+    "messageformat": "Names, link dates and activity come from the devices themselves and the server; a device someone else linked can pick any name.",
+    "description": "Footer under the linked device list"
+  },
   "icu:DeviceCheck__description": {
     "messageformat": "The app lock protects your messages, but while Noise is unlocked they're decrypted in memory and can end up on disk in places Noise can't control. These checks look at how this computer is set up.",
     "description": "Introduction at the top of the device check page"

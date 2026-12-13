@@ -52,6 +52,7 @@ import {
 } from './services/expiringMessagesDeletion.preload.ts';
 import { keyTransparency } from './services/keyTransparency.preload.ts';
 import { startAutomaticLocalBackups } from './services/backups/automaticLocalBackups.preload.ts';
+import { startLinkedDeviceWatch } from './services/linkedDeviceWatch.preload.ts';
 import {
   initialize as initializeNotificationProfilesService,
   fastUpdate as updateNotificationProfileService,
@@ -1965,6 +1966,8 @@ async function startApp(): Promise<void> {
 
         if (window.ConversationController.areWePrimaryDevice()) {
           window.reduxActions.linkedDevices.refreshDevices();
+        } else {
+          startLinkedDeviceWatch();
         }
       }
 
