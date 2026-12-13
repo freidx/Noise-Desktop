@@ -1835,44 +1835,6 @@ export function Preferences({
       <AxoList.Group>
         <PreferencesList>
           <AxoClickableItem.Root
-            symbol="lock"
-            label={i18n('icu:Preferences__app-lock')}
-            description={i18n('icu:Preferences__app-lock--description')}
-            arrow="next"
-            onClick={() => setSettingsLocation({ page: SettingsPage.AppLock })}
-          />
-          <AxoClickableItem.Root
-            symbol="globe"
-            label={i18n('icu:Preferences__proxy')}
-            description={i18n('icu:Preferences__proxy--description')}
-            arrow="next"
-            onClick={() => setSettingsLocation({ page: SettingsPage.Proxy })}
-          />
-          {isDeviceCheckSupported && (
-            <AxoClickableItem.Root
-              symbol="shield-check"
-              label={i18n('icu:DeviceCheck__title')}
-              description={i18n('icu:DeviceCheck__row--description')}
-              arrow="next"
-              onClick={() =>
-                setSettingsLocation({ page: SettingsPage.DeviceCheck })
-              }
-            />
-          )}
-          {!weArePrimaryDevice && (
-            <AxoClickableItem.Root
-              symbol="device-phone-laptop"
-              label={i18n('icu:LinkedDeviceWatch__page-title')}
-              description={i18n('icu:LinkedDeviceWatch__row--description')}
-              arrow="next"
-              onClick={() =>
-                setSettingsLocation({ page: SettingsPage.LinkedDeviceWatch })
-              }
-            />
-          )}
-        </PreferencesList>
-        <PreferencesList>
-          <AxoClickableItem.Root
             label={i18n('icu:Preferences__pnp__row--title')}
             description={i18n('icu:Preferences__pnp__row--body')}
             arrow="next"
@@ -2362,68 +2324,32 @@ export function Preferences({
       />
     );
   } else if (settingsLocation.page === SettingsPage.AppLock) {
-    const backButton = (
-      <button
-        aria-label={i18n('icu:goBack')}
-        className="Preferences__back-icon"
-        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
-        type="button"
-      />
-    );
     content = (
       <PreferencesContent
-        backButton={backButton}
         contents={renderAppLockPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:Preferences__app-lock')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.Proxy) {
-    const backButton = (
-      <button
-        aria-label={i18n('icu:goBack')}
-        className="Preferences__back-icon"
-        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
-        type="button"
-      />
-    );
     content = (
       <PreferencesContent
-        backButton={backButton}
         contents={renderProxyPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:Preferences__proxy')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.DeviceCheck) {
-    const backButton = (
-      <button
-        aria-label={i18n('icu:goBack')}
-        className="Preferences__back-icon"
-        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
-        type="button"
-      />
-    );
     content = (
       <PreferencesContent
-        backButton={backButton}
         contents={renderDeviceCheckPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:DeviceCheck__title')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.LinkedDeviceWatch) {
-    const backButton = (
-      <button
-        aria-label={i18n('icu:goBack')}
-        className="Preferences__back-icon"
-        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
-        type="button"
-      />
-    );
     content = (
       <PreferencesContent
-        backButton={backButton}
         contents={renderLinkedDeviceWatchPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:LinkedDeviceWatch__page-title')}
@@ -2987,13 +2913,26 @@ export function Preferences({
                   }
                 />
               )}
-              {weArePrimaryDevice && (
+              {weArePrimaryDevice ? (
                 <PreferencesButton
                   symbol="device-phone-laptop"
                   label={i18n('icu:Preferences__button--linked-devices')}
                   current={settingsLocation.page === SettingsPage.LinkedDevices}
                   onClick={() =>
                     setSettingsLocation({ page: SettingsPage.LinkedDevices })
+                  }
+                />
+              ) : (
+                <PreferencesButton
+                  symbol="device-phone-laptop"
+                  label={i18n('icu:Preferences__button--linked-devices')}
+                  current={
+                    settingsLocation.page === SettingsPage.LinkedDeviceWatch
+                  }
+                  onClick={() =>
+                    setSettingsLocation({
+                      page: SettingsPage.LinkedDeviceWatch,
+                    })
                   }
                 />
               )}
@@ -3063,16 +3002,38 @@ export function Preferences({
                 current={
                   settingsLocation.page === SettingsPage.Privacy ||
                   settingsLocation.page === SettingsPage.PNP ||
-                  settingsLocation.page === SettingsPage.Blocked ||
-                  settingsLocation.page === SettingsPage.AppLock ||
-                  settingsLocation.page === SettingsPage.Proxy ||
-                  settingsLocation.page === SettingsPage.DeviceCheck ||
-                  settingsLocation.page === SettingsPage.LinkedDeviceWatch
+                  settingsLocation.page === SettingsPage.Blocked
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Privacy })
                 }
               />
+              <PreferencesButton
+                symbol="key"
+                label={i18n('icu:Preferences__app-lock')}
+                current={settingsLocation.page === SettingsPage.AppLock}
+                onClick={() =>
+                  setSettingsLocation({ page: SettingsPage.AppLock })
+                }
+              />
+              <PreferencesButton
+                symbol="globe"
+                label={i18n('icu:Preferences__proxy')}
+                current={settingsLocation.page === SettingsPage.Proxy}
+                onClick={() =>
+                  setSettingsLocation({ page: SettingsPage.Proxy })
+                }
+              />
+              {isDeviceCheckSupported && (
+                <PreferencesButton
+                  symbol="shield-check"
+                  label={i18n('icu:DeviceCheck__title')}
+                  current={settingsLocation.page === SettingsPage.DeviceCheck}
+                  onClick={() =>
+                    setSettingsLocation({ page: SettingsPage.DeviceCheck })
+                  }
+                />
+              )}
               <PreferencesButton
                 symbol="piechart"
                 label={i18n('icu:Preferences__button--data-usage')}

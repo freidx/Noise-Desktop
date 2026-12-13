@@ -121,19 +121,11 @@
   },
   "icu:Preferences__app-lock": {
     "messageformat": "App lock",
-    "description": "Title of the app lock settings page and its entry in Privacy settings"
-  },
-  "icu:Preferences__app-lock--description": {
-    "messageformat": "Require a password to open Noise",
-    "description": "Description of the app lock entry in Privacy settings"
+    "description": "Title of the app lock settings page and its entry in the settings sidebar"
   },
   "icu:Preferences__proxy": {
     "messageformat": "Proxy",
-    "description": "Title of the proxy settings page and its entry in Privacy settings"
-  },
-  "icu:Preferences__proxy--description": {
-    "messageformat": "Connect through Tor or a SOCKS5 proxy",
-    "description": "Description of the proxy entry in Privacy settings"
+    "description": "Title of the proxy settings page and its entry in the settings sidebar"
   },
   "icu:ProxyPage__description": {
     "messageformat": "Route Noise's traffic through Tor or another SOCKS5 proxy. Tor must already be running on this computer. This doesn't reliably hide your IP address: if the proxy stops responding, Noise's connection to Signal can fall back to a direct one. Use a VPN or firewall if Signal must never see your IP address.",
@@ -255,10 +247,6 @@
     "messageformat": "Device check",
     "description": "Title of the settings page that checks whether this computer keeps decrypted messages safe"
   },
-  "icu:DeviceCheck__row--description": {
-    "messageformat": "See whether this computer could leak your decrypted messages to disk",
-    "description": "Description of the settings row that opens the device check page"
-  },
   "icu:LinkedDeviceWatch__title": {
     "messageformat": "{count, plural, one {New device linked to your account} other {New devices linked to your account}}",
     "description": "Title of the alert shown when a device Noise hasn't seen before is linked to the account"
@@ -294,10 +282,6 @@
   "icu:LinkedDeviceWatch__this-device": {
     "messageformat": "this computer ({name})",
     "description": "Label for the device Noise runs on in the linked device list. {name} is its name"
-  },
-  "icu:LinkedDeviceWatch__row--description": {
-    "messageformat": "See every device that gets your messages and get warned when one is added",
-    "description": "Description of the settings row that opens the linked devices page"
   },
   "icu:LinkedDeviceWatch__page-title": {
     "messageformat": "Linked devices",
@@ -384,7 +368,7 @@
     "description": "Device check result: the app lock is on"
   },
   "icu:DeviceCheck__appLock--off": {
-    "messageformat": "Off. Anyone who can use your account on this computer can read your messages. Turn it on under Privacy > App lock.",
+    "messageformat": "Off. Anyone who can use your account on this computer can read your messages. Turn it on under Settings > App lock.",
     "description": "Device check result: the app lock is off"
   },
   "icu:DeviceCheck__keyring": {
