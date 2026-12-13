@@ -298,6 +298,7 @@ type PropsFunctionType = {
   renderAppLockPage: () => JSX.Element;
   renderProxyPage: () => JSX.Element;
   renderDeviceCheckPage: () => JSX.Element;
+  renderLinkedDeviceWatchPage: () => JSX.Element;
   renderPluginsPage: () => JSX.Element;
   renderPreferencesChatFoldersPage: (
     props: SmartPreferencesChatFoldersPageProps
@@ -694,6 +695,7 @@ export function Preferences({
   renderAppLockPage,
   renderProxyPage,
   renderDeviceCheckPage,
+  renderLinkedDeviceWatchPage,
   renderPluginsPage,
   renderPreferencesChatFoldersPage,
   renderPreferencesEditChatFolderPage,
@@ -1857,6 +1859,17 @@ export function Preferences({
               }
             />
           )}
+          {!weArePrimaryDevice && (
+            <AxoClickableItem.Root
+              symbol="device-phone-laptop"
+              label={i18n('icu:LinkedDeviceWatch__page-title')}
+              description={i18n('icu:LinkedDeviceWatch__row--description')}
+              arrow="next"
+              onClick={() =>
+                setSettingsLocation({ page: SettingsPage.LinkedDeviceWatch })
+              }
+            />
+          )}
         </PreferencesList>
         <PreferencesList>
           <AxoClickableItem.Root
@@ -2397,6 +2410,23 @@ export function Preferences({
         contents={renderDeviceCheckPage()}
         contentsRef={settingsPaneRef}
         title={i18n('icu:DeviceCheck__title')}
+      />
+    );
+  } else if (settingsLocation.page === SettingsPage.LinkedDeviceWatch) {
+    const backButton = (
+      <button
+        aria-label={i18n('icu:goBack')}
+        className="Preferences__back-icon"
+        onClick={() => setSettingsLocation({ page: SettingsPage.Privacy })}
+        type="button"
+      />
+    );
+    content = (
+      <PreferencesContent
+        backButton={backButton}
+        contents={renderLinkedDeviceWatchPage()}
+        contentsRef={settingsPaneRef}
+        title={i18n('icu:LinkedDeviceWatch__page-title')}
       />
     );
   } else if (settingsLocation.page === SettingsPage.Plugins) {
@@ -3048,7 +3078,8 @@ export function Preferences({
                   settingsLocation.page === SettingsPage.Blocked ||
                   settingsLocation.page === SettingsPage.AppLock ||
                   settingsLocation.page === SettingsPage.Proxy ||
-                  settingsLocation.page === SettingsPage.DeviceCheck
+                  settingsLocation.page === SettingsPage.DeviceCheck ||
+                  settingsLocation.page === SettingsPage.LinkedDeviceWatch
                 }
                 onClick={() =>
                   setSettingsLocation({ page: SettingsPage.Privacy })

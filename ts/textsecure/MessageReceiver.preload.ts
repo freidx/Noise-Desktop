@@ -182,6 +182,7 @@ import {
 } from '../types/MessageRequestResponseEvent.std.ts';
 
 import { toNumber } from '../util/toNumber.std.ts';
+import { noteSyncFromDevice } from '../services/linkedDeviceWatch.preload.ts';
 import {
   TimestampMs,
   ReceivedTimestampMs,
@@ -3042,6 +3043,7 @@ export default class MessageReceiver
     if (envelope.sourceDevice == ourDeviceId) {
       throw new Error('Received sync message from our own device');
     }
+    noteSyncFromDevice(envelope.sourceDevice);
     if (syncMessage.content?.sent) {
       const sentMessage = processSent(syncMessage.content.sent);
 

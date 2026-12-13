@@ -58,6 +58,7 @@ import type { NoiseThemeType } from '../../types/NoiseTheme.std.ts';
 import { SmartAppLockPage } from './AppLockPage.preload.tsx';
 import { SmartProxyPage } from './ProxyPage.preload.tsx';
 import { SmartDeviceCheckPage } from './DeviceCheckPage.preload.tsx';
+import { SmartLinkedDeviceWatchPage } from './LinkedDeviceWatchPage.preload.tsx';
 import { SmartPluginsPage } from './PluginsPage.dom.tsx';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
@@ -187,6 +188,10 @@ function renderProxyPage(): JSX.Element {
 
 function renderDeviceCheckPage(): JSX.Element {
   return <SmartDeviceCheckPage />;
+}
+
+function renderLinkedDeviceWatchPage(): JSX.Element {
+  return <SmartLinkedDeviceWatchPage />;
 }
 
 function renderPluginsPage(): JSX.Element {
@@ -1392,6 +1397,7 @@ export function SmartPreferences(): JSX.Element | null {
         renderAppLockPage={renderAppLockPage}
         renderProxyPage={renderProxyPage}
         renderDeviceCheckPage={renderDeviceCheckPage}
+        renderLinkedDeviceWatchPage={renderLinkedDeviceWatchPage}
         renderPluginsPage={renderPluginsPage}
         renderPreferencesChatFoldersPage={renderPreferencesChatFoldersPage}
         renderPreferencesEditChatFolderPage={
