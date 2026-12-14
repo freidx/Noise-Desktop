@@ -190,6 +190,7 @@ export type PropsDataType = {
   hasHidePhoneNumbers: boolean;
   hasBlurMedia: boolean;
   hasPrivacyScreen: boolean;
+  privacyScreenIdleMinutes: number;
   hasConfirmLinks: boolean;
   hasRegistrationLock: boolean | undefined;
   hasRelayCalls?: boolean;
@@ -394,6 +395,7 @@ type PropsFunctionType = {
   onHidePhoneNumbersChange: CheckboxChangeHandlerType;
   onBlurMediaChange: CheckboxChangeHandlerType;
   onPrivacyScreenChange: CheckboxChangeHandlerType;
+  onPrivacyScreenIdleMinutesChange: (value: number) => void;
   onConfirmLinksChange: CheckboxChangeHandlerType;
   onLocaleChange: (locale: string | null | undefined) => void;
   onMediaCameraPermissionsChange: CheckboxChangeHandlerType;
@@ -466,6 +468,11 @@ type PropsFunctionType = {
 export type PropsType = PropsDataType & PropsFunctionType;
 
 export type PropsPreloadType = Omit<PropsType, 'i18n'>;
+
+/** 0 means never */
+const PRIVACY_SCREEN_IDLE_MINUTES_OPTIONS: ReadonlyArray<number> = [
+  0, 1, 2, 5, 10, 15, 30,
+];
 
 const DEFAULT_ZOOM_FACTORS = [
   {
@@ -564,6 +571,7 @@ export function Preferences({
   hasHidePhoneNumbers,
   hasBlurMedia,
   hasPrivacyScreen,
+  privacyScreenIdleMinutes,
   hasConfirmLinks,
   hasRegistrationLock,
   hasRelayCalls,
@@ -635,6 +643,7 @@ export function Preferences({
   onHidePhoneNumbersChange,
   onBlurMediaChange,
   onPrivacyScreenChange,
+  onPrivacyScreenIdleMinutesChange,
   onConfirmLinksChange,
   onLocaleChange,
   onMediaCameraPermissionsChange,
@@ -1910,6 +1919,24 @@ export function Preferences({
             description={i18n('icu:Preferences__privacy-screen--description')}
             checked={hasPrivacyScreen}
             onCheckedChange={onPrivacyScreenChange}
+          />
+          <AxoSelectItem.Root
+            label={i18n('icu:Preferences__privacy-screen-idle--title')}
+            disabled={!hasPrivacyScreen}
+            placeholder=""
+            value={String(privacyScreenIdleMinutes)}
+            onValueChange={value =>
+              onPrivacyScreenIdleMinutesChange(Number(value))
+            }
+            options={PRIVACY_SCREEN_IDLE_MINUTES_OPTIONS.map(minutes => ({
+              value: String(minutes),
+              label:
+                minutes === 0
+                  ? i18n('icu:Preferences__privacy-screen-idle--never')
+                  : i18n('icu:Preferences__privacy-screen-idle--minutes', {
+                      minutes,
+                    }),
+            }))}
           />
           <AxoSwitchItem.Root
             label={i18n('icu:Preferences__confirm-links--title')}

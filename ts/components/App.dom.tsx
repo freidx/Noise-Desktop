@@ -9,6 +9,7 @@ import { usePageVisibility } from '../hooks/usePageVisibility.dom.ts';
 import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
 import { installLinkConfirmation } from '../util/linkConfirmation.dom.tsx';
+import { MINUTE } from '../util/durations/index.std.ts';
 
 import type { ViewStoryActionCreatorType } from '../state/ducks/stories.preload.ts';
 import type { AppStateType } from '../state/ducks/app.preload.ts';
@@ -29,6 +30,8 @@ type PropsType = {
   hidePhoneNumbers: boolean;
   blurMedia: boolean;
   privacyScreen: boolean;
+  privacyScreenIdleMinutes: number;
+  isInCall: boolean;
   confirmLinks: boolean;
   osClassName: string;
 
@@ -45,6 +48,8 @@ export function App({
   hidePhoneNumbers,
   blurMedia,
   privacyScreen,
+  privacyScreenIdleMinutes,
+  isInCall,
   confirmLinks,
   osClassName,
   renderCallManager,
@@ -129,20 +134,66 @@ export function App({
     if (!privacyScreen) {
       return;
     }
+    // Also blur after a while without mouse or keyboard input, like the app
+    // lock's auto-lock this never happens during a call
+    const idleMs = isInCall ? 0 : privacyScreenIdleMinutes * MINUTE;
+    let isIdle = false;
+    let lastActivity = Date.now();
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+
     const update = () =>
       document.body.classList.toggle(
         'noise-privacy-screen--blurred',
-        !document.hasFocus()
+        isIdle || !document.hasFocus()
       );
+    const checkIdle = () => {
+      const remaining = lastActivity + idleMs - Date.now();
+      if (remaining > 0) {
+        idleTimer = setTimeout(checkIdle, remaining);
+        return;
+      }
+      idleTimer = undefined;
+      isIdle = true;
+      update();
+    };
+    const onActivity = () => {
+      lastActivity = Date.now();
+      if (isIdle) {
+        isIdle = false;
+        update();
+      }
+      if (idleMs > 0 && idleTimer === undefined) {
+        idleTimer = setTimeout(checkIdle, idleMs);
+      }
+    };
+
+    const activityEvents = [
+      'mousemove',
+      'mousedown',
+      'keydown',
+      'wheel',
+      'touchstart',
+    ] as const;
     update();
+    onActivity();
     window.addEventListener('blur', update);
     window.addEventListener('focus', update);
+    for (const event of activityEvents) {
+      window.addEventListener(event, onActivity, {
+        capture: true,
+        passive: true,
+      });
+    }
     return () => {
+      clearTimeout(idleTimer);
       window.removeEventListener('blur', update);
       window.removeEventListener('focus', update);
+      for (const event of activityEvents) {
+        window.removeEventListener(event, onActivity, { capture: true });
+      }
       document.body.classList.remove('noise-privacy-screen--blurred');
     };
-  }, [privacyScreen]);
+  }, [privacyScreen, privacyScreenIdleMinutes, isInCall]);
 
   useEffect(
     () => (confirmLinks ? installLinkConfirmation() : undefined),

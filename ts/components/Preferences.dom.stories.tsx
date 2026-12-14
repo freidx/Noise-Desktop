@@ -614,6 +614,7 @@ export default {
     hasHidePhoneNumbers: true,
     hasBlurMedia: false,
     hasPrivacyScreen: false,
+    privacyScreenIdleMinutes: 0,
     hasConfirmLinks: false,
 
     renderDonationsPane: ({
@@ -743,6 +744,9 @@ export default {
     onHidePhoneNumbersChange: action('onHidePhoneNumbersChange'),
     onBlurMediaChange: action('onBlurMediaChange'),
     onPrivacyScreenChange: action('onPrivacyScreenChange'),
+    onPrivacyScreenIdleMinutesChange: action(
+      'onPrivacyScreenIdleMinutesChange'
+    ),
     onConfirmLinksChange: action('onConfirmLinksChange'),
     onToggleNavTabsCollapse: action('onToggleNavTabsCollapse'),
     onTypingIndicatorsChange: action('onTypingIndicatorsChange'),

@@ -563,6 +563,18 @@
     "messageformat": "Blur the window while it isn't focused, so people nearby can't read your chats.",
     "description": "Description of the setting that blurs the window while it isn't focused"
   },
+  "icu:Preferences__privacy-screen-idle--title": {
+    "messageformat": "Also blur after inactivity",
+    "description": "Label of the select that blurs the window after no mouse or keyboard input for a while, even while focused"
+  },
+  "icu:Preferences__privacy-screen-idle--never": {
+    "messageformat": "Never",
+    "description": "Option of the privacy screen inactivity select"
+  },
+  "icu:Preferences__privacy-screen-idle--minutes": {
+    "messageformat": "{minutes, plural, one {# minute} other {# minutes}}",
+    "description": "Option of the privacy screen inactivity select"
+  },
   "icu:Preferences__confirm-links--title": {
     "messageformat": "Confirm links",
     "description": "Label of the setting that asks before opening links in the browser"
