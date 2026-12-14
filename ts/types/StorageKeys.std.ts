@@ -98,6 +98,8 @@ export type StorageAccessType = {
   'noise-hide-phone-numbers': boolean;
   'noise-blur-media': boolean;
   'noise-privacy-screen': boolean;
+  /** 0 means only blur while unfocused */
+  'noise-privacy-screen-idle-minutes': number;
   'noise-confirm-links': boolean;
   'noise-call-buttons-in-menu': boolean;
   'noise-read-progress': boolean;
@@ -425,6 +427,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-confirm-links',
   'noise-plugin-storage',
   'noise-privacy-screen',
+  'noise-privacy-screen-idle-minutes',
   'noise-random-file-names',
   'noise-secret-warning',
   'noise-secret-warning-contact-info',
@@ -717,6 +720,7 @@ export const STORAGE_KEY_DEFAULTS = {
   'noise-hide-phone-numbers': true,
   'noise-blur-media': false,
   'noise-privacy-screen': false,
+  'noise-privacy-screen-idle-minutes': 0,
   'noise-confirm-links': false,
   'noise-call-buttons-in-menu': false,
   'noise-read-progress': false,

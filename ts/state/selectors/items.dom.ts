@@ -245,6 +245,13 @@ export const getPrivacyScreen = createSelector(
     STORAGE_KEY_DEFAULTS['noise-privacy-screen']
 );
 
+export const getPrivacyScreenIdleMinutes = createSelector(
+  getItems,
+  (state: ItemsStateType): number =>
+    state['noise-privacy-screen-idle-minutes'] ??
+    STORAGE_KEY_DEFAULTS['noise-privacy-screen-idle-minutes']
+);
+
 export const getConfirmLinks = createSelector(
   getItems,
   (state: ItemsStateType): boolean =>

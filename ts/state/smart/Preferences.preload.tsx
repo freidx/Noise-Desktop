@@ -894,6 +894,11 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-privacy-screen',
     STORAGE_KEY_DEFAULTS['noise-privacy-screen']
   );
+  const [privacyScreenIdleMinutes, onPrivacyScreenIdleMinutesChange] =
+    createItemsAccess(
+      'noise-privacy-screen-idle-minutes',
+      STORAGE_KEY_DEFAULTS['noise-privacy-screen-idle-minutes']
+    );
   const [hasConfirmLinks, onConfirmLinksChange] = createItemsAccess(
     'noise-confirm-links',
     STORAGE_KEY_DEFAULTS['noise-confirm-links']
@@ -1366,6 +1371,7 @@ export function SmartPreferences(): JSX.Element | null {
         onHidePhoneNumbersChange={onHidePhoneNumbersChange}
         onBlurMediaChange={onBlurMediaChange}
         onPrivacyScreenChange={onPrivacyScreenChange}
+        onPrivacyScreenIdleMinutesChange={onPrivacyScreenIdleMinutesChange}
         onConfirmLinksChange={onConfirmLinksChange}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
@@ -1435,6 +1441,7 @@ export function SmartPreferences(): JSX.Element | null {
         hasHidePhoneNumbers={hasHidePhoneNumbers}
         hasBlurMedia={hasBlurMedia}
         hasPrivacyScreen={hasPrivacyScreen}
+        privacyScreenIdleMinutes={privacyScreenIdleMinutes}
         hasConfirmLinks={hasConfirmLinks}
         universalExpireTimer={universalExpireTimer}
         unreadCountBadgeType={unreadCountBadgeType}

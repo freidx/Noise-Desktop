@@ -13,7 +13,7 @@
 - **Tor / SOCKS5 proxy.** Route all traffic through Tor or any SOCKS5 proxy. Strict mode (the default) blocks direct connections and the calls that would leak your IP address, and there's a connection test. With the lock off, the proxy password is stored in the OS keyring.
 - **Per-chat privacy.** Override read receipts, typing indicators and link previews for individual chats. These settings stay on your device.
 - **Hidden phone numbers.** Phone numbers show as dots until you hover over them, including chats that don't have a name. Notifications show the dots too. On by default.
-- **Privacy screen, blurred media and link confirmation.** Optionally blur the window while it isn't focused, blur images and videos until you hover over them, and confirm the full address before a link opens, with lookalike domains shown in their real form.
+- **Privacy screen, blurred media and link confirmation.** Optionally blur the window while it isn't focused or after a few minutes without input, blur images and videos until you hover over them, and confirm the full address before a link opens, with lookalike domains shown in their real form.
 - **Random file names.** Optionally replace a file's name with a random ID before sending, keeping the extension, since names often include dates, places or device names.
 - **Chat export.** Export a chat to HTML, JSON or plain text from the chat menu, with or without attachments and disappearing messages. With the app lock on, it asks for your password first.
 - **Read progress.** Optionally replace read ticks with small profile pictures that slide down the chat as people read, with dots while they're typing. Works with the IRC layout too.

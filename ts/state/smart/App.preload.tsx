@@ -19,7 +19,9 @@ import {
   getConfirmLinks,
   getHidePhoneNumbers,
   getPrivacyScreen,
+  getPrivacyScreenIdleMinutes,
 } from '../selectors/items.dom.ts';
+import { isInCall } from '../selectors/calling.std.ts';
 import { MuteUntilDialogProvider } from '../../components/MuteNotificationsMenu.dom.tsx';
 import { hasSelectedStoryData as getHasSelectedStoryData } from '../selectors/stories.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
@@ -87,6 +89,8 @@ export const SmartApp = memo(function SmartApp() {
   const hidePhoneNumbers = useSelector(getHidePhoneNumbers);
   const blurMedia = useSelector(getBlurMedia);
   const privacyScreen = useSelector(getPrivacyScreen);
+  const privacyScreenIdleMinutes = useSelector(getPrivacyScreenIdleMinutes);
+  const isCallActive = useSelector(isInCall);
   const confirmLinks = useSelector(getConfirmLinks);
 
   const { scrollToMessage } = useConversationsActions();
@@ -104,6 +108,8 @@ export const SmartApp = memo(function SmartApp() {
           hidePhoneNumbers={hidePhoneNumbers}
           blurMedia={blurMedia}
           privacyScreen={privacyScreen}
+          privacyScreenIdleMinutes={privacyScreenIdleMinutes}
+          isInCall={isCallActive}
           confirmLinks={confirmLinks}
           osClassName={osClassName}
           renderCallManager={renderCallManager}
