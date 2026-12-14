@@ -59,6 +59,10 @@ function getTitle(i18n: LocalizerType, id: DeviceCheckId): string {
       return i18n('icu:DeviceCheck__hibernation');
     case 'coreDumps':
       return i18n('icu:DeviceCheck__coreDumps');
+    case 'displayServer':
+      return i18n('icu:DeviceCheck__displayServer');
+    case 'sandbox':
+      return i18n('icu:DeviceCheck__sandbox');
     default:
       return id;
   }
@@ -103,6 +107,18 @@ function getDescription(
       return i18n('icu:DeviceCheck__coreDumps--off');
     case 'coreDumps--on':
       return i18n('icu:DeviceCheck__coreDumps--on');
+    case 'displayServer--wayland':
+      return i18n('icu:DeviceCheck__displayServer--wayland');
+    case 'displayServer--x11':
+      return i18n('icu:DeviceCheck__displayServer--x11');
+    case 'displayServer--xwayland':
+      return i18n('icu:DeviceCheck__displayServer--xwayland');
+    case 'sandbox--on':
+      return i18n('icu:DeviceCheck__sandbox--on');
+    case 'sandbox--off':
+      return i18n('icu:DeviceCheck__sandbox--off');
+    case 'sandbox--no-namespaces':
+      return i18n('icu:DeviceCheck__sandbox--no-namespaces');
     default:
       return i18n('icu:DeviceCheck__unknown');
   }

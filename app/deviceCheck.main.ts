@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
-import { ipcMain as ipc } from 'electron';
+import { app, ipcMain as ipc } from 'electron';
 import type { BrowserWindow } from 'electron';
 import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -270,16 +270,78 @@ function checkCoreDumps(fs: DeviceCheckFs): DeviceCheckResult {
     : { id, status: 'warning', reason: 'on' };
 }
 
+export type DisplayServer = Readonly<{
+  // XDG_SESSION_TYPE and WAYLAND_DISPLAY
+  sessionType: string | undefined;
+  waylandDisplay: boolean;
+  // --ozone-platform, --ozone-platform-hint or ELECTRON_OZONE_PLATFORM_HINT
+  ozonePlatform: string | undefined;
+}>;
+
+// On X11 any client can read keystrokes and capture other windows. Under
+// XWayland that's true for the other X clients on the same server.
+export function checkDisplayServer({
+  sessionType,
+  waylandDisplay,
+  ozonePlatform,
+}: DisplayServer): DeviceCheckResult {
+  const id = 'displayServer';
+  if (!waylandDisplay) {
+    return sessionType === 'x11' || sessionType == null || sessionType === ''
+      ? { id, status: 'warning', reason: 'x11' }
+      : { id, status: 'unknown', reason: 'unknown' };
+  }
+  return ozonePlatform === 'x11'
+    ? { id, status: 'warning', reason: 'xwayland' }
+    : { id, status: 'ok', reason: 'wayland' };
+}
+
+function getNamespaceDepth(fs: DeviceCheckFs, pid: number | 'self') {
+  const nspid = fs.readFile(`/proc/${pid}/status`)?.match(/^NSpid:(.*)$/m)?.[1];
+  return nspid?.trim().split(/\s+/).length;
+}
+
+// The main window runs without the sandbox, as in Signal Desktop, but the
+// other windows and helper processes use it. Chromium's sandboxed zygote
+// sits in its own PID namespace (via user namespaces or the setuid helper),
+// so a zygote deeper than the browser process means the sandbox is working.
+export function checkSandbox(
+  fs: DeviceCheckFs,
+  {
+    disabled,
+    zygotePids,
+  }: Readonly<{ disabled: boolean; zygotePids: ReadonlyArray<number> }>
+): DeviceCheckResult {
+  const id = 'sandbox';
+  if (disabled) {
+    return { id, status: 'warning', reason: 'off' };
+  }
+  const own = getNamespaceDepth(fs, 'self');
+  const zygotes = zygotePids
+    .map(pid => getNamespaceDepth(fs, pid))
+    .filter(depth => depth != null);
+  if (own == null || zygotes.length === 0) {
+    return { id, status: 'unknown', reason: 'unknown' };
+  }
+  return zygotes.some(depth => depth > own)
+    ? { id, status: 'ok', reason: 'on' }
+    : { id, status: 'warning', reason: 'no-namespaces' };
+}
+
 export function runDeviceCheck({
   fs = nodeFs,
   isAppLockEnabled,
   isKeyringAvailable,
   userDataPath,
+  displayServer,
+  sandbox,
 }: Readonly<{
   fs?: DeviceCheckFs;
   isAppLockEnabled: boolean;
   isKeyringAvailable: boolean;
   userDataPath: string;
+  displayServer: DisplayServer;
+  sandbox: Readonly<{ disabled: boolean; zygotePids: ReadonlyArray<number> }>;
 }>): ReadonlyArray<DeviceCheckResult> {
   const mounts = parseMountInfo(fs.readFile('/proc/self/mountinfo') ?? '');
   const swaps = getSwapEncryption(fs, mounts);
@@ -294,7 +356,32 @@ export function runDeviceCheck({
     checkSwap(swaps),
     checkHibernation(fs, swaps),
     checkCoreDumps(fs),
+    checkDisplayServer(displayServer),
+    checkSandbox(fs, sandbox),
   ];
+}
+
+function getDisplayServer(): DisplayServer {
+  const switchValue = (name: string) =>
+    app.commandLine.getSwitchValue(name) || undefined;
+  return {
+    sessionType: process.env.XDG_SESSION_TYPE,
+    waylandDisplay: Boolean(process.env.WAYLAND_DISPLAY),
+    ozonePlatform:
+      switchValue('ozone-platform') ??
+      switchValue('ozone-platform-hint') ??
+      process.env.ELECTRON_OZONE_PLATFORM_HINT,
+  };
+}
+
+function getSandbox() {
+  return {
+    disabled: app.commandLine.hasSwitch('no-sandbox'),
+    zygotePids: app
+      .getAppMetrics()
+      .filter(({ type }) => type === 'Zygote')
+      .map(({ pid }) => pid),
+  };
 }
 
 export function installDeviceCheckHandler(
@@ -319,6 +406,8 @@ export function installDeviceCheckHandler(
         isAppLockEnabled: deps.isAppLockEnabled(),
         isKeyringAvailable: deps.isKeyringAvailable(),
         userDataPath: deps.userDataPath,
+        displayServer: getDisplayServer(),
+        sandbox: getSandbox(),
       }),
     };
   });
