@@ -5,6 +5,8 @@
 import { assert } from 'chai';
 
 import {
+  checkDisplayServer,
+  checkSandbox,
   findMount,
   parseMountInfo,
   runDeviceCheck,
@@ -29,7 +31,19 @@ const ENCRYPTED: Record<string, string> = {
   '/proc/self/limits':
     'Max cpu time              unlimited            unlimited            seconds\n' +
     'Max core file size        0                    unlimited            bytes\n',
+  '/proc/self/status': 'Name:\tnoise\nNSpid:\t100\nSeccomp:\t0\n',
+  // The unsandboxed zygote and the sandboxed one in its own PID namespace
+  '/proc/101/status': 'NSpid:\t101\n',
+  '/proc/102/status': 'NSpid:\t102\t1\n',
 };
+
+const WAYLAND = {
+  sessionType: 'wayland',
+  waylandDisplay: true,
+  ozonePlatform: undefined,
+};
+
+const SANDBOX = { disabled: false, zygotePids: [101, 102] };
 
 const LINKS: Record<string, string> = {
   '/dev/mapper/root': '/dev/dm-0',
@@ -62,6 +76,8 @@ function run(fs: DeviceCheckFs) {
       isAppLockEnabled: true,
       isKeyringAvailable: true,
       userDataPath: USER_DATA,
+      displayServer: WAYLAND,
+      sandbox: SANDBOX,
     }).map(({ id, status, reason }) => [id, `${status}:${reason}`])
   );
 }
@@ -89,6 +105,8 @@ describe('deviceCheck', () => {
       swap: 'ok:zram',
       hibernation: 'ok:no-swap',
       coreDumps: 'ok:off',
+      displayServer: 'ok:wayland',
+      sandbox: 'ok:on',
     });
   });
 
@@ -107,6 +125,8 @@ describe('deviceCheck', () => {
       swap: 'warning:unencrypted',
       hibernation: 'warning:unencrypted',
       coreDumps: 'warning:on',
+      displayServer: 'ok:wayland',
+      sandbox: 'ok:on',
     });
   });
 
@@ -166,6 +186,8 @@ describe('deviceCheck', () => {
       swap: 'unknown:unknown',
       hibernation: 'unknown:unknown',
       coreDumps: 'unknown:unknown',
+      displayServer: 'ok:wayland',
+      sandbox: 'unknown:unknown',
     });
   });
 
@@ -175,10 +197,46 @@ describe('deviceCheck', () => {
       isAppLockEnabled: false,
       isKeyringAvailable: false,
       userDataPath: USER_DATA,
+      displayServer: WAYLAND,
+      sandbox: SANDBOX,
     });
     assert.deepEqual(
       results.slice(0, 2).map(({ status }) => status),
       ['warning', 'warning']
+    );
+  });
+
+  it('warns about X11 and XWayland', () => {
+    const check = (displayServer: Parameters<typeof checkDisplayServer>[0]) =>
+      checkDisplayServer(displayServer).reason;
+    assert.strictEqual(
+      check({ sessionType: 'x11', waylandDisplay: false, ozonePlatform: '' }),
+      'x11'
+    );
+    assert.strictEqual(check({ ...WAYLAND, ozonePlatform: 'x11' }), 'xwayland');
+    assert.strictEqual(
+      check({ ...WAYLAND, ozonePlatform: 'wayland' }),
+      'wayland'
+    );
+    assert.strictEqual(
+      check({ sessionType: 'tty', waylandDisplay: false, ozonePlatform: '' }),
+      'unknown'
+    );
+  });
+
+  it('warns when the sandbox is off or has no namespaces', () => {
+    const fs = makeFs(ENCRYPTED);
+    assert.strictEqual(
+      checkSandbox(fs, { ...SANDBOX, disabled: true }).reason,
+      'off'
+    );
+    assert.strictEqual(
+      checkSandbox(fs, { disabled: false, zygotePids: [101] }).reason,
+      'no-namespaces'
+    );
+    assert.strictEqual(
+      checkSandbox(fs, { disabled: false, zygotePids: [] }).reason,
+      'unknown'
     );
   });
 });

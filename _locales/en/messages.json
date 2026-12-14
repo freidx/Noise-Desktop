@@ -451,6 +451,38 @@
     "messageformat": "Core dumps are on, so a crash could write decrypted messages to disk. Start Noise with the launcher from the install script, which turns them off.",
     "description": "Device check result: core dumps are on"
   },
+  "icu:DeviceCheck__displayServer": {
+    "messageformat": "Display server",
+    "description": "Name of the device check for whether Noise runs on Wayland or X11"
+  },
+  "icu:DeviceCheck__displayServer--wayland": {
+    "messageformat": "Noise runs on Wayland, so other apps can't read what you type in it or capture its window without asking.",
+    "description": "Device check result: Noise runs natively on Wayland"
+  },
+  "icu:DeviceCheck__displayServer--x11": {
+    "messageformat": "Your session uses X11, where any app you run can read what you type and capture every window, including Noise. Use a Wayland session if you can.",
+    "description": "Device check result: the desktop session is X11"
+  },
+  "icu:DeviceCheck__displayServer--xwayland": {
+    "messageformat": "Noise runs through XWayland, so other X11 apps can read what you type in it and capture its window. Start Noise without --ozone-platform=x11.",
+    "description": "Device check result: Wayland session, but Noise was forced to run as an X11 app"
+  },
+  "icu:DeviceCheck__sandbox": {
+    "messageformat": "Sandbox",
+    "description": "Name of the device check for whether Chromium's process sandbox is working"
+  },
+  "icu:DeviceCheck__sandbox--on": {
+    "messageformat": "Chromium's sandbox is working, so a bug in a sandboxed window or helper process can't reach your files. The main window runs without it, as in Signal Desktop.",
+    "description": "Device check result: the sandbox is on"
+  },
+  "icu:DeviceCheck__sandbox--off": {
+    "messageformat": "Noise was started with --no-sandbox, so every window and helper process can reach your files. Start it without that flag.",
+    "description": "Device check result: the sandbox was turned off with --no-sandbox"
+  },
+  "icu:DeviceCheck__sandbox--no-namespaces": {
+    "messageformat": "Chromium's sandbox can't isolate processes because user namespaces are blocked and the setuid helper isn't set up. Use a system install, which sets up the helper when needed.",
+    "description": "Device check result: the sandbox has no namespace isolation"
+  },
   "icu:UnknownCommand__title": {
     "messageformat": "{command} isn't a command",
     "description": "Title of the prompt shown when a message starts with a slash command that doesn't exist or that's turned off. {command} is what was typed, such as '/serch'"

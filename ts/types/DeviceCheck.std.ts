@@ -8,7 +8,9 @@ export type DeviceCheckId =
   | 'diskEncryption'
   | 'swap'
   | 'hibernation'
-  | 'coreDumps';
+  | 'coreDumps'
+  | 'displayServer'
+  | 'sandbox';
 
 export type DeviceCheckStatus = 'ok' | 'warning' | 'unknown';
 
