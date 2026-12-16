@@ -13,6 +13,7 @@ import {
 import { z } from 'zod';
 
 import {
+  MAX_DURESS_CHATS,
   MAX_SECRET_LENGTH,
   MIN_PASSWORD_LENGTH,
 } from '../types/AppLock.std.ts';
@@ -201,5 +202,156 @@ export function deriveSettingsKey(sqlKey: string): Buffer<ArrayBuffer> {
       'noise-settings-v1',
       32
     )
+  );
+}
+
+const sealedSchema = z.object({
+  iv: hexSchema,
+  tag: hexSchema,
+  data: hexSchema,
+});
+
+/** AES-256-GCM under a key we already have, no KDF. */
+export type Sealed = z.infer<typeof sealedSchema>;
+
+export function sealWithKey(
+  key: Buffer<ArrayBuffer>,
+  plaintext: string
+): Sealed {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([
+    cipher.update(plaintext, 'utf8'),
+    cipher.final(),
+  ]);
+  return {
+    iv: iv.toString('hex'),
+    tag: cipher.getAuthTag().toString('hex'),
+    data: data.toString('hex'),
+  };
+}
+
+function unsealWithKey(key: Buffer<ArrayBuffer>, sealed: Sealed): string {
+  const decipher = createDecipheriv(
+    'aes-256-gcm',
+    key,
+    Buffer.from(sealed.iv, 'hex')
+  );
+  decipher.setAuthTag(Buffer.from(sealed.tag, 'hex'));
+  return Buffer.concat([
+    decipher.update(Buffer.from(sealed.data, 'hex')),
+    decipher.final(),
+  ]).toString('utf8');
+}
+
+/**
+ * Key that seals the selective duress key under the SQL key, so a rekey
+ * with the real password can re-encrypt the new SQL key for it.
+ */
+function deriveDuressSealKey(sqlKey: string): Buffer<ArrayBuffer> {
+  return Buffer.from(
+    hkdfSync(
+      'sha256',
+      Buffer.from(sqlKey, 'hex'),
+      Buffer.alloc(0),
+      'noise-duress-v1',
+      32
+    )
+  );
+}
+
+// Selective duress: the duress password deletes `chats` and then unlocks
+// like the real one. It unwraps a random duress key, which holds a copy of
+// the SQL key. The duress key is also sealed under the SQL key, so a rekey
+// (which only the real password starts) can re-encrypt the new SQL key for
+// it.
+export const duressUnlockSchema = z.object({
+  wrapped: wrappedKeySchema,
+  sealedDuressKey: sealedSchema,
+  sqlKey: sealedSchema,
+  // Set while a database rekey is in progress: the new SQL key
+  next: sealedSchema.optional(),
+  chats: z.array(z.string().min(1).max(100)).min(1).max(MAX_DURESS_CHATS),
+});
+
+export type DuressUnlock = z.infer<typeof duressUnlockSchema>;
+
+export function getDuressKey(
+  duress: DuressUnlock,
+  sqlKey: string
+): Buffer<ArrayBuffer> {
+  return Buffer.from(
+    unsealWithKey(deriveDuressSealKey(sqlKey), duress.sealedDuressKey),
+    'hex'
+  );
+}
+
+export function createDuressUnlock(
+  wrapped: DuressUnlock['wrapped'],
+  duressKey: Buffer<ArrayBuffer>,
+  sqlKey: string,
+  chats: DuressUnlock['chats']
+): DuressUnlock {
+  return {
+    wrapped,
+    sealedDuressKey: sealWithKey(
+      deriveDuressSealKey(sqlKey),
+      duressKey.toString('hex')
+    ),
+    sqlKey: sealWithKey(duressKey, sqlKey),
+    chats,
+  };
+}
+
+/**
+ * The SQL keys the duress password holds (the current one and, during a
+ * rekey, the next), or undefined if `secret` isn't the duress password.
+ */
+export async function openDuressKeys(
+  secret: string,
+  duress: DuressUnlock
+): Promise<ReadonlyArray<string> | undefined> {
+  let duressKey: Buffer<ArrayBuffer>;
+  try {
+    duressKey = Buffer.from(await unwrapKey(secret, duress.wrapped), 'hex');
+  } catch (error) {
+    if (error instanceof WrongSecretError) {
+      return undefined;
+    }
+    throw error;
+  }
+  const keys = [duress.sqlKey, duress.next]
+    .filter(sealed => sealed != null)
+    .map(sealed => unsealWithKey(duressKey, sealed));
+  duressKey.fill(0);
+  return keys;
+}
+
+export async function isDuressSecret(
+  secret: string,
+  duress: DuressUnlock
+): Promise<boolean> {
+  try {
+    await unwrapKey(secret, duress.wrapped);
+    return true;
+  } catch (error) {
+    if (error instanceof WrongSecretError) {
+      return false;
+    }
+    throw error;
+  }
+}
+
+/** Moves the duress copy from `oldKey` to `newKey` once a rekey is done. */
+export function rekeyDuress(
+  duress: DuressUnlock,
+  oldKey: string,
+  newKey: string
+): DuressUnlock {
+  return createDuressUnlock(
+    duress.wrapped,
+    getDuressKey(duress, oldKey),
+    newKey,
+    duress.chats
   );
 }

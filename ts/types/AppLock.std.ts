@@ -10,6 +10,9 @@ export const AUTO_LOCK_MINUTES_OPTIONS: ReadonlyArray<number> = [
   0, 1, 5, 15, 30, 60, 240,
 ];
 
+/** Chats a selective duress password can delete */
+export const MAX_DURESS_CHATS = 500;
+
 /** 0 means never */
 export const WIPE_AFTER_ATTEMPTS_OPTIONS: ReadonlyArray<number> = [
   0, 5, 10, 15, 20, 30,
@@ -21,6 +24,8 @@ export type AppLockStatus = Readonly<{
   lockOnScreenLock: boolean;
   wipeAfterAttempts: number;
   hasDuress: boolean;
+  /** The duress password deletes chosen chats and unlocks */
+  duressDeletesChats: boolean;
   hasRemoteLock: boolean;
   hasRemoteWipe: boolean;
   wipeBackups: boolean;

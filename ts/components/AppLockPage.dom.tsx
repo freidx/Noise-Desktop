@@ -3,7 +3,7 @@
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
 import { useId, useState } from 'react';
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 import type { LocalizerType } from '../types/I18N.std.ts';
 import type {
@@ -25,6 +25,7 @@ import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
 import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
 import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoRadioGroupList } from '@signalapp/axo/AxoRadioGroupList';
 import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
 import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
 import { PreferencesList } from './preferences/PreferencesList.dom.tsx';
@@ -38,8 +39,13 @@ export type PropsType = {
   onDisable: (current: string) => Promise<AppLockResult>;
   onSetDuress: (
     current: string,
-    duress: string | null
+    duress: string | null,
+    chats?: ReadonlyArray<string>
   ) => Promise<AppLockResult>;
+  renderSelectChats: (props: {
+    initialSelection: ReadonlyArray<string>;
+    onClose: (selection: ReadonlyArray<string>) => void;
+  }) => JSX.Element;
   onSetWipeAfter: (current: string, attempts: number) => Promise<AppLockResult>;
   onSetWipeBackups: (
     current: string,
@@ -53,6 +59,8 @@ export type PropsType = {
   onSetOptions: (options: AppLockOptions) => Promise<AppLockResult>;
   onLockNow: () => void;
 };
+
+type DuressMode = 'wipe' | 'chats';
 
 type View =
   | 'overview'
@@ -168,12 +176,21 @@ function SecretForm({
   i18n,
   view,
   detail,
+  extra,
+  explanation,
+  getProblem,
   onCancel,
   onSubmit,
 }: {
   i18n: LocalizerType;
   view: Exclude<View, 'overview'>;
   detail?: string;
+  /** Shown above the password fields */
+  extra?: ReactNode;
+  /** Replaces the explanation under the new secret */
+  explanation?: string;
+  /** Checks choices made in `extra` */
+  getProblem?: () => string | undefined;
   onCancel: () => void;
   onSubmit: (values: {
     current: string;
@@ -206,7 +223,7 @@ function SecretForm({
   let newExplanation: string | undefined;
   let newLabel: string;
   if (isDuress) {
-    newExplanation = i18n('icu:AppLockPage__duress-explanation');
+    newExplanation = explanation ?? i18n('icu:AppLockPage__duress-explanation');
     newLabel = i18n('icu:AppLockPage__duress-new');
   } else if (view === 'remote-lock-set') {
     newExplanation = i18n('icu:AppLockPage__remote-lock-explanation');
@@ -219,6 +236,11 @@ function SecretForm({
   }
 
   const submit = async () => {
+    const extraProblem = getProblem?.();
+    if (extraProblem) {
+      setError(extraProblem);
+      return;
+    }
     if (needsNew) {
       const problem = getSecretProblem(i18n, secret, confirm, isPhrase);
       if (problem) {
@@ -277,6 +299,7 @@ function SecretForm({
       {detail && (
         <p className={tw('type-body-medium text-secondary')}>{detail}</p>
       )}
+      {extra}
       {needsCurrent && (
         <AxoFieldList.Root>
           <SecretInput
@@ -346,6 +369,7 @@ export function AppLockPage({
   onChange,
   onDisable,
   onSetDuress,
+  renderSelectChats,
   onSetWipeAfter,
   onSetWipeBackups,
   onSetRemotePhrase,
@@ -353,6 +377,9 @@ export function AppLockPage({
   onLockNow,
 }: PropsType): JSX.Element | null {
   const [view, setView] = useState<View>('overview');
+  const [duressMode, setDuressMode] = useState<DuressMode>('wipe');
+  const [duressChats, setDuressChats] = useState<ReadonlyArray<string>>([]);
+  const [isChoosingChats, setIsChoosingChats] = useState(false);
   // The choice waiting for the password
   const [wipeAfter, setWipeAfter] = useState(0);
   const [wipeBackups, setWipeBackups] = useState(false);
@@ -392,12 +419,74 @@ export function AppLockPage({
     return undefined;
   }
 
+  const duressOptions = view === 'duress-set' && (
+    <>
+      <AxoRadioGroupList.Root
+        title={i18n('icu:AppLockPage__duress-mode')}
+        value={duressMode}
+        onValueChange={value => {
+          if (value === 'wipe' || value === 'chats') {
+            setDuressMode(value);
+          }
+        }}
+      >
+        <AxoRadioGroupList.Item value="wipe">
+          <AxoRadioGroupList.Label>
+            {i18n('icu:AppLockPage__duress-mode--wipe')}
+          </AxoRadioGroupList.Label>
+        </AxoRadioGroupList.Item>
+        <AxoRadioGroupList.Item value="chats">
+          <AxoRadioGroupList.Label>
+            {i18n('icu:AppLockPage__duress-mode--chats')}
+          </AxoRadioGroupList.Label>
+          <AxoRadioGroupList.Description>
+            {i18n('icu:AppLockPage__duress-mode--chats-description')}
+          </AxoRadioGroupList.Description>
+        </AxoRadioGroupList.Item>
+      </AxoRadioGroupList.Root>
+      {duressMode === 'chats' && (
+        <PreferencesList>
+          <AxoClickableItem.Root
+            symbol="message"
+            label={i18n('icu:AppLockPage__duress-chats')}
+            value={i18n('icu:AppLockPage__duress-chats--count', {
+              count: duressChats.length,
+            })}
+            arrow="next"
+            onClick={() => setIsChoosingChats(true)}
+          />
+        </PreferencesList>
+      )}
+      {isChoosingChats &&
+        renderSelectChats({
+          initialSelection: duressChats,
+          onClose: selection => {
+            setDuressChats(selection);
+            setIsChoosingChats(false);
+          },
+        })}
+    </>
+  );
+
   if (view !== 'overview') {
     return (
       <SecretForm
         i18n={i18n}
         view={view}
         detail={getDetail()}
+        extra={duressOptions}
+        explanation={
+          view === 'duress-set' && duressMode === 'chats'
+            ? i18n('icu:AppLockPage__duress-explanation--chats')
+            : undefined
+        }
+        getProblem={() =>
+          view === 'duress-set' &&
+          duressMode === 'chats' &&
+          duressChats.length === 0
+            ? i18n('icu:AppLockPage__error--no-chats')
+            : undefined
+        }
         onCancel={() => setView('overview')}
         onSubmit={async ({ current, secret }) => {
           let result: AppLockResult;
@@ -406,7 +495,11 @@ export function AppLockPage({
           } else if (view === 'change') {
             result = await onChange(current, secret);
           } else if (view === 'duress-set') {
-            result = await onSetDuress(current, secret);
+            result = await onSetDuress(
+              current,
+              secret,
+              duressMode === 'chats' ? duressChats : undefined
+            );
           } else if (view === 'duress-remove') {
             result = await onSetDuress(current, null);
           } else if (view === 'wipe-after') {
@@ -508,6 +601,11 @@ export function AppLockPage({
                 variant="destructive"
                 symbol="shield"
                 label={i18n('icu:AppLockPage__duress-remove')}
+                description={
+                  status.duressDeletesChats
+                    ? i18n('icu:AppLockPage__duress--chats')
+                    : i18n('icu:AppLockPage__duress--wipe')
+                }
                 arrow="next"
                 onClick={() => setView('duress-remove')}
               />
@@ -517,7 +615,11 @@ export function AppLockPage({
                 label={i18n('icu:AppLockPage__duress-set')}
                 description={i18n('icu:AppLockPage__duress-description')}
                 arrow="next"
-                onClick={() => setView('duress-set')}
+                onClick={() => {
+                  setDuressMode('wipe');
+                  setDuressChats([]);
+                  setView('duress-set');
+                }}
               />
             )}
           </PreferencesList>

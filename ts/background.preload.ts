@@ -325,6 +325,7 @@ import { passwordRotationService } from './services/passwordRotation.preload.ts'
 import { updateCapabilities } from './util/updateCapabilities.preload.ts';
 import { appLockClient } from './util/appLockClient.preload.ts';
 import { unlinkBeforeErase } from './services/remotePhrase.preload.ts';
+import { runDuressCleanup } from './services/duressCleanup.preload.ts';
 import { onContactSyncRequest } from './util/syncRequests/onContactSyncRequest.preload.ts';
 import { onConfigurationRequest } from './util/syncRequests/onConfigurationRequest.preload.ts';
 import { onKeysRequest } from './util/syncRequests/onKeysRequest.preload.ts';
@@ -1702,6 +1703,9 @@ async function startApp(): Promise<void> {
         error
       );
     }
+
+    // Before anything is shown or received
+    await runDuressCleanup();
 
     cancelInitializationMessage();
 

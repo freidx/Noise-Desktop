@@ -6,11 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { basename, isAbsolute } from 'node:path';
-import type {
-  BrowserWindow,
-  IpcMainEvent,
-  IpcMainInvokeEvent,
-} from 'electron';
+import type { BrowserWindow, IpcMainEvent, IpcMainInvokeEvent } from 'electron';
 import { app, ipcMain as ipc, powerMonitor } from 'electron';
 import PQueue from 'p-queue';
 import { z } from 'zod';
@@ -21,7 +17,14 @@ import { explodePromise } from '../ts/util/explodePromise.std.ts';
 import {
   burnKdfTime,
   checkVerifier,
+  createDuressUnlock,
   createVerifier,
+  duressUnlockSchema,
+  getDuressKey,
+  isDuressSecret,
+  openDuressKeys,
+  rekeyDuress,
+  sealWithKey,
   unwrapKey,
   validateSecret,
   verifierSchema,
@@ -29,6 +32,7 @@ import {
   wrappedKeySchema,
   WrongSecretError,
 } from '../ts/util/appLockCrypto.node.ts';
+import type { DuressUnlock } from '../ts/util/appLockCrypto.node.ts';
 import { isDatabaseKey, rekeyDatabase } from '../ts/sql/rekey.node.ts';
 import { LOCAL_BACKUP_DIR_NAME } from '../ts/services/backups/util/localBackup.node.ts';
 import type {
@@ -72,7 +76,9 @@ const payloadSchema = z.object({
   // Set while a database rekey is in progress: the new key, wrapped
   next: wrappedKeySchema.optional(),
   rekeyPending: z.boolean().default(false),
+  // Erases everything. Only one of `duress` and `duressUnlock` is set.
   duress: verifierSchema.optional(),
+  duressUnlock: duressUnlockSchema.optional(),
   // Phrases that lock or wipe when sent to Note to Self from another device
   remoteLock: verifierSchema.optional(),
   remoteWipe: verifierSchema.optional(),
@@ -173,6 +179,9 @@ export class AppLock {
   #isLockAfterCall = false;
   // Locking from a Note to Self phrase, which nobody at the computer can cancel
   #isForcedLock = false;
+  // Unlocked with a selective duress password: these chats get deleted, and
+  // the settings page must not give the duress password away
+  #duressChats: ReadonlyArray<string> | undefined;
 
   constructor(deps: AppLockDependencies) {
     this.#deps = deps;
@@ -216,9 +225,12 @@ export class AppLock {
     );
     this.#handleFromMainWindow(
       'app-lock:set-duress',
-      (current, duress) => this.#setDuress(current, duress),
+      (current, duress, chats) => this.#setDuress(current, duress, chats),
       { checksSecret: true }
     );
+    this.#handleFromMainWindow('app-lock:duress-chats', async () => [
+      ...(this.#duressChats ?? []),
+    ]);
     this.#handleFromMainWindow(
       'app-lock:set-wipe-after',
       (current, attempts) => this.#setWipeAfter(current, attempts),
@@ -399,7 +411,9 @@ export class AppLock {
 
   #handleFromMainWindow<Args extends Array<unknown>>(
     channel: string,
-    handler: (...args: Args) => Promise<AppLockResult | AppLockStatus>,
+    handler: (
+      ...args: Args
+    ) => Promise<AppLockResult | AppLockStatus | ReadonlyArray<string>>,
     { checksSecret = false }: { checksSecret?: boolean } = {}
   ): void {
     ipc.handle(channel, async (event, ...args) => {
@@ -533,6 +547,9 @@ export class AppLock {
     }
 
     let sqlKey: string;
+    // Set when the selective duress password was used: the keys that may
+    // open the database, the one that does first
+    let duressKeys: ReadonlyArray<string> | undefined;
     try {
       sqlKey = await unwrapKey(secret, payload.wrapped);
     } catch (error) {
@@ -540,12 +557,29 @@ export class AppLock {
         log.error('Unlock failed', Errors.toLogFormat(error));
         return { ok: false, error: 'failed' };
       }
-      return this.#onWrongSecret(secret, config, payload);
+      try {
+        duressKeys = payload.duressUnlock
+          ? await this.#openDuress(secret, payload.duressUnlock)
+          : undefined;
+      } catch (duressError) {
+        log.error('Unlock failed', Errors.toLogFormat(duressError));
+        return { ok: false, error: 'failed' };
+      }
+      if (!duressKeys?.[0]) {
+        return this.#onWrongSecret(secret, config, payload);
+      }
+      [sqlKey] = duressKeys;
     }
 
     try {
-      const finalKey = await this.#finishPendingRekey(secret, sqlKey);
-      unlockSettings([finalKey, sqlKey]);
+      // A pending rekey waits for the real password, which can save the new
+      // key for itself
+      const finalKey = duressKeys
+        ? sqlKey
+        : await this.#finishPendingRekey(secret, sqlKey);
+      unlockSettings(duressKeys ?? [finalKey, sqlKey]);
+      // Logged and handled the same as a normal unlock from here on
+      this.#duressChats = duressKeys ? payload.duressUnlock?.chats : undefined;
 
       const latest = readConfig();
       if (latest && (latest.failedAttempts !== 0 || latest.lockedUntil !== 0)) {
@@ -577,8 +611,9 @@ export class AppLock {
         await this.#wipe('duress secret', payload);
         return { ok: false, error: 'failed' };
       }
-    } else {
-      // Same timing as checking a duress secret, so its presence doesn't leak
+    } else if (!payload.duressUnlock) {
+      // Same timing as checking a duress secret, so its presence doesn't leak.
+      // A selective duress secret was already tried by unwrapping its key.
       await burnKdfTime(secret);
     }
 
@@ -625,6 +660,28 @@ export class AppLock {
       }
     }
     await this.#deps.wipeAllData();
+  }
+
+  /**
+   * Returns the keys that may open the database if `secret` is the selective
+   * duress password, the one that does first, or undefined if it isn't.
+   */
+  async #openDuress(
+    secret: string,
+    duress: DuressUnlock
+  ): Promise<ReadonlyArray<string> | undefined> {
+    const keys = await openDuressKeys(secret, duress);
+    if (!keys) {
+      return undefined;
+    }
+
+    // After a crash in the middle of a rekey the database may already be
+    // under the new key
+    const dbPath = this.#deps.getDatabasePath();
+    const working = existsSync(dbPath)
+      ? keys.find(key => isDatabaseKey(dbPath, key))
+      : undefined;
+    return working ? [working, ...keys.filter(key => key !== working)] : keys;
   }
 
   /**
@@ -686,9 +743,18 @@ export class AppLock {
           wrapped: next,
           next: undefined,
           rekeyPending: false,
+          duressUnlock:
+            p.duressUnlock && rekeyDuress(p.duressUnlock, sqlKey, nextKey),
         }));
       } else {
-        this.#updatePayload(config, p => ({ ...p, next: undefined }));
+        this.#updatePayload(config, p => ({
+          ...p,
+          next: undefined,
+          duressUnlock: p.duressUnlock && {
+            ...p.duressUnlock,
+            next: undefined,
+          },
+        }));
       }
       config = readConfig() ?? config;
       payload = this.#readPayload(config);
@@ -708,7 +774,14 @@ export class AppLock {
 
     // Save the new key before touching the database, so a crash mid-rekey
     // is recoverable (see above)
-    this.#updatePayload(config, p => ({ ...p, next }));
+    this.#updatePayload(config, p => ({
+      ...p,
+      next,
+      duressUnlock: p.duressUnlock && {
+        ...p.duressUnlock,
+        next: sealWithKey(getDuressKey(p.duressUnlock, key), newKey),
+      },
+    }));
     rekeyDatabase(dbPath, key, newKey);
     // Move the settings to the new key before committing it: once `wrapped`
     // is the new key, the old one is gone and settings still under it (such
@@ -720,6 +793,7 @@ export class AppLock {
       wrapped: next,
       next: undefined,
       rekeyPending: false,
+      duressUnlock: p.duressUnlock && rekeyDuress(p.duressUnlock, key, newKey),
     }));
     log.info('Rekeyed database');
     return newKey;
@@ -735,7 +809,12 @@ export class AppLock {
       autoLockMinutes: config?.autoLockMinutes ?? 0,
       lockOnScreenLock: config?.lockOnScreenLock ?? true,
       wipeAfterAttempts: payload?.wipeAfterAttempts ?? 0,
-      hasDuress: payload?.duress != null,
+      // Someone who was given the duress password mustn't see that one exists
+      hasDuress:
+        payload?.duress != null ||
+        (payload?.duressUnlock != null && this.#duressChats == null),
+      duressDeletesChats:
+        payload?.duressUnlock != null && this.#duressChats == null,
       hasRemoteLock: payload?.remoteLock != null,
       hasRemoteWipe: payload?.remoteWipe != null,
       wipeBackups: payload?.wipeBackups ?? false,
@@ -798,6 +877,12 @@ export class AppLock {
     if (payload.duress && (await checkVerifier(secret, payload.duress))) {
       return { ok: false, error: 'same-as-duress' };
     }
+    if (
+      payload.duressUnlock &&
+      (await isDuressSecret(secret, payload.duressUnlock))
+    ) {
+      return { ok: false, error: 'same-as-duress' };
+    }
     // Phrases are sent as messages, so the password can't be one of them
     const asPhrase = normalizeRemotePhrase(secret);
     for (const phrase of [payload.remoteLock, payload.remoteWipe]) {
@@ -840,20 +925,33 @@ export class AppLock {
     return { ok: true };
   }
 
-  async #setDuress(current: unknown, duress: unknown): Promise<AppLockResult> {
+  // `chats` set means selective duress: delete those chats and unlock
+  async #setDuress(
+    current: unknown,
+    duress: unknown,
+    chats: unknown
+  ): Promise<AppLockResult> {
     const config = readConfig();
+    const parsedChats = duressUnlockSchema.shape.chats
+      .optional()
+      .safeParse(chats ?? undefined);
     if (
       typeof current !== 'string' ||
       (duress != null && typeof duress !== 'string') ||
+      !parsedChats.success ||
       !config
     ) {
       return { ok: false, error: 'invalid' };
     }
     const payload = this.#readPayload(config);
-    await unwrapKey(current, payload.wrapped);
+    const sqlKey = await unwrapKey(current, payload.wrapped);
 
     if (duress == null) {
-      this.#updatePayload(config, p => ({ ...p, duress: undefined }));
+      this.#updatePayload(config, p => ({
+        ...p,
+        duress: undefined,
+        duressUnlock: undefined,
+      }));
       log.info('Removed duress secret');
       return { ok: true };
     }
@@ -866,9 +964,31 @@ export class AppLock {
       return { ok: false, error: 'same-as-real' };
     }
 
-    const verifier = await createVerifier(duress);
-    this.#updatePayload(config, p => ({ ...p, duress: verifier }));
-    log.info('Set duress secret');
+    if (parsedChats.data == null) {
+      const verifier = await createVerifier(duress);
+      this.#updatePayload(config, p => ({
+        ...p,
+        duress: verifier,
+        duressUnlock: undefined,
+      }));
+      log.info('Set duress secret');
+      return { ok: true };
+    }
+
+    const duressKey = randomBytes(32);
+    const duressUnlock = createDuressUnlock(
+      await wrapKey(duress, duressKey.toString('hex')),
+      duressKey,
+      sqlKey,
+      parsedChats.data
+    );
+    duressKey.fill(0);
+    this.#updatePayload(config, p => ({
+      ...p,
+      duress: undefined,
+      duressUnlock,
+    }));
+    log.info(`Set selective duress secret (${parsedChats.data.length} chats)`);
     return { ok: true };
   }
 
@@ -1001,7 +1121,21 @@ export class AppLock {
     if (typeof current !== 'string' || !config) {
       return { ok: false, error: 'invalid' };
     }
-    await unwrapKey(current, this.#readPayload(config).wrapped);
+    const payload = this.#readPayload(config);
+    try {
+      await unwrapKey(current, payload.wrapped);
+    } catch (error) {
+      // After a selective duress unlock, the duress password is the one the
+      // person at the computer knows
+      if (
+        !(error instanceof WrongSecretError) ||
+        this.#duressChats == null ||
+        !payload.duressUnlock ||
+        !(await isDuressSecret(current, payload.duressUnlock))
+      ) {
+        throw error;
+      }
+    }
     return { ok: true };
   }
 
