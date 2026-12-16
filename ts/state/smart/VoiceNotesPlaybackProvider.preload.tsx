@@ -11,6 +11,7 @@ import {
   useAudioPlayerActions,
 } from '../ducks/audioPlayer.preload.ts';
 import { globalMessageAudio } from '../../services/globalMessageAudio.std.ts';
+import { voiceNoteEnhancer } from '../../services/voiceNoteEnhancer.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
@@ -189,6 +190,8 @@ function loadAudio({
   messageAudioEnded: () => void;
   unloadMessageAudio: () => void;
 }) {
+  // Noise: skip silences and even out loudness, if turned on
+  voiceNoteEnhancer.prepare(url);
   globalMessageAudio.load({
     url,
     playbackRate,

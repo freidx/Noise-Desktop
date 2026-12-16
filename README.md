@@ -28,7 +28,7 @@
 - **Automatic local backups.** Signal's encrypted Desktop backups can run daily, weekly or every few days, and you choose how many to keep.
 - **Colour themes.** Pick from several colour themes, each with a light and dark variant (including a pure black AMOLED one), on Settings → Appearance → Theme. Chats can get a soft gradient background with doodles in the theme's colours.
 - **Custom CSS.** Restyle the app from Settings → Appearance → Custom CSS.
-- **Chat tweaks.** The composer names the chat you're typing into, long messages get a Show all button next to Read more, and the disappearing message timer only appears in its second half. Optionally, new voice messages in the open chat play by themselves while you're using Noise, and the call buttons can move into the chat menu so they're harder to press by accident.
+- **Chat tweaks.** The composer names the chat you're typing into, long messages get a Show all button next to Read more, and the disappearing message timer only appears in its second half. Optionally, new voice messages in the open chat play by themselves while you're using Noise, voice messages can skip long pauses and have their volume evened out (analyzed and processed on your device), and the call buttons can move into the chat menu so they're harder to press by accident.
 - **Screencast exclusion on KDE.** Hides Noise windows from screen sharing and recordings on KDE Wayland. If something outside Noise turns that off, Noise turns it back on and warns you (both optional).
 - **Linux build and install scripts.** See below.
 

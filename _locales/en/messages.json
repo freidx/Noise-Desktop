@@ -671,6 +671,22 @@
     "messageformat": "When a voice message arrives in the open chat while you're using Noise, play it right away.",
     "description": "Description of the setting that plays incoming voice messages in the open chat without clicking play"
   },
+  "icu:Preferences__voice-skip-silence--title": {
+    "messageformat": "Skip silences in voice messages",
+    "description": "Label of the setting that jumps over long pauses while playing voice messages"
+  },
+  "icu:Preferences__voice-skip-silence--description": {
+    "messageformat": "Jump over long pauses while a voice message plays. The audio is analyzed on this device.",
+    "description": "Description of the setting that jumps over long pauses while playing voice messages"
+  },
+  "icu:Preferences__voice-even-loudness--title": {
+    "messageformat": "Even out voice message volume",
+    "description": "Label of the setting that normalizes and compresses voice message audio during playback"
+  },
+  "icu:Preferences__voice-even-loudness--description": {
+    "messageformat": "Make quiet voice messages louder and loud ones softer, and smooth out volume changes within a message. Done on this device.",
+    "description": "Description of the setting that normalizes and compresses voice message audio during playback"
+  },
   "icu:Preferences__hide-phone-numbers--title": {
     "messageformat": "Hide phone numbers",
     "description": "Label of the setting that masks phone numbers with dots until you hover them"
