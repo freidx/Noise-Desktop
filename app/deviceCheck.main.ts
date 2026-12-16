@@ -301,24 +301,41 @@ function getNamespaceDepth(fs: DeviceCheckFs, pid: number | 'self') {
   return nspid?.trim().split(/\s+/).length;
 }
 
+function getParentPid(fs: DeviceCheckFs, pid: string): number | undefined {
+  // The command name can hold spaces and parentheses, so skip past the last ")"
+  const stat = fs.readFile(`/proc/${pid}/stat`);
+  const fields = stat?.slice(stat.lastIndexOf(')') + 2).split(' ');
+  return fields?.[1] ? Number(fields[1]) : undefined;
+}
+
 // The main window runs without the sandbox, as in Signal Desktop, but the
 // other windows and helper processes use it. Chromium's sandboxed zygote
 // sits in its own PID namespace (via user namespaces or the setuid helper),
 // so a zygote deeper than the browser process means the sandbox is working.
+// app.getAppMetrics() doesn't list zygotes, so they're found in /proc as
+// the browser's children.
 export function checkSandbox(
   fs: DeviceCheckFs,
-  {
-    disabled,
-    zygotePids,
-  }: Readonly<{ disabled: boolean; zygotePids: ReadonlyArray<number> }>
+  { disabled, pid }: Readonly<{ disabled: boolean; pid: number }>
 ): DeviceCheckResult {
   const id = 'sandbox';
   if (disabled) {
     return { id, status: 'warning', reason: 'off' };
   }
   const own = getNamespaceDepth(fs, 'self');
-  const zygotes = zygotePids
-    .map(pid => getNamespaceDepth(fs, pid))
+  const zygotes = fs
+    .readdir('/proc')
+    .filter(
+      child =>
+        /^\d+$/.test(child) &&
+        getParentPid(fs, child) === pid &&
+        fs
+          .readFile(`/proc/${child}/cmdline`)
+          // Chromium rewrites its title with spaces instead of NULs
+          ?.split(/[\0 ]/)
+          .includes('--type=zygote')
+    )
+    .map(child => getNamespaceDepth(fs, Number(child)))
     .filter(depth => depth != null);
   if (own == null || zygotes.length === 0) {
     return { id, status: 'unknown', reason: 'unknown' };
@@ -341,7 +358,7 @@ export function runDeviceCheck({
   isKeyringAvailable: boolean;
   userDataPath: string;
   displayServer: DisplayServer;
-  sandbox: Readonly<{ disabled: boolean; zygotePids: ReadonlyArray<number> }>;
+  sandbox: Readonly<{ disabled: boolean; pid: number }>;
 }>): ReadonlyArray<DeviceCheckResult> {
   const mounts = parseMountInfo(fs.readFile('/proc/self/mountinfo') ?? '');
   const swaps = getSwapEncryption(fs, mounts);
@@ -377,10 +394,7 @@ function getDisplayServer(): DisplayServer {
 function getSandbox() {
   return {
     disabled: app.commandLine.hasSwitch('no-sandbox'),
-    zygotePids: app
-      .getAppMetrics()
-      .filter(({ type }) => type === 'Zygote')
-      .map(({ pid }) => pid),
+    pid: process.pid,
   };
 }
 
