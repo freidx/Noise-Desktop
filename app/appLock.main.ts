@@ -67,12 +67,6 @@ const CONFIG_KEY = 'noiseAppLock';
 const AUTO_LOCK_CHECK_INTERVAL = 10 * 1000;
 const FREE_ATTEMPTS = 3;
 const MAX_RETRY_DELAY = 30 * 1000;
-
-// Deadlines are wall-clock times, so a clock set back (NTP, dual boot) could
-// stretch one into hours. No wait is ever longer than the longest delay.
-function getRemainingWait(until: number): number {
-  return Math.min(until - Date.now(), MAX_RETRY_DELAY);
-}
 // Give the settings page time to show its result before restarting
 const RESTART_DELAY = 1500;
 // How long a remote erase waits for the device to be unlinked
@@ -133,8 +127,10 @@ export type AppLockDependencies = Readonly<{
   getMainWindow: () => BrowserWindow | undefined;
   isCallActive: () => boolean;
   relaunch: () => void;
-  /** Deletes all local data and restarts as a fresh install. */
-  /** `afterKeyGone` runs once the windows are closed and userData is deleted */
+  /**
+   * Deletes all local data and restarts as a fresh install. `afterKeyGone`
+   * runs once the windows are closed and userData (with the key) is deleted.
+   */
   wipeAllData: (afterKeyGone?: () => Promise<void>) => Promise<void>;
 }>;
 
@@ -154,6 +150,12 @@ function readConfig(): StoredConfig | undefined {
 
 function isBackupFolder(folder: string): boolean {
   return isAbsolute(folder) && basename(folder) === LOCAL_BACKUP_DIR_NAME;
+}
+
+// Deadlines are wall-clock times, so a clock set back (NTP, dual boot) could
+// stretch one into hours. No wait is ever longer than the longest delay.
+function getRemainingWait(until: number): number {
+  return Math.min(until - Date.now(), MAX_RETRY_DELAY);
 }
 
 function writeConfig(config: StoredConfig | undefined): void {
@@ -900,7 +902,7 @@ export class AppLock {
       wipeBackups: payload?.wipeBackups ?? false,
       isKeyringSealed: config?.sealed != null,
       isKeyringAvailable: this.#deps.keyring.isAvailable(),
-      rekeyPending: this.#rekeyFailed,
+      rekeyFailed: this.#rekeyFailed,
     };
   }
 

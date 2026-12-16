@@ -21,10 +21,6 @@ const log = createLogger('remotePhrase');
 // Extra time after the queue empties, for a delete sent right after the phrase
 const GRACE_PERIOD = 10 * SECOND;
 
-// Texts already checked that matched nothing, so repeats cost no KDF
-const MAX_CHECKED = 200;
-const checked = new Set<string>();
-
 type Pending = Readonly<{ id: string; body: string; arrivedAt: number }>;
 const pending: Array<Pending> = [];
 let isRunning = false;
@@ -45,8 +41,7 @@ export async function maybeRunRemotePhrase(
   if (
     !body ||
     body.length < MIN_PASSWORD_LENGTH ||
-    body.length > MAX_SECRET_LENGTH ||
-    checked.has(body)
+    body.length > MAX_SECRET_LENGTH
   ) {
     return;
   }
@@ -80,9 +75,6 @@ export async function maybeRunRemotePhrase(
 }
 
 async function checkPending({ id, body, arrivedAt }: Pending): Promise<void> {
-  if (checked.has(body)) {
-    return;
-  }
   try {
     const wait = arrivedAt + GRACE_PERIOD - Date.now();
     if (wait > 0) {
@@ -102,12 +94,7 @@ async function checkPending({ id, body, arrivedAt }: Pending): Promise<void> {
     const result = await appLockClient.runRemotePhrase(body);
     if (result.ok) {
       log.warn('Remote phrase matched');
-      return;
     }
-    if (checked.size >= MAX_CHECKED) {
-      checked.clear();
-    }
-    checked.add(body);
   } catch (error) {
     // Better to miss a phrase than to act on a state we couldn't check
     log.error('Failed to check message', Errors.toLogFormat(error));

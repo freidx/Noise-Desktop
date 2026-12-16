@@ -31,8 +31,8 @@ export type AppLockStatus = Readonly<{
   wipeBackups: boolean;
   isKeyringSealed: boolean;
   isKeyringAvailable: boolean;
-  /** The last rekey failed, so the previous database key still works */
-  rekeyPending: boolean;
+  /** This unlock's rekey failed, so the previous database key still works */
+  rekeyFailed: boolean;
 }>;
 
 export type RemotePhraseKind = 'lock' | 'wipe';

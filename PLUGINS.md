@@ -11,16 +11,16 @@ the app; your own go in the plugins folder. Turn either kind on under
 > including typing into the composer and clicking buttons such as Send, with
 > or without permissions. With the `send` permission, a plugin can also change
 > what you send, and could hide your data in messages to other people. While
-> one is turned on, Noise shows every link in a system dialog before opening
-> it, since a plugin could have changed it.
+> one is turned on, every link you click is shown in a system dialog before it
+> opens, since a plugin could have changed it.
 > Only install plugins you have read and trust.
 
 ## Built-in plugins
 
-| Plugin                          | What it does                                                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| IRC layout                      | Plain IRC-style lines (`time <nick> message`) instead of bubbles; click a nick to open that person's profile |
-| IRC layout: status on the right | Lines up read receipts and timers at the right edge (needs IRC layout)                                       |
+| Plugin         | What it does                                                |
+| -------------- | ----------------------------------------------------------- |
+| IRC layout     | Plain IRC-style lines (`time <nick> message`) instead of bubbles; click a nick to open that person's profile |
+| IRC layout: status on the right | Lines up read receipts and timers at the right edge (needs IRC layout) |
 
 Noise's own slash commands (`/shrug`, `/me`, `/b64`, `/lock` and so on) are
 part of the app, not plugins. Turn them on or off under **Settings → Chats →
@@ -56,12 +56,13 @@ Each plugin runs in its own isolated JavaScript world: it shares the page with
 Noise but none of Noise's code, has no Node.js or file access, and a Content
 Security Policy stops it from loading or sending anything over the network.
 Opening a link it made up (`window.open`, `location.href`, a synthetic click)
-makes Noise ask you first, showing the full link. A plugin could also rewrite
-a link on screen before you click it, so while any of your own plugins is
-turned on, every link you click in a chat is shown in a system dialog before
-it opens. Permissions only cover the
-`noise` API: since the page is shared, any plugin can still read what's shown
-and click or type into it like you could. It always gets `log`, `addStyle`, `observe`, `notify` and `storage`. Anything
+makes Noise ask you first in a system dialog showing the full link. A plugin
+could also rewrite a link on screen before you click it, so while any of your
+own plugins is turned on, every link you click goes through that dialog too.
+
+Permissions only cover the `noise` API: since the page is shared, any plugin
+can still read what's shown and click or type into it like you could. It
+always gets `log`, `addStyle`, `observe`, `notify` and `storage`. Anything
 more has to be asked for in the header with `@grant`, one or more per line:
 
 | Permission | Allows                                                                    |
@@ -70,11 +71,11 @@ more has to be asked for in the header with `@grant`, one or more per line:
 | `send`     | `onBeforeSend` and `addCommand`: change what you send, add slash commands |
 | `state`    | `getReduxState`: read all of Noise's loaded data                          |
 
-Calling something the plugin didn't ask for throws, and the Plugins page
-shows the error. Turning a plugin on shows
-what it asks for, and since the header is part of the hashed code (see below),
-a plugin can't add permissions later without being turned on again. Built-in
-plugins are part of Noise and have everything.
+Calling something the plugin didn't ask for throws, and the Plugins page shows
+the error until the next restart. Turning a plugin on shows what it asks for,
+and since the header is part of the hashed code (see below), a plugin can't
+add permissions later without being turned on again. Built-in plugins are part
+of Noise and have everything.
 
 When you turn a plugin on, Noise remembers a SHA-256 hash of its code in the
 encrypted database. If the file changes afterwards, for example if someone
@@ -87,20 +88,23 @@ for complete plugins.
 
 ## API
 
-| Member                                                                         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `noise.id`                                                                     | The plugin's id, e.g. `user:keyword-alerts`                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `noise.log.info/warn/error(...)`                                               | Write to the Noise debug log                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `noise.addStyle(css)`                                                          | Inject a stylesheet. Returns a function that removes it                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `noise.onBeforeSend(hook)` (`send`)                                            | `hook({ conversationId, text })` can return new text for an outgoing message. Skipped for messages with mentions or formatting                                                                                                                                                                                                                                                                                                                                                         |
+| Member                              | Description                                                                                                                                                      |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `noise.id`                          | The plugin's id, e.g. `user:keyword-alerts`                                                                                                                      |
+| `noise.log.info/warn/error(...)`    | Write to the Noise debug log                                                                                                                                     |
+| `noise.addStyle(css)`               | Inject a stylesheet. Returns a function that removes it                                                                                                          |
+| `noise.onBeforeSend(hook)` (`send`) | `hook({ conversationId, text })` can return new text for an outgoing message. Skipped for messages with mentions or formatting                                   |
 | `noise.addCommand({ name, description, usage?, replaceInput?, run })` (`send`) | Registers `/name`. Typing `/` at the start of a message lists commands (Tab or Enter completes). On send, `run({ conversationId, args })` can return the text to send instead, or `{ text, styles }` where each style is `{ start, length, style }` with `bold`, `italic`, `spoiler`, `strikethrough` or `monospace`. With `replaceInput: true`, the result replaces the message box contents and nothing is sent. If `run` throws, nothing is sent and the message box keeps the text |
-| `noise.onMessage(hook)` (`messages`)                                           | `hook(message)` runs after each new message is saved. `message` has `id`, `conversationId`, `conversationTitle`, `isConversationMuted`, `type`, `body`, `sentAt`                                                                                                                                                                                                                                                                                                                       |
-| `noise.observe(selector, callback)`                                            | Calls `callback(element)` for every current and future element matching `selector`                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `noise.notify(title, body?)`                                                   | Show a desktop notification                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `noise.storage.get/set/remove(key)`                                            | Small JSON key/value store for the plugin, kept in the encrypted database on this device                                                                                                                                                                                                                                                                                                                                                                                               |
-| `noise.getReduxState()` (`state`)                                              | Read-only snapshot of the app state. Its shape can change between versions                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `noise.onMessage(hook)` (`messages`) | `hook(message)` runs after each new message is saved. `message` has `id`, `conversationId`, `conversationTitle`, `isConversationMuted`, `type`, `body`, `sentAt` |
+| `noise.observe(selector, callback)` | Calls `callback(element)` for every current and future element matching `selector`                                                                               |
+| `noise.notify(title, body?)`        | Show a desktop notification                                                                                                                                      |
+| `noise.storage.get/set/remove(key)` | Small JSON key/value store for the plugin, kept in the encrypted database on this device                                                                         |
+| `noise.getReduxState()` (`state`)   | Read-only snapshot of the app state. Its shape can change between versions                                                                                       |
 
 Every `add…`/`on…`/`observe` call returns an unsubscribe function.
+`onBeforeSend` hooks and commands that haven't finished after 15 seconds are
+treated as if they threw: the message goes out without that hook's change, or
+the command sends nothing.
 
 Outgoing text passes through plugin `onBeforeSend` hooks first, then through
 tracking-parameter removal (if it's turned on), so links added by plugins are

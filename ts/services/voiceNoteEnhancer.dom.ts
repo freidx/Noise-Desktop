@@ -141,7 +141,9 @@ class VoiceNoteEnhancer {
       return;
     }
     source.disconnect();
-    gain.gain.value = 1;
+    // Setting `value` is ignored while the last note's ramp is scheduled
+    gain.gain.cancelScheduledValues(0);
+    gain.gain.setValueAtTime(1, context.currentTime);
     source.connect(evenLoudness ? gain : context.destination);
   }
 
