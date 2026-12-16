@@ -1112,7 +1112,7 @@
     "description": "Explanation in the form for setting the Note to Self lock phrase"
   },
   "icu:AppLockPage__remote-wipe-explanation": {
-    "messageformat": "Sending this to Note to Self from another device erases all Noise data on this computer and every other computer where you set the same phrase. It must be different from your password, since it’s sent as a message.",
+    "messageformat": "Sending this to Note to Self from another device unlinks this computer from your account and erases all Noise data on it, and on any other computer where you set the same phrase. Your phone’s list of linked devices shows when it has worked. It must be different from your password, since it’s sent as a message.",
     "description": "Explanation in the form for setting the Note to Self erase phrase"
   },
   "icu:AppLockPage__remote-new": {

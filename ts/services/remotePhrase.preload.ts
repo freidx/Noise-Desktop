@@ -10,6 +10,8 @@ import {
 } from '../types/AppLock.std.ts';
 import { getMessageById } from '../messages/getMessageById.dom.ts';
 import type { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { unlink } from '../textsecure/WebAPI.preload.ts';
 import { appLockClient } from '../util/appLockClient.preload.ts';
 import { SECOND } from '../util/durations/index.std.ts';
 import { sleep } from '../util/sleep.std.ts';
@@ -63,5 +65,27 @@ export async function maybeRunRemotePhrase(
   } catch (error) {
     // Better to miss a phrase than to act on a state we couldn't check
     log.error('Failed to check message', Errors.toLogFormat(error));
+  }
+}
+
+/**
+ * Before the erase phrase wipes local data, unlink this device the way
+ * upstream's "Delete all data" does. A primary device would delete the
+ * account instead, which an erase phrase must never do.
+ */
+export async function unlinkBeforeErase(): Promise<void> {
+  try {
+    if (window.ConversationController.areWePrimaryDevice()) {
+      return;
+    }
+    const deviceId = itemStorage.user.getDeviceId();
+    if (deviceId == null) {
+      return;
+    }
+    await unlink(deviceId);
+    log.warn('Unlinked before erasing');
+  } catch (error) {
+    // Erase anyway: the server may have unlinked us before the socket closed
+    log.error('Failed to unlink', Errors.toLogFormat(error));
   }
 }

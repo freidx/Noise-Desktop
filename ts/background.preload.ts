@@ -324,6 +324,7 @@ import { pinReminderService } from './services/pinReminder.dom.ts';
 import { passwordRotationService } from './services/passwordRotation.preload.ts';
 import { updateCapabilities } from './util/updateCapabilities.preload.ts';
 import { appLockClient } from './util/appLockClient.preload.ts';
+import { unlinkBeforeErase } from './services/remotePhrase.preload.ts';
 import { onContactSyncRequest } from './util/syncRequests/onContactSyncRequest.preload.ts';
 import { onConfigurationRequest } from './util/syncRequests/onConfigurationRequest.preload.ts';
 import { onKeysRequest } from './util/syncRequests/onKeysRequest.preload.ts';
@@ -1834,6 +1835,7 @@ async function startApp(): Promise<void> {
     activeWindowService.registerForActive(() => notificationService.clear());
     window.addEventListener('unload', () => notificationService.fastClear());
     appLockClient.onLocking(() => notificationService.fastClear());
+    appLockClient.onUnlinkRequest(unlinkBeforeErase);
 
     // Maybe refresh remote configuration when we become active
     activeWindowService.registerForActive(async () => {
