@@ -51,4 +51,14 @@ export const appLockClient = {
   onLocking: (handler: () => void): void => {
     ipcRenderer.on('app-lock:locking', handler);
   },
+  /** Main asks for this before a remote erase and waits for the reply. */
+  onUnlinkRequest: (handler: () => Promise<void>): void => {
+    ipcRenderer.on('app-lock:unlink', async () => {
+      try {
+        await handler();
+      } finally {
+        ipcRenderer.send('app-lock:unlinked');
+      }
+    });
+  },
 };

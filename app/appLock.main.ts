@@ -6,7 +6,11 @@ import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { basename, isAbsolute } from 'node:path';
-import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
+import type {
+  BrowserWindow,
+  IpcMainEvent,
+  IpcMainInvokeEvent,
+} from 'electron';
 import { app, ipcMain as ipc, powerMonitor } from 'electron';
 import PQueue from 'p-queue';
 import { z } from 'zod';
@@ -57,6 +61,8 @@ const FREE_ATTEMPTS = 3;
 const MAX_RETRY_DELAY = 30 * 1000;
 // Give the settings page time to show its result before restarting
 const RESTART_DELAY = 1500;
+// How long a remote erase waits for the device to be unlinked
+const UNLINK_TIMEOUT = 15 * 1000;
 
 // Everything an attacker could use is in the payload, which is sealed with the
 // OS keyring when one is available, so they need both the keyring and the
@@ -622,6 +628,38 @@ export class AppLock {
   }
 
   /**
+   * Asks the main window to unlink this device, like upstream's "Delete all
+   * data" does, so the phone's device list confirms the erase and copies of
+   * the data can't receive or send as us. Only for the Note to Self phrase:
+   * the other wipes happen while locked, when nothing is connected. Gives up
+   * after a while so a dead window or network can't hold up the wipe.
+   */
+  async #unlinkDevice(): Promise<void> {
+    const window = this.#deps.getMainWindow();
+    if (!window) {
+      return;
+    }
+    const { promise, resolve } = explodePromise<void>();
+    const onUnlinked = (event: IpcMainEvent) => {
+      if (event.sender === window.webContents) {
+        resolve();
+      }
+    };
+    const timeout = setTimeout(() => {
+      log.warn('Unlinking timed out');
+      resolve();
+    }, UNLINK_TIMEOUT);
+    ipc.on('app-lock:unlinked', onUnlinked);
+    try {
+      window.webContents.send('app-lock:unlink');
+      await promise;
+    } finally {
+      clearTimeout(timeout);
+      ipc.off('app-lock:unlinked', onUnlinked);
+    }
+  }
+
+  /**
    * Re-encrypts the database with a fresh key after the lock was set up or
    * changed, so copies of the old key (in old config files, backups or the
    * keyring) can't open it. Returns the key to open the database with.
@@ -946,6 +984,7 @@ export class AppLock {
     }
 
     if (match === 'wipe') {
+      await this.#unlinkDevice();
       await this.#wipe('remote wipe phrase', payload);
     } else if (match === 'lock') {
       this.lockNow('remote lock phrase', { force: true });
