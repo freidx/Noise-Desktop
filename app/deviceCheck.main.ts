@@ -314,7 +314,9 @@ function getParentPid(fs: DeviceCheckFs, pid: string): number | undefined {
 // sits in its own PID namespace (via user namespaces or the setuid helper),
 // so a zygote deeper than the browser process means the sandbox is working.
 // app.getAppMetrics() doesn't list zygotes, so they're found in /proc as
-// the browser's children.
+// the browser's children or grandchildren: with the setuid helper, the
+// browser's child is chrome-sandbox, which stays in our namespace and starts
+// the real zygote in a new one.
 export function checkSandbox(
   fs: DeviceCheckFs,
   { disabled, pid }: Readonly<{ disabled: boolean; pid: number }>
@@ -324,12 +326,22 @@ export function checkSandbox(
     return { id, status: 'warning', reason: 'off' };
   }
   const own = getNamespaceDepth(fs, 'self');
-  const zygotes = fs
-    .readdir('/proc')
+  const parents = new Map(
+    fs
+      .readdir('/proc')
+      .filter(entry => /^\d+$/.test(entry))
+      .map(entry => [entry, getParentPid(fs, entry)] as const)
+  );
+  const isDescendant = (entry: string) => {
+    const parent = parents.get(entry);
+    return (
+      parent === pid || (parent != null && parents.get(String(parent)) === pid)
+    );
+  };
+  const zygotes = [...parents.keys()]
     .filter(
       child =>
-        /^\d+$/.test(child) &&
-        getParentPid(fs, child) === pid &&
+        isDescendant(child) &&
         fs
           .readFile(`/proc/${child}/cmdline`)
           // Chromium rewrites its title with spaces instead of NULs

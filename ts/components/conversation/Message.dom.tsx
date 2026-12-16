@@ -102,7 +102,7 @@ import { PanelType } from '../../types/Panels.std.ts';
 import type { PollWithResolvedVotersType } from '../../state/selectors/message.preload.ts';
 import { PollMessageContents } from './poll-message/PollMessageContents.dom.tsx';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
-import { openMessageLink } from '../../util/cleanOpenedLink.dom.ts';
+import { openMessageLink } from '../../util/linkConfirmation.dom.tsx';
 import { RenderLocation } from './MessageTextRenderer.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
 import { getColorForCallLink } from '../../util/getColorForCallLink.std.ts';

@@ -199,7 +199,12 @@ const SLASH_COMMANDS: ReadonlyArray<CommandDefinition> = [
       description,
       usage: '<text>',
       replaceInput: true,
-      run: ({ args }) => (args ? convert(args) : undefined),
+      run: ({ args }) => {
+        if (!args) {
+          throw new Error(`Type the text after /${name}`);
+        }
+        return convert(args);
+      },
     })
   ),
   ...CHAT_COMMANDS,

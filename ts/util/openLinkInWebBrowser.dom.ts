@@ -7,5 +7,8 @@ export function openLinkInWebBrowser(url: string): void {
   if (!isValidLink(url)) {
     return;
   }
+  // Noise: main asks about links the app didn't approve. Only the main
+  // window has this.
+  window.IPC?.approveExternalUrl(url);
   window.location.href = url;
 }

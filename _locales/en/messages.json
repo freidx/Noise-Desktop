@@ -583,6 +583,14 @@
     "messageformat": "Your desktop keeps a list of recently opened and saved files, so the names of attachments you save from Noise stay there after you delete them. Clear it, or turn it off in your system settings.",
     "description": "Device check result: the desktop keeps a recent file history"
   },
+  "icu:Toast--InputCommandFailed": {
+    "messageformat": "That command couldn't run on this text. Nothing was sent.",
+    "description": "Toast shown when a slash command fails, for example /unb64 on text that isn't Base64"
+  },
+  "icu:Toast--InputCommandFormatting": {
+    "messageformat": "Remove formatting and mentions to use this command. Nothing was sent.",
+    "description": "Toast shown when a slash command is used on text with formatting or mentions"
+  },
   "icu:UnknownCommand__title": {
     "messageformat": "{command} isn't a command",
     "description": "Title of the prompt shown when a message starts with a slash command that doesn't exist or that's turned off. {command} is what was typed, such as '/serch'"
@@ -1043,6 +1051,10 @@
     "messageformat": "Lock now",
     "description": "Button in app lock settings"
   },
+  "icu:AppLockPage__rekey-pending": {
+    "messageformat": "Re-encrypting the database with the new key didn't work, so the previous key still opens it. Noise will try again the next time you unlock. Check the debug log for details.",
+    "description": "Footer in app lock settings when re-encrypting the database after enabling the lock or changing the password failed"
+  },
   "icu:AppLockPage__keyring--sealed": {
     "messageformat": "The encrypted key is also protected by your system keyring.",
     "description": "Footer in app lock settings when the OS keyring is used too"
@@ -1079,12 +1091,16 @@
     "messageformat": "read all of Noise’s loaded data, including chats that aren’t open",
     "description": "Plugin permission: read the app state"
   },
+  "icu:PluginsPage__runtime-error": {
+    "messageformat": "Didn’t work this session: {error}",
+    "description": "Shown under a turned-on plugin that failed after starting, for example because its header lacks a permission it uses"
+  },
   "icu:PluginsPage__confirm--title": {
     "messageformat": "Turn on {name}?",
     "description": "Title of the dialog shown before turning on a user plugin"
   },
   "icu:PluginsPage__confirm--body": {
-    "messageformat": "This plugin will see everything shown in Noise, including your messages. It can’t read your files or connect to the internet.",
+    "messageformat": "This plugin will see everything shown in Noise, including your messages, and can click and type in Noise like you, even send messages. It can’t read your files or connect to the internet.",
     "description": "First paragraph of the dialog shown before turning on a user plugin"
   },
   "icu:PluginsPage__confirm--grants": {

@@ -60,6 +60,8 @@ export enum ToastType {
   GroupLinkCopied = 'GroupLinkCopied',
   _InternalMainProcessLoggingError = '_InternalMainProcessLoggingError',
   _InternalHeapSizeWarning = '_InternalHeapSizeWarning',
+  InputCommandFailed = 'InputCommandFailed',
+  InputCommandFormatting = 'InputCommandFormatting',
   InvalidConversation = 'InvalidConversation',
   InvalidStorageServiceHeaders = 'InvalidStorageServiceHeaders',
   LeftGroup = 'LeftGroup',
@@ -222,6 +224,8 @@ export type AnyToast =
       parameters: { count: number; logLines: Array<string> };
     }
   | { toastType: ToastType._InternalHeapSizeWarning }
+  | { toastType: ToastType.InputCommandFailed }
+  | { toastType: ToastType.InputCommandFormatting }
   | { toastType: ToastType.InvalidConversation }
   | { toastType: ToastType.InvalidStorageServiceHeaders }
   | { toastType: ToastType.LeftGroup }

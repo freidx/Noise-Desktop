@@ -661,11 +661,16 @@ export function AppLockPage({
             )}
           </PreferencesList>
           <PreferencesList
-            footerDescription={
+            footerDescription={[
+              status.rekeyPending
+                ? i18n('icu:AppLockPage__rekey-pending')
+                : undefined,
               status.isKeyringSealed
                 ? i18n('icu:AppLockPage__keyring--sealed')
-                : i18n('icu:AppLockPage__keyring--not-sealed')
-            }
+                : i18n('icu:AppLockPage__keyring--not-sealed'),
+            ]
+              .filter(Boolean)
+              .join(' ')}
           >
             <AxoClickableItem.Root
               symbol="lock"

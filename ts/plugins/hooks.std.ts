@@ -20,6 +20,29 @@ import type {
 
 const log = createLogger('plugins');
 
+// A hook or command that never settles would keep the composer disabled
+const HOOK_TIMEOUT = 15 * 1000;
+
+async function withTimeout<T>(
+  value: T | Promise<T>,
+  label: string
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      value,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error(`${label} timed out`)),
+          HOOK_TIMEOUT
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 type Registered<T> = { pluginId: string; hook: T };
 
 const beforeSendHooks = new Set<Registered<BeforeSendHook>>();
@@ -178,7 +201,10 @@ export async function runCommand(
     return { ok: false };
   }
   try {
-    const result = await entry.hook.run({ conversationId, args });
+    const result = await withTimeout(
+      entry.hook.run({ conversationId, args }),
+      `/${entry.hook.name}`
+    );
     return typeof result === 'string' ||
       (typeof result === 'object' && typeof result.text === 'string')
       ? { ok: true, output: toCommandOutput(result) }
@@ -218,7 +244,10 @@ export async function runBeforeSendHooks(
   for (const { pluginId, hook } of beforeSendHooks) {
     try {
       // oxlint-disable-next-line no-await-in-loop
-      const next = await hook({ conversationId, text: result });
+      const next = await withTimeout(
+        hook({ conversationId, text: result }),
+        'onBeforeSend'
+      );
       if (typeof next === 'string') {
         result = next;
       }

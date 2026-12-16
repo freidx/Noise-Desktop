@@ -28,17 +28,12 @@ import type { DurationInSeconds } from '../../util/durations/index.std.ts';
 import * as universalExpireTimer from '../../util/universalExpireTimer.dom.ts';
 import * as Attachment from '../../util/Attachment.std.ts';
 import {
-  readAttachmentStart,
+  isAttachmentRunnable,
   saveAttachment as doSaveAttachment,
 } from '../../util/attachments.preload.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
 import { isFileDangerous } from '../../util/isFileDangerous.std.ts';
-import {
-  isContentRunnable,
-  isFileRunnable,
-  RUNNABLE_SNIFF_LENGTH,
-} from '../../util/isFileRunnable.std.ts';
 import { showConfirmationDialog } from '../../util/showConfirmationDialog.dom.tsx';
 import { getLocalAttachmentUrl } from '../../util/getLocalAttachmentUrl.std.ts';
 import { instance as libphonenumberInstance } from '../../util/libphonenumberInstance.std.ts';
@@ -4184,27 +4179,6 @@ function initiateMigrationToGroupV2(conversationId: string): NoopActionType {
   });
 
   return noopAction('initiateMigrationToGroupV2');
-}
-
-async function isAttachmentRunnable(
-  attachment: AttachmentType,
-  fileName: string
-): Promise<boolean> {
-  if (isFileRunnable(fileName)) {
-    return true;
-  }
-  if (attachment.path == null || attachment.localKey == null) {
-    return false;
-  }
-  try {
-    return isContentRunnable(
-      await readAttachmentStart(attachment, RUNNABLE_SNIFF_LENGTH)
-    );
-  } catch (error) {
-    // Saving decrypts it again and reports the problem
-    log.warn('Could not check attachment contents', Errors.toLogFormat(error));
-    return false;
-  }
 }
 
 function confirmRunnableFileSave(

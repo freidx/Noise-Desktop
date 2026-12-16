@@ -258,6 +258,9 @@ const IPC: IPCType = {
       });
     },
   },
+  approveExternalUrl: url => {
+    ipc.sendSync('noise:approve-external-url', url);
+  },
   plugins: {
     readUserFiles: readUserPluginFiles,
     openFolder: openPluginsFolder,

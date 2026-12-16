@@ -22,6 +22,8 @@ export const SmartCaptchaDialog = memo(function SmartCaptchaDialog({
   const handleContinue = useCallback(() => {
     const url = getChallengeURL('chat');
     log.info(`navigating to ${url}`);
+    // Noise: main asks about links the app didn't approve
+    window.IPC.approveExternalUrl(url);
     document.location.href = url;
   }, []);
   return (

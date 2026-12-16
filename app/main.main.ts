@@ -84,6 +84,10 @@ import {
 } from './proxy.main.ts';
 import { installDeviceCheckHandler } from './deviceCheck.main.ts';
 import { installPluginHandlers } from './plugins.main.ts';
+import {
+  installExternalLinkGate,
+  mayOpenFromMainWindow,
+} from './externalLinkGate.main.ts';
 import { isSocketGuardInstalled } from '../ts/util/socketGuard.node.ts';
 import {
   clearKWinCaptureExclusion,
@@ -550,7 +554,7 @@ function prepareUrl(
   return setUrlSearchParams(url, { forCalling, forCamera, sourceName }).href;
 }
 
-async function handleUrl(rawTarget: string) {
+async function handleUrl(rawTarget: string, window: BrowserWindow) {
   const parsedUrl = maybeParseUrl(rawTarget);
   if (!parsedUrl) {
     return;
@@ -568,6 +572,13 @@ async function handleUrl(rawTarget: string) {
   const isDevServer = process.env.SIGNAL_ENABLE_HTTP;
 
   if ((protocol === 'http:' || protocol === 'https:') && !isDevServer) {
+    // Noise: plugins in the main window can navigate too
+    if (
+      window === mainWindow &&
+      !(await mayOpenFromMainWindow(window, rawTarget))
+    ) {
+      return;
+    }
     try {
       await shell.openExternal(rawTarget);
     } catch (error) {
@@ -580,10 +591,10 @@ async function handleCommonWindowEvents(window: BrowserWindow) {
   window.webContents.on('will-navigate', (event, rawTarget) => {
     event.preventDefault();
 
-    drop(handleUrl(rawTarget));
+    drop(handleUrl(rawTarget, window));
   });
   window.webContents.setWindowOpenHandler(({ url }) => {
-    drop(handleUrl(url));
+    drop(handleUrl(url, window));
     return { action: 'deny' };
   });
   window.webContents.on(
@@ -1997,7 +2008,7 @@ const appLock = new AppLock({
   wipeAllData,
 });
 
-async function wipeAllData(): Promise<void> {
+async function wipeAllData(afterKeyGone?: () => Promise<void>): Promise<void> {
   for (const window of BrowserWindow.getAllWindows()) {
     window.destroy();
   }
@@ -2039,6 +2050,14 @@ async function wipeAllData(): Promise<void> {
       }
     })
   );
+
+  if (afterKeyGone) {
+    // Give up eventually so a hung drive can't keep the process alive
+    await Promise.race([
+      afterKeyGone(),
+      new Promise(resolve => setTimeout(resolve, 5 * 60 * 1000)),
+    ]);
+  }
 
   appRelaunch();
   app.exit(0);
@@ -2313,6 +2332,8 @@ const onDatabaseInitializationError = async (error: Error) => {
       log.error('onDatabaseInitializationError: Deleting all data');
       await sql.removeDB();
       userConfig.remove();
+      // Noise: the encrypted settings are under the key that was just removed
+      ephemeralConfig.removeEncryptedSettings();
       log.error(
         'onDatabaseInitializationError: Requesting immediate restart after quit'
       );
@@ -2512,6 +2533,7 @@ app.on('ready', async () => {
     getMainWindow,
     userDataPath: app.getPath('userData'),
   });
+  installExternalLinkGate(getMainWindow);
 
   // With the app lock enabled, wait for the password before anything
   // else starts. Nothing can touch the database until then anyway.

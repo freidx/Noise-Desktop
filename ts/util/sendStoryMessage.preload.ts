@@ -143,9 +143,10 @@ export async function sendStoryMessage(
     ? await transferLinkPreviewDraftToDisk(linkPreviewDraft)
     : undefined;
 
-  // Noise: text stories lose tracking parameters like messages do
+  // Noise: story text and media captions lose tracking parameters like
+  // messages do
   const cleaned = cleanOutgoingLinks(
-    attachment.textAttachment?.text ?? '',
+    attachment.textAttachment?.text ?? attachment.caption ?? '',
     bodyRanges,
     draftPreview == null ? [] : [draftPreview]
   );
@@ -184,7 +185,12 @@ export async function sendStoryMessage(
       },
     ];
   } else {
-    attachments = [attachment];
+    attachments = [
+      {
+        ...attachment,
+        caption: attachment.caption == null ? undefined : cleaned.text,
+      },
+    ];
   }
 
   // * Gather all the job data we'll be sending to the sendStory job

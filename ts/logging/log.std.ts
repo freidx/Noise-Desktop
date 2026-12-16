@@ -16,6 +16,8 @@ let redactAll = (value: string) => value;
 
 let destination: pino.DestinationStream | undefined;
 let buffer = new Array<string>();
+// Noise: while above zero, lines from this process are dropped
+let mutedCount = 0;
 
 const COLORS = [
   '#2c6bed',
@@ -196,6 +198,9 @@ const pinoInstance = pino(
   },
   {
     write(msg) {
+      if (mutedCount > 0) {
+        return;
+      }
       if (destination == null) {
         buffer.push(msg);
       } else {
@@ -230,6 +235,19 @@ function child(this: typeof pinoInstance, name: string): LoggerType {
 }
 
 export const createLogger = log.child;
+
+/**
+ * Noise: drops every log line from this process while `fn` runs, for work
+ * whose traces would give something away to whoever can read the debug log.
+ */
+export async function withLogsMuted<T>(fn: () => Promise<T>): Promise<T> {
+  mutedCount += 1;
+  try {
+    return await fn();
+  } finally {
+    mutedCount -= 1;
+  }
+}
 
 /**
  * Sets the low-level logging interface. Should be called early in a process's

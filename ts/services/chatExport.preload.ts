@@ -16,7 +16,12 @@ import { applyRangesToText } from '../types/BodyRange.std.ts';
 import { hydrateRanges } from '../util/BodyRange.node.ts';
 import { findAndFormatContact } from '../util/findAndFormatContact.dom.ts';
 import { getNotificationDataForMessage } from '../util/getNotificationDataForMessage.preload.ts';
-import { saveAttachment } from '../util/attachments.preload.ts';
+import {
+  isAttachmentRunnable,
+  saveAttachment,
+} from '../util/attachments.preload.ts';
+import { getSuggestedFilename } from '../util/Attachment.std.ts';
+import { isFileDangerous } from '../util/isFileDangerous.std.ts';
 import { getAuthor } from '../messages/sources.dom.ts';
 import { isOutgoing } from '../messages/helpers.std.ts';
 import { isNormalBubble } from '../state/selectors/message.preload.ts';
@@ -84,6 +89,15 @@ async function exportAttachment(
     return exported;
   }
   try {
+    // Files the normal save asks about (programs, launchers, scripts) are
+    // only listed, so the export folder never holds one ready to run
+    const suggestedName = getSuggestedFilename({ attachment, timestamp });
+    if (
+      isFileDangerous(suggestedName) ||
+      (await isAttachmentRunnable(attachment, suggestedName))
+    ) {
+      return exported;
+    }
     const fullPath = await saveAttachment({
       attachment,
       timestamp,

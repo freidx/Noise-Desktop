@@ -182,6 +182,8 @@ export type IPCType = {
         }
     )
   ) => Promise<string>;
+  /** Noise: lets main open this http(s) URL from the main window unasked */
+  approveExternalUrl: (url: string) => void;
   plugins: Readonly<{
     readUserFiles: () => Promise<UserPluginFiles>;
     openFolder: () => void;

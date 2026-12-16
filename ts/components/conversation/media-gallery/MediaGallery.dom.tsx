@@ -31,7 +31,7 @@ import { AttachmentSection } from './AttachmentSection.dom.tsx';
 import { EmptyState } from './EmptyState.dom.tsx';
 import { groupMediaItemsByDate } from './groupMediaItemsByDate.std.ts';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
-import { openMessageLink } from '../../../util/cleanOpenedLink.dom.ts';
+import { openMessageLink } from '../../../util/linkConfirmation.dom.tsx';
 import { useIntersectionObserver } from '../../../hooks/useIntersectionObserver.std.ts';
 import type { AttachmentForUIType } from '../../../types/Attachment.std.ts';
 import { PanelType } from '../../../types/Panels.std.ts';

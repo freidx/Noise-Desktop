@@ -26,6 +26,9 @@ let isStarted = false;
 let isChecking = false;
 let isDialogOpen = false;
 let pendingCheck: NodeJS.Timeout | undefined;
+// Devices the user put off with "Later": asked about again at the next
+// periodic check, not on every sync message they send
+const snoozed = new Set<string>();
 
 /**
  * Warns when a device we haven't seen before is linked to the account. Someone
@@ -39,7 +42,10 @@ export function startLinkedDeviceWatch(): void {
   }
   isStarted = true;
   drop(check());
-  setInterval(() => drop(check()), CHECK_INTERVAL);
+  setInterval(() => {
+    snoozed.clear();
+    drop(check());
+  }, CHECK_INTERVAL);
 }
 
 /** Called for every sync message; an unknown sender device triggers a check. */
@@ -48,7 +54,8 @@ export function noteSyncFromDevice(deviceId: number | undefined): void {
     return;
   }
   const known = itemStorage.get('noise-known-devices');
-  if (known?.some(key => key.startsWith(`${deviceId}.`))) {
+  const isAccountedFor = (key: string) => key.startsWith(`${deviceId}.`);
+  if (known?.some(isAccountedFor) || [...snoozed].some(isAccountedFor)) {
     return;
   }
   pendingCheck = setTimeout(() => {
@@ -119,6 +126,7 @@ async function check(): Promise<void> {
     const unseen = devices.filter(
       device =>
         !device.isKnown &&
+        !snoozed.has(device.key) &&
         (isFirstReview || (!device.isPhone && !device.isThisDevice))
     );
     if (unseen.length > 0) {
@@ -178,6 +186,9 @@ function showAlert(
     confirmStyle: 'strong-destructive',
     reject: () => {
       isDialogOpen = false;
+      for (const device of devices) {
+        snoozed.add(device.key);
+      }
     },
     resolve: () => {
       isDialogOpen = false;
