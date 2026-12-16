@@ -1071,6 +1071,50 @@
     "messageformat": "Entering this on the unlock screen silently erases all Noise data on this computer. It must be different from your real password.",
     "description": "Explanation in the duress setup form"
   },
+  "icu:AppLockPage__duress-mode": {
+    "messageformat": "When it’s entered",
+    "description": "Title of the choice of what the duress password does"
+  },
+  "icu:AppLockPage__duress-mode--wipe": {
+    "messageformat": "Erase all data",
+    "description": "Duress option: erase all Noise data on this computer"
+  },
+  "icu:AppLockPage__duress-mode--chats": {
+    "messageformat": "Delete chosen chats and unlock",
+    "description": "Duress option: delete some chats, then unlock normally"
+  },
+  "icu:AppLockPage__duress-mode--chats-description": {
+    "messageformat": "Noise opens as usual without them, so it still looks used. Your phone keeps them.",
+    "description": "Description of the selective duress option"
+  },
+  "icu:AppLockPage__duress-chats": {
+    "messageformat": "Chats to delete",
+    "description": "Button that opens the list of chats the duress password deletes"
+  },
+  "icu:AppLockPage__duress-chats--count": {
+    "messageformat": "{count, plural, one {# chat} other {# chats}}",
+    "description": "Number of chats chosen for the duress password to delete"
+  },
+  "icu:AppLockPage__duress-chats--title": {
+    "messageformat": "Chats to delete",
+    "description": "Title of the dialog for choosing the chats the duress password deletes"
+  },
+  "icu:AppLockPage__duress-explanation--chats": {
+    "messageformat": "Entering this on the unlock screen deletes the chosen chats from this computer, without telling your other devices, and then unlocks as usual. Whoever uses it can read every other chat, and messages that arrive later in a deleted chat will show up again. It must be different from your real password.",
+    "description": "Explanation in the duress setup form when it deletes chosen chats"
+  },
+  "icu:AppLockPage__error--no-chats": {
+    "messageformat": "Choose at least one chat to delete.",
+    "description": "Error when setting up a selective duress password without choosing chats"
+  },
+  "icu:AppLockPage__duress--wipe": {
+    "messageformat": "Erases all data",
+    "description": "Description of the duress setting when it erases everything"
+  },
+  "icu:AppLockPage__duress--chats": {
+    "messageformat": "Deletes chosen chats and unlocks",
+    "description": "Description of the duress setting when it deletes chosen chats"
+  },
   "icu:AppLockPage__duress-new": {
     "messageformat": "Duress password",
     "description": "Field label in the duress setup form"

@@ -22,9 +22,19 @@ export const appLockClient = {
     ipcRenderer.invoke('app-lock:change', current, secret),
   disable: (current: string): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:disable', current),
-  /** Pass `null` to remove the duress secret. */
-  setDuress: (current: string, duress: string | null): Promise<AppLockResult> =>
-    ipcRenderer.invoke('app-lock:set-duress', current, duress),
+  /**
+   * Pass `null` to remove the duress secret. With `chats`, it deletes them
+   * and unlocks instead of erasing everything.
+   */
+  setDuress: (
+    current: string,
+    duress: string | null,
+    chats?: ReadonlyArray<string>
+  ): Promise<AppLockResult> =>
+    ipcRenderer.invoke('app-lock:set-duress', current, duress, chats),
+  /** Chats to delete after a selective duress unlock; empty otherwise. */
+  getDuressChats: (): Promise<ReadonlyArray<string>> =>
+    ipcRenderer.invoke('app-lock:duress-chats'),
   setWipeAfter: (current: string, attempts: number): Promise<AppLockResult> =>
     ipcRenderer.invoke('app-lock:set-wipe-after', current, attempts),
   setWipeBackups: (current: string, enabled: boolean): Promise<AppLockResult> =>
