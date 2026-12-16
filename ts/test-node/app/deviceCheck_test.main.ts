@@ -310,6 +310,22 @@ describe('deviceCheck', () => {
     );
   });
 
+  it('finds the zygote behind the setuid sandbox helper', () => {
+    // chrome-sandbox stays in our namespace; the zygote it starts doesn't
+    const files = {
+      ...ENCRYPTED,
+      '/proc/102/stat': '102 (chrome-sandbox) S 100 1',
+      '/proc/102/cmdline':
+        '/opt/Noise/chrome-sandbox\0/opt/Noise/noise-desktop\0--type=zygote\0',
+      '/proc/102/status': 'NSpid:\t102\n',
+      '/proc/104/stat': '104 (noise-desktop) S 102 1',
+      '/proc/104/cmdline': '/opt/Noise/noise-desktop --type=zygote\0',
+      '/proc/104/status': 'NSpid:\t104\t1\n',
+    };
+    const dirs = { ...PROC, '/proc': [...PROC['/proc'], '104'] };
+    assert.strictEqual(checkSandbox(makeFs(files, dirs), SANDBOX).reason, 'on');
+  });
+
   it('parses KConfig and TOML-style files', () => {
     const ini = parseIni(
       [

@@ -168,6 +168,8 @@ export type IPCType = {
       sources: ReadonlyArray<DesktopCapturerSource>
     ) => Promise<DesktopCapturerSource | undefined>
   ) => void;
+  /** Noise: lets main open this http(s) URL from the main window unasked */
+  approveExternalUrl: (url: string) => void;
   plugins: Readonly<{
     readUserFiles: () => Promise<UserPluginFiles>;
     openFolder: () => void;

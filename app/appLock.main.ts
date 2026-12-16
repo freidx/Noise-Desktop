@@ -1,6 +1,6 @@
 // Copyright 2026 freidx
 // SPDX-License-Identifier: AGPL-3.0-only
-/* oxlint-disable signal-desktop/enforce-license-comments */
+/* oxlint-disable signal-desktop/enforce-license-comments, max-classes-per-file */
 
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -59,10 +59,20 @@ import {
 
 const log = createLogger('appLock');
 
+// The duress password was used for a password-gated setting after a
+// selective duress unlock. Reported as a plain failure, not a wrong password.
+class DuressSessionError extends Error {}
+
 const CONFIG_KEY = 'noiseAppLock';
 const AUTO_LOCK_CHECK_INTERVAL = 10 * 1000;
 const FREE_ATTEMPTS = 3;
 const MAX_RETRY_DELAY = 30 * 1000;
+
+// Deadlines are wall-clock times, so a clock set back (NTP, dual boot) could
+// stretch one into hours. No wait is ever longer than the longest delay.
+function getRemainingWait(until: number): number {
+  return Math.min(until - Date.now(), MAX_RETRY_DELAY);
+}
 // Give the settings page time to show its result before restarting
 const RESTART_DELAY = 1500;
 // How long a remote erase waits for the device to be unlinked
@@ -124,7 +134,8 @@ export type AppLockDependencies = Readonly<{
   isCallActive: () => boolean;
   relaunch: () => void;
   /** Deletes all local data and restarts as a fresh install. */
-  wipeAllData: () => Promise<void>;
+  /** `afterKeyGone` runs once the windows are closed and userData is deleted */
+  wipeAllData: (afterKeyGone?: () => Promise<void>) => Promise<void>;
 }>;
 
 function readConfig(): StoredConfig | undefined {
@@ -170,6 +181,9 @@ export class AppLock {
   // Same for settings calls, so parallel calls can't all get past the backoff
   // or overwrite each other's config changes
   readonly #settingsQueue = new PQueue({ concurrency: 1 });
+  // Note to Self phrase checks run a KDF each and can come in bursts after
+  // reconnecting, so they don't hold up settings or "Lock now"
+  readonly #phraseQueue = new PQueue({ concurrency: 1 });
   // Settings calls that check the current secret get their own backoff
   #settingsFailures = 0;
   #settingsRetryAt = 0;
@@ -182,6 +196,8 @@ export class AppLock {
   // Unlocked with a selective duress password: these chats get deleted, and
   // the settings page must not give the duress password away
   #duressChats: ReadonlyArray<string> | undefined;
+  // The rekey on this unlock failed and the old key was kept
+  #rekeyFailed = false;
 
   constructor(deps: AppLockDependencies) {
     this.#deps = deps;
@@ -246,8 +262,10 @@ export class AppLock {
       (current, kind, phrase) => this.#setRemotePhrase(current, kind, phrase),
       { checksSecret: true }
     );
-    this.#handleFromMainWindow('app-lock:remote-phrase', text =>
-      this.#onRemotePhrase(text)
+    this.#handleFromMainWindow(
+      'app-lock:remote-phrase',
+      text => this.#onRemotePhrase(text),
+      { queue: this.#phraseQueue }
     );
     this.#handleFromMainWindow(
       'app-lock:verify',
@@ -328,7 +346,17 @@ export class AppLock {
   }
 
   lockNow(reason: string, { force = false }: { force?: boolean } = {}): void {
-    if (this.#isLocking || !this.isEnabled()) {
+    if (!this.isEnabled()) {
+      return;
+    }
+    if (this.#isLocking) {
+      // An ordinary lock may be waiting on the close confirmation in a call,
+      // which could still be canceled. Quit again without asking.
+      if (force && !this.#isForcedLock) {
+        log.info(`Locking (${reason}) without confirmation`);
+        this.#isForcedLock = true;
+        app.quit();
+      }
       return;
     }
     this.#isLocking = true;
@@ -351,7 +379,8 @@ export class AppLock {
    * this every later lock would be ignored for the rest of the session.
    */
   onQuitCanceled(): void {
-    if (this.#isLocking) {
+    // A forced lock may have taken over a canceled one; it carries on
+    if (this.#isLocking && !this.#isForcedLock) {
       log.info('Quit canceled, staying unlocked');
       this.#isLocking = false;
     }
@@ -414,21 +443,20 @@ export class AppLock {
     handler: (
       ...args: Args
     ) => Promise<AppLockResult | AppLockStatus | ReadonlyArray<string>>,
-    { checksSecret = false }: { checksSecret?: boolean } = {}
+    {
+      checksSecret = false,
+      queue = this.#settingsQueue,
+    }: { checksSecret?: boolean; queue?: PQueue } = {}
   ): void {
     ipc.handle(channel, async (event, ...args) => {
       if (event.sender !== this.#deps.getMainWindow()?.webContents) {
         log.warn(`${channel}: ignoring request from unexpected sender`);
         return { ok: false, error: 'invalid' };
       }
-      return this.#settingsQueue.add(async () => {
-        const now = Date.now();
-        if (checksSecret && now < this.#settingsRetryAt) {
-          return {
-            ok: false,
-            error: 'rate-limited',
-            retryAfterMs: this.#settingsRetryAt - now,
-          };
+      return queue.add(async () => {
+        const wait = getRemainingWait(this.#settingsRetryAt);
+        if (checksSecret && wait > 0) {
+          return { ok: false, error: 'rate-limited', retryAfterMs: wait };
         }
         try {
           const result = await handler(...(args as Args));
@@ -437,6 +465,10 @@ export class AppLock {
           }
           return result;
         } catch (error) {
+          if (error instanceof DuressSessionError) {
+            log.error(`${channel} failed`);
+            return { ok: false, error: 'failed' };
+          }
           if (error instanceof WrongSecretError) {
             this.#settingsFailures += 1;
             const retryAfterMs = getRetryDelay(this.#settingsFailures);
@@ -537,13 +569,9 @@ export class AppLock {
       return { ok: false, error: 'failed' };
     }
 
-    const now = Date.now();
-    if (now < config.lockedUntil) {
-      return {
-        ok: false,
-        error: 'rate-limited',
-        retryAfterMs: config.lockedUntil - now,
-      };
+    const wait = getRemainingWait(config.lockedUntil);
+    if (wait > 0) {
+      return { ok: false, error: 'rate-limited', retryAfterMs: wait };
     }
 
     let sqlKey: string;
@@ -647,19 +675,27 @@ export class AppLock {
     log.warn(`Wiping all local data (${reason})`);
     this.#pendingUnlock = undefined;
     const { wipeBackups, backupFolder } = payload;
-    if (wipeBackups && backupFolder && isBackupFolder(backupFolder)) {
-      try {
-        await rm(backupFolder, {
-          force: true,
-          recursive: true,
-          maxRetries: 10,
-        });
-        log.warn('Deleted local backups');
-      } catch (error) {
-        log.error('Failed to delete local backups', Errors.toLogFormat(error));
-      }
-    }
-    await this.#deps.wipeAllData();
+    // Backups go last: a large folder or a slow drive mustn't keep the window
+    // open or the key on disk
+    const deleteBackups =
+      wipeBackups && backupFolder && isBackupFolder(backupFolder)
+        ? async () => {
+            try {
+              await rm(backupFolder, {
+                force: true,
+                recursive: true,
+                maxRetries: 10,
+              });
+              log.warn('Deleted local backups');
+            } catch (error) {
+              log.error(
+                'Failed to delete local backups',
+                Errors.toLogFormat(error)
+              );
+            }
+          }
+        : undefined;
+    await this.#deps.wipeAllData(deleteBackups);
   }
 
   /**
@@ -782,7 +818,30 @@ export class AppLock {
         next: sealWithKey(getDuressKey(p.duressUnlock, key), newKey),
       },
     }));
-    rekeyDatabase(dbPath, key, newKey);
+    try {
+      rekeyDatabase(dbPath, key, newKey);
+    } catch (error) {
+      // Best effort: a failed rekey (full disk, a bad page) mustn't lock the
+      // user out. Whichever key opens the database is the one to use, and
+      // `rekeyPending` stays set so the next unlock tries again.
+      if (!isDatabaseKey(dbPath, newKey)) {
+        log.error(
+          'Rekey failed, keeping the old key',
+          Errors.toLogFormat(error)
+        );
+        this.#rekeyFailed = true;
+        this.#updatePayload(readConfig() ?? config, p => ({
+          ...p,
+          next: undefined,
+          duressUnlock: p.duressUnlock && {
+            ...p.duressUnlock,
+            next: undefined,
+          },
+        }));
+        return key;
+      }
+      log.warn('Rekey reported an error, but the new key works');
+    }
     // Move the settings to the new key before committing it: once `wrapped`
     // is the new key, the old one is gone and settings still under it (such
     // as the proxy) would be lost after a crash here.
@@ -800,6 +859,27 @@ export class AppLock {
   }
 
   // Settings page
+
+  /**
+   * Unwraps with the real password for a password-gated setting. After a
+   * selective duress unlock the duress password is what the person at the
+   * computer knows, so it must not come back as a wrong password.
+   */
+  async #unwrapForSettings(current: string, payload: Payload): Promise<string> {
+    try {
+      return await unwrapKey(current, payload.wrapped);
+    } catch (error) {
+      if (
+        error instanceof WrongSecretError &&
+        this.#duressChats != null &&
+        payload.duressUnlock &&
+        (await isDuressSecret(current, payload.duressUnlock))
+      ) {
+        throw new DuressSessionError();
+      }
+      throw error;
+    }
+  }
 
   async #getStatus(): Promise<AppLockStatus> {
     const config = readConfig();
@@ -820,6 +900,7 @@ export class AppLock {
       wipeBackups: payload?.wipeBackups ?? false,
       isKeyringSealed: config?.sealed != null,
       isKeyringAvailable: this.#deps.keyring.isAvailable(),
+      rekeyPending: this.#rekeyFailed,
     };
   }
 
@@ -872,7 +953,7 @@ export class AppLock {
       return { ok: false, error: 'invalid' };
     }
     const payload = this.#readPayload(config);
-    const sqlKey = await unwrapKey(current, payload.wrapped);
+    const sqlKey = await this.#unwrapForSettings(current, payload);
 
     if (payload.duress && (await checkVerifier(secret, payload.duress))) {
       return { ok: false, error: 'same-as-duress' };
@@ -911,7 +992,10 @@ export class AppLock {
       return { ok: false, error: 'invalid' };
     }
 
-    const sqlKey = await unwrapKey(current, this.#readPayload(config).wrapped);
+    const sqlKey = await this.#unwrapForSettings(
+      current,
+      this.#readPayload(config)
+    );
     this.#deps.storeSQLKey(sqlKey);
     writeConfig(undefined);
     if (this.#deps.readStoredSQLKey() !== sqlKey) {
@@ -944,7 +1028,7 @@ export class AppLock {
       return { ok: false, error: 'invalid' };
     }
     const payload = this.#readPayload(config);
-    const sqlKey = await unwrapKey(current, payload.wrapped);
+    const sqlKey = await this.#unwrapForSettings(current, payload);
 
     if (duress == null) {
       this.#updatePayload(config, p => ({
@@ -988,7 +1072,8 @@ export class AppLock {
       duress: undefined,
       duressUnlock,
     }));
-    log.info(`Set selective duress secret (${parsedChats.data.length} chats)`);
+    // Same as the plain duress secret: whoever unlocks can read the log
+    log.info('Set duress secret');
     return { ok: true };
   }
 
@@ -1007,7 +1092,7 @@ export class AppLock {
     ) {
       return { ok: false, error: 'invalid' };
     }
-    await unwrapKey(current, this.#readPayload(config).wrapped);
+    await this.#unwrapForSettings(current, this.#readPayload(config));
 
     this.#updatePayload(config, p => ({ ...p, wipeAfterAttempts: attempts }));
     log.info(`Set wipe after ${attempts} attempts`);
@@ -1026,7 +1111,7 @@ export class AppLock {
     ) {
       return { ok: false, error: 'invalid' };
     }
-    await unwrapKey(current, this.#readPayload(config).wrapped);
+    await this.#unwrapForSettings(current, this.#readPayload(config));
 
     this.#updatePayload(config, p => ({ ...p, wipeBackups: enabled }));
     log.info(`Set wipe backups to ${enabled}`);
@@ -1048,7 +1133,7 @@ export class AppLock {
       return { ok: false, error: 'invalid' };
     }
     const payload = this.#readPayload(config);
-    await unwrapKey(current, payload.wrapped);
+    await this.#unwrapForSettings(current, payload);
     const field = kind === 'lock' ? 'remoteLock' : 'remoteWipe';
 
     if (phrase == null) {

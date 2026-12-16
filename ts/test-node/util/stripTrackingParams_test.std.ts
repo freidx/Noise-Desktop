@@ -88,6 +88,17 @@ describe('stripTrackingParams', () => {
     });
   });
 
+  describe('text right after a link', () => {
+    it('keeps emoji, CJK text and mentions that follow a query', () => {
+      for (const after of ['😀 nice', '日本語', '\uFFFC']) {
+        assert.strictEqual(
+          stripTrackingParams(`https://e.com/?utm_source=x${after}`).text,
+          `https://e.com/${after}`
+        );
+      }
+    });
+  });
+
   describe('unwrapRedirectUrl', () => {
     it('unwraps Google, Facebook and Outlook redirects', () => {
       assert.strictEqual(

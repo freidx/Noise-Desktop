@@ -21,11 +21,22 @@ const log = createLogger('remotePhrase');
 // Extra time after the queue empties, for a delete sent right after the phrase
 const GRACE_PERIOD = 10 * SECOND;
 
+// Texts already checked that matched nothing, so repeats cost no KDF
+const MAX_CHECKED = 200;
+const checked = new Set<string>();
+
+type Pending = Readonly<{ id: string; body: string; arrivedAt: number }>;
+const pending: Array<Pending> = [];
+let isRunning = false;
+
 /**
  * Called for Note to Self messages synced from another device. Messages that
  * waited on the server (while Noise was off or locked) arrive in order, so
  * waiting for the queue to empty means a later delete or edit of the phrase
  * has been applied by the time it's checked again.
+ *
+ * Each check costs a KDF in main, so after a backlog the newest messages
+ * are checked first: that's where a phrase sent to a lost device will be.
  */
 export async function maybeRunRemotePhrase(
   message: MessageModel
@@ -34,7 +45,8 @@ export async function maybeRunRemotePhrase(
   if (
     !body ||
     body.length < MIN_PASSWORD_LENGTH ||
-    body.length > MAX_SECRET_LENGTH
+    body.length > MAX_SECRET_LENGTH ||
+    checked.has(body)
   ) {
     return;
   }
@@ -44,12 +56,41 @@ export async function maybeRunRemotePhrase(
     if (!status.hasRemoteLock && !status.hasRemoteWipe) {
       return;
     }
+  } catch (error) {
+    log.error('Failed to check message', Errors.toLogFormat(error));
+    return;
+  }
 
+  pending.push({ id: message.id, body, arrivedAt: Date.now() });
+  if (isRunning) {
+    return;
+  }
+  isRunning = true;
+  try {
     await window.waitForEmptyEventQueue();
-    await sleep(GRACE_PERIOD);
+    while (pending.length > 0) {
+      // oxlint-disable-next-line typescript/no-non-null-assertion
+      const next = pending.pop()!;
+      // oxlint-disable-next-line no-await-in-loop
+      await checkPending(next);
+    }
+  } finally {
+    isRunning = false;
+  }
+}
+
+async function checkPending({ id, body, arrivedAt }: Pending): Promise<void> {
+  if (checked.has(body)) {
+    return;
+  }
+  try {
+    const wait = arrivedAt + GRACE_PERIOD - Date.now();
+    if (wait > 0) {
+      await sleep(wait);
+    }
     await window.waitForEmptyEventQueue();
 
-    const latest = await getMessageById(message.id);
+    const latest = await getMessageById(id);
     if (
       !latest ||
       latest.get('deletedForEveryone') ||
@@ -61,7 +102,12 @@ export async function maybeRunRemotePhrase(
     const result = await appLockClient.runRemotePhrase(body);
     if (result.ok) {
       log.warn('Remote phrase matched');
+      return;
     }
+    if (checked.size >= MAX_CHECKED) {
+      checked.clear();
+    }
+    checked.add(body);
   } catch (error) {
     // Better to miss a phrase than to act on a state we couldn't check
     log.error('Failed to check message', Errors.toLogFormat(error));

@@ -146,6 +146,7 @@ import {
   shouldSaveNotificationAvatarToDisk,
 } from './notifications.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { hidePhoneNumberIfEnabled } from '../util/hidePhoneNumber.dom.ts';
 import { assertDev, strictAssert } from '../util/assert.std.ts';
 import {
   formatLocalDeviceState,
@@ -4728,10 +4729,11 @@ class CallingClass {
       default: {
         // These fallbacks exist just in case something unexpected goes wrong.
         notificationTitle =
-          conversation?.getTitle() || FALLBACK_NOTIFICATION_TITLE;
+          hidePhoneNumberIfEnabled(conversation?.getTitle() ?? '') ||
+          FALLBACK_NOTIFICATION_TITLE;
         notificationMessage = creatorConversation
           ? i18n('icu:calling__call-notification__started', {
-              name: creatorConversation.getTitle(),
+              name: hidePhoneNumberIfEnabled(creatorConversation.getTitle()),
             })
           : i18n('icu:calling__call-notification__started-by-someone');
         const iconData = await conversation.getAvatarOrIdenticon();
@@ -4782,7 +4784,7 @@ class CallingClass {
       }
       case NotificationSetting.NameOnly:
       case NotificationSetting.NameAndMessage: {
-        notificationTitle = title;
+        notificationTitle = hidePhoneNumberIfEnabled(title);
 
         const iconData = await conversation.getAvatarOrIdenticon();
         url = iconData.url;

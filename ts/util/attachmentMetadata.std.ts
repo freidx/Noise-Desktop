@@ -425,6 +425,9 @@ class TiffReader {
   }
 
   numbers(entry: IfdEntry): Array<number> {
+    // Throws when the count doesn't fit in the file, so a crafted count
+    // can't make this loop billions of times
+    this.raw(entry);
     const result = new Array<number>();
     const size = TYPE_SIZES[entry.type] ?? 1;
     for (let i = 0; i < entry.count; i += 1) {

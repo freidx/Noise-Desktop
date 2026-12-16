@@ -192,11 +192,22 @@ export function stripTrackingParams<T extends object>(
     if (match.schema !== '' && !/^https?:$/i.test(match.schema)) {
       continue;
     }
-    const cleaned = stripTrackingParamsFromUrl(match.raw);
-    if (cleaned !== match.raw) {
+    // linkify counts emoji, CJK text or a mention's U+FFFC right after a
+    // link as part of it, so only the query up to the first character that
+    // isn't printable ASCII is touched. The rest stays as typed.
+    let { raw } = match;
+    const queryIndex = raw.indexOf('?');
+    if (queryIndex !== -1) {
+      const tail = raw.slice(queryIndex).search(/[^\x21-\x7e]/);
+      if (tail !== -1) {
+        raw = raw.slice(0, queryIndex + tail);
+      }
+    }
+    const cleaned = stripTrackingParamsFromUrl(raw);
+    if (cleaned !== raw) {
       replacements.push({
         start: match.index,
-        end: match.lastIndex,
+        end: match.index + raw.length,
         text: cleaned,
       });
     }

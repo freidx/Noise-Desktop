@@ -108,6 +108,20 @@ function isPluginGrant(value: string): value is PluginGrant {
 
 const ALL_GRANTS: ReadonlySet<PluginGrant> = new Set(PLUGIN_GRANTS);
 
+// First failure of each plugin this session, shown on the Plugins page so a
+// plugin that stopped working (say, one from before @grant) doesn't do so
+// silently
+const runtimeErrors = new Map<string, string>();
+
+function noteRuntimeError(id: string, error: unknown): void {
+  if (!runtimeErrors.has(id)) {
+    runtimeErrors.set(
+      id,
+      error instanceof Error ? error.message : String(error)
+    );
+  }
+}
+
 type UserPlugin = PluginInfo & { source: 'user'; path: string; code?: string };
 
 async function discoverUserPlugins(): Promise<{
@@ -164,6 +178,7 @@ export async function listPlugins(): Promise<Array<PluginInfo>> {
     const { plugins } = await discoverUserPlugins();
     user = plugins.map(({ code: _code, ...info }) => ({
       ...info,
+      runtimeError: runtimeErrors.get(info.id),
       changed:
         enabled.has(info.id) &&
         info.sha256 != null &&
@@ -194,7 +209,9 @@ function createPluginBridge(
   // Checked here, outside the plugin's reach
   const requireGrant = (grant: PluginGrant): void => {
     if (!grants.has(grant)) {
-      throw new Error(`${id} needs "// @grant ${grant}" in its header`);
+      const error = new Error(`Needs "// @grant ${grant}" in its header`);
+      noteRuntimeError(id, error);
+      throw error;
     }
   };
   // Kept in the encrypted database, not localStorage, so it's covered by
@@ -223,7 +240,12 @@ function createPluginBridge(
     },
     addCommand: command => {
       requireGrant('send');
-      return track(addCommand(id, command));
+      try {
+        return track(addCommand(id, command));
+      } catch (error) {
+        noteRuntimeError(id, error);
+        throw error;
+      }
     },
     onMessage: hook => {
       requireGrant('messages');
@@ -363,7 +385,19 @@ async function migrateMovedPlugins(): Promise<void> {
   );
 }
 
+let hasStartedUserPlugin = false;
+
+/**
+ * True once a user plugin has run this session. It shares the page, so
+ * nothing on it (link addresses, the app's own dialogs) can be trusted to be
+ * what Noise rendered.
+ */
+export function haveUserPluginsRun(): boolean {
+  return hasStartedUserPlugin;
+}
+
 function startUserPlugin(plugin: UserPlugin, code: string): void {
+  hasStartedUserPlugin = true;
   const disposers: Array<Unsubscribe> = [];
   const cleanUp = () => {
     for (const dispose of disposers) {
@@ -383,6 +417,7 @@ function startUserPlugin(plugin: UserPlugin, code: string): void {
         log.info(`Started ${plugin.id}`);
       } catch (error) {
         log.error(`Failed to start ${plugin.id}`, Errors.toLogFormat(error));
+        noteRuntimeError(plugin.id, error);
         cleanUp();
       }
     })()

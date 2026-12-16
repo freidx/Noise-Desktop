@@ -191,11 +191,20 @@ run rm -rf "$APP_DIR"
 run mv "$APP_DIR.new" "$APP_DIR"
 
 # Whether Chromium can sandbox with unprivileged user namespaces. Checked as
-# the desktop user, since sudo's root can always create them.
+# the desktop user, since root can always create them. Root without sudo
+# (su -, doas, pkexec) can't tell who that is, so it counts as "no" and keeps
+# the setuid helper, which works either way.
 userns_works() {
   local as_user=()
-  if [[ $EUID -eq 0 && -n ${SUDO_USER:-} ]]; then
-    as_user=(sudo -u "$SUDO_USER")
+  if [[ $EUID -eq 0 ]]; then
+    local user=${SUDO_USER:-${DOAS_USER:-}}
+    if [[ -z $user && -n ${PKEXEC_UID:-} ]]; then
+      user=$(id -nu "$PKEXEC_UID" 2>/dev/null) || user=
+    fi
+    if [[ -z $user || $user == root ]]; then
+      return 1
+    fi
+    as_user=(setpriv --reuid="$user" --regid="$(id -g "$user")" --init-groups)
   fi
   "${as_user[@]}" unshare --user --map-root-user true 2>/dev/null
 }

@@ -92,6 +92,7 @@ import type { Emoji } from '../axo/emoji.std.ts';
 import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
 import { isPhoneNumberLike } from '../util/isPhoneNumberLike.std.ts';
 import type { StickerReferenceType } from '../types/Stickers.preload.ts';
+import { ToastType } from '../types/Toast.std.ts';
 
 export type OwnProps = Readonly<{
   acceptedMessageRequest: boolean | null;
@@ -1451,6 +1452,14 @@ export const CompositionArea = memo(function CompositionArea({
             onSelectEmoji={onSelectEmoji}
             onSubmit={handleSubmit}
             onTextTooLong={onTextTooLong}
+            onInputCommandFailed={reason =>
+              showToast({
+                toastType:
+                  reason === 'formatting'
+                    ? ToastType.InputCommandFormatting
+                    : ToastType.InputCommandFailed,
+              })
+            }
             ourConversationId={ourConversationId}
             platform={platform}
             sendCounter={sendCounter}

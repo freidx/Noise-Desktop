@@ -206,6 +206,15 @@ export function recoverEncryptedSettings(sqlKey: string): void {
   decryptSettings();
 }
 
+/**
+ * Drops settings encrypted under a key that no longer exists, such as after
+ * deleting all data from the database error dialog.
+ */
+export function removeEncryptedSettings(): void {
+  removeFile(encryptedPath);
+  encrypted = undefined;
+}
+
 /** Moves the encrypted settings back into ephemeral.json. */
 export function decryptSettings(): void {
   if (!encrypted) {

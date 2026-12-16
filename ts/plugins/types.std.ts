@@ -28,6 +28,8 @@ export type PluginInfo = PluginManifest &
     path?: string;
     /** Set when the plugin file couldn't be parsed */
     error?: string;
+    /** Why a turned-on plugin failed this session, e.g. a missing @grant */
+    runtimeError?: string;
     /** SHA-256 of a user plugin's code */
     sha256?: string;
     /** The user plugin's code differs from what the user enabled */

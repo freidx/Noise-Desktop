@@ -175,6 +175,10 @@ function getToast(toastType: ToastType): AnyToast {
       };
     case ToastType.GroupLinkCopied:
       return { toastType: ToastType.GroupLinkCopied };
+    case ToastType.InputCommandFailed:
+      return { toastType: ToastType.InputCommandFailed };
+    case ToastType.InputCommandFormatting:
+      return { toastType: ToastType.InputCommandFormatting };
     case ToastType.InvalidConversation:
       return { toastType: ToastType.InvalidConversation };
     case ToastType.InvalidStorageServiceHeaders:

@@ -28,6 +28,11 @@ import { toNumber } from './toNumber.std.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
 import { strictAssert } from './assert.std.ts';
 import { getSuggestedFilename } from './Attachment.std.ts';
+import {
+  isContentRunnable,
+  isFileRunnable,
+  RUNNABLE_SNIFF_LENGTH,
+} from './isFileRunnable.std.ts';
 
 const log = createLogger('attachments');
 
@@ -127,6 +132,31 @@ export function copyCdnFields(
     plaintextHash: uploaded.plaintextHash,
     uploadTimestamp: toNumber(uploaded.uploadTimestamp) ?? undefined,
   };
+}
+
+/**
+ * Noise: whether a local attachment is a launcher, script or package, by its
+ * name or its first bytes.
+ */
+export async function isAttachmentRunnable(
+  attachment: AttachmentType,
+  fileName: string
+): Promise<boolean> {
+  if (isFileRunnable(fileName)) {
+    return true;
+  }
+  if (attachment.path == null || attachment.localKey == null) {
+    return false;
+  }
+  try {
+    return isContentRunnable(
+      await readAttachmentStart(attachment, RUNNABLE_SNIFF_LENGTH)
+    );
+  } catch (error) {
+    // Saving decrypts it again and reports the problem
+    log.warn('Could not check attachment contents', Errors.toLogFormat(error));
+    return false;
+  }
 }
 
 /**

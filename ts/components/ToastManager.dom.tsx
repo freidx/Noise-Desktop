@@ -673,6 +673,20 @@ function renderToast({
     );
   }
 
+  if (toastType === ToastType.InputCommandFailed) {
+    return (
+      <Toast onClose={hideToast}>{i18n('icu:Toast--InputCommandFailed')}</Toast>
+    );
+  }
+
+  if (toastType === ToastType.InputCommandFormatting) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:Toast--InputCommandFormatting')}
+      </Toast>
+    );
+  }
+
   if (toastType === ToastType.InvalidConversation) {
     return <Toast onClose={hideToast}>{i18n('icu:invalidConversation')}</Toast>;
   }

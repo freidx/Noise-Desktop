@@ -177,6 +177,8 @@ export type Props = Readonly<{
     sendCounter: number;
   }) => unknown;
   onTextTooLong: () => unknown;
+  // A command failed or can't run on this text, so nothing was sent
+  onInputCommandFailed?: (reason: 'failed' | 'formatting') => unknown;
   onSelectEmoji: (emojiSelection: FunEmojiSelection) => void;
   onBlur?: () => unknown;
   onFocus?: () => unknown;
@@ -435,6 +437,7 @@ export function CompositionInput(props: Props): ReactElement {
         // A command that threw leaves the message box as it is
         const run = await runCommand(id, match);
         if (!run.ok) {
+          propsRef.current.onInputCommandFailed?.('failed');
           return;
         }
         const { output } = run;
@@ -481,11 +484,28 @@ export function CompositionInput(props: Props): ReactElement {
     // which keeps emoji the raw text leaves out.
     const currentConversationId = propsRef.current.conversationId;
     const match =
-      currentConversationId &&
-      !bodyRanges.length &&
-      quill.getText().startsWith('/')
+      currentConversationId && quill.getText().startsWith('/')
         ? matchCommand(text)
         : undefined;
+    // Commands work on plain text only. With formatting or a mention, don't
+    // send `/b64 secret` as typed, and still ask about unknown commands.
+    if (currentConversationId && match && bodyRanges.length) {
+      if (match.command) {
+        propsRef.current.onInputCommandFailed?.('formatting');
+        return;
+      }
+      canSendRef.current = false;
+      drop(
+        (async () => {
+          if (await confirmUnknownCommand(match.name)) {
+            submitText(text, bodyRanges, Date.now());
+          } else {
+            canSendRef.current = true;
+          }
+        })()
+      );
+      return;
+    }
     if (currentConversationId && match) {
       canSendRef.current = false;
       drop(submitCommand(currentConversationId, match, text));
@@ -493,7 +513,7 @@ export function CompositionInput(props: Props): ReactElement {
     }
 
     submitText(text, bodyRanges, timestamp);
-  }, [submitCommand, submitText]);
+  }, [confirmUnknownCommand, submitCommand, submitText]);
 
   const hasFocus = useCallback(() => {
     return quillRef.current?.hasFocus() ?? false;

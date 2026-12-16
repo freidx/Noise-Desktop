@@ -120,6 +120,10 @@ function PluginItem({
     ({ error: description } = plugin);
   } else if (plugin.changed) {
     description = i18n('icu:PluginsPage__changed');
+  } else if (plugin.runtimeError != null && checked) {
+    description = i18n('icu:PluginsPage__runtime-error', {
+      error: plugin.runtimeError,
+    });
   } else {
     description = [plugin.description, meta, getGrantsText(i18n, plugin.grants)]
       .filter(Boolean)

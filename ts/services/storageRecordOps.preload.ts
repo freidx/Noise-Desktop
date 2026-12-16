@@ -144,6 +144,7 @@ import {
   installFavoriteSticker,
   uninstallFavoriteSticker,
 } from '../util/stickers.preload.ts';
+import { isDuressDeletedChat } from './duressCleanup.preload.ts';
 
 const { isEqual } = lodash;
 
@@ -2114,6 +2115,11 @@ export async function mergeAccountRecord(
     });
 
     remotelyPinnedConversations.forEach(convo => {
+      // Noise: chats a selective duress unlock deleted stay unpinned here,
+      // while the synced list keeps the phone's pins
+      if (isDuressDeletedChat(convo.id)) {
+        return;
+      }
       convo.set({ isPinned: true, isArchived: false });
       updatedConversations.push(convo);
     });
