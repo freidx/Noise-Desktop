@@ -85,6 +85,11 @@ class GlobalMessageAudio {
     this.#playing = false;
   }
 
+  // Noise: voice note enhancement routes it through Web Audio
+  get element(): HTMLAudioElement {
+    return this.#audio;
+  }
+
   get playbackRate() {
     return this.#audio.playbackRate;
   }

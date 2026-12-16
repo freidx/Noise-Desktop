@@ -202,6 +202,8 @@ export type PropsDataType = {
   hasSlashCommands: boolean;
   hasChatBackground: boolean;
   hasAutoplayVoiceNotes: boolean;
+  hasVoiceSkipSilence: boolean;
+  hasVoiceEvenLoudness: boolean;
   hasTextFormatting: boolean;
   hasTypingIndicators: boolean;
   hasUnreadReminders: boolean;
@@ -428,6 +430,8 @@ type PropsFunctionType = {
   onSlashCommandsChange: CheckboxChangeHandlerType;
   onChatBackgroundChange: CheckboxChangeHandlerType;
   onAutoplayVoiceNotesChange: CheckboxChangeHandlerType;
+  onVoiceSkipSilenceChange: CheckboxChangeHandlerType;
+  onVoiceEvenLoudnessChange: CheckboxChangeHandlerType;
   onTextFormattingChange: CheckboxChangeHandlerType;
   onThemeChange: SelectChangeHandlerType<ThemeType>;
   onCustomCssChange: (value: string) => void;
@@ -584,6 +588,8 @@ export function Preferences({
   hasSlashCommands,
   hasChatBackground,
   hasAutoplayVoiceNotes,
+  hasVoiceSkipSilence,
+  hasVoiceEvenLoudness,
   hasTextFormatting,
   hasTypingIndicators,
   hasUnreadReminders,
@@ -673,6 +679,8 @@ export function Preferences({
   onSlashCommandsChange,
   onChatBackgroundChange,
   onAutoplayVoiceNotesChange,
+  onVoiceSkipSilenceChange,
+  onVoiceEvenLoudnessChange,
   onTextFormattingChange,
   onThemeChange,
   onCustomCssChange,
@@ -1406,6 +1414,22 @@ export function Preferences({
             )}
             checked={hasAutoplayVoiceNotes}
             onCheckedChange={onAutoplayVoiceNotesChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__voice-skip-silence--title')}
+            description={i18n(
+              'icu:Preferences__voice-skip-silence--description'
+            )}
+            checked={hasVoiceSkipSilence}
+            onCheckedChange={onVoiceSkipSilenceChange}
+          />
+          <AxoSwitchItem.Root
+            label={i18n('icu:Preferences__voice-even-loudness--title')}
+            description={i18n(
+              'icu:Preferences__voice-even-loudness--description'
+            )}
+            checked={hasVoiceEvenLoudness}
+            onCheckedChange={onVoiceEvenLoudnessChange}
           />
         </PreferencesList>
         <PreferencesList

@@ -1042,6 +1042,14 @@ export function SmartPreferences(): JSX.Element | null {
     'noise-autoplay-voice-notes',
     STORAGE_KEY_DEFAULTS['noise-autoplay-voice-notes']
   );
+  const [hasVoiceSkipSilence, onVoiceSkipSilenceChange] = createItemsAccess(
+    'noise-voice-skip-silence',
+    STORAGE_KEY_DEFAULTS['noise-voice-skip-silence']
+  );
+  const [hasVoiceEvenLoudness, onVoiceEvenLoudnessChange] = createItemsAccess(
+    'noise-voice-even-loudness',
+    STORAGE_KEY_DEFAULTS['noise-voice-even-loudness']
+  );
   const [localBackupIntervalDays, onLocalBackupIntervalDaysChange] =
     createItemsAccess(
       'noise-local-backup-interval-days',
@@ -1271,6 +1279,8 @@ export function SmartPreferences(): JSX.Element | null {
         hasSlashCommands={hasSlashCommands}
         hasChatBackground={hasChatBackground}
         hasAutoplayVoiceNotes={hasAutoplayVoiceNotes}
+        hasVoiceSkipSilence={hasVoiceSkipSilence}
+        hasVoiceEvenLoudness={hasVoiceEvenLoudness}
         hasTextFormatting={hasTextFormatting}
         hasTypingIndicators={hasTypingIndicators}
         hasUnreadReminders={hasUnreadReminders}
@@ -1360,6 +1370,8 @@ export function SmartPreferences(): JSX.Element | null {
         onSlashCommandsChange={onSlashCommandsChange}
         onChatBackgroundChange={onChatBackgroundChange}
         onAutoplayVoiceNotesChange={onAutoplayVoiceNotesChange}
+        onVoiceSkipSilenceChange={onVoiceSkipSilenceChange}
+        onVoiceEvenLoudnessChange={onVoiceEvenLoudnessChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
         onCustomCssChange={onCustomCssChange}

@@ -106,6 +106,8 @@ export type StorageAccessType = {
   'noise-slash-commands': boolean;
   'noise-chat-background': boolean;
   'noise-autoplay-voice-notes': boolean;
+  'noise-voice-skip-silence': boolean;
+  'noise-voice-even-loudness': boolean;
   'noise-linked-device-alerts': boolean;
   /** Linked devices the user confirmed, as `${id}.${registrationId}` */
   'noise-known-devices': ReadonlyArray<string>;
@@ -416,6 +418,8 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'noise-chat-background',
   'noise-hide-phone-numbers',
   'noise-autoplay-voice-notes',
+  'noise-voice-skip-silence',
+  'noise-voice-even-loudness',
   'noise-linked-device-alerts',
   'noise-enabled-plugins',
   'noise-local-backup-interval-days',
@@ -722,6 +726,8 @@ export const STORAGE_KEY_DEFAULTS = {
   'noise-slash-commands': true,
   'noise-chat-background': true,
   'noise-autoplay-voice-notes': false,
+  'noise-voice-skip-silence': false,
+  'noise-voice-even-loudness': false,
   'noise-linked-device-alerts': true,
   'noise-local-backup-interval-days': 0,
   'noise-local-backups-to-keep': 2,
