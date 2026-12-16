@@ -662,8 +662,8 @@ export function AppLockPage({
           </PreferencesList>
           <PreferencesList
             footerDescription={[
-              status.rekeyPending
-                ? i18n('icu:AppLockPage__rekey-pending')
+              status.rekeyFailed
+                ? i18n('icu:AppLockPage__rekey-failed')
                 : undefined,
               status.isKeyringSealed
                 ? i18n('icu:AppLockPage__keyring--sealed')

@@ -217,7 +217,7 @@
   },
   "icu:Preferences__strip-tracking-params": {
     "messageformat": "Remove tracking from links",
-    "description": "Label of the setting that strips tracking parameters from links in sent messages"
+    "description": "Label of the setting that strips tracking parameters from links you send or open"
   },
   "icu:Preferences__strip-tracking-params--description": {
     "messageformat": "Strip parameters like utm_source and fbclid from links you send or open, and open redirect links (Google, Facebook, Outlook) at their real address.",
@@ -588,8 +588,8 @@
     "description": "Device check result: the desktop keeps a recent file history"
   },
   "icu:Toast--InputCommandFailed": {
-    "messageformat": "That command couldn't run on this text. Nothing was sent.",
-    "description": "Toast shown when a slash command fails, for example /unb64 on text that isn't Base64"
+    "messageformat": "That command didn't work. Nothing was sent.",
+    "description": "Toast shown when a slash command fails, for example /unb64 on text that isn't Base64 or /lock with the app lock off"
   },
   "icu:Toast--InputCommandFormatting": {
     "messageformat": "Remove formatting and mentions to use this command. Nothing was sent.",
@@ -688,7 +688,7 @@
     "description": "Label of the setting that jumps over long pauses while playing voice messages"
   },
   "icu:Preferences__voice-skip-silence--description": {
-    "messageformat": "Jump over long pauses while a voice message plays. The audio is analyzed on this device.",
+    "messageformat": "Jump over long pauses while a voice message plays. The audio is processed on this device.",
     "description": "Description of the setting that jumps over long pauses while playing voice messages"
   },
   "icu:Preferences__voice-even-loudness--title": {
@@ -696,7 +696,7 @@
     "description": "Label of the setting that normalizes and compresses voice message audio during playback"
   },
   "icu:Preferences__voice-even-loudness--description": {
-    "messageformat": "Make quiet voice messages louder and loud ones softer, and smooth out volume changes within a message. Done on this device.",
+    "messageformat": "Make quiet voice messages louder and loud ones softer, and smooth out volume changes within a message. The audio is processed on this device.",
     "description": "Description of the setting that normalizes and compresses voice message audio during playback"
   },
   "icu:Preferences__hide-phone-numbers--title": {
@@ -1055,7 +1055,7 @@
     "messageformat": "Lock now",
     "description": "Button in app lock settings"
   },
-  "icu:AppLockPage__rekey-pending": {
+  "icu:AppLockPage__rekey-failed": {
     "messageformat": "Re-encrypting the database with the new key didn't work, so the previous key still opens it. Noise will try again the next time you unlock. Check the debug log for details.",
     "description": "Footer in app lock settings when re-encrypting the database after enabling the lock or changing the password failed"
   },
