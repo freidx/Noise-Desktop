@@ -31,7 +31,7 @@ import { AttachmentSection } from './AttachmentSection.dom.tsx';
 import { EmptyState } from './EmptyState.dom.tsx';
 import { groupMediaItemsByDate } from './groupMediaItemsByDate.std.ts';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
-import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
+import { openMessageLink } from '../../../util/cleanOpenedLink.dom.ts';
 import { useIntersectionObserver } from '../../../hooks/useIntersectionObserver.std.ts';
 import type { AttachmentForUIType } from '../../../types/Attachment.std.ts';
 import { PanelType } from '../../../types/Panels.std.ts';
@@ -124,7 +124,7 @@ function MediaSection({
       } else if (mediaItem.type === 'document') {
         saveAttachment(mediaItem.attachment, message.sentAt);
       } else if (mediaItem.type === 'link') {
-        openLinkInWebBrowser(mediaItem.preview.url);
+        openMessageLink(mediaItem.preview.url);
       } else if (mediaItem.type === 'audio') {
         playAudio(mediaItem);
       } else if (mediaItem.type === 'contact') {

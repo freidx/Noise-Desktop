@@ -5,8 +5,10 @@
 import { assert } from 'chai';
 
 import {
+  cleanLinkUrl,
   stripTrackingParams,
   stripTrackingParamsFromUrl,
+  unwrapRedirectUrl,
 } from '../../util/stripTrackingParams.std.ts';
 
 describe('stripTrackingParams', () => {
@@ -83,6 +85,75 @@ describe('stripTrackingParams', () => {
         { start: text.indexOf('@'), length: 4, mentionAci: 'bob' },
         { start: 0, length: text.length, style: 1 },
       ]);
+    });
+  });
+
+  describe('unwrapRedirectUrl', () => {
+    it('unwraps Google, Facebook and Outlook redirects', () => {
+      assert.strictEqual(
+        unwrapRedirectUrl(
+          'https://www.google.com/url?sa=t&q=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1&ved=x'
+        ),
+        'https://example.com/a?b=1'
+      );
+      assert.strictEqual(
+        unwrapRedirectUrl(
+          'https://www.google.co.uk/url?url=https://example.com/&usg=x'
+        ),
+        'https://example.com/'
+      );
+      assert.strictEqual(
+        unwrapRedirectUrl(
+          'https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.com%2F&h=AT0'
+        ),
+        'https://example.com/'
+      );
+      assert.strictEqual(
+        unwrapRedirectUrl(
+          'https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2F&data=05'
+        ),
+        'https://example.com/'
+      );
+    });
+
+    it('unwraps nested redirects', () => {
+      const google = `https://www.google.com/url?q=${encodeURIComponent(
+        'https://example.com/'
+      )}`;
+      assert.strictEqual(
+        unwrapRedirectUrl(
+          `https://nam02.safelinks.protection.outlook.com/?url=${encodeURIComponent(google)}`
+        ),
+        'https://example.com/'
+      );
+    });
+
+    it('ignores non-http targets and other paths or hosts', () => {
+      assert.strictEqual(
+        unwrapRedirectUrl('https://www.google.com/url?q=javascript:alert(1)'),
+        'https://www.google.com/url?q=javascript:alert(1)'
+      );
+      assert.strictEqual(
+        unwrapRedirectUrl('https://www.google.com/search?q=https://e.com/'),
+        'https://www.google.com/search?q=https://e.com/'
+      );
+      assert.strictEqual(
+        unwrapRedirectUrl('https://example.com/url?q=https://e.com/'),
+        'https://example.com/url?q=https://e.com/'
+      );
+    });
+  });
+
+  describe('cleanLinkUrl', () => {
+    it('unwraps and then strips tracking params', () => {
+      assert.strictEqual(
+        cleanLinkUrl(
+          `https://l.facebook.com/l.php?u=${encodeURIComponent(
+            'https://example.com/?id=2&utm_source=fb&fbclid=x'
+          )}`
+        ),
+        'https://example.com/?id=2'
+      );
     });
   });
 });

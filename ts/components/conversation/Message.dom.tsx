@@ -102,6 +102,7 @@ import { PanelType } from '../../types/Panels.std.ts';
 import type { PollWithResolvedVotersType } from '../../state/selectors/message.preload.ts';
 import { PollMessageContents } from './poll-message/PollMessageContents.dom.tsx';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
+import { openMessageLink } from '../../util/cleanOpenedLink.dom.ts';
 import { RenderLocation } from './MessageTextRenderer.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
 import { getColorForCallLink } from '../../util/getColorForCallLink.std.ts';
@@ -1626,7 +1627,7 @@ export class Message extends PureComponent<Props, State> {
             i18n={i18n}
             theme={theme}
             showVisualAttachment={() => {
-              openLinkInWebBrowser(first.url);
+              openMessageLink(first.url);
             }}
             startDownload={() => {
               kickOffAttachmentDownload({ messageId: id });
@@ -1670,7 +1671,7 @@ export class Message extends PureComponent<Props, State> {
                   showMediaNoLongerAvailableToast
                 }
                 showVisualAttachment={() => {
-                  openLinkInWebBrowser(first.url);
+                  openMessageLink(first.url);
                 }}
                 startDownload={() => {
                   kickOffAttachmentDownload({ messageId: id });
@@ -1748,14 +1749,14 @@ export class Message extends PureComponent<Props, State> {
             event.stopPropagation();
             event.preventDefault();
 
-            openLinkInWebBrowser(first.url);
+            openMessageLink(first.url);
           }
         }}
         onClick={(event: MouseEvent) => {
           event.stopPropagation();
           event.preventDefault();
 
-          openLinkInWebBrowser(first.url);
+          openMessageLink(first.url);
         }}
       >
         {contents}

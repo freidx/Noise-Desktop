@@ -219,3 +219,90 @@ export function stripTrackingParams<T extends object>(
     bodyRanges: bodyRanges ? shiftRanges(bodyRanges, replacements) : undefined,
   };
 }
+
+// Redirect links that carry the real address in a query parameter.
+const REDIRECTS: ReadonlyArray<{
+  host: (host: string) => boolean;
+  path: (path: string) => boolean;
+  params: ReadonlyArray<string>;
+}> = [
+  {
+    host: host => /^(www\.)?google(\.[a-z]{2,3}){1,2}$/.test(host),
+    path: path => path === '/url',
+    params: ['q', 'url'],
+  },
+  {
+    host: host => host === 'l.facebook.com' || host === 'lm.facebook.com',
+    path: path => path === '/l.php',
+    params: ['u'],
+  },
+  {
+    host: host => host === 'l.instagram.com',
+    path: path => path === '/',
+    params: ['u'],
+  },
+  {
+    host: host => hostMatches(host, ['youtube.com']),
+    path: path => path === '/redirect',
+    params: ['q'],
+  },
+  {
+    host: host => host.endsWith('.safelinks.protection.outlook.com'),
+    path: () => true,
+    params: ['url'],
+  },
+];
+
+function unwrapOnce(url: string): string | undefined {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return undefined;
+  }
+  const host = parsed.hostname.toLowerCase();
+  const redirect = REDIRECTS.find(
+    candidate => candidate.host(host) && candidate.path(parsed.pathname)
+  );
+  if (!redirect) {
+    return undefined;
+  }
+  for (const param of redirect.params) {
+    const target = parsed.searchParams.get(param);
+    if (!target) {
+      continue;
+    }
+    try {
+      const { protocol } = new URL(target);
+      if (protocol === 'http:' || protocol === 'https:') {
+        return target;
+      }
+    } catch {
+      // Not an absolute URL, keep looking
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Follows known redirect wrappers (Google, Facebook, Instagram, YouTube,
+ * Outlook SafeLinks) to the http(s) address they carry. Anything else is
+ * returned unchanged.
+ */
+export function unwrapRedirectUrl(url: string): string {
+  let current = url;
+  // Wrappers can be nested (a SafeLink around a Google link)
+  for (let i = 0; i < 5; i += 1) {
+    const next = unwrapOnce(current);
+    if (next === undefined) {
+      break;
+    }
+    current = next;
+  }
+  return current;
+}
+
+/** Unwraps redirect links and strips tracking parameters from the result. */
+export function cleanLinkUrl(url: string): string {
+  return stripTrackingParamsFromUrl(unwrapRedirectUrl(url));
+}

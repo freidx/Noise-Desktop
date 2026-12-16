@@ -8,7 +8,7 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { usePageVisibility } from '../hooks/usePageVisibility.dom.ts';
 import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
-import { installLinkConfirmation } from '../util/linkConfirmation.dom.tsx';
+import { installLinkHandler } from '../util/linkConfirmation.dom.tsx';
 import { MINUTE } from '../util/durations/index.std.ts';
 
 import type { ViewStoryActionCreatorType } from '../state/ducks/stories.preload.ts';
@@ -196,7 +196,7 @@ export function App({
   }, [privacyScreen, privacyScreenIdleMinutes, isInCall]);
 
   useEffect(
-    () => (confirmLinks ? installLinkConfirmation() : undefined),
+    () => installLinkHandler({ confirm: confirmLinks }),
     [confirmLinks]
   );
 
