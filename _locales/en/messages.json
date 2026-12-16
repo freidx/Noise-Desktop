@@ -216,7 +216,7 @@
     "description": "Label of the setting that strips tracking parameters from links in sent messages"
   },
   "icu:Preferences__strip-tracking-params--description": {
-    "messageformat": "Strip parameters like utm_source and fbclid from links before sending them.",
+    "messageformat": "Strip parameters like utm_source and fbclid from links you send or open, and open redirect links (Google, Facebook, Outlook) at their real address.",
     "description": "Description of the setting that strips tracking parameters from links"
   },
   "icu:Preferences__random-file-names--title": {
