@@ -479,6 +479,110 @@
     "messageformat": "Chromium's sandbox can't isolate processes because user namespaces are blocked and the setuid helper isn't set up. Use a system install, which sets up the helper when needed.",
     "description": "Device check result: the sandbox has no namespace isolation"
   },
+  "icu:DeviceCheck__ptrace": {
+    "messageformat": "Memory access",
+    "description": "Name of the device check for whether other programs can read Noise's memory (kernel.yama.ptrace_scope)"
+  },
+  "icu:DeviceCheck__ptrace--restricted": {
+    "messageformat": "Other programs running as you can't read Noise's memory unless they started it.",
+    "description": "Device check result: ptrace_scope is 1"
+  },
+  "icu:DeviceCheck__ptrace--admin-only": {
+    "messageformat": "Only administrators can read the memory of other programs, Noise's included.",
+    "description": "Device check result: ptrace_scope is 2 or 3"
+  },
+  "icu:DeviceCheck__ptrace--classic": {
+    "messageformat": "kernel.yama.ptrace_scope is 0, so any program running as you can read Noise's memory, including the database key while it's unlocked. Set it to 1 or higher.",
+    "description": "Device check result: ptrace_scope is 0"
+  },
+  "icu:DeviceCheck__ptrace--no-yama": {
+    "messageformat": "The kernel doesn't use Yama, so any program running as you can read Noise's memory, including the database key while it's unlocked.",
+    "description": "Device check result: the Yama security module isn't loaded"
+  },
+  "icu:DeviceCheck__autoLogin": {
+    "messageformat": "Automatic login",
+    "description": "Name of the device check for whether the computer logs you in without a password"
+  },
+  "icu:DeviceCheck__autoLogin--off": {
+    "messageformat": "You need your password to log in.",
+    "description": "Device check result: automatic login is off"
+  },
+  "icu:DeviceCheck__autoLogin--on": {
+    "messageformat": "This computer logs you in without a password, so whoever turns it on gets your session and usually an open keyring. Turn off automatic login in your system settings.",
+    "description": "Device check result: automatic login is on for the current user"
+  },
+  "icu:DeviceCheck__screenLock": {
+    "messageformat": "Screen lock",
+    "description": "Name of the device check for whether the desktop locks the screen on its own"
+  },
+  "icu:DeviceCheck__screenLock--on": {
+    "messageformat": "Your screen locks on its own after a while and after waking from sleep.",
+    "description": "Device check result: automatic screen lock is on"
+  },
+  "icu:DeviceCheck__screenLock--off": {
+    "messageformat": "Your screen never locks on its own, so an unlocked Noise stays open on an unattended computer. Turn on automatic locking in System Settings > Screen Locking.",
+    "description": "Device check result: automatic screen lock is off (KDE)"
+  },
+  "icu:DeviceCheck__screenLock--not-on-resume": {
+    "messageformat": "Your screen doesn't lock after waking from sleep. Turn on locking after waking in System Settings > Screen Locking.",
+    "description": "Device check result: the screen doesn't lock when waking from sleep (KDE)"
+  },
+  "icu:DeviceCheck__clipboardHistory": {
+    "messageformat": "Clipboard history",
+    "description": "Name of the device check for whether the clipboard history is saved to disk"
+  },
+  "icu:DeviceCheck__clipboardHistory--not-saved": {
+    "messageformat": "Klipper doesn't save your clipboard history to disk.",
+    "description": "Device check result: Klipper keeps its history in memory only"
+  },
+  "icu:DeviceCheck__clipboardHistory--klipper": {
+    "messageformat": "Klipper saves your clipboard history to disk, so messages you copy from Noise stay there after you log out. Turn off saving the history across sessions in the clipboard settings.",
+    "description": "Device check result: Klipper saves its history to disk"
+  },
+  "icu:DeviceCheck__fileIndexing": {
+    "messageformat": "File search index",
+    "description": "Name of the device check for whether desktop search indexes the contents of files"
+  },
+  "icu:DeviceCheck__fileIndexing--off": {
+    "messageformat": "File search doesn't index the contents of your files.",
+    "description": "Device check result: content indexing is off"
+  },
+  "icu:DeviceCheck__fileIndexing--names-only": {
+    "messageformat": "File search only indexes file names, not what's in them.",
+    "description": "Device check result: Baloo indexes file names only"
+  },
+  "icu:DeviceCheck__fileIndexing--baloo": {
+    "messageformat": "File search (Baloo) indexes the contents of your files, so attachments you save from Noise end up in its index, which outlives the files. Choose to index file names only in System Settings > File Search.",
+    "description": "Device check result: Baloo indexes file contents"
+  },
+  "icu:DeviceCheck__fileIndexing--tracker": {
+    "messageformat": "Tracker has an index of your files, which can hold the contents of attachments you save from Noise even after they're deleted. Turn off file search in your system settings, or exclude the folders you save to.",
+    "description": "Device check result: a Tracker (LocalSearch) index exists"
+  },
+  "icu:DeviceCheck__thumbnails": {
+    "messageformat": "Thumbnails",
+    "description": "Name of the device check for whether the file manager keeps thumbnails of images"
+  },
+  "icu:DeviceCheck__thumbnails--none": {
+    "messageformat": "There are no saved thumbnails.",
+    "description": "Device check result: the thumbnail cache is empty"
+  },
+  "icu:DeviceCheck__thumbnails--cached": {
+    "messageformat": "Your file manager keeps small copies of images it has shown, even after you delete them, so saved Noise images can live on there. Clear ~/.cache/thumbnails after deleting sensitive images, or turn off previews.",
+    "description": "Device check result: the thumbnail cache has thumbnails"
+  },
+  "icu:DeviceCheck__recentFiles": {
+    "messageformat": "Recent files",
+    "description": "Name of the device check for whether the desktop keeps a list of recently used files"
+  },
+  "icu:DeviceCheck__recentFiles--empty": {
+    "messageformat": "Your desktop doesn't keep a list of recently used files.",
+    "description": "Device check result: no recent file history was found"
+  },
+  "icu:DeviceCheck__recentFiles--saved": {
+    "messageformat": "Your desktop keeps a list of recently opened and saved files, so the names of attachments you save from Noise stay there after you delete them. Clear it, or turn it off in your system settings.",
+    "description": "Device check result: the desktop keeps a recent file history"
+  },
   "icu:UnknownCommand__title": {
     "messageformat": "{command} isn't a command",
     "description": "Title of the prompt shown when a message starts with a slash command that doesn't exist or that's turned off. {command} is what was typed, such as '/serch'"
