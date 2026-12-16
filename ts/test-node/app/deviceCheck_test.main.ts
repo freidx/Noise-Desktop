@@ -33,8 +33,17 @@ const ENCRYPTED: Record<string, string> = {
     'Max core file size        0                    unlimited            bytes\n',
   '/proc/self/status': 'Name:\tnoise\nNSpid:\t100\nSeccomp:\t0\n',
   // The unsandboxed zygote and the sandboxed one in its own PID namespace
+  '/proc/101/stat': '101 (noise-desktop) S 100 1',
+  '/proc/101/cmdline':
+    '/opt/Noise/noise-desktop\0--type=zygote\0--no-zygote-sandbox\0',
   '/proc/101/status': 'NSpid:\t101\n',
+  '/proc/102/stat': '102 (noise (desktop)) S 100 1',
+  '/proc/102/cmdline': '/opt/Noise/noise-desktop --type=zygote\0',
   '/proc/102/status': 'NSpid:\t102\t1\n',
+  // Another process's zygote isn't ours
+  '/proc/103/stat': '103 (electron) S 1 1',
+  '/proc/103/cmdline': '/usr/lib/electron\0--type=zygote\0',
+  '/proc/103/status': 'NSpid:\t103\t1\n',
 };
 
 const WAYLAND = {
@@ -43,7 +52,9 @@ const WAYLAND = {
   ozonePlatform: undefined,
 };
 
-const SANDBOX = { disabled: false, zygotePids: [101, 102] };
+const SANDBOX = { disabled: false, pid: 100 };
+
+const PROC = { '/proc': ['self', '1', '100', '101', '102', '103'] };
 
 const LINKS: Record<string, string> = {
   '/dev/mapper/root': '/dev/dm-0',
@@ -59,7 +70,7 @@ const LINKS: Record<string, string> = {
 
 function makeFs(
   files: Record<string, string>,
-  dirs: Record<string, ReadonlyArray<string>> = {}
+  dirs: Record<string, ReadonlyArray<string>> = PROC
 ): DeviceCheckFs {
   return {
     readFile: path => files[path],
@@ -231,11 +242,14 @@ describe('deviceCheck', () => {
       'off'
     );
     assert.strictEqual(
-      checkSandbox(fs, { disabled: false, zygotePids: [101] }).reason,
+      checkSandbox(
+        makeFs({ ...ENCRYPTED, '/proc/102/status': 'NSpid:\t102\n' }),
+        SANDBOX
+      ).reason,
       'no-namespaces'
     );
     assert.strictEqual(
-      checkSandbox(fs, { disabled: false, zygotePids: [] }).reason,
+      checkSandbox(fs, { disabled: false, pid: 999 }).reason,
       'unknown'
     );
   });
