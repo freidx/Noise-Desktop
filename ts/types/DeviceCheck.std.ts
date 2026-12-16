@@ -10,7 +10,14 @@ export type DeviceCheckId =
   | 'hibernation'
   | 'coreDumps'
   | 'displayServer'
-  | 'sandbox';
+  | 'sandbox'
+  | 'ptrace'
+  | 'autoLogin'
+  | 'screenLock'
+  | 'clipboardHistory'
+  | 'fileIndexing'
+  | 'thumbnails'
+  | 'recentFiles';
 
 export type DeviceCheckStatus = 'ok' | 'warning' | 'unknown';
 

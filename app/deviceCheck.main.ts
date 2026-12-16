@@ -5,7 +5,8 @@
 import { app, ipcMain as ipc } from 'electron';
 import type { BrowserWindow } from 'electron';
 import { readFileSync, readdirSync, realpathSync } from 'node:fs';
-import { basename } from 'node:path';
+import { userInfo } from 'node:os';
+import { basename, join } from 'node:path';
 
 import { createLogger } from '../ts/logging/log.std.ts';
 import type {
@@ -345,6 +346,399 @@ export function checkSandbox(
     : { id, status: 'warning', reason: 'no-namespaces' };
 }
 
+// With Yama's scope 0, or without Yama, any program running as you can
+// attach to Noise and read its memory, including the database key.
+export function checkPtrace(fs: DeviceCheckFs): DeviceCheckResult {
+  const id = 'ptrace';
+  const scope = fs.readFile('/proc/sys/kernel/yama/ptrace_scope')?.trim();
+  if (scope == null) {
+    const lsms = fs
+      .readFile('/sys/kernel/security/lsm')
+      ?.split(',')
+      .map(lsm => lsm.trim());
+    return lsms != null && !lsms.includes('yama')
+      ? { id, status: 'warning', reason: 'no-yama' }
+      : { id, status: 'unknown', reason: 'unknown' };
+  }
+  switch (scope) {
+    case '0':
+      return { id, status: 'warning', reason: 'classic' };
+    case '1':
+      return { id, status: 'ok', reason: 'restricted' };
+    case '2':
+    case '3':
+      return { id, status: 'ok', reason: 'admin-only' };
+    default:
+      return { id, status: 'unknown', reason: 'unknown' };
+  }
+}
+
+export type UserSession = Readonly<{
+  username: string;
+  // XDG_CURRENT_DESKTOP
+  desktop: string | undefined;
+  configHome: string;
+  dataHome: string;
+  cacheHome: string;
+}>;
+
+type Ini = ReadonlyMap<string, ReadonlyMap<string, string>>;
+
+// Good enough for KConfig, systemd-style and display manager files. KConfig
+// flags like "[$e]" are dropped from keys, and quotes from values (TOML).
+export function parseIni(text: string): Ini {
+  const sections = new Map<string, Map<string, string>>();
+  let current = new Map<string, string>();
+  sections.set('', current);
+  for (const rawLine of text.split('\n')) {
+    const line = rawLine.trim();
+    if (line === '' || line.startsWith('#') || line.startsWith(';')) {
+      continue;
+    }
+    if (line.startsWith('[')) {
+      const name = line.slice(1, line.lastIndexOf(']'));
+      current = sections.get(name) ?? new Map();
+      sections.set(name, current);
+      continue;
+    }
+    const separator = line.indexOf('=');
+    if (separator > 0) {
+      const key = line
+        .slice(0, separator)
+        .replace(/\[\$[a-z]+\]$/, '')
+        .trim();
+      const value = line
+        .slice(separator + 1)
+        .trim()
+        .replace(/^"(.*)"$/, '$1');
+      current.set(key, value);
+    }
+  }
+  return sections;
+}
+
+/** The last value wins, like later files overriding earlier ones. */
+function getIniValue(
+  files: ReadonlyArray<Ini>,
+  section: string,
+  key: string
+): string | undefined {
+  let value: string | undefined;
+  for (const file of files) {
+    value = file.get(section)?.get(key) ?? value;
+  }
+  return value;
+}
+
+function parseBoolean(value: string | undefined): boolean | undefined {
+  if (value == null) {
+    return undefined;
+  }
+  const lower = value.toLowerCase();
+  if (['true', 'yes', 'on', '1'].includes(lower)) {
+    return true;
+  }
+  if (['false', 'no', 'off', '0'].includes(lower)) {
+    return false;
+  }
+  return undefined;
+}
+
+function joinPath(dir: string, name: string): string {
+  return dir.endsWith('/') ? `${dir}${name}` : `${dir}/${name}`;
+}
+
+function dirnameOf(path: string): string {
+  return path.slice(0, path.lastIndexOf('/')) || '/';
+}
+
+// readFile can't tell a missing file from one we may not read, so look for it
+// in its folder: a missing file means the defaults apply.
+type ReadResult = 'missing' | 'unreadable' | Ini;
+
+function readIni(fs: DeviceCheckFs, path: string): ReadResult {
+  const text = fs.readFile(path);
+  if (text != null) {
+    return parseIni(text);
+  }
+  const name = path.slice(path.lastIndexOf('/') + 1);
+  return fs.readdir(dirnameOf(path)).includes(name) ? 'unreadable' : 'missing';
+}
+
+/** Files in the order they apply: drop-in folders sorted, then the main file. */
+function readConfigFiles(
+  fs: DeviceCheckFs,
+  dropInDirs: ReadonlyArray<string>,
+  files: ReadonlyArray<string>
+): ReadonlyArray<ReadResult> {
+  const paths = dropInDirs.flatMap(dir =>
+    fs
+      .readdir(dir)
+      .filter(name => name.endsWith('.conf'))
+      .sort()
+      .map(name => joinPath(dir, name))
+  );
+  return [...paths, ...files].map(path => readIni(fs, path));
+}
+
+function isKde({ desktop }: UserSession): boolean {
+  return desktop?.split(':').includes('KDE') ?? false;
+}
+
+function isGnome({ desktop }: UserSession): boolean {
+  return desktop?.split(':').includes('GNOME') ?? false;
+}
+
+// Returns the users the display manager logs in without a password, or
+// undefined when its settings couldn't be read
+function getDisplayManagerAutoLogin(
+  fs: DeviceCheckFs
+): ReadonlyArray<string> | undefined {
+  const service = fs.realpath('/etc/systemd/system/display-manager.service');
+  const name = service
+    ?.slice(service.lastIndexOf('/') + 1)
+    .replace(/\.service$/, '');
+  if (name == null) {
+    // No display manager, e.g. logging in on a console. Without systemd
+    // there's no such link to go by (sd_booted() checks for this folder).
+    return fs.readdir('/run/systemd').includes('system') ? [] : undefined;
+  }
+
+  let results: ReadonlyArray<ReadResult>;
+  let getUsers: (files: ReadonlyArray<Ini>) => ReadonlyArray<string>;
+  switch (name) {
+    case 'sddm':
+      results = readConfigFiles(
+        fs,
+        ['/usr/lib/sddm/sddm.conf.d', '/etc/sddm.conf.d'],
+        ['/etc/sddm.conf']
+      );
+      getUsers = files => [getIniValue(files, 'Autologin', 'User') ?? ''];
+      break;
+    case 'gdm':
+    case 'gdm3':
+      results = readConfigFiles(
+        fs,
+        [],
+        [
+          '/etc/gdm/custom.conf',
+          '/etc/gdm3/custom.conf',
+          '/etc/gdm3/daemon.conf',
+        ]
+      );
+      getUsers = files =>
+        (
+          [
+            ['AutomaticLoginEnable', 'AutomaticLogin'],
+            ['TimedLoginEnable', 'TimedLogin'],
+          ] as const
+        ).map(([enable, user]) =>
+          parseBoolean(getIniValue(files, 'daemon', enable))
+            ? (getIniValue(files, 'daemon', user) ?? '')
+            : ''
+        );
+      break;
+    case 'lightdm':
+      results = readConfigFiles(
+        fs,
+        ['/usr/share/lightdm/lightdm.conf.d', '/etc/lightdm/lightdm.conf.d'],
+        ['/etc/lightdm/lightdm.conf']
+      );
+      getUsers = files =>
+        ['SeatDefaults', 'Seat:*'].map(
+          section => getIniValue(files, section, 'autologin-user') ?? ''
+        );
+      break;
+    case 'greetd':
+      results = readConfigFiles(fs, [], ['/etc/greetd/config.toml']);
+      getUsers = files => [getIniValue(files, 'initial_session', 'user') ?? ''];
+      break;
+    default:
+      return undefined;
+  }
+
+  if (results.includes('unreadable')) {
+    return undefined;
+  }
+  const files = results.filter(result => typeof result !== 'string');
+  // greetd and GDM always ship their file, so its absence is suspicious
+  if (files.length === 0 && name !== 'sddm' && name !== 'lightdm') {
+    return undefined;
+  }
+  return getUsers(files).filter(user => user !== '');
+}
+
+// systemd drop-ins like getty@tty1.service.d/autologin.conf
+function getConsoleAutoLogin(fs: DeviceCheckFs): ReadonlyArray<string> {
+  const base = '/etc/systemd/system';
+  return fs
+    .readdir(base)
+    .filter(name => /^(serial-)?getty@.*\.service\.d$/.test(name))
+    .flatMap(dir =>
+      fs
+        .readdir(joinPath(base, dir))
+        .filter(name => name.endsWith('.conf'))
+        .map(name => fs.readFile(`${base}/${dir}/${name}`) ?? '')
+    )
+    .flatMap(text =>
+      [...text.matchAll(/(?:--autologin[= ]|\s-a\s+)(\S+)/g)].map(
+        ([, user]) => user ?? ''
+      )
+    );
+}
+
+// Whoever turns the computer on gets your session, and with it usually an
+// open keyring, so the app lock is all that's left
+export function checkAutoLogin(
+  fs: DeviceCheckFs,
+  { username }: UserSession
+): DeviceCheckResult {
+  const id = 'autoLogin';
+  const onConsole = getConsoleAutoLogin(fs);
+  const graphical = getDisplayManagerAutoLogin(fs);
+  if ([...onConsole, ...(graphical ?? [])].includes(username)) {
+    return { id, status: 'warning', reason: 'on' };
+  }
+  return graphical == null
+    ? { id, status: 'unknown', reason: 'unknown' }
+    : { id, status: 'ok', reason: 'off' };
+}
+
+function readKdeConfig(
+  fs: DeviceCheckFs,
+  { configHome }: UserSession,
+  name: string
+): ReadonlyArray<Ini> | undefined {
+  const results = [`/etc/xdg/${name}`, joinPath(configHome, name)].map(path =>
+    readIni(fs, path)
+  );
+  return results.includes('unreadable')
+    ? undefined
+    : results.filter(result => typeof result !== 'string');
+}
+
+// GNOME keeps its settings in dconf's binary database, which would need
+// running gsettings, so only KDE is checked
+export function checkScreenLock(
+  fs: DeviceCheckFs,
+  session: UserSession
+): DeviceCheckResult {
+  const id = 'screenLock';
+  const files = isKde(session)
+    ? readKdeConfig(fs, session, 'kscreenlockerrc')
+    : undefined;
+  if (files == null) {
+    return { id, status: 'unknown', reason: 'unknown' };
+  }
+  if (parseBoolean(getIniValue(files, 'Daemon', 'Autolock')) === false) {
+    return { id, status: 'warning', reason: 'off' };
+  }
+  if (parseBoolean(getIniValue(files, 'Daemon', 'LockOnResume')) === false) {
+    return { id, status: 'warning', reason: 'not-on-resume' };
+  }
+  return { id, status: 'ok', reason: 'on' };
+}
+
+// Klipper saves its history to disk unless told not to
+export function checkClipboardHistory(
+  fs: DeviceCheckFs,
+  session: UserSession
+): DeviceCheckResult {
+  const id = 'clipboardHistory';
+  const files = isKde(session)
+    ? readKdeConfig(fs, session, 'klipperrc')
+    : undefined;
+  if (files == null) {
+    return { id, status: 'unknown', reason: 'unknown' };
+  }
+  return parseBoolean(
+    getIniValue(files, 'General', 'KeepClipboardContents')
+  ) === false
+    ? { id, status: 'ok', reason: 'not-saved' }
+    : { id, status: 'warning', reason: 'klipper' };
+}
+
+// Baloo and Tracker (LocalSearch) read the text of saved files into an
+// index that outlives the files
+export function checkFileIndexing(
+  fs: DeviceCheckFs,
+  session: UserSession
+): DeviceCheckResult {
+  const id = 'fileIndexing';
+  const hasTracker = fs
+    .readdir(joinPath(session.cacheHome, 'tracker3'))
+    .includes('files');
+  if (hasTracker) {
+    return { id, status: 'warning', reason: 'tracker' };
+  }
+
+  if (isKde(session)) {
+    const files = readKdeConfig(fs, session, 'baloofilerc');
+    if (files == null) {
+      return { id, status: 'unknown', reason: 'unknown' };
+    }
+    if (
+      parseBoolean(getIniValue(files, 'Basic Settings', 'Indexing-Enabled')) ===
+      false
+    ) {
+      return { id, status: 'ok', reason: 'off' };
+    }
+    return parseBoolean(getIniValue(files, 'General', 'only basic indexing'))
+      ? { id, status: 'ok', reason: 'names-only' }
+      : { id, status: 'warning', reason: 'baloo' };
+  }
+  return isGnome(session)
+    ? { id, status: 'ok', reason: 'off' }
+    : { id, status: 'unknown', reason: 'unknown' };
+}
+
+// File managers cache thumbnails of the images they show, and keep them
+// after the images are deleted
+export function checkThumbnails(
+  fs: DeviceCheckFs,
+  { cacheHome }: UserSession
+): DeviceCheckResult {
+  const id = 'thumbnails';
+  const base = joinPath(cacheHome, 'thumbnails');
+  const hasAny = ['normal', 'large', 'x-large', 'xx-large'].some(
+    size => fs.readdir(joinPath(base, size)).length > 0
+  );
+  return hasAny
+    ? { id, status: 'warning', reason: 'cached' }
+    : { id, status: 'ok', reason: 'none' };
+}
+
+// The desktop's list of recently opened and saved files, which keeps their
+// names and paths
+export function checkRecentFiles(
+  fs: DeviceCheckFs,
+  session: UserSession
+): DeviceCheckResult {
+  const id = 'recentFiles';
+  const { dataHome } = session;
+  const xbel = fs.readFile(joinPath(dataHome, 'recently-used.xbel'));
+  const kdeRecent = fs.readdir(joinPath(dataHome, 'RecentDocuments'));
+  if (xbel?.includes('<bookmark ') || kdeRecent.length > 0) {
+    return { id, status: 'warning', reason: 'saved' };
+  }
+  if (isKde(session)) {
+    // KDE's activity manager keeps its own list; 2 means "don't remember"
+    const files = readKdeConfig(fs, session, 'kactivitymanagerd-pluginsrc');
+    if (files == null) {
+      return { id, status: 'unknown', reason: 'unknown' };
+    }
+    const remember = getIniValue(
+      files,
+      'Plugin-org.kde.ActivityManager.Resources.Scoring',
+      'what-to-remember'
+    );
+    if (remember !== '2') {
+      return { id, status: 'warning', reason: 'saved' };
+    }
+  }
+  return { id, status: 'ok', reason: 'empty' };
+}
+
 export function runDeviceCheck({
   fs = nodeFs,
   isAppLockEnabled,
@@ -352,6 +746,7 @@ export function runDeviceCheck({
   userDataPath,
   displayServer,
   sandbox,
+  session,
 }: Readonly<{
   fs?: DeviceCheckFs;
   isAppLockEnabled: boolean;
@@ -359,6 +754,7 @@ export function runDeviceCheck({
   userDataPath: string;
   displayServer: DisplayServer;
   sandbox: Readonly<{ disabled: boolean; pid: number }>;
+  session: UserSession;
 }>): ReadonlyArray<DeviceCheckResult> {
   const mounts = parseMountInfo(fs.readFile('/proc/self/mountinfo') ?? '');
   const swaps = getSwapEncryption(fs, mounts);
@@ -375,6 +771,13 @@ export function runDeviceCheck({
     checkCoreDumps(fs),
     checkDisplayServer(displayServer),
     checkSandbox(fs, sandbox),
+    checkPtrace(fs),
+    checkAutoLogin(fs, session),
+    checkScreenLock(fs, session),
+    checkClipboardHistory(fs, session),
+    checkFileIndexing(fs, session),
+    checkThumbnails(fs, session),
+    checkRecentFiles(fs, session),
   ];
 }
 
@@ -388,6 +791,21 @@ function getDisplayServer(): DisplayServer {
       switchValue('ozone-platform') ??
       switchValue('ozone-platform-hint') ??
       process.env.ELECTRON_OZONE_PLATFORM_HINT,
+  };
+}
+
+function getUserSession(): UserSession {
+  const home = app.getPath('home');
+  const xdg = (name: string, fallback: string) =>
+    process.env[name]?.startsWith('/')
+      ? process.env[name]
+      : join(home, fallback);
+  return {
+    username: userInfo().username,
+    desktop: process.env.XDG_CURRENT_DESKTOP,
+    configHome: xdg('XDG_CONFIG_HOME', '.config'),
+    dataHome: xdg('XDG_DATA_HOME', '.local/share'),
+    cacheHome: xdg('XDG_CACHE_HOME', '.cache'),
   };
 }
 
@@ -422,6 +840,7 @@ export function installDeviceCheckHandler(
         userDataPath: deps.userDataPath,
         displayServer: getDisplayServer(),
         sandbox: getSandbox(),
+        session: getUserSession(),
       }),
     };
   });

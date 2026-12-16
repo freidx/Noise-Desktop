@@ -5,13 +5,24 @@
 import { assert } from 'chai';
 
 import {
+  checkAutoLogin,
+  checkClipboardHistory,
   checkDisplayServer,
+  checkFileIndexing,
+  checkPtrace,
+  checkRecentFiles,
   checkSandbox,
+  checkScreenLock,
+  checkThumbnails,
   findMount,
+  parseIni,
   parseMountInfo,
   runDeviceCheck,
 } from '../../../app/deviceCheck.main.ts';
-import type { DeviceCheckFs } from '../../../app/deviceCheck.main.ts';
+import type {
+  DeviceCheckFs,
+  UserSession,
+} from '../../../app/deviceCheck.main.ts';
 
 const USER_DATA = '/home/me/.config/Noise';
 
@@ -44,6 +55,21 @@ const ENCRYPTED: Record<string, string> = {
   '/proc/103/stat': '103 (electron) S 1 1',
   '/proc/103/cmdline': '/usr/lib/electron\0--type=zygote\0',
   '/proc/103/status': 'NSpid:\t103\t1\n',
+  '/proc/sys/kernel/yama/ptrace_scope': '1\n',
+  // A KDE session that keeps nothing it doesn't need to
+  '/home/me/.config/klipperrc': '[General]\nKeepClipboardContents=false\n',
+  '/home/me/.config/baloofilerc':
+    '[Basic Settings]\nIndexing-Enabled=false\n\n[General]\ndbVersion=2\n',
+  '/home/me/.config/kactivitymanagerd-pluginsrc':
+    '[Plugin-org.kde.ActivityManager.Resources.Scoring]\nwhat-to-remember=2\n',
+};
+
+const SESSION: UserSession = {
+  username: 'me',
+  desktop: 'KDE',
+  configHome: '/home/me/.config',
+  dataHome: '/home/me/.local/share',
+  cacheHome: '/home/me/.cache',
 };
 
 const WAYLAND = {
@@ -54,7 +80,10 @@ const WAYLAND = {
 
 const SANDBOX = { disabled: false, pid: 100 };
 
-const PROC = { '/proc': ['self', '1', '100', '101', '102', '103'] };
+const PROC = {
+  '/proc': ['self', '1', '100', '101', '102', '103'],
+  '/run/systemd': ['system'],
+};
 
 const LINKS: Record<string, string> = {
   '/dev/mapper/root': '/dev/dm-0',
@@ -66,6 +95,8 @@ const LINKS: Record<string, string> = {
   '/sys/class/block/sda2': '/sys/devices/pci/block/sda/sda2',
   '/sys/class/block/sda3': '/sys/devices/pci/block/sda/sda3',
   '/sys/dev/block/8:3': '/sys/devices/pci/block/sda/sda3',
+  '/etc/systemd/system/display-manager.service':
+    '/usr/lib/systemd/system/sddm.service',
 };
 
 function makeFs(
@@ -80,7 +111,7 @@ function makeFs(
   };
 }
 
-function run(fs: DeviceCheckFs) {
+function run(fs: DeviceCheckFs, session = SESSION) {
   return Object.fromEntries(
     runDeviceCheck({
       fs,
@@ -89,6 +120,7 @@ function run(fs: DeviceCheckFs) {
       userDataPath: USER_DATA,
       displayServer: WAYLAND,
       sandbox: SANDBOX,
+      session,
     }).map(({ id, status, reason }) => [id, `${status}:${reason}`])
   );
 }
@@ -118,6 +150,13 @@ describe('deviceCheck', () => {
       coreDumps: 'ok:off',
       displayServer: 'ok:wayland',
       sandbox: 'ok:on',
+      ptrace: 'ok:restricted',
+      autoLogin: 'ok:off',
+      screenLock: 'ok:on',
+      clipboardHistory: 'ok:not-saved',
+      fileIndexing: 'ok:off',
+      thumbnails: 'ok:none',
+      recentFiles: 'ok:empty',
     });
   });
 
@@ -138,6 +177,13 @@ describe('deviceCheck', () => {
       coreDumps: 'warning:on',
       displayServer: 'ok:wayland',
       sandbox: 'ok:on',
+      ptrace: 'ok:restricted',
+      autoLogin: 'ok:off',
+      screenLock: 'ok:on',
+      clipboardHistory: 'ok:not-saved',
+      fileIndexing: 'ok:off',
+      thumbnails: 'ok:none',
+      recentFiles: 'ok:empty',
     });
   });
 
@@ -187,10 +233,11 @@ describe('deviceCheck', () => {
   });
 
   it("says when it can't tell", () => {
-    const fs = makeFs({
-      '/proc/self/mountinfo': '22 1 0:40 / / rw - zfs rpool/root rw',
-    });
-    assert.deepEqual(run(fs), {
+    const fs = makeFs(
+      { '/proc/self/mountinfo': '22 1 0:40 / / rw - zfs rpool/root rw' },
+      {}
+    );
+    assert.deepEqual(run(fs, { ...SESSION, desktop: 'XFCE' }), {
       appLock: 'ok:on',
       keyring: 'ok:available',
       diskEncryption: 'unknown:unknown',
@@ -199,6 +246,14 @@ describe('deviceCheck', () => {
       coreDumps: 'unknown:unknown',
       displayServer: 'ok:wayland',
       sandbox: 'unknown:unknown',
+      ptrace: 'unknown:unknown',
+      // SDDM without any settings files doesn't log in by itself
+      autoLogin: 'ok:off',
+      screenLock: 'unknown:unknown',
+      clipboardHistory: 'unknown:unknown',
+      fileIndexing: 'unknown:unknown',
+      thumbnails: 'ok:none',
+      recentFiles: 'ok:empty',
     });
   });
 
@@ -210,6 +265,7 @@ describe('deviceCheck', () => {
       userDataPath: USER_DATA,
       displayServer: WAYLAND,
       sandbox: SANDBOX,
+      session: SESSION,
     });
     assert.deepEqual(
       results.slice(0, 2).map(({ status }) => status),
@@ -251,6 +307,243 @@ describe('deviceCheck', () => {
     assert.strictEqual(
       checkSandbox(fs, { disabled: false, pid: 999 }).reason,
       'unknown'
+    );
+  });
+
+  it('parses KConfig and TOML-style files', () => {
+    const ini = parseIni(
+      [
+        'top=1',
+        '[Greeter][Wallpaper]',
+        'Image=file:///a=b',
+        '[General]',
+        '# comment',
+        'exclude folders[$e]=$HOME/x/',
+        'user = "greeter"',
+      ].join('\n')
+    );
+    assert.strictEqual(ini.get('')?.get('top'), '1');
+    assert.strictEqual(
+      ini.get('Greeter][Wallpaper')?.get('Image'),
+      'file:///a=b'
+    );
+    assert.strictEqual(ini.get('General')?.get('exclude folders'), '$HOME/x/');
+    assert.strictEqual(ini.get('General')?.get('user'), 'greeter');
+  });
+
+  it('checks Yama ptrace_scope', () => {
+    const check = (files: Record<string, string>) =>
+      checkPtrace(makeFs(files)).reason;
+    assert.strictEqual(
+      check({ '/proc/sys/kernel/yama/ptrace_scope': '0\n' }),
+      'classic'
+    );
+    assert.strictEqual(
+      check({ '/proc/sys/kernel/yama/ptrace_scope': '3\n' }),
+      'admin-only'
+    );
+    assert.strictEqual(
+      check({ '/sys/kernel/security/lsm': 'capability,landlock,apparmor' }),
+      'no-yama'
+    );
+    assert.strictEqual(check({}), 'unknown');
+  });
+
+  describe('automatic login', () => {
+    function check(
+      files: Record<string, string>,
+      dm: string | undefined,
+      dirs: Record<string, ReadonlyArray<string>> = {}
+    ) {
+      const fs = makeFs(files, { ...PROC, ...dirs });
+      return checkAutoLogin(
+        {
+          ...fs,
+          realpath: path =>
+            path === '/etc/systemd/system/display-manager.service'
+              ? dm && `/usr/lib/systemd/system/${dm}.service`
+              : fs.realpath(path),
+        },
+        SESSION
+      ).reason;
+    }
+
+    it('reads SDDM drop-ins, with the main file last', () => {
+      const dirs = {
+        '/etc/sddm.conf.d': ['kde_settings.conf'],
+        '/etc': ['sddm.conf'],
+      };
+      assert.strictEqual(
+        check(
+          { '/etc/sddm.conf.d/kde_settings.conf': '[Autologin]\nUser=me\n' },
+          'sddm',
+          { '/etc/sddm.conf.d': ['kde_settings.conf'] }
+        ),
+        'on'
+      );
+      assert.strictEqual(
+        check(
+          {
+            '/etc/sddm.conf.d/kde_settings.conf': '[Autologin]\nUser=me\n',
+            '/etc/sddm.conf': '[Autologin]\nUser=\n',
+          },
+          'sddm',
+          dirs
+        ),
+        'off'
+      );
+      // Listed but unreadable
+      assert.strictEqual(check({}, 'sddm', dirs), 'unknown');
+    });
+
+    it('reads GDM, LightDM and greetd', () => {
+      assert.strictEqual(
+        check(
+          {
+            '/etc/gdm/custom.conf':
+              '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=me\n',
+          },
+          'gdm'
+        ),
+        'on'
+      );
+      assert.strictEqual(
+        check(
+          {
+            '/etc/gdm/custom.conf':
+              '[daemon]\nAutomaticLoginEnable=False\nAutomaticLogin=me\n',
+          },
+          'gdm'
+        ),
+        'off'
+      );
+      // GDM always has its file
+      assert.strictEqual(check({}, 'gdm'), 'unknown');
+      assert.strictEqual(
+        check(
+          { '/etc/lightdm/lightdm.conf': '[Seat:*]\nautologin-user=me\n' },
+          'lightdm'
+        ),
+        'on'
+      );
+      assert.strictEqual(
+        check(
+          {
+            '/etc/greetd/config.toml':
+              '[default_session]\nuser = "greeter"\n\n[initial_session]\nuser = "me"\n',
+          },
+          'greetd'
+        ),
+        'on'
+      );
+    });
+
+    it('only warns for this user', () => {
+      assert.strictEqual(
+        check(
+          { '/etc/lightdm/lightdm.conf': '[Seat:*]\nautologin-user=kiosk\n' },
+          'lightdm'
+        ),
+        'off'
+      );
+    });
+
+    it('finds console autologin and unknown display managers', () => {
+      assert.strictEqual(
+        check(
+          {
+            '/etc/systemd/system/getty@tty1.service.d/autologin.conf':
+              "[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-p -f -- \\\\u' --noclear --autologin me %I $TERM\n",
+          },
+          undefined,
+          {
+            '/etc/systemd/system': ['getty@tty1.service.d'],
+            '/etc/systemd/system/getty@tty1.service.d': ['autologin.conf'],
+          }
+        ),
+        'on'
+      );
+      assert.strictEqual(check({}, undefined), 'off');
+      assert.strictEqual(check({}, 'someday-dm'), 'unknown');
+    });
+  });
+
+  it('checks KDE screen locking', () => {
+    const check = (text: string | undefined, desktop = 'KDE') =>
+      checkScreenLock(
+        makeFs(
+          text == null ? {} : { '/home/me/.config/kscreenlockerrc': text }
+        ),
+        { ...SESSION, desktop }
+      ).reason;
+    assert.strictEqual(check(undefined), 'on');
+    assert.strictEqual(check('[Daemon]\nAutolock=false\n'), 'off');
+    assert.strictEqual(
+      check('[Daemon]\nLockOnResume=false\n'),
+      'not-on-resume'
+    );
+    assert.strictEqual(check(undefined, 'GNOME'), 'unknown');
+  });
+
+  it('warns about Klipper saving its history', () => {
+    assert.strictEqual(
+      checkClipboardHistory(makeFs({}), SESSION).reason,
+      'klipper'
+    );
+    assert.strictEqual(
+      checkClipboardHistory(makeFs(ENCRYPTED), SESSION).reason,
+      'not-saved'
+    );
+  });
+
+  it('warns about content indexing', () => {
+    const baloo = (text: string) =>
+      checkFileIndexing(
+        makeFs({ '/home/me/.config/baloofilerc': text }),
+        SESSION
+      ).reason;
+    assert.strictEqual(baloo(''), 'baloo');
+    assert.strictEqual(
+      baloo('[General]\nonly basic indexing=true\n'),
+      'names-only'
+    );
+    assert.strictEqual(
+      checkFileIndexing(
+        makeFs(ENCRYPTED, { '/home/me/.cache/tracker3': ['files'] }),
+        SESSION
+      ).reason,
+      'tracker'
+    );
+    assert.strictEqual(
+      checkFileIndexing(makeFs({}), { ...SESSION, desktop: 'GNOME' }).reason,
+      'off'
+    );
+  });
+
+  it('warns about thumbnails and recent files', () => {
+    assert.strictEqual(
+      checkThumbnails(
+        makeFs({}, { '/home/me/.cache/thumbnails/large': ['abc.png'] }),
+        SESSION
+      ).reason,
+      'cached'
+    );
+    assert.strictEqual(
+      checkRecentFiles(
+        makeFs({
+          ...ENCRYPTED,
+          '/home/me/.local/share/recently-used.xbel':
+            '<xbel><bookmark href="file:///home/me/Downloads/a.jpg"/></xbel>',
+        }),
+        SESSION
+      ).reason,
+      'saved'
+    );
+    // KDE's activity manager remembers by default
+    assert.strictEqual(checkRecentFiles(makeFs({}), SESSION).reason, 'saved');
+    assert.strictEqual(
+      checkRecentFiles(makeFs({}), { ...SESSION, desktop: 'GNOME' }).reason,
+      'empty'
     );
   });
 });

@@ -63,6 +63,20 @@ function getTitle(i18n: LocalizerType, id: DeviceCheckId): string {
       return i18n('icu:DeviceCheck__displayServer');
     case 'sandbox':
       return i18n('icu:DeviceCheck__sandbox');
+    case 'ptrace':
+      return i18n('icu:DeviceCheck__ptrace');
+    case 'autoLogin':
+      return i18n('icu:DeviceCheck__autoLogin');
+    case 'screenLock':
+      return i18n('icu:DeviceCheck__screenLock');
+    case 'clipboardHistory':
+      return i18n('icu:DeviceCheck__clipboardHistory');
+    case 'fileIndexing':
+      return i18n('icu:DeviceCheck__fileIndexing');
+    case 'thumbnails':
+      return i18n('icu:DeviceCheck__thumbnails');
+    case 'recentFiles':
+      return i18n('icu:DeviceCheck__recentFiles');
     default:
       return id;
   }
@@ -119,6 +133,44 @@ function getDescription(
       return i18n('icu:DeviceCheck__sandbox--off');
     case 'sandbox--no-namespaces':
       return i18n('icu:DeviceCheck__sandbox--no-namespaces');
+    case 'ptrace--restricted':
+      return i18n('icu:DeviceCheck__ptrace--restricted');
+    case 'ptrace--admin-only':
+      return i18n('icu:DeviceCheck__ptrace--admin-only');
+    case 'ptrace--classic':
+      return i18n('icu:DeviceCheck__ptrace--classic');
+    case 'ptrace--no-yama':
+      return i18n('icu:DeviceCheck__ptrace--no-yama');
+    case 'autoLogin--off':
+      return i18n('icu:DeviceCheck__autoLogin--off');
+    case 'autoLogin--on':
+      return i18n('icu:DeviceCheck__autoLogin--on');
+    case 'screenLock--on':
+      return i18n('icu:DeviceCheck__screenLock--on');
+    case 'screenLock--off':
+      return i18n('icu:DeviceCheck__screenLock--off');
+    case 'screenLock--not-on-resume':
+      return i18n('icu:DeviceCheck__screenLock--not-on-resume');
+    case 'clipboardHistory--not-saved':
+      return i18n('icu:DeviceCheck__clipboardHistory--not-saved');
+    case 'clipboardHistory--klipper':
+      return i18n('icu:DeviceCheck__clipboardHistory--klipper');
+    case 'fileIndexing--off':
+      return i18n('icu:DeviceCheck__fileIndexing--off');
+    case 'fileIndexing--names-only':
+      return i18n('icu:DeviceCheck__fileIndexing--names-only');
+    case 'fileIndexing--baloo':
+      return i18n('icu:DeviceCheck__fileIndexing--baloo');
+    case 'fileIndexing--tracker':
+      return i18n('icu:DeviceCheck__fileIndexing--tracker');
+    case 'thumbnails--none':
+      return i18n('icu:DeviceCheck__thumbnails--none');
+    case 'thumbnails--cached':
+      return i18n('icu:DeviceCheck__thumbnails--cached');
+    case 'recentFiles--empty':
+      return i18n('icu:DeviceCheck__recentFiles--empty');
+    case 'recentFiles--saved':
+      return i18n('icu:DeviceCheck__recentFiles--saved');
     default:
       return i18n('icu:DeviceCheck__unknown');
   }
