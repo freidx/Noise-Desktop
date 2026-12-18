@@ -3,7 +3,7 @@
 /* oxlint-disable signal-desktop/enforce-license-comments */
 
 import type { JSX } from 'react';
-import { tw } from '../../packages/axo/src/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type { LocalizerType } from '../types/I18N.std.ts';
 
 export type PropsType = {

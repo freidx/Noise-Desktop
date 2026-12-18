@@ -19,7 +19,7 @@ import {
 } from '../../util/Attachment.std.ts';
 import { hasAttachmentMetadata } from '../../util/attachmentMetadata.std.ts';
 import type { AttachmentMetadataReport } from '../../util/attachmentMetadata.std.ts';
-import { AxoSymbol } from '../../../packages/axo/src/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type Props<T extends AttachmentForUIType | AttachmentDraftType> =
   Readonly<{

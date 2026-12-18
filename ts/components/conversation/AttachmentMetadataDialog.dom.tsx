@@ -5,9 +5,9 @@
 import type { ReactNode } from 'react';
 import classNames from 'classnames';
 
-import { AxoDialog } from '../../../packages/axo/src/dialogs/AxoDialog.dom.tsx';
-import { AxoSymbol } from '../../../packages/axo/src/AxoSymbol.dom.tsx';
-import { tw } from '../../../packages/axo/src/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type {
   AttachmentMetadataCategory,

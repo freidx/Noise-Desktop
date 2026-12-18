@@ -80,7 +80,7 @@ EOF
   echo "    On a conflict: resolve it, then run git rebase --continue."
   echo "    When it's done, run: scripts/upstream/update.sh check"
   git rebase --committer-date-is-author-date --onto "v$new" "v$old" \
-    --exec "$(cd "$STATE" && pwd)/fix-commit.sh"
+    --exec "$(printf '%q' "$(cd "$STATE" && pwd)/fix-commit.sh")"
 }
 
 check() {

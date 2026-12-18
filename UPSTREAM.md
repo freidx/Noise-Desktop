@@ -10,7 +10,7 @@ mechanical; this page is for the parts that aren't.
    first, so the old version stays reachable):
 
    ```sh
-   scripts/upstream/update.sh start 8.39.0
+   scripts/upstream/update.sh start 8.39.1
    ```
 
    Commits are GPG-signed as they're rewritten, so have your key ready.

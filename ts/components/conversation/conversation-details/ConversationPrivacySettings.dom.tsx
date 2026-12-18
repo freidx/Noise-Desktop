@@ -5,11 +5,11 @@
 import { useCallback, useMemo, type JSX } from 'react';
 
 import type { LocalizerType } from '../../../types/Util.std.ts';
-import type { AxoSymbol } from '../../../../packages/axo/src/AxoSymbol.dom.tsx';
-import { AxoList } from '../../../../packages/axo/src/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../../packages/axo/src/items/AxoItem.dom.tsx';
-import { AxoSelectItem } from '../../../../packages/axo/src/items/AxoSelectItem.dom.tsx';
-import { AxoContainer } from '../../../../packages/axo/src/AxoContainer.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
 import type { ConversationPrivacyKey } from '../../../util/conversationPrivacy.std.ts';
 
 export type ConversationPrivacyValues = Readonly<

@@ -10,6 +10,7 @@ given files that points at an old path.
 Usage: python3 fix_imports.py RENAMES_FILE FILE... (prints the files it changed)
 """
 
+import json
 import os
 import re
 import sys
@@ -28,16 +29,37 @@ def load_renames(path):
     return renames
 
 
+AXO_DIR = 'packages/axo/'
+
+
+def load_axo_exports():
+    """Map packages/axo/src files to their `@signalapp/axo/<name>` specifier."""
+    try:
+        with open(AXO_DIR + 'package.json', encoding='utf-8') as f:
+            exports = json.load(f)['exports']
+    except (OSError, KeyError, ValueError):
+        return {}
+    return {
+        os.path.normpath(AXO_DIR + target): '@signalapp/axo/' + name.lstrip('./')
+        for name, target in exports.items()
+        if isinstance(target, str)
+    }
+
+
 def fix_file(path, renames):
     with open(path, encoding='utf-8') as f:
         text = f.read()
     folder = os.path.dirname(path)
+    axo = load_axo_exports()
 
     def replace(match):
         target = os.path.normpath(os.path.join(folder, match.group(2)))
-        if target not in renames:
+        target = renames.get(target, target)
+        if target in axo:
+            return match.group(1) + axo[target] + match.group(1)
+        if target == os.path.normpath(os.path.join(folder, match.group(2))):
             return match.group(0)
-        new = os.path.relpath(renames[target], folder)
+        new = os.path.relpath(target, folder)
         if not new.startswith('.'):
             new = './' + new
         return match.group(1) + new + match.group(1)
