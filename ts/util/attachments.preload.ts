@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { blobToArrayBuffer } from 'blob-util';
-import { Readable, Writable } from 'node:stream';
+import { Readable } from 'node:stream';
 
 import { createLogger } from '../logging/log.std.ts';
 import { scaleImageToLevel } from './scaleImageToLevel.dom.ts';
@@ -171,35 +171,39 @@ export async function readAttachmentStart(
 
   const chunks: Array<Uint8Array<ArrayBuffer>> = [];
   let received = 0;
-  const sink = new Writable({
-    write(chunk: Uint8Array<ArrayBuffer>, _encoding, callback) {
+  let failure: unknown;
+  const sink = new WritableStream<Uint8Array<ArrayBuffer>>({
+    write(chunk, controller) {
       chunks.push(chunk);
       received += chunk.byteLength;
-      if (received < length) {
-        callback();
-        return;
+      if (received >= length) {
+        const done = new Error('Read enough');
+        done.name = 'AbortError';
+        controller.error(done);
       }
-      const done = new Error('Read enough');
-      done.name = 'AbortError';
-      callback(done);
+    },
+    // readAttachment aborts the sink instead of throwing when reading fails
+    abort(reason) {
+      failure = reason ?? new Error('Failed to read attachment');
     },
   });
 
   try {
-    await decryptAttachmentV2ToSink(
-      {
-        idForLogging: `Attachment.readStart(${attachment.clientUuid})`,
-        size: attachment.size,
-        ciphertextPath: getAbsoluteAttachmentPath(attachment.path),
-        type: 'local',
-        keysBase64: attachment.localKey,
-      },
-      sink
-    );
+    await readAttachment({
+      size: attachment.size,
+      path: attachment.path,
+      localKey: attachment.localKey,
+      sink,
+    });
   } catch (error) {
     if (received < length) {
       throw error;
     }
+  }
+  if (failure != null && received < length) {
+    throw new Error(
+      `Could not read attachment: ${Errors.toLogFormat(failure)}`
+    );
   }
   return Bytes.concatenate(chunks).subarray(0, length);
 }
