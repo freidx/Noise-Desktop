@@ -47,6 +47,9 @@ replays it if the same one comes up again.
   "ours" is upstream), then run `python3 scripts/brand/rebrand_locales.py`.
   Search the new English strings for "Signal" and add keys that name the app
   to the lists in that script.
+  The Rebrand commit also adds `icu:unofficialForkNotice` to the English file
+  by hand, and the checkout drops it, so add it back after the script runs
+  (copy it from the previous `noise-<version>` tag).
 - **`package.json`**: keep Noise's name, `desktopName`, repository, author and
   app ID, and take upstream's version and everything else.
 - **`.github/`**, in "Remove Signal's GitHub workflows and templates": delete
